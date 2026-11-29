@@ -59,18 +59,18 @@
 <script defer src="/_vercel/insights/script.js"></script>
 <script defer src="/_vercel/speed-insights/script.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Archivo:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1/dist/lenis.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <style>
-:root{--sand:#FAF6EF;--paper:#FFF;--ink:#2A2016;--mist:#6B6256;--clay:#A95A21;--clay-deep:#7E4114;--gold:#E9B978;--line:rgba(42,32,22,.12)}
+:root{--sand:#E9ECE6;--paper:#FFF;--ink:#111A1F;--mist:#5A6568;--clay:#A95A21;--clay-deep:#3B2F5C;--gold:#E9B978;--line:rgba(17,26,31,.12)}
 *{margin:0;padding:0;box-sizing:border-box}
 html{overflow-x:hidden;overflow-x:clip;width:100%;scroll-behavior:smooth}
-body{font-family:Jost,system-ui,sans-serif;color:#fff;background:#05040d;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-x:clip;width:100%;max-width:100%}
+body{font-family:Archivo,SB Fallback,system-ui,sans-serif;color:#fff;background:#05040d;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-x:clip;width:100%;max-width:100%}
 a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
-.eyebrow{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--gold)}
+.eyebrow{font-family:SB Label,SB Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.16em;font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--gold)}
 
 /* nav */
 nav{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:center;justify-content:space-between;padding:18px 32px;transition:background .4s,padding .4s;background:transparent}
@@ -80,9 +80,9 @@ nav.on-hero .logo-a,nav.on-hero .nav-cta{text-shadow:0 1px 10px rgba(0,0,0,.45)}
 .logo{display:flex;align-items:center;gap:11px}
 
 @keyframes spin{to{transform:rotate(360deg)}}
-.logo-a{font-family:'Cormorant Garamond',serif;font-size-adjust:.44;font-size:15px;font-weight:600;letter-spacing:4px;text-transform:uppercase}
-.logo-b{font-family:'Space Mono',monospace;font-size:7px;letter-spacing:2px;text-transform:uppercase}
-.nav-cta{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:2px;text-transform:uppercase;border-bottom:1px solid currentColor;padding-bottom:2px;transition:opacity .3s}
+.logo-a{font-family:SB Display,SB Display Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.04em;font-size-adjust:.44;font-size:15px;font-weight:600;letter-spacing:4px;text-transform:uppercase}
+.logo-b{font-family:SB Label,SB Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.16em;font-size:7px;letter-spacing:2px;text-transform:uppercase}
+.nav-cta{font-family:SB Label,SB Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.16em;font-size:11px;letter-spacing:2px;text-transform:uppercase;border-bottom:1px solid currentColor;padding-bottom:2px;transition:opacity .3s}
 .nav-cta:hover{opacity:.65}
 
 #progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:140;pointer-events:none}
@@ -109,31 +109,31 @@ html.imm .hero-ovl .hero-c,html.imm .hero-ovl .scroll-cue{pointer-events:auto}
 html.imm .fb-sky,html.imm .fb-stars{display:none}
 .hero-c{position:relative;z-index:5;max-width:760px}
 .hero-c .eyebrow{margin-bottom:16px;display:block}
-.hero-c h1{font-family:'Cormorant Garamond',serif;font-size-adjust:.44;font-size:clamp(42px,6.4vw,82px);font-weight:600;line-height:1.02;letter-spacing:-.5px;text-shadow:0 4px 34px rgba(0,0,0,.5);max-width:12ch;margin:0 auto}
+.hero-c h1{font-family:SB Display,SB Display Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.04em;font-size-adjust:.44;font-size:clamp(42px,6.4vw,82px);font-weight:600;line-height:1.02;letter-spacing:-.5px;text-shadow:0 4px 34px rgba(0,0,0,.5);max-width:12ch;margin:0 auto}
 .hero-c h1 .w{display:inline-block}
 .hero-c h1 em{font-style:italic;color:var(--gold);text-shadow:0 0 34px rgba(233,185,120,.55),0 4px 34px rgba(0,0,0,.4)}
 .hero-c p{margin:20px auto 0;color:rgba(255,255,255,.88);font-size:16px;font-weight:300;max-width:500px;text-shadow:0 2px 14px rgba(0,0,0,.5)}
-.scroll-cue{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);z-index:6;display:flex;flex-direction:column;align-items:center;gap:6px;color:rgba(255,255,255,.85);font-family:'Space Mono',monospace;font-size:10px;letter-spacing:2.5px;text-transform:uppercase;text-shadow:0 1px 10px rgba(0,0,0,.5)}
+.scroll-cue{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);z-index:6;display:flex;flex-direction:column;align-items:center;gap:6px;color:rgba(255,255,255,.85);font-family:SB Label,SB Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.16em;font-size:10px;letter-spacing:2.5px;text-transform:uppercase;text-shadow:0 1px 10px rgba(0,0,0,.5)}
 .scroll-cue .chev{font-size:22px;line-height:1;animation:bob 1.8s ease-in-out infinite}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
 
 /* waitlist */
 .wl{max-width:480px;margin:30px auto 0}
 .wl-form{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
-.wl-form input{flex:1 1 240px;min-width:220px;height:58px;padding:0 22px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.97);color:#2A2016;font-size:16px;font-family:inherit;border-radius:999px}
+.wl-form input{flex:1 1 240px;min-width:220px;height:58px;padding:0 22px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.97);color:#111A1F;font-size:16px;font-family:inherit;border-radius:0}
 .wl-form input:focus{outline:none;border-color:var(--gold)}
 .wl.err .wl-form input{border-color:#ff8a6a}
-.wl-form button{flex:0 0 auto;height:48px;padding:0 24px;border:none;border-radius:999px;background:var(--gold);color:var(--ink);font-weight:600;font-size:13px;letter-spacing:.5px;cursor:pointer;white-space:nowrap;transition:background .25s,transform .2s;will-change:transform}
+.wl-form button{flex:0 0 auto;height:48px;padding:0 24px;border:none;border-radius:0;background:var(--gold);color:var(--ink);font-weight:600;font-size:13px;letter-spacing:.5px;cursor:pointer;white-space:nowrap;transition:background .25s,transform .2s;will-change:transform}
 .wl-form button:hover{background:#fff}
 .wl-form button:disabled{opacity:.6;cursor:default}
-.wl-msg{font-size:12px;color:rgba(255,255,255,.62);margin-top:14px;font-family:'Space Mono',monospace;letter-spacing:.5px}
+.wl-msg{font-size:12px;color:rgba(255,255,255,.62);margin-top:14px;font-family:SB Label,SB Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.16em;letter-spacing:.5px}
 .wl.err .wl-msg{color:#ffb3a1}
-.wl-ok{display:none;margin-top:16px;font-family:'Cormorant Garamond',serif;font-size-adjust:.44;font-size:19px;font-style:italic;color:var(--gold)}
+.wl-ok{display:none;margin-top:16px;font-family:SB Display,SB Display Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.04em;font-size-adjust:.44;font-size:19px;font-style:italic;color:var(--gold)}
 .wl.done .wl-form,.wl.done .wl-msg{display:none}
 .wl.done .wl-ok{display:block}
 
 /* design panels — slide in horizontally over the world */
-.panel{position:relative;width:min(430px,88vw);margin:42px auto;background:rgba(12,9,20,.62);backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2);border:1px solid rgba(233,185,120,.22);border-radius:8px;overflow:hidden;box-shadow:0 34px 80px rgba(0,0,0,.5);perspective:900px}
+.panel{position:relative;width:min(430px,88vw);margin:42px auto;background:rgba(12,9,20,.62);backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2);border:1px solid rgba(233,185,120,.22);border-radius:0;overflow:hidden;box-shadow:0 34px 80px rgba(0,0,0,.5);perspective:900px}
 html.imm .panel{position:absolute;top:50%;left:50%;margin:0;max-height:84vh;overflow:auto;will-change:transform,opacity;scrollbar-width:none;z-index:6}
 html.imm .panel::-webkit-scrollbar{display:none}
 @media(min-width:900px){html.imm .panel{left:64%}}
@@ -144,32 +144,32 @@ html.imm .panel::-webkit-scrollbar{display:none}
 /* front / back tee views */
 .panel-img .tee-view{position:absolute;inset:0;opacity:0;transition:opacity .4s}
 .panel-img .tee-view.on{opacity:1}
-.tee-toggle{position:absolute;left:12px;bottom:12px;z-index:5;display:flex;gap:3px;background:rgba(20,16,42,.6);backdrop-filter:blur(4px);border-radius:999px;padding:3px}
-.tee-toggle button{border:none;background:transparent;color:rgba(255,255,255,.72);font-family:'Space Mono',monospace;font-size:9px;letter-spacing:1px;text-transform:uppercase;padding:5px 11px;border-radius:999px;cursor:pointer;transition:background .2s,color .2s}
-.tee-toggle button.on{background:var(--gold);color:#2A2016}
+.tee-toggle{position:absolute;left:12px;bottom:12px;z-index:5;display:flex;gap:3px;background:rgba(20,16,42,.6);backdrop-filter:blur(4px);border-radius:0;padding:3px}
+.tee-toggle button{border:none;background:transparent;color:rgba(255,255,255,.72);font-family:SB Label,SB Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.16em;font-size:9px;letter-spacing:1px;text-transform:uppercase;padding:5px 11px;border-radius:0;cursor:pointer;transition:background .2s,color .2s}
+.tee-toggle button.on{background:var(--gold);color:#111A1F}
 /* quality / fit spec strip */
 .spec{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
-.spec span{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.5px;text-transform:uppercase;color:rgba(255,255,255,.72);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);padding:5px 10px;border-radius:999px}
+.spec span{font-family:SB Label,SB Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.16em;font-size:9px;letter-spacing:.5px;text-transform:uppercase;color:rgba(255,255,255,.72);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);padding:5px 10px;border-radius:0}
 .panel-img .glare{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s;z-index:3}
 .panel-media:hover .glare{opacity:1}
-.panel-tag{position:absolute;top:12px;left:12px;z-index:4;background:rgba(20,16,42,.85);color:var(--gold);font-family:'Space Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;padding:6px 11px;border-radius:999px;backdrop-filter:blur(4px)}
+.panel-tag{position:absolute;top:12px;left:12px;z-index:4;background:rgba(20,16,42,.85);color:var(--gold);font-family:SB Label,SB Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.16em;font-size:9px;letter-spacing:2px;text-transform:uppercase;padding:6px 11px;border-radius:0;backdrop-filter:blur(4px)}
 .panel-body{padding:22px 26px 26px}
 .panel-body .eyebrow{font-size:10px;letter-spacing:3px}
-.panel-body h3{font-family:'Cormorant Garamond',serif;font-size-adjust:.44;font-size:clamp(24px,3vw,34px);font-weight:600;line-height:1.08;margin:8px 0 10px}
+.panel-body h3{font-family:SB Display,SB Display Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.04em;font-size-adjust:.44;font-size:clamp(24px,3vw,34px);font-weight:600;line-height:1.08;margin:8px 0 10px}
 .panel-body .story{font-size:14.5px;font-weight:300;line-height:1.8;color:rgba(255,255,255,.85);margin-bottom:14px}
-.panel-body .meta{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:18px}
-.panel-cta{display:inline-block;font-family:'Space Mono',monospace;font-size:11.5px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);border-bottom:1px solid currentColor;padding-bottom:3px;transition:opacity .3s}
+.panel-body .meta{font-family:SB Label,SB Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.16em;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:18px}
+.panel-cta{display:inline-block;font-family:SB Label,SB Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.16em;font-size:11.5px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);border-bottom:1px solid currentColor;padding-bottom:3px;transition:opacity .3s}
 .panel-cta:hover{opacity:.65}
-.panel-num{position:absolute;right:16px;top:10px;z-index:4;font-family:'Cormorant Garamond',serif;font-size-adjust:.44;font-weight:600;font-size:44px;color:rgba(233,185,120,.35);line-height:1}
+.panel-num{position:absolute;right:16px;top:10px;z-index:4;font-family:SB Display,SB Display Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.04em;font-size-adjust:.44;font-weight:600;font-size:44px;color:rgba(233,185,120,.35);line-height:1}
 
 /* world captions + finale */
 .cap,.finale{display:none}
-html.imm .cap{display:block;position:absolute;left:5vw;bottom:7vh;z-index:5;max-width:340px;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.85);text-shadow:0 2px 12px rgba(0,0,0,.6)}
-html.imm .cap b{display:block;font-family:'Cormorant Garamond',serif;font-size-adjust:.44;font-size:22px;font-weight:600;letter-spacing:0;text-transform:none;color:#fff;margin-bottom:4px}
+html.imm .cap{display:block;position:absolute;left:5vw;bottom:7vh;z-index:5;max-width:340px;font-family:SB Label,SB Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.16em;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.85);text-shadow:0 2px 12px rgba(0,0,0,.6)}
+html.imm .cap b{display:block;font-family:SB Display,SB Display Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.04em;font-size-adjust:.44;font-size:22px;font-weight:600;letter-spacing:0;text-transform:none;color:#fff;margin-bottom:4px}
 html.imm .finale{display:flex;position:absolute;inset:0;z-index:5;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none;padding:0 24px}
-html.imm .finale h2{font-family:'Cormorant Garamond',serif;font-size-adjust:.44;font-weight:600;font-size:clamp(32px,4.8vw,60px);line-height:1.05;text-shadow:0 4px 30px rgba(0,0,0,.45)}
+html.imm .finale h2{font-family:SB Display,SB Display Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.04em;font-size-adjust:.44;font-weight:600;font-size:clamp(32px,4.8vw,60px);line-height:1.05;text-shadow:0 4px 30px rgba(0,0,0,.45)}
 html.imm .finale h2 em{font-style:italic;color:var(--gold)}
-html.imm .finale a{pointer-events:auto;margin-top:26px;display:inline-block;background:var(--gold);color:var(--ink);font-weight:600;font-size:14px;letter-spacing:.5px;padding:16px 36px;border-radius:999px;transition:background .25s}
+html.imm .finale a{pointer-events:auto;margin-top:26px;display:inline-block;background:var(--gold);color:var(--ink);font-weight:600;font-size:14px;letter-spacing:.5px;padding:16px 36px;border-radius:0;transition:background .25s}
 html.imm .finale a:hover{background:#fff}
 
 /* fallback (no WebGL / reduced motion): stacked panels get their own scenes */
@@ -178,68 +178,68 @@ html:not(.imm) .panel.p2{background:linear-gradient(170deg,#8a5a28,#c99a5c)}
 html:not(.imm) .panel.p3{background:linear-gradient(170deg,#3e3654,#6a6191)}
 html:not(.imm) #stage{padding-bottom:40px}
 
-.marquee{background:#181109;color:var(--gold);overflow:hidden;white-space:nowrap;padding:13px 0;font-family:'Space Mono',monospace;font-size:12px;letter-spacing:4px;text-transform:uppercase;position:relative;z-index:2}
+.marquee{background:#181109;color:var(--gold);overflow:hidden;white-space:nowrap;padding:13px 0;font-family:SB Label,SB Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.16em;font-size:12px;letter-spacing:4px;text-transform:uppercase;position:relative;z-index:2}
 .marquee div{display:inline-block;animation:scroll 26s linear infinite}.marquee span{margin:0 28px;opacity:.85}
 @keyframes scroll{to{transform:translateX(-50%)}}
 
 /* places */
 .places{position:relative;z-index:2;padding:92px 24px;background:#181109;color:#fff;text-align:center}
 .places .eyebrow{display:block;margin-bottom:14px}
-.places h2{font-family:'Cormorant Garamond',serif;font-size-adjust:.44;font-weight:600;font-size:clamp(28px,4vw,46px);letter-spacing:-.5px;margin-bottom:12px}
+.places h2{font-family:SB Display,SB Display Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.04em;font-size-adjust:.44;font-weight:600;font-size:clamp(28px,4vw,46px);letter-spacing:-.5px;margin-bottom:12px}
 .places .sub{font-weight:300;font-size:16px;color:rgba(255,255,255,.75);max-width:540px;margin:0 auto 36px}
 .place-row{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.place{display:block;padding:26px 16px;border:1px solid rgba(255,255,255,.16);border-radius:6px;text-align:left;transition:background .3s,transform .3s;background:rgba(255,255,255,.03)}
+.place{display:block;padding:26px 16px;border:1px solid rgba(255,255,255,.16);border-radius:0;text-align:left;transition:background .3s,transform .3s;background:rgba(255,255,255,.03)}
 .place:hover{background:rgba(255,255,255,.08);transform:translateY(-3px)}
-.place b{font-family:'Cormorant Garamond',serif;font-size-adjust:.44;font-size:18px;font-weight:600;display:block}
-.place small{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:1px;color:rgba(255,255,255,.55);text-transform:uppercase}
-.places .cta{display:inline-block;margin-top:34px;font-family:'Space Mono',monospace;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);border-bottom:1px solid currentColor;padding-bottom:3px}
+.place b{font-family:SB Display,SB Display Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.04em;font-size-adjust:.44;font-size:18px;font-weight:600;display:block}
+.place small{font-family:SB Label,SB Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.16em;font-size:10px;letter-spacing:1px;color:rgba(255,255,255,.55);text-transform:uppercase}
+.places .cta{display:inline-block;margin-top:34px;font-family:SB Label,SB Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.16em;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);border-bottom:1px solid currentColor;padding-bottom:3px}
 
 /* join band */
 .join{position:relative;z-index:2;text-align:center;padding:100px 24px;background:linear-gradient(160deg,#20182E,#5A3550 60%,#B96A2C)}
 .join-in{max-width:620px;margin:0 auto;color:#fff}
 .join .eyebrow{display:block;margin-bottom:14px}
-.join h2{font-family:'Cormorant Garamond',serif;font-size-adjust:.44;font-weight:600;font-size:clamp(30px,4.6vw,56px);line-height:1.05;letter-spacing:-.5px}
+.join h2{font-family:SB Display,SB Display Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.04em;font-size-adjust:.44;font-weight:600;font-size:clamp(30px,4.6vw,56px);line-height:1.05;letter-spacing:-.5px}
 .join p{font-weight:300;font-size:16px;color:rgba(255,255,255,.82);margin:18px auto 6px;max-width:460px}
 
 footer{background:#0F0B18;color:rgba(255,255,255,.55);text-align:center;padding:40px 24px;font-size:12px;position:relative;z-index:2}
-footer .soc a{margin:0 8px;color:var(--gold);font-family:'Space Mono',monospace;letter-spacing:1px}
+footer .soc a{margin:0 8px;color:var(--gold);font-family:SB Label,SB Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.16em;letter-spacing:1px}
 footer .fine{margin-top:12px;opacity:.7}
 
 #preload{position:fixed;inset:0;z-index:300;background:#05040d;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px}
 #preload .pm{width:46px;height:46px;border-radius:50%;background:conic-gradient(from 210deg,#2E2450,#7A4F63,#C0702E,#E7AC5F,#2E2450);animation:spin 3s linear infinite}
-#preload .pt{font-family:'Cormorant Garamond',serif;font-size-adjust:.44;letter-spacing:5px;color:#fff;text-transform:uppercase;font-size:13px}
+#preload .pt{font-family:SB Display,SB Display Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.04em;font-size-adjust:.44;letter-spacing:5px;color:#fff;text-transform:uppercase;font-size:13px}
 html:not(.anim-ready) #preload{display:none}html.anim-ready .hero-in{opacity:0}
 
 /* tap-to-enlarge shirt photos */
 .panel-img{cursor:zoom-in}
-.panel-zoom{position:absolute;right:12px;bottom:12px;z-index:4;min-width:34px;height:34px;padding:0 12px;border-radius:999px;background:rgba(20,16,42,.72);backdrop-filter:blur(4px);display:flex;align-items:center;gap:6px;color:#E9B978;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:1px;text-transform:uppercase;pointer-events:none}
+.panel-zoom{position:absolute;right:12px;bottom:12px;z-index:4;min-width:34px;height:34px;padding:0 12px;border-radius:0;background:rgba(20,16,42,.72);backdrop-filter:blur(4px);display:flex;align-items:center;gap:6px;color:#E9B978;font-family:SB Label,SB Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.16em;font-size:10px;letter-spacing:1px;text-transform:uppercase;pointer-events:none}
 .panel-zoom .z-ic{font-size:14px}
 #lightbox{position:fixed;inset:0;z-index:200;background:rgba(6,4,13,.95);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;opacity:0;visibility:hidden;transition:opacity .35s;padding:24px}
 #lightbox.open{opacity:1;visibility:visible}
-#lightbox img{max-width:92vw;max-height:58vh;object-fit:contain;border-radius:6px;box-shadow:0 30px 90px rgba(0,0,0,.6)}
+#lightbox img{max-width:92vw;max-height:58vh;object-fit:contain;border-radius:0;box-shadow:0 30px 90px rgba(0,0,0,.6)}
 #lightbox .lb-info{max-width:540px;text-align:center;padding:0 20px}
-#lightbox .lb-cap{font-family:'Cormorant Garamond',serif;font-size-adjust:.44;font-style:italic;font-size:22px;color:#E9B978;margin-bottom:10px}
+#lightbox .lb-cap{font-family:SB Display,SB Display Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.04em;font-size-adjust:.44;font-style:italic;font-size:22px;color:#E9B978;margin-bottom:10px}
 #lightbox .lb-story{font-size:14px;font-weight:300;line-height:1.7;color:rgba(255,255,255,.86);margin-bottom:14px}
 #lightbox .lb-spec{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
-#lightbox .lb-spec span{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.5px;text-transform:uppercase;color:rgba(255,255,255,.72);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);padding:5px 10px;border-radius:999px}
+#lightbox .lb-spec span{font-family:SB Label,SB Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.16em;font-size:9px;letter-spacing:.5px;text-transform:uppercase;color:rgba(255,255,255,.72);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);padding:5px 10px;border-radius:0}
 /* panel stays minimal — full story & specs live in the zoom view */
 .panel-body .story,.panel-body .spec{display:none}
 #lightbox .lb-close{position:absolute;top:16px;right:20px;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;font-size:22px;line-height:1;cursor:pointer}
 /* persistent journey cue — tells users more tees await below */
-.journey-cue{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);z-index:7;display:flex;align-items:center;gap:10px;padding:10px 20px;border-radius:999px;background:rgba(20,16,42,.55);backdrop-filter:blur(8px);border:1px solid rgba(233,185,120,.32);color:rgba(255,255,255,.92);font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:2px;text-transform:uppercase;opacity:0;pointer-events:none;transition:opacity .5s;white-space:nowrap;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.journey-cue{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);z-index:7;display:flex;align-items:center;gap:10px;padding:10px 20px;border-radius:0;background:rgba(20,16,42,.55);backdrop-filter:blur(8px);border:1px solid rgba(233,185,120,.32);color:rgba(255,255,255,.92);font-family:SB Label,SB Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.16em;font-size:10.5px;letter-spacing:2px;text-transform:uppercase;opacity:0;pointer-events:none;transition:opacity .5s;white-space:nowrap;text-shadow:0 1px 8px rgba(0,0,0,.5)}
 html.imm .journey-cue.show{opacity:1}
 html:not(.imm) .journey-cue{display:none}
 .journey-cue .jc-dot{width:6px;height:6px;border-radius:50%;background:#E9B978;animation:jcPulse 1.5s ease-in-out infinite}
 @keyframes jcPulse{0%,100%{opacity:.4;transform:scale(.8)}50%{opacity:1;transform:scale(1.3)}}
 .journey-cue .jc-arrow{display:inline-block;animation:bob 1.8s ease-in-out infinite}
 /* persistent conversion CTA — follows the user with the incentive */
-.sticky-cta{position:fixed;z-index:90;right:22px;bottom:22px;display:inline-flex;align-items:center;gap:7px;padding:13px 22px;border-radius:999px;background:var(--gold);color:#2A2016;font-family:'Space Mono',monospace;font-size:11.5px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;box-shadow:0 12px 34px rgba(0,0,0,.45);transform:translateY(150%);transition:transform .45s cubic-bezier(.4,0,.2,1),background .25s;white-space:nowrap}
-.sticky-cta b{font-weight:600;opacity:1;text-transform:none;letter-spacing:0;font-family:Jost,sans-serif;font-size:11px}
+.sticky-cta{position:fixed;z-index:90;right:22px;bottom:22px;display:inline-flex;align-items:center;gap:7px;padding:13px 22px;border-radius:0;background:var(--gold);color:#111A1F;font-family:SB Label,SB Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.16em;font-size:11.5px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;box-shadow:0 12px 34px rgba(0,0,0,.45);transform:translateY(150%);transition:transform .45s cubic-bezier(.4,0,.2,1),background .25s;white-space:nowrap}
+.sticky-cta b{font-weight:600;opacity:1;text-transform:none;letter-spacing:0;font-family:Archivo,SB Fallback,system-ui,sans-serif;font-size:11px}
 .sticky-cta.show{transform:translateY(0)}
 .sticky-cta:hover{background:#fff}
 @media(max-width:560px){.sticky-cta{right:12px;bottom:12px;font-size:10px;padding:11px 16px}}
 /* founder-discount incentive badge */
-.wl-perk{display:inline-flex;align-items:center;gap:8px;margin:0 auto 16px;padding:8px 16px;border-radius:999px;background:rgba(233,185,120,.14);border:1px solid rgba(233,185,120,.4);color:var(--gold);font-family:'Space Mono',monospace;font-size:11px;letter-spacing:1px;text-transform:uppercase}
+.wl-perk{display:inline-flex;align-items:center;gap:8px;margin:0 auto 16px;padding:8px 16px;border-radius:0;background:rgba(233,185,120,.14);border:1px solid rgba(233,185,120,.4);color:var(--gold);font-family:SB Label,SB Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.16em;font-size:11px;letter-spacing:1px;text-transform:uppercase}
 .on-light .wl-perk{background:rgba(156,82,27,.1);border-color:rgba(192,112,46,.4);color:var(--clay-deep)}
 @media(max-width:820px){
   .place-row{grid-template-columns:1fr 1fr}
@@ -262,8 +262,8 @@ html:not(.imm) .journey-cue{display:none}
   /* compact waitlist box — font 16px prevents iOS tap-to-zoom that makes it look huge */
   .wl{max-width:300px;width:100%;margin-top:16px}
   .wl-form{flex-direction:column;gap:8px}
-  .wl-form input{flex:0 0 auto;width:100%;height:46px;min-height:46px;font-size:16px;padding:0 16px;border-radius:10px}
-  .wl-form button{width:auto;min-width:150px;align-self:center;height:40px;font-size:13px;padding:0 22px;border-radius:10px;margin-top:2px}
+  .wl-form input{flex:0 0 auto;width:100%;height:46px;min-height:46px;font-size:16px;padding:0 16px;border-radius:0}
+  .wl-form button{width:auto;min-width:150px;align-self:center;height:40px;font-size:13px;padding:0 22px;border-radius:0;margin-top:2px}
   .wl-msg{font-size:11px;margin-top:10px}
   .journey-cue{font-size:9px;padding:8px 14px;bottom:calc(64svh + 10px)}
 }
@@ -274,21 +274,21 @@ html:not(.imm) .journey-cue{display:none}
   .places h2{font-size:28px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#grain{display:none}}
-.paymarks{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin:14px 0 4px}.paymarks svg{height:24px;width:auto;border:1px solid rgba(0,0,0,.12);border-radius:5px;background:#fff}.paymarks-t{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:rgba(255,255,255,.88)}</style>
+.paymarks{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin:14px 0 4px}.paymarks svg{height:24px;width:auto;border:1px solid rgba(0,0,0,.12);border-radius:0;background:#fff}.paymarks-t{font-family:SB Label,SB Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.16em;font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:rgba(255,255,255,.88)}</style>
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.className+=' anim-ready';}</script>
-<style data-skip>.sb-skip{position:fixed;top:8px;inset-inline-start:8px;z-index:100000;padding:10px 16px;border-radius:8px;background:#2A2016;color:#FAF6EF!important;font:600 15px/1.2 Jost,system-ui,sans-serif;text-decoration:none;transform:translateY(-200%)}.sb-skip:focus{transform:none;outline:2px solid #F3DDB8;outline-offset:2px}</style><style data-legib>
-/* ---- Type change, 18 Sep 2026: Cormorant Garamond + Jost (Faheem) ----
+<style data-skip>.sb-skip{position:fixed;top:8px;inset-inline-start:8px;z-index:100000;padding:10px 16px;border-radius:0;background:#111A1F;color:#E9ECE6!important;font:600 15px/1.2 Archivo,SB Fallback,system-ui,sans-serif;text-decoration:none;transform:translateY(-200%)}.sb-skip:focus{transform:none;outline:2px solid #CFDAD5;outline-offset:2px}</style><style data-legib>
+/* ---- Type change, 18 Sep 2026: SB Display + Archivo (Faheem) ----
    Cormorant runs small (x-height .386/em against Playfair's .514), so every
    rule that sets the serif family carries font-size-adjust:.44 - it renders at
-   Playfair's cap height without touching the responsive size overrides. Jost
+   Playfair's cap height without touching the responsive size overrides. Archivo
    (x .46) is smaller than Inter (.546) too: this root value keeps body copy at
-   Inter's apparent size. Space Mono (x .496) is unchanged by .5. Any element
+   Inter's apparent size. SB Label (x .496) is unchanged by .5. Any element
    that sets the serif family overrides this with its own .44. */
 html{font-size-adjust:.5}
 /* ===== legibility layer: floors for size, weight and contrast (5 Sep 2026) ===== */
-:root{--txt-soft:#4A4136;--mist:#4A4136}
+:root{--txt-soft:#444F52;--mist:#444F52}
 /* the product pages flip these when the scroll reaches a dark background (body.dark-bg): keep that, brighter */
-body.dark-bg{--txt-soft:rgba(250,246,239,.86);--mist:rgba(250,246,239,.86)}
+body.dark-bg{--txt-soft:rgba(233,236,230,.86);--mist:rgba(233,236,230,.86)}
 html{-webkit-text-size-adjust:100%}
 body{font-size:16px;font-weight:400}
 p,li,dd,td,label,figcaption{font-weight:400}
@@ -297,19 +297,19 @@ p,li,dd,td,label,figcaption{font-weight:400}
 .prod .story,.sec p{font-size:16px}
 
 /* secondary copy: darker, and never under 14px */
-.pdp-ans-foot,.qual-item span,.card-body span,.tag-invite,.rv-count,.pk-note,.sgnote,.sz-cm,.crumb,.gal-model,.pm-sky{color:var(--txt-soft,#4A4136)}
+.pdp-ans-foot,.qual-item span,.card-body span,.tag-invite,.rv-count,.pk-note,.sgnote,.sz-cm,.crumb,.gal-model,.pm-sky{color:var(--txt-soft,#444F52)}
 /* (.crumbs, .hero-ship and .meta sit on dark heroes and keep their cream) */
 .crumbs,.crumbs a{color:rgba(255,255,255,.95)!important}
-.hero-ship,.meta{color:rgba(250,246,239,.95)}
+.hero-ship,.meta{color:rgba(233,236,230,.95)}
 .pdp-ans-foot,.qual-item span,.tag-invite,.pk-note,.sgnote,.sz-cm,.gal-model{font-size:14px}
-.tag-invite a{color:var(--txt-soft,#4A4136)}
+.tag-invite a{color:var(--txt-soft,#444F52)}
 
-/* Space Mono labels stay a brand element - 12px floor, tracking halved, ink or clay rather than mist */
+/* SB Label labels stay a brand element - 12px floor, tracking halved, ink or clay rather than mist */
 .eyebrow,.j-eyebrow,.card-place,.pcard-place,.pcard-col,.pcard-cta,.crumb,.crumbs,.rv-meta,.prod-limited,.fitchip,.opt-lab,.filt,.snum,.gal-tag,.gal-fit,.gal-hint,.pm-sky,.pk-qty,.pack-grp-title,.teecta-eyebrow,.news-eyebrow,.place-tag,.qa-l,.qa-w,.scroll-cue,.vband-cap,.vband-cap a,.design-card small,.buy-trust,.sb-price,.size-table th,.sg th,.rv-chip,.rv-sort span,.card-tag,.pcard-rv-n,.rv-more{font-size:12px!important;letter-spacing:.09em!important}
 .card-tag{font-size:11px!important;font-weight:700}
 .eyebrow,.j-eyebrow,.card-place,.pcard-place,.prod-limited,.design-card small{font-weight:700}
-.pcard-place,.pm-sky,.rv-meta,.crumb,.gal-model,.rv-sort span{color:var(--txt-soft,#4A4136)}
-.qa-l{color:#7E4114}
+.pcard-place,.pm-sky,.rv-meta,.crumb,.gal-model,.rv-sort span{color:var(--txt-soft,#444F52)}
+.qa-l{color:#3B2F5C}
 
 /* the shop's "Details & care" summaries (unclassed) */
 .prod details summary{font-size:13px;letter-spacing:.06em}
@@ -317,13 +317,13 @@ p,li,dd,td,label,figcaption{font-weight:400}
 .sb-ship-uae,.sb-ship-gcc,.sb-ship-intl,.note .sb-rot span,.marquee span,.sm-note,.rv-src,.rv-src a,.trust-row div,.paymarks-t,.pcard-spec span,.limited,.spec-strip li,.spec-strip strong,.cw-txt,.cw-txt strong,.cw-txt em,.pdp-sizes-label,.size-guide-link,.pdp-ans-hint,.shipsub,.pmeta a,.pmeta span,.sky-card small,.sz-cap,table.sz th,.rel-place,.teecta-meta span,.pk-note,.card-body em,.meta span,.meta b,.j-place span,.foot-tag,.buy-limited,.pm-gps,.filt-lab,.buy-trust span{font-size:12px!important}
 .pk-note,.card-body em,.shipsub{font-size:13px!important}
 .sz-out{font-size:11px!important}
-.pcard-spec span{color:var(--ink,#2A2016)}
+.pcard-spec span{color:var(--ink,#111A1F)}
 
 /* dark panels (shop .prod.dark, the location tee band): secondary text in cream, never ink */
-.prod.dark .pm-sky,.prod.dark .pcard-rv-n,.prod.dark .rv-meta,.prod.dark .crumb,.prod.dark .pm-gps,.prod.dark .place-meta,.prod.dark .prod-specs li,.prod.dark .story,.prod.dark .pcard-place{color:rgba(250,246,239,.92)!important}
-.prod.dark .rv-stars,.prod.dark .pcard-rv .rv-stars{color:#F3DDB8!important}
-.teecta-txt a:not(.btn),.teecta-meta a:not(.btn),.teecta-meta span{color:#F3DDB8!important}
-.teecta-txt .sb-price{color:rgba(250,246,239,.95)!important}
+.prod.dark .pm-sky,.prod.dark .pcard-rv-n,.prod.dark .rv-meta,.prod.dark .crumb,.prod.dark .pm-gps,.prod.dark .place-meta,.prod.dark .prod-specs li,.prod.dark .story,.prod.dark .pcard-place{color:rgba(233,236,230,.92)!important}
+.prod.dark .rv-stars,.prod.dark .pcard-rv .rv-stars{color:#CFDAD5!important}
+.teecta-txt a:not(.btn),.teecta-meta a:not(.btn),.teecta-meta span{color:#CFDAD5!important}
+.teecta-txt .sb-price{color:rgba(233,236,230,.95)!important}
 
 /* top bar and hero delivery line: readable on phones */
 .sb-topbar{font-size:12px!important;letter-spacing:.12em!important;padding:9px 12px!important;line-height:1.35}
@@ -331,41 +331,41 @@ p,li,dd,td,label,figcaption{font-weight:400}
 
 /* footer links: dark footers (home, shop, product pages) at 88% cream, not 70%; the
    guides' cream footer (.ftr) in ink */
-.foot-links a,footer:not(.ftr) .links a,footer .foot-links a{color:rgba(250,246,239,.9)!important;font-size:13px!important;letter-spacing:.08em!important}
-.foot-copy,footer .foot-copy{color:rgba(250,246,239,.9)!important;font-size:13px}
-.ftr{font-size:14px;color:#4A4136}
-.ftr .links a{color:#4A4136!important;font-size:13.5px!important}
+.foot-links a,footer:not(.ftr) .links a,footer .foot-links a{color:rgba(233,236,230,.9)!important;font-size:13px!important;letter-spacing:.08em!important}
+.foot-copy,footer .foot-copy{color:rgba(233,236,230,.9)!important;font-size:13px}
+.ftr{font-size:14px;color:#444F52}
+.ftr .links a{color:#444F52!important;font-size:13.5px!important}
 .m-panel a{font-size:20px}
 nav .nav-links a,.hdr-nav a,.nav-links a{font-size:15px;font-weight:500}
 
 /* review band */
 /* the review band's own style block sits in the body, after this layer: a body prefix outranks it,
    and the template's body.dark-bg .rv-stars (gold on dark) still outranks this */
-body .rv-stars,body .rv-band .rv-stars,body .pcard-rv .rv-stars{color:#8F6212}
-body.dark-bg .rv-stars,body.dark-bg .rv-band .rv-stars{color:#F3DDB8}
+body .rv-stars,body .rv-band .rv-stars,body .pcard-rv .rv-stars{color:#3B2F5C}
+body.dark-bg .rv-stars,body.dark-bg .rv-band .rv-stars{color:#CFDAD5}
 body .rv-text{font-size:16px;line-height:1.6}
 body .rv-count{font-size:14px}
 .rv-meta{font-size:12.5px!important}
 
 /* prices and buttons: the two things a shopper must never squint at */
-.card-price,.card-price .sb-price,.pcard-price,.pcard .sb-price{font-size:16px!important;font-weight:700;letter-spacing:.02em!important;color:var(--ink,#2A2016)}
+.card-price,.card-price .sb-price,.pcard-price,.pcard .sb-price{font-size:16px!important;font-weight:700;letter-spacing:.02em!important;color:var(--ink,#111A1F)}
 .price,.buy .price,.buy .sb-price{font-size:24px!important;font-weight:700;letter-spacing:.01em!important}
 .btn,button.btn,a.btn{font-size:14px;font-weight:600;letter-spacing:.08em}
 .pdp-add{font-size:16px;font-weight:700}
 /* disabled = outlined, not faded: still readable, still clearly not the filled button */
-.pdp-add:disabled{opacity:1;background:transparent;color:#6B6256;border:1.5px dashed #6B6256;cursor:not-allowed}
-body.dark-bg .pdp-add:disabled{color:#F3DDB8;border-color:#6B6256}
+.pdp-add:disabled{opacity:1;background:transparent;color:#5A6568;border:1.5px dashed #5A6568;cursor:not-allowed}
+body.dark-bg .pdp-add:disabled{color:#CFDAD5;border-color:#5A6568}
 .qa-b{font-size:12.5px;font-weight:700}
 .fit-b{font-size:12px;font-weight:700}
 .filt{font-weight:700}
 
 /* homepage journey: copy over the plates */
 .lede{font-size:17px}
-.scroll-cue{color:rgba(250,246,239,.85)!important}
-.vband-cap,.vband-cap a{color:rgba(250,246,239,.9)!important}
+.scroll-cue{color:rgba(233,236,230,.85)!important}
+.vband-cap,.vband-cap a{color:rgba(233,236,230,.9)!important}
 .j-stats b{font-size:26px}
 .j-stats span{font-size:13px}
-.design-card p{font-size:15px;color:rgba(250,246,239,.92)}
+.design-card p{font-size:15px;color:rgba(233,236,230,.92)}
 .qual-item span{font-size:14px}
 
 /* ===== glass panels behind the text that sits on moving imagery (Faheem, 5 Sep) =====
@@ -373,20 +373,20 @@ body.dark-bg .pdp-add:disabled{color:#F3DDB8;border-color:#6B6256}
    scroll; a sheer frosted panel keeps the words on a steady ground. Dark stops
    only - the cream "paper" stops need none. */
 #s-hero .col,#s-alquaa .col,#s-liwa .col,#s-naqab .col,#s-news .col{
-  background:rgba(42,32,22,.42);-webkit-backdrop-filter:blur(16px) saturate(1.15);backdrop-filter:blur(16px) saturate(1.15);
-  border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:30px 32px;box-shadow:0 24px 60px rgba(0,0,0,.28);
+  background:rgba(17,26,31,.42);-webkit-backdrop-filter:blur(16px) saturate(1.15);backdrop-filter:blur(16px) saturate(1.15);
+  border:1px solid rgba(255,255,255,.14);border-radius:0;padding:30px 32px;box-shadow:0 24px 60px rgba(0,0,0,.28);
   box-sizing:border-box;max-width:660px}
 #s-hero .col{max-width:720px}
-@media(max-width:760px){#s-hero .col,#s-alquaa .col,#s-liwa .col,#s-naqab .col,#s-news .col{padding:22px 18px;border-radius:18px}}
-@supports not (backdrop-filter:blur(1px)){#s-hero .col,#s-alquaa .col,#s-liwa .col,#s-naqab .col,#s-news .col{background:rgba(42,32,22,.72)}}
+@media(max-width:760px){#s-hero .col,#s-alquaa .col,#s-liwa .col,#s-naqab .col,#s-news .col{padding:22px 18px;border-radius:0}}
+@supports not (backdrop-filter:blur(1px)){#s-hero .col,#s-alquaa .col,#s-liwa .col,#s-naqab .col,#s-news .col{background:rgba(17,26,31,.72)}}
 /* the design card and waitlist box already carry their own glass: flatten them inside the panel */
 .stop .col .design-card{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.16);box-shadow:none}
 /* the shop hero */
-.hero-c{background:rgba(42,32,22,.42);-webkit-backdrop-filter:blur(16px) saturate(1.15);backdrop-filter:blur(16px) saturate(1.15);
-  border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:34px 30px!important;box-shadow:0 24px 60px rgba(0,0,0,.28);
+.hero-c{background:rgba(17,26,31,.42);-webkit-backdrop-filter:blur(16px) saturate(1.15);backdrop-filter:blur(16px) saturate(1.15);
+  border:1px solid rgba(255,255,255,.14);border-radius:0;padding:34px 30px!important;box-shadow:0 24px 60px rgba(0,0,0,.28);
   width:fit-content;max-width:min(92vw,780px);margin:0 auto;box-sizing:border-box}
-@media(max-width:760px){.hero-c{padding:26px 18px!important;border-radius:18px;max-width:94vw}}
-@supports not (backdrop-filter:blur(1px)){.hero-c{background:rgba(42,32,22,.72)}}
+@media(max-width:760px){.hero-c{padding:26px 18px!important;border-radius:0;max-width:94vw}}
+@supports not (backdrop-filter:blur(1px)){.hero-c{background:rgba(17,26,31,.72)}}
 
 /* ===== homepage and shop: type one step larger (Faheem, 5 Sep: "still seems small") =====
    The two selling pages get a larger scale than the guides: copy 18-19px,
@@ -444,9 +444,9 @@ body.dark-bg .pdp-add:disabled{color:#F3DDB8;border-color:#6B6256}
    "Regular fit" and "Slim cut" ran together as one line of text */
 .catnav{display:grid;gap:10px;margin:18px 0 26px}
 @media(min-width:640px){.catnav{grid-template-columns:repeat(3,1fr)}}
-.catnav a{display:flex;flex-direction:column;gap:3px;padding:14px 16px;border:1px solid rgba(42,32,22,.16);border-radius:12px;background:#fff;text-decoration:none;color:#2A2016}
-.catnav a b{font-family:'Cormorant Garamond',serif;font-size-adjust:.44;font-size:19px;font-weight:600}
-.catnav a span{font-size:14px;color:#4A4136}
+.catnav a{display:flex;flex-direction:column;gap:3px;padding:14px 16px;border:1px solid rgba(17,26,31,.16);border-radius:0;background:#fff;text-decoration:none;color:#111A1F}
+.catnav a b{font-family:SB Display,SB Display Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.04em;font-size-adjust:.44;font-size:19px;font-weight:600}
+.catnav a span{font-size:14px;color:#444F52}
 /* size tables wider than a phone */
 @media(max-width:480px){
   table.sg{min-width:0;font-size:12.5px}
@@ -623,7 +623,7 @@ body.buy-page .pack-btn{font-size:15px!important}
 .read-place,.gal-model{font-size:14px!important;letter-spacing:.03em!important}
 /* this layer sets .gal-model to --txt-soft further up, which would mute the
    wrong-fit correction on the Regular pages back into fine print */
-.gal-model-alt{color:var(--txt,#2A2016)!important}
+.gal-model-alt{color:var(--txt,#111A1F)!important}
 /* "Sold out" sits UNDER the size letter inside the chip, so it cannot simply go to
    14px without stretching the whole size row - and body.buy-page .sz-out (0,2,1)
    outranks a bare .sz-out anyway. 13px, a chip wide enough to hold it, and a rule
@@ -647,7 +647,7 @@ body.buy-page .pdp-add .sb-price,.pdp-add .sb-price{font-size:inherit!important;
    the price is the headline figure and the breadcrumb sits on the cream reading
    surface, so both are released for this page only (19 Sep). */
 body.tote-page .tt-price .sb-price{font-size:inherit!important;letter-spacing:.01em!important;font-weight:inherit!important}
-body.tote-page .crumbs,body.tote-page .crumbs a{color:#6B6256!important}
+body.tote-page .crumbs,body.tote-page .crumbs a{color:#5A6568!important}
 body.tote-page .crumbs a{text-decoration:underline;text-underline-offset:2px}
 .pdp-size:disabled .sz-out,.pdp-size[disabled] .sz-out{text-decoration:none}
 .meta .sb-ship-uae,.meta .sb-ship-gcc,.meta .sb-ship-intl,.meta .hero-rv-n,.hero-ship span,.sb-ship-intl{font-size:14px!important;letter-spacing:.04em!important}
@@ -665,8 +665,8 @@ body.tote-page .crumbs a{text-decoration:underline;text-underline-offset:2px}
    file forbids everywhere else. The PDP already greys XL and says "Sold out";
    the shop grid showed no state at all to the eye. Same dashed-outline treatment
    the rest of the site uses for a disabled control. */
-.sring-qa-b:disabled,.sring-qa-b[disabled]{opacity:1!important;color:#6B6256!important;border:1.5px dashed #6B6256!important;background:transparent!important;text-decoration:line-through!important;text-decoration-thickness:1.5px;cursor:not-allowed}
-.sring-qa-b:disabled:hover,.sring-qa-b[disabled]:hover{background:transparent!important;color:#6B6256!important}
+.sring-qa-b:disabled,.sring-qa-b[disabled]{opacity:1!important;color:#5A6568!important;border:1.5px dashed #5A6568!important;background:transparent!important;text-decoration:line-through!important;text-decoration-thickness:1.5px;cursor:not-allowed}
+.sring-qa-b:disabled:hover,.sring-qa-b[disabled]:hover{background:transparent!important;color:#5A6568!important}
 /* footer social links were 134x16 - give them a real row to hit */
 .foot-soc a,.foot-links a{display:inline-block;padding:6px 0}
 
@@ -692,19 +692,19 @@ body.tote-page .crumbs a{text-decoration:underline;text-underline-offset:2px}
   body.buy-page .catnav a b{font-size:17px}
   body.buy-page .catnav a span{font-size:13px!important;line-height:1.4}
 }
-.pcard-bundle{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.03em;color:#7E4114;font-weight:700}
+.pcard-bundle{font-family:SB Label,SB Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.16em;font-size:12px;letter-spacing:.03em;color:#3B2F5C;font-weight:700}
 
 /* mini product strip at the top of location and guide pages (23 Sep 2026) */
-.minitee{display:flex;align-items:center;gap:14px;margin:18px 0 22px;padding:12px 14px;background:#fff;border:1px solid rgba(42,32,22,.14);border-radius:14px;box-shadow:0 6px 20px rgba(42,32,22,.07);color:#2A2016}
-.minitee-img{flex:0 0 72px;width:72px;height:90px;border-radius:9px;overflow:hidden;background:#FAF6EF;display:block}
+.minitee{display:flex;align-items:center;gap:14px;margin:18px 0 22px;padding:12px 14px;background:#fff;border:1px solid rgba(17,26,31,.14);border-radius:0;box-shadow:0 6px 20px rgba(17,26,31,.07);color:#111A1F}
+.minitee-img{flex:0 0 72px;width:72px;height:90px;border-radius:0;overflow:hidden;background:#E9ECE6;display:block}
 .minitee-img img{width:100%;height:100%;object-fit:cover;display:block}
 .minitee-txt{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
-.minitee-eye{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#7E4114;font-weight:700}
-.minitee-txt b{font-family:'Cormorant Garamond',serif;font-size-adjust:.44;font-size:20px;font-weight:600;line-height:1.2}
-.minitee-sub{font-size:14px;color:#4A4136}
-.minitee-sub .sb-price{font-size:14px!important;font-weight:700;color:#2A2016!important;letter-spacing:.01em!important}
-.minitee-go{flex:0 0 auto;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:#2A2016;color:#FAF6EF!important;font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap}
-.minitee-go:hover{background:#7E4114}
+.minitee-eye{font-family:SB Label,SB Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.16em;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#3B2F5C;font-weight:700}
+.minitee-txt b{font-family:SB Display,SB Display Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.04em;font-size-adjust:.44;font-size:20px;font-weight:600;line-height:1.2}
+.minitee-sub{font-size:14px;color:#444F52}
+.minitee-sub .sb-price{font-size:14px!important;font-weight:700;color:#111A1F!important;letter-spacing:.01em!important}
+.minitee-go{flex:0 0 auto;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:0;background:#111A1F;color:#E9ECE6!important;font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap}
+.minitee-go:hover{background:#3B2F5C}
 @media(max-width:520px){.minitee{flex-wrap:wrap}.minitee-txt{flex:1 1 0}.minitee-go{flex:1 0 100%;justify-content:center}}
 
 /* 24 Sep: size tables on phones. Five columns of '19″ / 48.3 cm' could not fit, so
@@ -773,23 +773,23 @@ html body h1 .w em,html body .hero-c h1 em,html body .j-title em,html body .cher
   color:inherit!important;text-shadow:inherit!important;font-weight:inherit!important;letter-spacing:inherit!important;font-family:inherit!important}
 
 /* Typography review, house rules (25 Sep 2026):
-   - Space Mono only for prices, size tables, coordinates, section numbers and short labels;
-     sentence-length lines move to Jost. */
+   - SB Label only for prices, size tables, coordinates, section numbers and short labels;
+     sentence-length lines move to Archivo. */
 html body .rv-src,html body .wl-msg,html body .news .wl-msg,html body .pdp-stock,html body .pdp-buy .pdp-stock{
-  font-family:Jost,system-ui,sans-serif!important;letter-spacing:0!important;text-transform:none!important}
+  font-family:Archivo,SB Fallback,system-ui,sans-serif!important;letter-spacing:0!important;text-transform:none!important}
 html body .rv-src{font-size:13px!important}
 html body .wl-msg{font-size:13.5px!important}
-html body .pdp-stock,html body .pdp-buy .pdp-stock{font-size:14px!important;font-weight:500;color:#7E4114}
+html body .pdp-stock,html body .pdp-buy .pdp-stock{font-size:14px!important;font-weight:500;color:#3B2F5C}
 @media(max-width:700px){html body .pdp-buy .pdp-stock{font-size:13.5px!important;line-height:1.3!important;margin:0 0 4px!important}}
-/* - one family per heading level: H3 is Cormorant everywhere (the guide pages had Space Mono,
-     the policies page Jost) */
-html body .guide-sec h3,html body.buy-page .guide-sec h3,html body section.policy h3{font-family:'Cormorant Garamond',Georgia,serif!important;
-  font-size:21px!important;font-weight:600!important;letter-spacing:0!important;text-transform:none!important;line-height:1.25!important;color:#2A2016}
+/* - one family per heading level: H3 is Cormorant everywhere (the guide pages had SB Label,
+     the policies page Archivo) */
+html body .guide-sec h3,html body.buy-page .guide-sec h3,html body section.policy h3{font-family:SB Display,SB Display Fallback,system-ui,sans-serif!important;text-transform:uppercase;letter-spacing:.04em;
+  font-size:21px!important;font-weight:600!important;letter-spacing:0!important;text-transform:none!important;line-height:1.25!important;color:#111A1F}
 html[dir="rtl"] body .guide-sec h3,html[dir="rtl"] body section.policy h3{font-family:inherit!important}
-/* - action buttons read as one set: Jost 600, sentence case (24 Oct 2026, aesthetic panel: was uppercase;
+/* - action buttons read as one set: Archivo 600, sentence case (24 Oct 2026, aesthetic panel: was uppercase;
      the shared button family in assets/sahra-system.css is sentence case) */
 html body .qa-open,html body .news-form button,html body .wl-form button,html body .tr-join form button{
-  text-transform:none!important;font-family:Jost,system-ui,sans-serif!important;font-weight:600!important;letter-spacing:.02em!important}
+  text-transform:none!important;font-family:Archivo,SB Fallback,system-ui,sans-serif!important;font-weight:600!important;letter-spacing:.02em!important}
 html body .qa-open{font-size:13px!important}
 html[dir="rtl"] body .qa-open,html[dir="rtl"] body .news-form button,html[dir="rtl"] body .wl-form button,html[dir="rtl"] body .tr-join form button{text-transform:none!important;letter-spacing:0!important}
 
@@ -818,12 +818,12 @@ html[dir="rtl"] body .qa-open,html[dir="rtl"] body .news-form button,html[dir="r
 /* fold-out titles are not section headings: they keep a quieter size */
 html body .folds summary h2,html body .fold summary h2{font-size:22px!important;line-height:1.25!important}
 @media(max-width:700px){html body .folds summary h2,html body .fold summary h2{font-size:19px!important}}
-/* the Al Quaa place band set its H2 in Jost bold; every H2 is Cormorant */
-html:not([dir="rtl"]) body .place-band h2{font-family:'Cormorant Garamond',Georgia,serif!important;font-weight:600!important;letter-spacing:0!important;text-transform:none!important}
+/* the Al Quaa place band set its H2 in Archivo bold; every H2 is Cormorant */
+html:not([dir="rtl"]) body .place-band h2{font-family:SB Display,SB Display Fallback,system-ui,sans-serif!important;text-transform:uppercase;letter-spacing:.04em;font-weight:600!important;letter-spacing:0!important;text-transform:none!important}
 /* 12 Nov 2026 (brand palette): the Instagram page lost its dark sky, so its crumbs are muted ink, not white */
-body.feed-page .crumbs,body.feed-page .crumbs a{color:#6B6256!important}
+body.feed-page .crumbs,body.feed-page .crumbs a{color:#5A6568!important}
 /* a focus ring on a dark page is sand, not clay (clay on ink measures 2:1) */
-body.dark-bg a:focus-visible,body.dark-bg button:focus-visible{outline-color:#F3DDB8!important}
+body.dark-bg a:focus-visible,body.dark-bg button:focus-visible{outline-color:#CFDAD5!important}
 </style>
 <script src="/assets/tiktok-pixel.js?v=0fe3e185" data-ttq defer></script>
 

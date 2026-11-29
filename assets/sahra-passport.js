@@ -276,8 +276,8 @@
         if (L !== me || !me.map) return;
         try { var at = el.querySelector('.maplibregl-ctrl-attrib'); if (at) at.classList.remove('maplibregl-compact-show'); } catch (e) { }
         me.map.addSource('pp-cp', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
-        me.map.addLayer({ id: 'pp-cp-f', type: 'fill', source: 'pp-cp', paint: { 'fill-color': '#7E4114', 'fill-opacity': 0.14 } });
-        me.map.addLayer({ id: 'pp-cp-l', type: 'line', source: 'pp-cp', paint: { 'line-color': '#7E4114', 'line-width': 2.5, 'line-dasharray': [2, 1.5] } });
+        me.map.addLayer({ id: 'pp-cp-f', type: 'fill', source: 'pp-cp', paint: { 'fill-color': '#3B2F5C', 'fill-opacity': 0.14 } });
+        me.map.addLayer({ id: 'pp-cp-l', type: 'line', source: 'pp-cp', paint: { 'line-color': '#3B2F5C', 'line-width': 2.5, 'line-dasharray': [2, 1.5] } });
         me.map.addSource('pp-acc', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
         me.map.addLayer({ id: 'pp-acc-f', type: 'fill', source: 'pp-acc', paint: { 'fill-color': '#3F6B3A', 'fill-opacity': 0.12 } });
         /* every live stamp on the map, tappable; collected in colour (gold if golden), the rest greyed */

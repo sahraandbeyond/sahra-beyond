@@ -9,8 +9,8 @@
 .sbn-trig{display:inline-flex;align-items:center;gap:2px}
 .sbn-caret{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;padding:0;margin:0 0 0 -2px;background:none;border:0;cursor:pointer;color:inherit;border-radius:50%}
 .sbn-caret svg{width:11px;height:11px;transition:transform .25s}
-.sbn-caret:hover,.sbn-caret:focus-visible{color:#7E4114}
-.sbn-caret:focus-visible{outline:2px solid #7E4114;outline-offset:2px}
+.sbn-caret:hover,.sbn-caret:focus-visible{color:#3B2F5C}
+.sbn-caret:focus-visible{outline:2px solid #3B2F5C;outline-offset:2px}
 .sbn-open .sbn-caret svg{transform:rotate(180deg)}
 .hdr-nav .sbn-trig{flex:0 0 auto}
 .hdr-nav .sbn-caret{width:24px;height:24px;margin-left:-10px;margin-right:0}
@@ -28,36 +28,36 @@
 .sbn-open{z-index:140!important}
 
 .sbn-panel{position:absolute;left:0;right:0;top:100%;z-index:130;
-  background:#FAF6EF;color:#2A2016;
-  border-top:1px solid rgba(42,32,22,.1);border-bottom:1px solid rgba(42,32,22,.12);
-  box-shadow:0 30px 60px -30px rgba(42,32,22,.45);
+  background:#E9ECE6;color:#111A1F;
+  border-top:1px solid rgba(17,26,31,.1);border-bottom:1px solid rgba(17,26,31,.12);
+  box-shadow:0 30px 60px -30px rgba(17,26,31,.45);
   padding:26px max(28px,calc((100% - 1180px)/2)) 20px;
   display:grid;grid-template-columns:1.05fr .95fr 1.1fr 1.25fr 1.15fr;gap:24px 24px;
   opacity:0;visibility:hidden;transform:translateY(-6px);
   transition:opacity .18s ease,transform .22s ease,visibility 0s linear .22s;
-  font-family:Jost,system-ui,-apple-system,'Segoe UI',sans-serif;text-align:left;letter-spacing:0;text-transform:none}
+  font-family:Archivo,system-ui,-apple-system,'Segoe UI',sans-serif;text-align:left;letter-spacing:0;text-transform:none}
 .sbn-open .sbn-panel{opacity:1;visibility:visible;transform:none;transition:opacity .18s ease,transform .22s ease,visibility 0s}
 .sbn-col{min-width:0}
-.sbn-h{display:block;font-family:'Space Mono',ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#6B6256;margin:0 0 10px;font-weight:400}
-.sbn-panel a.sbn-l{display:flex;align-items:baseline;gap:8px;padding:6px 0;color:#2A2016;text-decoration:none;font-size:15px;font-weight:500;line-height:1.35;opacity:1;background:none;border-radius:0;box-shadow:none;letter-spacing:0;text-transform:none}
+.sbn-h{display:block;font-family:SB Label,SB Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.16em;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#5A6568;margin:0 0 10px;font-weight:400}
+.sbn-panel a.sbn-l{display:flex;align-items:baseline;gap:8px;padding:6px 0;color:#111A1F;text-decoration:none;font-size:15px;font-weight:500;line-height:1.35;opacity:1;background:none;border-radius:0;box-shadow:none;letter-spacing:0;text-transform:none}
 .sbn-panel a.sbn-l::after{display:none!important}
-.sbn-panel a.sbn-l:hover{color:#7E4114;background:none}
-.sbn-panel a.sbn-l small{font-family:'Space Mono',ui-monospace,Menlo,monospace;font-size:10.5px;letter-spacing:.04em;color:#6B6256;font-weight:400}
-.sbn-panel a.sbn-l.sbn-all{margin-top:6px;padding-top:10px;border-top:1px solid rgba(42,32,22,.1);font-size:13px;font-weight:600}
-.sbn-feat{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center;padding:12px;border:1px solid rgba(42,32,22,.1);border-radius:12px;background:#FAF6EF;text-decoration:none;color:#2A2016}
-.sbn-feat:hover{border-color:#F3DDB8}
-.sbn-feat img{width:96px;height:120px;object-fit:cover;border-radius:8px;display:block}
-.sbn-badge{display:inline-block;font-family:'Space Mono',ui-monospace,Menlo,monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#7E4114;border:1px solid #F3DDB8;background:#FAF6EF;padding:3px 8px;border-radius:2px;margin-bottom:8px}
-.sbn-feat b{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-size-adjust:.44;font-weight:500;font-size:19px;line-height:1.15;margin-bottom:4px;text-transform:none;letter-spacing:0}
-.sbn-feat span{display:block;font-size:13px;color:#6B6256;line-height:1.4}
-.sbn-foot{grid-column:1/-1;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 20px;border-top:1px solid rgba(42,32,22,.1);padding-top:12px;font-family:'Space Mono',ui-monospace,Menlo,monospace;font-size:11px;color:#6B6256}
+.sbn-panel a.sbn-l:hover{color:#3B2F5C;background:none}
+.sbn-panel a.sbn-l small{font-family:SB Label,SB Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.16em;font-size:10.5px;letter-spacing:.04em;color:#5A6568;font-weight:400}
+.sbn-panel a.sbn-l.sbn-all{margin-top:6px;padding-top:10px;border-top:1px solid rgba(17,26,31,.1);font-size:13px;font-weight:600}
+.sbn-feat{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center;padding:12px;border:1px solid rgba(17,26,31,.1);border-radius:0;background:#E9ECE6;text-decoration:none;color:#111A1F}
+.sbn-feat:hover{border-color:#CFDAD5}
+.sbn-feat img{width:96px;height:120px;object-fit:cover;border-radius:0;display:block}
+.sbn-badge{display:inline-block;font-family:SB Label,SB Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.16em;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#3B2F5C;border:1px solid #CFDAD5;background:#E9ECE6;padding:3px 8px;border-radius:0;margin-bottom:8px}
+.sbn-feat b{display:block;font-family:SB Display,SB Display Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.04em;font-size-adjust:.44;font-weight:500;font-size:19px;line-height:1.15;margin-bottom:4px;text-transform:none;letter-spacing:0}
+.sbn-feat span{display:block;font-size:13px;color:#5A6568;line-height:1.4}
+.sbn-foot{grid-column:1/-1;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 20px;border-top:1px solid rgba(17,26,31,.1);padding-top:12px;font-family:SB Label,SB Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.16em;font-size:11px;color:#5A6568}
 
 /* the phone menu gets group labels from the script */
-.m-panel .sbn-mh{display:block;font-family:'Space Mono',ui-monospace,Menlo,monospace;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#F3DDB8;padding:18px 4px 4px}
+.m-panel .sbn-mh{display:block;font-family:SB Label,SB Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.16em;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#CFDAD5;padding:18px 4px 4px}
 .m-panel .sbn-mh:first-of-type{padding-top:0}
-.m-panel a.sbn-sub{font-size:16px;padding-block:11px;padding-inline:14px 4px;color:#F3DDB8}
+.m-panel a.sbn-sub{font-size:16px;padding-block:11px;padding-inline:14px 4px;color:#CFDAD5}
 .m-panel a.sbn-fit{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
-.m-panel .sbn-fitd{font-size:.8em;font-weight:300;color:#F3DDB8;text-align:end}
+.m-panel .sbn-fitd{font-size:.8em;font-weight:300;color:#CFDAD5;text-align:end}
 
 @media(max-width:820px){.sbn-panel,.sbn-caret{display:none!important}.sbn-hide{display:none!important}}
 @media(prefers-reduced-motion:reduce){.sbn-panel,.sbn-caret svg{transition:none}}
@@ -65,7 +65,7 @@
 /* language switch (23 Sep 2026) */
 .sbl-lang{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 10px;
   font-size:14px;font-weight:600;letter-spacing:0;text-transform:none;color:inherit;text-decoration:none;white-space:nowrap;
-  border-radius:999px;opacity:.92}
+  border-radius:0;opacity:.92}
 .sbl-lang:hover,.sbl-lang:focus-visible{opacity:1;text-decoration:underline;text-underline-offset:3px}
 .sbl-lang[lang="ar"]{font-family:'Noto Kufi Arabic','Tajawal','Segoe UI',Tahoma,sans-serif;font-size:15px}
 @media(max-width:560px){.sbl-lang{padding:0 6px;font-size:13.5px}}
@@ -79,16 +79,16 @@
 
 /* Sahra Trail (24 Sep 2026): top-bar link with a 'Soon' tag, and its mega-menu column */
 .sbn-trail{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
-.sbn-soon{font-family:'Space Mono',monospace;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;line-height:1;
-  padding:3px 6px;border-radius:999px;background:#2A2016;color:#F3DDB8}
-.sbn-trailcard{display:flex;align-items:center;gap:12px;padding:12px;margin:0 0 6px;border-radius:12px;background:#2A2016;color:#F3DDB8;text-decoration:none}
+.sbn-soon{font-family:SB Label,SB Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.16em;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;line-height:1;
+  padding:3px 6px;border-radius:0;background:#111A1F;color:#CFDAD5}
+.sbn-trailcard{display:flex;align-items:center;gap:12px;padding:12px;margin:0 0 6px;border-radius:0;background:#111A1F;color:#CFDAD5;text-decoration:none}
 .sbn-trailcard svg{width:44px;height:40px;flex:none}
-.sbn-trailcard b{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-size-adjust:.44;font-weight:600;font-size:18px;line-height:1.15;color:#F3DDB8}
-.sbn-trailcard small{display:block;font-size:12.5px;line-height:1.35;color:#F3DDB8}
-.sbn-trailcard:hover{background:#2A2016}
+.sbn-trailcard b{display:block;font-family:SB Display,SB Display Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.04em;font-size-adjust:.44;font-weight:600;font-size:18px;line-height:1.15;color:#CFDAD5}
+.sbn-trailcard small{display:block;font-size:12.5px;line-height:1.35;color:#CFDAD5}
+.sbn-trailcard:hover{background:#111A1F}
 @media(max-width:1180px) and (min-width:821px){.sbn-trail .sbn-soon{display:none}}
-.sbn-trail.active,.sbn-trail[aria-current]{background:#2A2016!important;color:#F3DDB8!important}
-.sbn-trail.active .sbn-soon{background:#F3DDB8;color:#2A2016}
+.sbn-trail.active,.sbn-trail[aria-current]{background:#111A1F!important;color:#CFDAD5!important}
+.sbn-trail.active .sbn-soon{background:#CFDAD5;color:#111A1F}
 
 /* ambient sound: in the menu on phones, not floating in the thumb zone (24 Sep 2026) */
 @media(max-width:700px){.ambient-btn{display:none!important}}
@@ -113,9 +113,9 @@
 }
 
 /* Sahel (6 Oct 2026): top-bar link in the edition's Estate Blue; a second heading inside the Trail column */
-.sbn-sahel .sbn-soon{background:#2A2016;color:#FAF6EF}
-.sbn-sahel.active,.sbn-sahel[aria-current]{background:#2A2016!important;color:#FAF6EF!important}
-.sbn-sahel.active .sbn-soon{background:#F3DDB8;color:#2A2016}
+.sbn-sahel .sbn-soon{background:#111A1F;color:#E9ECE6}
+.sbn-sahel.active,.sbn-sahel[aria-current]{background:#111A1F!important;color:#E9ECE6!important}
+.sbn-sahel.active .sbn-soon{background:#CFDAD5;color:#111A1F}
 .sbn-h2{margin-top:14px}
 @media(max-width:1280px) and (min-width:821px){.sbn-trail .sbn-soon{display:none}}
 
@@ -123,15 +123,15 @@
    The dark Trail and Sahel headers colour every link inside .hdr cream (body.trail-page .hdr a, specificity
    0,2,2), which beat the panel's own .sbn-panel a.sbn-l (0,2,1) and left cream text on the cream panel.
    The panel is always light, so its colours are locked here whatever theme the host header uses. */
-.sbn-panel{color:#2A2016!important}
-.sbn-panel a.sbn-l,.sbn-panel .sbn-feat,.sbn-panel .sbn-feat b{color:#2A2016!important}
-.sbn-panel a.sbn-l:hover,.sbn-panel a.sbn-l:focus-visible{color:#7E4114!important}
-.sbn-panel a.sbn-l small,.sbn-panel .sbn-h{color:#6B6256!important}
-.sbn-panel .sbn-feat span{color:#6B6256!important}
-.sbn-panel .sbn-badge{color:#7E4114!important}
-.sbn-panel a.sbn-trailcard,.sbn-panel .sbn-trailcard small{color:#F3DDB8!important}
-.sbn-panel .sbn-trailcard b{color:#F3DDB8!important}
-.sbn-panel .sbn-foot,.sbn-panel .sbn-foot a{color:#6B6256!important}
+.sbn-panel{color:#111A1F!important}
+.sbn-panel a.sbn-l,.sbn-panel .sbn-feat,.sbn-panel .sbn-feat b{color:#111A1F!important}
+.sbn-panel a.sbn-l:hover,.sbn-panel a.sbn-l:focus-visible{color:#3B2F5C!important}
+.sbn-panel a.sbn-l small,.sbn-panel .sbn-h{color:#5A6568!important}
+.sbn-panel .sbn-feat span{color:#5A6568!important}
+.sbn-panel .sbn-badge{color:#3B2F5C!important}
+.sbn-panel a.sbn-trailcard,.sbn-panel .sbn-trailcard small{color:#CFDAD5!important}
+.sbn-panel .sbn-trailcard b{color:#CFDAD5!important}
+.sbn-panel .sbn-foot,.sbn-panel .sbn-foot a{color:#5A6568!important}
 
 /* 21 Oct 2026 (r62, phone navigation panel): the header is reachable on every page again.
    assets/sahra-sky.css flattens header/.hdr/nav to position:relative (18 Aug), which silently
@@ -148,12 +148,12 @@ header.sb-top,nav.sb-top{position:sticky;top:0;z-index:60}
   .sb-smart.sb-hide{clip-path:inset(0 0 100% 0);pointer-events:none;box-shadow:none;visibility:hidden;transition:clip-path .22s ease,background .3s,box-shadow .3s,padding .3s,visibility 0s .22s}
   html:has(.sb-smart) .lg-tabs{transition:top .22s ease}
   /* once stuck over the page, the header goes solid so body text never ghosts through it */
-  header.sb-top.sb-stuck{background:#FAF6EF}
-  nav.sb-top.sb-stuck{background:var(--nav-bg,#FAF6EF)}
-  #nav.sb-smart.sb-stuck.solid{background:#FAF6EF}
+  header.sb-top.sb-stuck{background:#E9ECE6}
+  nav.sb-top.sb-stuck{background:var(--nav-bg,#E9ECE6)}
+  #nav.sb-smart.sb-stuck.solid{background:#E9ECE6}
   /* the dark Trail and Sahel headers likewise */
-  body.trail-page header.sb-top.sb-stuck{background:#2A2016}
-  body.sahel-page header.sb-top.sb-stuck{background:#2A2016}
+  body.trail-page header.sb-top.sb-stuck{background:#111A1F}
+  body.sahel-page header.sb-top.sb-stuck{background:#111A1F}
 }
 @media(prefers-reduced-motion:reduce){.sb-smart,html:has(.sb-smart) .lg-tabs{transition:none}}
 /* anchor jumps land below the header (place pages set their own, with the tabs) */
@@ -161,12 +161,12 @@ html:has(.sb-top):not(:has(.lg-tabs)){scroll-padding-top:76px}
 
 /* 24 Oct 2026: Men / Women tiles at the top of the phone menu */
 .m-panel .sbn-gender{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:8px 0 10px}
-.m-panel .sbn-gender a{display:flex;align-items:center;justify-content:center;min-height:56px;border:1px solid rgba(243,221,184,.28);border-radius:12px;font-size:19px;color:#FAF6EF;padding:0;text-decoration:none}
-.m-panel .sbn-gender a[aria-current="page"]{background:#FAF6EF;color:#2A2016;border-color:#FAF6EF}
+.m-panel .sbn-gender a{display:flex;align-items:center;justify-content:center;min-height:56px;border:1px solid rgba(207,218,213,.28);border-radius:0;font-size:19px;color:#E9ECE6;padding:0;text-decoration:none}
+.m-panel .sbn-gender a[aria-current="page"]{background:#E9ECE6;color:#111A1F;border-color:#E9ECE6}
 @media(min-width:1101px){.sbn-panel .sbn-l{white-space:nowrap}}
 
 /* 27 Oct 2026: the new lines lead the phone menu */
-a.sbn-mnew{display:flex!important;align-items:center;min-height:48px;margin:4px 0 18px;padding:0 16px!important;border-radius:12px;background:#F3DDB8!important;color:#2A2016!important;font-weight:600;text-decoration:none}
+a.sbn-mnew{display:flex!important;align-items:center;min-height:48px;margin:4px 0 18px;padding:0 16px!important;border-radius:0;background:#CFDAD5!important;color:#111A1F!important;font-weight:600;text-decoration:none}
 a.sbn-mnew::after{content:"\2192";margin-left:auto;padding-left:10px}
 /* 18 Nov 2026 (persona audit): the phone switch reads "عربي" (a word, not a bare letter) at a size that leaves the wordmark clear */
 @media(max-width:560px){html:not([lang^="ar"]) .sbl-lang.sbl-m{font-size:15px;font-weight:600;min-width:36px}}

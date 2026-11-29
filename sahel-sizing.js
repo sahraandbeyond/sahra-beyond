@@ -78,23 +78,23 @@ function block(key, opts = {}) {
   ${method(key)}`;
 }
 const CSS = `
-.ssz-wrap{overflow-x:auto;border:1px solid rgba(42,32,22,.16);border-radius:12px;background:#fff;margin:10px 0 0}
-table.ssz{width:100%;border-collapse:collapse;font-family:Jost,system-ui,sans-serif}
-table.ssz caption{caption-side:top;text-align:left;font:400 11px/1.4 'Space Mono',ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:#6B6256;padding:10px 12px 4px}
-table.ssz th,table.ssz td{padding:10px 8px;text-align:left;font-size:14.5px;border-bottom:1px solid rgba(42,32,22,.12);vertical-align:top;color:#2A2016}
-table.ssz thead th{font:500 12.5px/1.3 Jost,system-ui,sans-serif;color:#6B6256}
+.ssz-wrap{overflow-x:auto;border:1px solid rgba(17,26,31,.16);border-radius:0;background:#fff;margin:10px 0 0}
+table.ssz{width:100%;border-collapse:collapse;font-family:Archivo,SB Fallback,system-ui,sans-serif}
+table.ssz caption{caption-side:top;text-align:left;font:400 11px/1.4 SB Label,SB Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.16em;letter-spacing:.12em;text-transform:uppercase;color:#5A6568;padding:10px 12px 4px}
+table.ssz th,table.ssz td{padding:10px 8px;text-align:left;font-size:14.5px;border-bottom:1px solid rgba(17,26,31,.12);vertical-align:top;color:#111A1F}
+table.ssz thead th{font:500 12.5px/1.3 Archivo,SB Fallback,system-ui,sans-serif;color:#5A6568}
 table.ssz tbody th{font-weight:600;font-size:13.5px;line-height:1.3;padding-left:12px}
 table.ssz thead th:first-child{padding-left:12px}
 table.ssz tr:last-child th,table.ssz tr:last-child td{border-bottom:0}
-table.ssz td small{display:block;font-size:12px;color:#6B6256}
-.ssz-intent{font:15px/1.55 Jost,system-ui,sans-serif;color:#4A4136;margin:0}
-.ssz-h{font:600 22px/1.2 'Cormorant Garamond',Georgia,serif;margin:22px 0 6px;color:#2A2016}
-.ssz-diff{margin:14px 0 0;padding:12px 14px;border-left:3px solid #2A2016;background:rgba(42,32,22,.07);border-radius:0 10px 10px 0;font:14.5px/1.55 Jost,system-ui,sans-serif;color:#2A2016;max-width:62ch}
-.ssz-how{margin:12px 0 0;font:14px/1.55 Jost,system-ui,sans-serif;color:#4A4136}
-.ssz-how summary{cursor:pointer;font-weight:600;color:#2A2016}
+table.ssz td small{display:block;font-size:12px;color:#5A6568}
+.ssz-intent{font:15px/1.55 Archivo,SB Fallback,system-ui,sans-serif;color:#444F52;margin:0}
+.ssz-h{font:600 22px/1.2 SB Display,SB Display Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.04em;margin:22px 0 6px;color:#111A1F}
+.ssz-diff{margin:14px 0 0;padding:12px 14px;border-left:3px solid #111A1F;background:rgba(17,26,31,.07);border-radius:0;font:14.5px/1.55 Archivo,SB Fallback,system-ui,sans-serif;color:#111A1F;max-width:62ch}
+.ssz-how{margin:12px 0 0;font:14px/1.55 Archivo,SB Fallback,system-ui,sans-serif;color:#444F52}
+.ssz-how summary{cursor:pointer;font-weight:600;color:#111A1F}
 .ssz-how ul{margin:8px 0 6px 18px;padding:0}
 .ssz-how li{margin-bottom:4px}
 table.ssz.ssz-match td small,table.ssz.ssz-match th small{display:inline;font-size:12.5px;font-weight:400}
-.po-match .po-ask,.ssz-match-l{font:15px/1.55 Jost,system-ui,sans-serif;margin:0 0 4px}
+.po-match .po-ask,.ssz-match-l{font:15px/1.55 Archivo,SB Fallback,system-ui,sans-serif;margin:0 0 4px}
 `;
 module.exports = { ONE, D, keyFor, table, block, CSS, foundingToSuper, superRows };

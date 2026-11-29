@@ -70,7 +70,7 @@ function block(key, opts = {}) {
 }
 const CSS = `
 .ssz-bodyhow,.ssz-note{margin-top:10px;font-size:14.5px}
-.ssz-note a,.ssz-bodyhow a{color:#2A2016;text-underline-offset:3px}
+.ssz-note a,.ssz-bodyhow a{color:#111A1F;text-underline-offset:3px}
 table.ssz.ssz-body tbody th{font-size:14.5px}
 .ssz-how>p{margin-top:10px}
 @media(max-width:520px){table.ssz.ssz-t th,table.ssz.ssz-t td{padding-left:5px;padding-right:5px;font-size:14px}table.ssz.ssz-t tbody th,table.ssz.ssz-t thead th:first-child{padding-left:12px;font-size:13px}table.ssz.ssz-t td small{font-size:11.5px}}

@@ -12,7 +12,7 @@
 <title>Sahra &amp; Beyond — Desert &amp; Mountain Graphic Tees from the UAE</title>
 <meta name="description" content="UAE graphic tees from real places: a desert t-shirt from Liwa, a mountain tee from the Hajar, the Milky Way over Al Quaa. Heavyweight cotton, Regular or Oversized.">
 <link rel="canonical" href="https://www.sahraandbeyond.ae/">
-<meta name="theme-color" content="#171232">
+<meta name="theme-color" content="#111A1F">
 <link rel="manifest" href="/manifest.json">
 <link rel="icon" href="/logo/Sahra_and_Beyond_AppIcon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/logo/Sahra_and_Beyond_AppIcon.png">
@@ -97,38 +97,36 @@
   gtag('set','user_properties',{platform:_app?'app':'web'});
 </script>
 <script defer src="/_vercel/speed-insights/script.js"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1/dist/lenis.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <style>
-:root{--sand:#FAF6EF;--paper:#FFFFFF;--ink:#33271B;--mist:#6B6256;--clay:#A95A21;--clay-deep:#7E4114;--gold:#F2C98C;--line:rgba(43,37,32,.12);--edge:rgba(42,32,22,.58)}
+:root{--sand:#E9ECE6;--paper:#FFFFFF;--ink:#33271B;--mist:#5A6568;--clay:#A95A21;--clay-deep:#3B2F5C;--gold:#F2C98C;--line:rgba(43,37,32,.12);--edge:rgba(17,26,31,.58)}
 *{margin:0;padding:0;box-sizing:border-box}
-.skip-link{position:absolute;left:8px;top:-60px;z-index:500;background:var(--ink);color:#FFF;padding:11px 18px;border-radius:0 0 8px 8px;font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.5px;text-decoration:none;transition:top .18s}
+.skip-link{position:absolute;left:8px;top:-60px;z-index:500;background:var(--ink);color:#FFF;padding:11px 18px;border-radius:0;font-family:SB Label,SB Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.16em;font-size:12px;letter-spacing:.5px;text-decoration:none;transition:top .18s}
 .skip-link:focus{top:0}
-a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:3px}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:0}
 html{scroll-behavior:smooth}
 html{overflow-x:hidden;width:100%}
-body{font-family:Jost,system-ui,sans-serif;color:var(--ink);background:var(--sand);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden;width:100%;max-width:100%}
+body{font-family:Archivo,SB Fallback,system-ui,sans-serif;color:var(--ink);background:var(--sand);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden;width:100%;max-width:100%}
 a{color:inherit;text-decoration:none}img{max-width:100%;display:block}
 .wrap{max-width:1200px;margin:0 auto;padding:0 24px}
-.btn{position:relative;display:inline-block;background:var(--ink);color:#fff;font-weight:500;font-size:13px;letter-spacing:1px;text-transform:uppercase;padding:15px 32px;border-radius:2px;transition:background .25s,box-shadow .25s;cursor:pointer;border:none;will-change:transform}
+.btn{position:relative;display:inline-block;background:var(--ink);color:#fff;font-weight:500;font-size:13px;letter-spacing:1px;text-transform:uppercase;padding:15px 32px;border-radius:0;transition:background .25s,box-shadow .25s;cursor:pointer;border:none;will-change:transform}
 .btn:hover{background:var(--clay-deep);box-shadow:0 14px 30px rgba(156,82,27,.4)}
 .btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
 .btn.ghost:hover{background:var(--ink);color:#fff}
-.eyebrow{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--clay-deep)}
+.eyebrow{font-family:SB Label,SB Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.16em;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--clay-deep)}
 
 nav{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 28px;transition:padding .3s,background .3s,box-shadow .3s;background:transparent}
-nav.solid{background:rgba(250,246,239,.92);backdrop-filter:blur(16px);padding:11px 28px;box-shadow:0 4px 20px rgba(43,37,32,.08)}
+nav.solid{background:rgba(233,236,230,.92);backdrop-filter:blur(16px);padding:11px 28px;box-shadow:0 4px 20px rgba(43,37,32,.08)}
 nav.on-hero .nav-links a,nav.on-hero .logo-a{color:#fff}nav.on-hero .logo-b{color:var(--gold)}
 .logo{display:flex;align-items:center;gap:10px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none}.logo .mark{height:26px;width:auto;display:block}.logo .mark-d{display:none}nav:not(.on-hero) .logo .mark-l{display:none}nav:not(.on-hero) .logo .mark-d{display:block}
 @keyframes spin{to{transform:rotate(360deg)}}
 .logo-text{display:flex;flex-direction:column;line-height:1}
-.logo-a{font-family:'Cormorant Garamond',serif;font-size-adjust:.44;font-size:16px;font-weight:600;letter-spacing:3px;text-transform:uppercase;transition:color .3s}
-.logo-b{font-family:'Space Mono',monospace;font-size:7.5px;letter-spacing:2.5px;color:var(--clay);text-transform:uppercase;margin-top:2px;transition:color .3s}
+.logo-a{font-family:SB Display,SB Display Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.04em;font-size-adjust:.44;font-size:16px;font-weight:600;letter-spacing:3px;text-transform:uppercase;transition:color .3s}
+.logo-b{font-family:SB Label,SB Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.16em;font-size:7.5px;letter-spacing:2.5px;color:var(--clay);text-transform:uppercase;margin-top:2px;transition:color .3s}
 .nav-links{display:flex;align-items:center;gap:26px;font-size:14px;font-weight:500}
 .nav-links a{position:relative;transition:color .3s}
 .nav-links a:not(.nav-cart)::after{content:"";position:absolute;left:0;bottom:-4px;width:0;height:2px;background:var(--gold);transition:width .3s}
@@ -148,7 +146,7 @@ nav.on-hero .nav-links a,nav.on-hero .logo-a{color:#fff}nav.on-hero .logo-b{colo
 @keyframes sunpulse{0%,100%{transform:scale(1);opacity:.95}50%{transform:scale(1.1);opacity:1}}
 .dune{z-index:3;position:absolute;left:-6%;right:-6%;bottom:0;width:112%}.dune svg{display:block;width:100%}
 .hero-inner{position:relative;z-index:5;max-width:1200px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;width:100%}
-.hero h1{font-family:'Cormorant Garamond',serif;font-size-adjust:.44;font-size:clamp(42px,6.4vw,80px);font-weight:600;line-height:1.01;letter-spacing:-.5px;text-shadow:0 4px 30px rgba(0,0,0,.3)}
+.hero h1{font-family:SB Display,SB Display Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.04em;font-size-adjust:.44;font-size:clamp(42px,6.4vw,80px);font-weight:600;line-height:1.01;letter-spacing:-.5px;text-shadow:0 4px 30px rgba(0,0,0,.3)}
 .hero h1 .w{display:inline-block}
 .hero h1 em{font-style:italic;color:var(--gold)}
 .hero .eyebrow{color:var(--gold);margin-bottom:18px;display:block}
@@ -156,56 +154,56 @@ nav.on-hero .nav-links a,nav.on-hero .logo-a{color:#fff}nav.on-hero .logo-b{colo
 .hero-actions{display:flex;gap:14px;flex-wrap:wrap}
 .hero .btn{background:#fff;color:var(--ink)}.hero .btn:hover{background:var(--gold)}
 .hero .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}.hero .btn.ghost:hover{background:#fff;color:var(--ink)}
-.spot{position:relative;aspect-ratio:4/5;border-radius:20px;overflow:hidden;box-shadow:0 44px 90px rgba(0,0,0,.45);will-change:transform;animation:floaty 7s ease-in-out infinite}
+.spot{position:relative;aspect-ratio:4/5;border-radius:0;overflow:hidden;box-shadow:0 44px 90px rgba(0,0,0,.45);will-change:transform;animation:floaty 7s ease-in-out infinite}
 @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
 .frame{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#5A4a38;font-size:13px;opacity:0;transition:opacity 1s,transform 1s;transform:scale(1.06)}
 .frame.on{opacity:1;transform:scale(1)}
 .frame.f1{background:linear-gradient(160deg,#EFE7D8,#D8C7AE)}.frame.f2{background:linear-gradient(160deg,#E7D3C0,#C89B77)}.frame.f3{background:linear-gradient(160deg,#DFE4DA,#AEB89E)}
-.spot-cap{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:16px 18px;background:linear-gradient(0deg,rgba(20,14,10,.72),transparent);color:#fff;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:1.5px;text-transform:uppercase}
+.spot-cap{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:16px 18px;background:linear-gradient(0deg,rgba(20,14,10,.72),transparent);color:#fff;font-family:SB Label,SB Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.16em;font-size:11px;letter-spacing:1.5px;text-transform:uppercase}
 .scroll-cue{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);z-index:6;color:rgba(255,255,255,.85);font-size:24px;animation:bob 1.8s ease-in-out infinite}
 @keyframes bob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(10px)}}
 
 .melt{position:absolute;left:0;top:-98px;width:100%;height:100px;line-height:0;z-index:1;pointer-events:none}.melt svg{width:100%;height:100%;display:block}
-.sb-topbar{background:#241B12;color:var(--gold);text-align:center;padding:9px 16px;font-family:'Space Mono',monospace;font-size:11.5px;letter-spacing:2.6px;text-transform:uppercase;line-height:1.5;position:relative;z-index:60}
+.sb-topbar{background:#241B12;color:var(--gold);text-align:center;padding:9px 16px;font-family:SB Label,SB Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.16em;font-size:11.5px;letter-spacing:2.6px;text-transform:uppercase;line-height:1.5;position:relative;z-index:60}
 .sb-topbar b{font-weight:400}
-.hero-ship{font-family:'Space Mono',monospace;font-size:11.5px;letter-spacing:2.4px;text-transform:uppercase;color:var(--gold);margin-top:20px;display:block}
+.hero-ship{font-family:SB Label,SB Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.16em;font-size:11.5px;letter-spacing:2.4px;text-transform:uppercase;color:var(--gold);margin-top:20px;display:block}
 @media(max-width:560px){.sb-topbar{font-size:10px;letter-spacing:1.8px;padding:8px 12px}.hero-ship{font-size:10px;letter-spacing:1.6px;margin-top:16px}}
-.marquee{background:#241B12;color:var(--gold);overflow:hidden;white-space:nowrap;padding:12px 0;font-family:'Space Mono',monospace;font-size:12.5px;letter-spacing:3px;text-transform:uppercase}
+.marquee{background:#241B12;color:var(--gold);overflow:hidden;white-space:nowrap;padding:12px 0;font-family:SB Label,SB Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.16em;font-size:12.5px;letter-spacing:3px;text-transform:uppercase}
 .marquee div{display:inline-block;animation:scroll 20s linear infinite}
 .marquee span{margin:0 26px}
 @keyframes scroll{to{transform:translateX(-50%)}}
 
 section{position:relative;padding:100px 0 84px}
 .sec-head{text-align:center;max-width:640px;margin:0 auto 46px}
-.sec-head h2{font-family:'Cormorant Garamond',serif;font-size-adjust:.44;font-size:clamp(28px,4vw,44px);font-weight:600;margin:10px 0}
+.sec-head h2{font-family:SB Display,SB Display Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.04em;font-size-adjust:.44;font-size:clamp(28px,4vw,44px);font-weight:600;margin:10px 0}
 .sec-head p{color:var(--mist);font-size:15.5px}
 .inner{position:relative;z-index:2}
 
 .shop{background:var(--sand);padding-top:56px}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
-.card{background:var(--paper);border-radius:16px;overflow:hidden;border:1px solid var(--line);transition:box-shadow .3s;will-change:transform}
+.card{background:var(--paper);border-radius:0;overflow:hidden;border:1px solid var(--line);transition:box-shadow .3s;will-change:transform}
 .card:hover{box-shadow:0 30px 56px rgba(43,37,32,.2)}
 .card-img{aspect-ratio:1;overflow:hidden;position:relative;background:linear-gradient(160deg,#EFE7D8,#D6C4A9);display:flex;align-items:center;justify-content:center;color:var(--mist);font-size:12px}
-.card-img::after{content:"View piece";position:absolute;left:14px;right:14px;bottom:-46px;text-align:center;background:var(--ink);color:#fff;font-size:13px;font-weight:600;padding:10px;border-radius:999px;transition:bottom .3s}
+.card-img::after{content:"View piece";position:absolute;left:14px;right:14px;bottom:-46px;text-align:center;background:var(--ink);color:#fff;font-size:13px;font-weight:600;padding:10px;border-radius:0;transition:bottom .3s}
 .card:hover .card-img::after{bottom:14px}
-.card-tag{position:absolute;top:12px;left:12px;background:var(--gold);color:var(--clay-deep);font-family:'Space Mono',monospace;font-size:9px;letter-spacing:1px;padding:4px 9px;border-radius:999px;text-transform:uppercase;z-index:2}
+.card-tag{position:absolute;top:12px;left:12px;background:var(--gold);color:var(--clay-deep);font-family:SB Label,SB Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.16em;font-size:9px;letter-spacing:1px;padding:4px 9px;border-radius:0;text-transform:uppercase;z-index:2}
 .card-body{padding:16px 18px 20px}
-.card-place{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--clay-deep)}
-.card-name{font-family:'Cormorant Garamond',serif;font-size-adjust:.44;font-size:19px;font-weight:600;margin:6px 0 4px}
+.card-place{font-family:SB Label,SB Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.16em;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--clay-deep)}
+.card-name{font-family:SB Display,SB Display Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.04em;font-size-adjust:.44;font-size:19px;font-weight:600;margin:6px 0 4px}
 .card-price{font-size:14px;color:var(--mist)}
 .qual-band{margin:44px auto 6px;text-align:center;max-width:960px}
 .qual-band .eyebrow{display:block;margin-bottom:28px}
 .qual{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
 .qual-item{padding:0 4px;border-top:1px solid var(--line);padding-top:20px}
-.qual-item b{display:block;font-family:'Cormorant Garamond',serif;font-size-adjust:.44;font-size:21px;font-weight:600;color:var(--ink);margin-bottom:8px}
+.qual-item b{display:block;font-family:SB Display,SB Display Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.04em;font-size-adjust:.44;font-size:21px;font-weight:600;color:var(--ink);margin-bottom:8px}
 .qual-item span{display:block;font-size:13px;line-height:1.6;color:var(--mist)}
 @media(max-width:760px){.qual{grid-template-columns:1fr 1fr;gap:20px}}
-.tag-invite{text-align:center;margin:22px auto 0;font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.4px;color:var(--mist)}
+.tag-invite{text-align:center;margin:22px auto 0;font-family:SB Label,SB Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.16em;font-size:12px;letter-spacing:.4px;color:var(--mist)}
 .tag-invite a{color:var(--clay-deep);border-bottom:1px solid currentColor;padding-bottom:1px}
 .center{text-align:center;margin-top:46px}
 .mission{background:#2C3626;color:#fff;text-align:center}
 .mission .eyebrow{color:var(--gold)}
-.mission h2{font-family:'Cormorant Garamond',serif;font-size-adjust:.44;font-size:clamp(30px,4.6vw,52px);font-weight:600;line-height:1.05;margin:12px 0 18px;color:#fff}
+.mission h2{font-family:SB Display,SB Display Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.04em;font-size-adjust:.44;font-size:clamp(30px,4.6vw,52px);font-weight:600;line-height:1.05;margin:12px 0 18px;color:#fff}
 .mission p{max-width:600px;margin:0 auto;color:rgba(255,255,255,.82);font-size:16.5px;font-weight:300}
 
 
@@ -216,8 +214,8 @@ section{position:relative;padding:100px 0 84px}
 
 .stats{background:linear-gradient(180deg,#F7DCB0,#F0C079)}
 .stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;text-align:center}
-.stat b{font-family:'Cormorant Garamond',serif;font-size-adjust:.44;font-size:clamp(36px,5.4vw,60px);font-weight:600;color:var(--ink);display:block;line-height:1}
-.stat span{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--clay-deep)}
+.stat b{font-family:SB Display,SB Display Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.04em;font-size-adjust:.44;font-size:clamp(36px,5.4vw,60px);font-weight:600;color:var(--ink);display:block;line-height:1}
+.stat span{font-family:SB Label,SB Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.16em;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--clay-deep)}
 
 .places{background:#241B12;color:#fff}
 .places .sec-head h2{color:#fff}.places .sec-head p{color:rgba(255,255,255,.7)}.places .eyebrow{color:var(--gold)}
@@ -230,7 +228,7 @@ section{position:relative;padding:100px 0 84px}
    each photograph's subject in frame: the landscape cover crops at the sides
    and keeps full height, the two portrait covers crop top and bottom and
    still show 83% and 70% of the frame, which contains all their detail. */
-.place{aspect-ratio:4/5;border-radius:14px;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:16px;color:#fff;transition:transform .4s;will-change:transform}
+.place{aspect-ratio:4/5;border-radius:0;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:16px;color:#fff;transition:transform .4s;will-change:transform}
 .place:hover{transform:translateY(-10px)}
 /* .place-bg takes a real cover photo via an inline background-image (see the cards below).
    The per-card gradients underneath stay as a graceful fallback for places that have no photo yet. */
@@ -238,48 +236,48 @@ section{position:relative;padding:100px 0 84px}
 .place.p1 .place-bg{background-image:linear-gradient(160deg,#3A2F66,#C0702E)}.place.p2 .place-bg{background-image:linear-gradient(160deg,#1F8A74,#7FCBB0)}
 .place.p3 .place-bg{background-image:linear-gradient(160deg,#333E5C,#90A4C8)}.place.p4 .place-bg{background-image:linear-gradient(160deg,#9A591A,#EBB36B)}.place.p4 .place-bg::after{content:"";position:absolute;inset:0;background:url(/logo/mark-light.png) center 38% / 58% auto no-repeat;opacity:.30}
 .place::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.55),transparent 55%)}
-.place b{position:relative;z-index:2;font-family:'Cormorant Garamond',serif;font-size-adjust:.44;font-size:17px;font-weight:600}
-.place small{position:relative;z-index:2;display:block;font-family:'Space Mono',monospace;font-size:9px;letter-spacing:1px;opacity:1;margin-top:3px}
+.place b{position:relative;z-index:2;font-family:SB Display,SB Display Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.04em;font-size-adjust:.44;font-size:17px;font-weight:600}
+.place small{position:relative;z-index:2;display:block;font-family:SB Label,SB Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.16em;font-size:9px;letter-spacing:1px;opacity:1;margin-top:3px}
 
 .story-sec{background:var(--sand)}
 .story{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center}
-.story-img{aspect-ratio:4/3;border-radius:18px;background:linear-gradient(150deg,#2E2450,#7A4F63,#C0702E);position:relative;overflow:hidden}
+.story-img{aspect-ratio:4/3;border-radius:0;background:linear-gradient(150deg,#2E2450,#7A4F63,#C0702E);position:relative;overflow:hidden}
 .story-img::after{content:"";position:absolute;inset:0;background-image:radial-gradient(1.5px 1.5px at 30% 30%,#fff,transparent),radial-gradient(1px 1px at 70% 40%,#fff,transparent),radial-gradient(1.5px 1.5px at 50% 20%,#fff,transparent);opacity:.6;animation:twinkle 5s infinite}
-.story h2{font-family:'Cormorant Garamond',serif;font-size-adjust:.44;font-size:clamp(26px,3.8vw,42px);font-weight:600;margin:12px 0 16px;line-height:1.13}
+.story h2{font-family:SB Display,SB Display Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.04em;font-size-adjust:.44;font-size:clamp(26px,3.8vw,42px);font-weight:600;margin:12px 0 16px;line-height:1.13}
 .story p{color:var(--mist);font-size:16px;margin-bottom:16px}
 
 .news{background:linear-gradient(180deg,#2E2450,#7A4F63 58%,#C0702E);color:#fff;text-align:center;overflow:hidden}
 .news .stars{opacity:.4}.news .inner{position:relative;z-index:2}
-.news h2{font-family:'Cormorant Garamond',serif;font-size-adjust:.44;font-size:clamp(26px,3.8vw,40px);font-weight:600;margin-bottom:10px}
+.news h2{font-family:SB Display,SB Display Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.04em;font-size-adjust:.44;font-size:clamp(26px,3.8vw,40px);font-weight:600;margin-bottom:10px}
 .news p{color:rgba(255,255,255,.85);max-width:460px;margin:0 auto 22px}
 .news form{display:flex;gap:10px;max-width:440px;margin:0 auto}
-.news input{flex:1;padding:14px 18px;border-radius:999px;border:none;font-size:15px}
-.news button{padding:14px 26px;border-radius:999px;border:none;background:var(--gold);color:var(--ink);font-weight:600;cursor:pointer;will-change:transform}
+.news input{flex:1;padding:14px 18px;border-radius:0;border:none;font-size:15px}
+.news button{padding:14px 26px;border-radius:0;border:none;background:var(--gold);color:var(--ink);font-weight:600;cursor:pointer;will-change:transform}
 /* drop waitlist / email capture */
 .news .wl{max-width:460px;margin:0 auto}
 .wl-form{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
-.wl-form input{flex:1;min-width:220px;height:52px;padding:0 20px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.96);color:#33271B;font-size:15px;font-family:inherit;border-radius:999px}
+.wl-form input{flex:1;min-width:220px;height:52px;padding:0 20px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.96);color:#33271B;font-size:15px;font-family:inherit;border-radius:0}
 .wl-form input:focus{outline:none;border-color:var(--gold)}
 .wl.err .wl-form input{border-color:#ff8a6a}
-.wl-form button{height:52px;padding:0 28px;border:none;border-radius:999px;background:var(--gold);color:var(--ink);font-weight:600;font-size:14px;cursor:pointer;white-space:nowrap;will-change:transform}
+.wl-form button{height:52px;padding:0 28px;border:none;border-radius:0;background:var(--gold);color:var(--ink);font-weight:600;font-size:14px;cursor:pointer;white-space:nowrap;will-change:transform}
 .wl-form button:hover{background:#fff}
 .wl-form button:disabled{opacity:.55;cursor:default}
-.news .wl-msg{font-size:12px;color:rgba(255,255,255,.62);margin-top:14px;font-family:'Space Mono',monospace;letter-spacing:.5px}
+.news .wl-msg{font-size:12px;color:rgba(255,255,255,.62);margin-top:14px;font-family:SB Label,SB Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.16em;letter-spacing:.5px}
 .wl.err .wl-msg{color:#ffb3a1}
-.wl-ok{display:none;margin-top:16px;font-family:'Cormorant Garamond',serif;font-size-adjust:.44;font-size:19px;font-style:italic;color:var(--gold)}
+.wl-ok{display:none;margin-top:16px;font-family:SB Display,SB Display Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.04em;font-size-adjust:.44;font-size:19px;font-style:italic;color:var(--gold)}
 .wl.done .wl-form,.wl.done .wl-msg{display:none}
 .wl.done .wl-ok{display:block}
 
 footer{background:#1C140D;color:rgba(255,255,255,.72);padding:64px 0 30px;text-align:center;position:relative}
-.foot-brand{font-family:'Cormorant Garamond',serif;font-size-adjust:.44;font-size:24px;font-weight:600;letter-spacing:4px;color:#fff;text-transform:uppercase}
-.foot-tag{font-family:'Space Mono',monospace;font-size:11.5px;letter-spacing:.6px;color:var(--gold);margin-top:6px}
+.foot-brand{font-family:SB Display,SB Display Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.04em;font-size-adjust:.44;font-size:24px;font-weight:600;letter-spacing:4px;color:#fff;text-transform:uppercase}
+.foot-tag{font-family:SB Label,SB Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.16em;font-size:11.5px;letter-spacing:.6px;color:var(--gold);margin-top:6px}
 .foot-links{margin:24px 0;font-size:13px;display:flex;gap:22px;justify-content:center;flex-wrap:wrap}.foot-links a:hover{color:var(--gold)}
 .foot-soc{display:flex;gap:16px;justify-content:center;font-size:18px;margin-bottom:20px}
 .foot-copy{font-size:11px;color:rgba(255,255,255,.82)}
 
 /* cursor + preloader + reveal gating */
 #cursor{position:fixed;top:0;left:0;width:34px;height:34px;border:1.5px solid rgba(192,112,46,.7);border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;z-index:120;transition:width .25s,height .25s,background .25s,opacity .25s;opacity:0;mix-blend-mode:normal}
-.ambient-btn{position:fixed;left:18px;bottom:18px;z-index:110;width:44px;height:44px;border-radius:50%;border:1px solid var(--edge,rgba(42,32,22,.58));background:rgba(250,246,239,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:15px;transition:transform .2s,background .3s,color .3s}
+.ambient-btn{position:fixed;left:18px;bottom:18px;z-index:110;width:44px;height:44px;border-radius:50%;border:1px solid var(--edge,rgba(17,26,31,.58));background:rgba(233,236,230,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:15px;transition:transform .2s,background .3s,color .3s}
 .ambient-btn:hover{transform:scale(1.08)}
 .ambient-btn.on{background:var(--ink);color:var(--gold);border-color:var(--ink)}
 .amb-ic{position:relative;line-height:1}
@@ -288,7 +286,7 @@ footer{background:#1C140D;color:rgba(255,255,255,.72);padding:64px 0 30px;text-a
 #cursor.on{opacity:1}#cursor.big{width:56px;height:56px;background:rgba(242,201,140,.16);border-color:transparent}
 #preload{position:fixed;inset:0;z-index:300;background:#171232;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px}
 #preload .pm{width:52px;height:52px;border-radius:50%;background:conic-gradient(from 210deg,#2E2450,#7A4F63,#C0702E,#E7AC5F,#2E2450);animation:spin 3s linear infinite}
-#preload .pt{font-family:'Cormorant Garamond',serif;font-size-adjust:.44;letter-spacing:4px;color:#fff;text-transform:uppercase;font-size:15px}
+#preload .pt{font-family:SB Display,SB Display Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.04em;font-size-adjust:.44;letter-spacing:4px;color:#fff;text-transform:uppercase;font-size:15px}
 html:not(.anim-ready) #preload{display:none}
 html.anim-ready .reveal{opacity:0}
 html.anim-ready .hero-in{opacity:0}
@@ -296,7 +294,7 @@ html.anim-ready .hero-in{opacity:0}
    became an unreadable sliver. Full width shows the place properly. */
 .place-row{grid-template-columns:1fr}.story{grid-template-columns:1fr}.story-img{order:-1}.nav-links a:not(.nav-cart){display:none}}
 @media(max-width:560px){.hero{min-height:0}.hero h1{font-size:clamp(34px,9vw,80px)}.hero p{font-size:15px}.wrap{padding:0 18px}.grid{gap:14px}.place-row{gap:12px}.hero-actions{flex-wrap:wrap;gap:10px}.hero-actions .btn{flex:1 1 auto;text-align:center}.wl-form{flex-direction:column}.wl-form input,.wl-form button{width:100%;min-width:0}}
-.note{background:#1C140D;color:var(--gold);text-align:center;font-size:11px;padding:7px;font-family:'Space Mono',monospace;position:relative;z-index:70}
+.note{background:#1C140D;color:var(--gold);text-align:center;font-size:11px;padding:7px;font-family:SB Label,SB Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.16em;position:relative;z-index:70}
 /* premium layer */
 #progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:140;pointer-events:none}
 #progress i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--clay),var(--gold));transform-origin:0 50%;transform:scaleX(0)}
@@ -331,12 +329,12 @@ html.webgl .hero .stars,html.webgl .hero .sun,html.webgl .hero .dune{display:non
 .card-img{transform:translateZ(0)}
 
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#grain{display:none}}
-.paymarks{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin:14px 0 4px}.paymarks svg{height:24px;width:auto;border:1px solid rgba(0,0,0,.12);border-radius:5px;background:#fff}.paymarks-t{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:1.4px;text-transform:uppercase;opacity:1}
+.paymarks{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin:14px 0 4px}.paymarks svg{height:24px;width:auto;border:1px solid rgba(0,0,0,.12);border-radius:0;background:#fff}.paymarks-t{font-family:SB Label,SB Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.16em;font-size:11px;letter-spacing:1.4px;text-transform:uppercase;opacity:1}
 /* ---- Mobile navigation ----------------------------------------------------
    Links were display:none below the breakpoint with nothing replacing them,
    so phones had no menu at all. Hamburger + slide-down panel. */
 .mnav{display:none;position:relative;z-index:120;background:none;border:0;padding:8px;margin:-8px -6px -8px 0;cursor:pointer;line-height:0;color:inherit}
-.mnav span{display:block;width:22px;height:2px;margin:4px 0;border-radius:2px;background:currentColor;transition:transform .3s,opacity .3s}
+.mnav span{display:block;width:22px;height:2px;margin:4px 0;border-radius:0;background:currentColor;transition:transform .3s,opacity .3s}
 .mnav[aria-expanded="true"] span:nth-child(1){transform:translateY(6px) rotate(45deg)}
 .mnav[aria-expanded="true"] span:nth-child(2){opacity:0}
 .mnav[aria-expanded="true"] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
@@ -459,7 +457,7 @@ section,header,main,footer,nav,.page-content,.hero,.wrap{position:relative;z-ind
 .stats{background:linear-gradient(180deg,#F7DCB0,#F0C079);position:relative;isolation:isolate}
 /* (3) Light panes are lifted to near-opaque so the moon and stars cannot
    ghost through them as smudges, while the sky still warms the edges. */
-.shop,.story-sec{background:rgba(250,246,239,.955)!important}
+.shop,.story-sec{background:rgba(233,236,230,.955)!important}
 .places{background:rgba(36,27,18,.86)!important}
 .mission{background:rgba(44,54,38,.90)!important}
 .news{background:linear-gradient(180deg,rgba(46,36,80,.90),rgba(122,79,99,.86) 58%,rgba(192,112,46,.84))!important}
@@ -539,9 +537,9 @@ section,header,main,footer,nav,.page-content,.hero,.wrap{position:relative;z-ind
    pane starting at a hard line, which is the abrupt edge. It now
    materialises out of the sky over 260px instead of beginning at an edge. */
 .shop{background:linear-gradient(180deg,
-  rgba(250,246,239,0) 0,
-  rgba(250,246,239,.55) 120px,
-  rgba(250,246,239,.955) 260px)!important}
+  rgba(233,236,230,0) 0,
+  rgba(233,236,230,.55) 120px,
+  rgba(233,236,230,.955) 260px)!important}
 /* touch: the marquee is gone, which exposed the .melt wave's flat bottom edge as
    a line. Without the bar the hero's dusk has to carry on INTO the collection:
    the same dark veil the hero ends on fades out over the first 180px of .shop
@@ -550,10 +548,10 @@ section,header,main,footer,nav,.page-content,.hero,.wrap{position:relative;z-ind
   .hero::after{top:auto}
   .melt{display:none}
   .shop{background:linear-gradient(180deg,rgba(20,16,42,.5) 0,rgba(20,16,42,0) 180px),
-    linear-gradient(180deg,rgba(250,246,239,0) 0,rgba(250,246,239,.55) 160px,rgba(250,246,239,.955) 300px)!important}
+    linear-gradient(180deg,rgba(233,236,230,0) 0,rgba(233,236,230,.55) 160px,rgba(233,236,230,.955) 300px)!important}
 }
 /* the same feather for the other opaque panes, so no boundary is ever a line */
-.story-sec{background:linear-gradient(180deg,rgba(250,246,239,0) 0,rgba(250,246,239,.955) 200px)!important}
+.story-sec{background:linear-gradient(180deg,rgba(233,236,230,0) 0,rgba(233,236,230,.955) 200px)!important}
 .places{background:linear-gradient(180deg,rgba(36,27,18,0) 0,rgba(36,27,18,.86) 200px)!important}
 .mission{background:linear-gradient(180deg,rgba(44,54,38,0) 0,rgba(44,54,38,.90) 200px)!important}
 /* the hero's own bottom edge dissolves downward into whatever follows */
@@ -601,7 +599,7 @@ section,header,main,footer,nav,.page-content,.hero,.wrap{position:relative;z-ind
 }
 @media(prefers-reduced-motion:reduce){}
 /*VBAND-CSS-START*/
-.vband{position:relative;z-index:2;width:100%;margin:0;padding:0;background:#2A2016}
+.vband{position:relative;z-index:2;width:100%;margin:0;padding:0;background:#111A1F}
 .vband-frame{position:relative;width:100%;aspect-ratio:1080/608;overflow:hidden}
 /* WHOLE-FILM FRAMING on desktop (Faheem, 1 Sep 2026). The film is 1080x608;
    the band is full-bleed with object-fit:cover, so the complete frame is only
@@ -616,7 +614,7 @@ section,header,main,footer,nav,.page-content,.hero,.wrap{position:relative;z-ind
    PHONES ARE DELIBERATELY NOT ON THIS RULE - see the media query below. */
 .vband-v{width:100%;height:100%;object-fit:cover;display:block}
 .vband-scrim{position:absolute;inset:0;pointer-events:none;z-index:1;
-  background:linear-gradient(to bottom,rgba(42,32,22,0) 62%,rgba(42,32,22,.34) 100%)}
+  background:linear-gradient(to bottom,rgba(17,26,31,0) 62%,rgba(17,26,31,.34) 100%)}
 .vband-link{position:absolute;inset:0;z-index:2;display:flex;align-items:flex-end;
   justify-content:flex-start;padding:0 0 22px 84px;text-decoration:none}
 /* Left inset is 84px, not 24px: the ambient-sound button is position:fixed at
@@ -626,15 +624,15 @@ section,header,main,footer,nav,.page-content,.hero,.wrap{position:relative;z-ind
    this pill. 84px clears it with 22px of air at every desktop width. Phones
    keep 16px in the media query below - the band ends far above the fold there,
    so nothing overlaps. */
-.vband-cta{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:1.4px;
-  text-transform:uppercase;color:#FAF6EF;background:rgba(42,32,22,.74);
-  padding:11px 16px;border-radius:999px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-.vband-link:hover .vband-cta{background:rgba(42,32,22,.86)}
-.vband-toggle{position:absolute;right:20px;bottom:22px;z-index:3;border:0;border-radius:999px;
+.vband-cta{font-family:SB Label,SB Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.16em;font-size:12px;letter-spacing:1.4px;
+  text-transform:uppercase;color:#E9ECE6;background:rgba(17,26,31,.74);
+  padding:11px 16px;border-radius:0;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.vband-link:hover .vband-cta{background:rgba(17,26,31,.86)}
+.vband-toggle{position:absolute;right:20px;bottom:22px;z-index:3;border:0;border-radius:0;
   min-width:44px;min-height:44px;padding:0 16px;cursor:pointer;
-  font-family:'Space Mono',monospace;font-size:11px;letter-spacing:1px;text-transform:uppercase;
-  background:rgba(42,32,22,.72);color:#FAF6EF;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-.vband-toggle:hover{background:rgba(42,32,22,.92)}
+  font-family:SB Label,SB Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.16em;font-size:11px;letter-spacing:1px;text-transform:uppercase;
+  background:rgba(17,26,31,.72);color:#E9ECE6;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.vband-toggle:hover{background:rgba(17,26,31,.92)}
 @media(max-width:700px){
   .vband-frame{aspect-ratio:auto;height:clamp(260px,46vh,420px)}
   /* Phones keep the taller, side-cropped band by explicit choice (Faheem,
@@ -651,7 +649,7 @@ section,header,main,footer,nav,.page-content,.hero,.wrap{position:relative;z-ind
 .hero p{text-shadow:0 1px 14px rgba(0,0,0,.28)}
 </style>
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.className+=' anim-ready';}</script>
-<link rel="stylesheet" href="/assets/sahra-cart.css?v=a1456765">
+<link rel="stylesheet" href="/assets/sahra-cart.css?v=78f6b45d">
 <style>
 /* market-aware shipping copy + currency selector (mirrors build.js shell) */
 .sb-ship-gcc,.sb-ship-intl{display:none}
@@ -660,9 +658,9 @@ html[data-market="gcc"] .sb-ship-gcc{display:inline}
 html[data-market="intl"] .sb-ship-uae,html[data-market="intl"] .sb-ship-gcc{display:none}
 html[data-market="intl"] .sb-ship-intl{display:inline}
 .sb-curwrap{display:inline-flex;align-items:center;gap:8px}
-.sb-curhint{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#6B6256}
-.sb-curpick{appearance:none;-webkit-appearance:none;font-family:'Space Mono',monospace;font-size:12px;color:#33271B;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%2333271B' fill='none' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 12px center;border:1px solid rgba(42,32,22,.58);border-radius:999px;padding:10px 32px 10px 14px;min-height:44px;cursor:pointer}
-.sb-curpick:focus-visible{outline:2px solid #7E4114;outline-offset:2px}
+.sb-curhint{font-family:SB Label,SB Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.16em;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#5A6568}
+.sb-curpick{appearance:none;-webkit-appearance:none;font-family:SB Label,SB Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.16em;font-size:12px;color:#33271B;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%2333271B' fill='none' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 12px center;border:1px solid rgba(17,26,31,.58);border-radius:0;padding:10px 32px 10px 14px;min-height:44px;cursor:pointer}
+.sb-curpick:focus-visible{outline:2px solid #3B2F5C;outline-offset:2px}
 /* ---- product image auto-cycle (Faheem, 31 Aug: every shirt, everywhere,
    shows ALL its photos). Stacked absolutely per the cross-fade guard. ---- */
 [data-cycle]{position:relative}
@@ -696,18 +694,18 @@ html[data-market="intl"] .sb-ship-intl{display:inline}
 </style>
 <script>try{var g=sessionStorage.getItem('sb_geo');if(g&&/^[A-Z]{2}$/.test(g)){document.documentElement.setAttribute('data-market',g==='AE'?'uae':(['SA','QA','OM','BH','KW'].indexOf(g)>-1?'gcc':'intl'));}}catch(e){}</script>
 <style data-legib>
-/* ---- Type change, 18 Sep 2026: Cormorant Garamond + Jost (Faheem) ----
+/* ---- Type change, 18 Sep 2026: SB Display + Archivo (Faheem) ----
    Cormorant runs small (x-height .386/em against Playfair's .514), so every
    rule that sets the serif family carries font-size-adjust:.44 - it renders at
-   Playfair's cap height without touching the responsive size overrides. Jost
+   Playfair's cap height without touching the responsive size overrides. Archivo
    (x .46) is smaller than Inter (.546) too: this root value keeps body copy at
-   Inter's apparent size. Space Mono (x .496) is unchanged by .5. Any element
+   Inter's apparent size. SB Label (x .496) is unchanged by .5. Any element
    that sets the serif family overrides this with its own .44. */
 html{font-size-adjust:.5}
 /* ===== legibility layer: floors for size, weight and contrast (5 Sep 2026) ===== */
-:root{--txt-soft:#4A4136;--mist:#4A4136}
+:root{--txt-soft:#444F52;--mist:#444F52}
 /* the product pages flip these when the scroll reaches a dark background (body.dark-bg): keep that, brighter */
-body.dark-bg{--txt-soft:rgba(250,246,239,.86);--mist:rgba(250,246,239,.86)}
+body.dark-bg{--txt-soft:rgba(233,236,230,.86);--mist:rgba(233,236,230,.86)}
 html{-webkit-text-size-adjust:100%}
 body{font-size:16px;font-weight:400}
 p,li,dd,td,label,figcaption{font-weight:400}
@@ -716,19 +714,19 @@ p,li,dd,td,label,figcaption{font-weight:400}
 .prod .story,.sec p{font-size:16px}
 
 /* secondary copy: darker, and never under 14px */
-.pdp-ans-foot,.qual-item span,.card-body span,.tag-invite,.rv-count,.pk-note,.sgnote,.sz-cm,.crumb,.gal-model,.pm-sky{color:var(--txt-soft,#4A4136)}
+.pdp-ans-foot,.qual-item span,.card-body span,.tag-invite,.rv-count,.pk-note,.sgnote,.sz-cm,.crumb,.gal-model,.pm-sky{color:var(--txt-soft,#444F52)}
 /* (.crumbs, .hero-ship and .meta sit on dark heroes and keep their cream) */
 .crumbs,.crumbs a{color:rgba(255,255,255,.95)!important}
-.hero-ship,.meta{color:rgba(250,246,239,.95)}
+.hero-ship,.meta{color:rgba(233,236,230,.95)}
 .pdp-ans-foot,.qual-item span,.tag-invite,.pk-note,.sgnote,.sz-cm,.gal-model{font-size:14px}
-.tag-invite a{color:var(--txt-soft,#4A4136)}
+.tag-invite a{color:var(--txt-soft,#444F52)}
 
-/* Space Mono labels stay a brand element - 12px floor, tracking halved, ink or clay rather than mist */
+/* SB Label labels stay a brand element - 12px floor, tracking halved, ink or clay rather than mist */
 .eyebrow,.j-eyebrow,.card-place,.pcard-place,.pcard-col,.pcard-cta,.crumb,.crumbs,.rv-meta,.prod-limited,.fitchip,.opt-lab,.filt,.snum,.gal-tag,.gal-fit,.gal-hint,.pm-sky,.pk-qty,.pack-grp-title,.teecta-eyebrow,.news-eyebrow,.place-tag,.qa-l,.qa-w,.scroll-cue,.vband-cap,.vband-cap a,.design-card small,.buy-trust,.sb-price,.size-table th,.sg th,.rv-chip,.rv-sort span,.card-tag,.pcard-rv-n,.rv-more{font-size:12px!important;letter-spacing:.09em!important}
 .card-tag{font-size:11px!important;font-weight:700}
 .eyebrow,.j-eyebrow,.card-place,.pcard-place,.prod-limited,.design-card small{font-weight:700}
-.pcard-place,.pm-sky,.rv-meta,.crumb,.gal-model,.rv-sort span{color:var(--txt-soft,#4A4136)}
-.qa-l{color:#7E4114}
+.pcard-place,.pm-sky,.rv-meta,.crumb,.gal-model,.rv-sort span{color:var(--txt-soft,#444F52)}
+.qa-l{color:#3B2F5C}
 
 /* the shop's "Details & care" summaries (unclassed) */
 .prod details summary{font-size:13px;letter-spacing:.06em}
@@ -736,13 +734,13 @@ p,li,dd,td,label,figcaption{font-weight:400}
 .sb-ship-uae,.sb-ship-gcc,.sb-ship-intl,.note .sb-rot span,.marquee span,.sm-note,.rv-src,.rv-src a,.trust-row div,.paymarks-t,.pcard-spec span,.limited,.spec-strip li,.spec-strip strong,.cw-txt,.cw-txt strong,.cw-txt em,.pdp-sizes-label,.size-guide-link,.pdp-ans-hint,.shipsub,.pmeta a,.pmeta span,.sky-card small,.sz-cap,table.sz th,.rel-place,.teecta-meta span,.pk-note,.card-body em,.meta span,.meta b,.j-place span,.foot-tag,.buy-limited,.pm-gps,.filt-lab,.buy-trust span{font-size:12px!important}
 .pk-note,.card-body em,.shipsub{font-size:13px!important}
 .sz-out{font-size:11px!important}
-.pcard-spec span{color:var(--ink,#2A2016)}
+.pcard-spec span{color:var(--ink,#111A1F)}
 
 /* dark panels (shop .prod.dark, the location tee band): secondary text in cream, never ink */
-.prod.dark .pm-sky,.prod.dark .pcard-rv-n,.prod.dark .rv-meta,.prod.dark .crumb,.prod.dark .pm-gps,.prod.dark .place-meta,.prod.dark .prod-specs li,.prod.dark .story,.prod.dark .pcard-place{color:rgba(250,246,239,.92)!important}
-.prod.dark .rv-stars,.prod.dark .pcard-rv .rv-stars{color:#F3DDB8!important}
-.teecta-txt a:not(.btn),.teecta-meta a:not(.btn),.teecta-meta span{color:#F3DDB8!important}
-.teecta-txt .sb-price{color:rgba(250,246,239,.95)!important}
+.prod.dark .pm-sky,.prod.dark .pcard-rv-n,.prod.dark .rv-meta,.prod.dark .crumb,.prod.dark .pm-gps,.prod.dark .place-meta,.prod.dark .prod-specs li,.prod.dark .story,.prod.dark .pcard-place{color:rgba(233,236,230,.92)!important}
+.prod.dark .rv-stars,.prod.dark .pcard-rv .rv-stars{color:#CFDAD5!important}
+.teecta-txt a:not(.btn),.teecta-meta a:not(.btn),.teecta-meta span{color:#CFDAD5!important}
+.teecta-txt .sb-price{color:rgba(233,236,230,.95)!important}
 
 /* top bar and hero delivery line: readable on phones */
 .sb-topbar{font-size:12px!important;letter-spacing:.12em!important;padding:9px 12px!important;line-height:1.35}
@@ -750,41 +748,41 @@ p,li,dd,td,label,figcaption{font-weight:400}
 
 /* footer links: dark footers (home, shop, product pages) at 88% cream, not 70%; the
    guides' cream footer (.ftr) in ink */
-.foot-links a,footer:not(.ftr) .links a,footer .foot-links a{color:rgba(250,246,239,.9)!important;font-size:13px!important;letter-spacing:.08em!important}
-.foot-copy,footer .foot-copy{color:rgba(250,246,239,.9)!important;font-size:13px}
-.ftr{font-size:14px;color:#4A4136}
-.ftr .links a{color:#4A4136!important;font-size:13.5px!important}
+.foot-links a,footer:not(.ftr) .links a,footer .foot-links a{color:rgba(233,236,230,.9)!important;font-size:13px!important;letter-spacing:.08em!important}
+.foot-copy,footer .foot-copy{color:rgba(233,236,230,.9)!important;font-size:13px}
+.ftr{font-size:14px;color:#444F52}
+.ftr .links a{color:#444F52!important;font-size:13.5px!important}
 .m-panel a{font-size:20px}
 nav .nav-links a,.hdr-nav a,.nav-links a{font-size:15px;font-weight:500}
 
 /* review band */
 /* the review band's own style block sits in the body, after this layer: a body prefix outranks it,
    and the template's body.dark-bg .rv-stars (gold on dark) still outranks this */
-body .rv-stars,body .rv-band .rv-stars,body .pcard-rv .rv-stars{color:#8F6212}
-body.dark-bg .rv-stars,body.dark-bg .rv-band .rv-stars{color:#F3DDB8}
+body .rv-stars,body .rv-band .rv-stars,body .pcard-rv .rv-stars{color:#3B2F5C}
+body.dark-bg .rv-stars,body.dark-bg .rv-band .rv-stars{color:#CFDAD5}
 body .rv-text{font-size:16px;line-height:1.6}
 body .rv-count{font-size:14px}
 .rv-meta{font-size:12.5px!important}
 
 /* prices and buttons: the two things a shopper must never squint at */
-.card-price,.card-price .sb-price,.pcard-price,.pcard .sb-price{font-size:16px!important;font-weight:700;letter-spacing:.02em!important;color:var(--ink,#2A2016)}
+.card-price,.card-price .sb-price,.pcard-price,.pcard .sb-price{font-size:16px!important;font-weight:700;letter-spacing:.02em!important;color:var(--ink,#111A1F)}
 .price,.buy .price,.buy .sb-price{font-size:24px!important;font-weight:700;letter-spacing:.01em!important}
 .btn,button.btn,a.btn{font-size:14px;font-weight:600;letter-spacing:.08em}
 .pdp-add{font-size:16px;font-weight:700}
 /* disabled = outlined, not faded: still readable, still clearly not the filled button */
-.pdp-add:disabled{opacity:1;background:transparent;color:#6B6256;border:1.5px dashed #6B6256;cursor:not-allowed}
-body.dark-bg .pdp-add:disabled{color:#F3DDB8;border-color:#6B6256}
+.pdp-add:disabled{opacity:1;background:transparent;color:#5A6568;border:1.5px dashed #5A6568;cursor:not-allowed}
+body.dark-bg .pdp-add:disabled{color:#CFDAD5;border-color:#5A6568}
 .qa-b{font-size:12.5px;font-weight:700}
 .fit-b{font-size:12px;font-weight:700}
 .filt{font-weight:700}
 
 /* homepage journey: copy over the plates */
 .lede{font-size:17px}
-.scroll-cue{color:rgba(250,246,239,.85)!important}
-.vband-cap,.vband-cap a{color:rgba(250,246,239,.9)!important}
+.scroll-cue{color:rgba(233,236,230,.85)!important}
+.vband-cap,.vband-cap a{color:rgba(233,236,230,.9)!important}
 .j-stats b{font-size:26px}
 .j-stats span{font-size:13px}
-.design-card p{font-size:15px;color:rgba(250,246,239,.92)}
+.design-card p{font-size:15px;color:rgba(233,236,230,.92)}
 .qual-item span{font-size:14px}
 
 /* ===== glass panels behind the text that sits on moving imagery (Faheem, 5 Sep) =====
@@ -792,20 +790,20 @@ body.dark-bg .pdp-add:disabled{color:#F3DDB8;border-color:#6B6256}
    scroll; a sheer frosted panel keeps the words on a steady ground. Dark stops
    only - the cream "paper" stops need none. */
 #s-hero .col,#s-alquaa .col,#s-liwa .col,#s-naqab .col,#s-news .col{
-  background:rgba(42,32,22,.42);-webkit-backdrop-filter:blur(16px) saturate(1.15);backdrop-filter:blur(16px) saturate(1.15);
-  border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:30px 32px;box-shadow:0 24px 60px rgba(0,0,0,.28);
+  background:rgba(17,26,31,.42);-webkit-backdrop-filter:blur(16px) saturate(1.15);backdrop-filter:blur(16px) saturate(1.15);
+  border:1px solid rgba(255,255,255,.14);border-radius:0;padding:30px 32px;box-shadow:0 24px 60px rgba(0,0,0,.28);
   box-sizing:border-box;max-width:660px}
 #s-hero .col{max-width:720px}
-@media(max-width:760px){#s-hero .col,#s-alquaa .col,#s-liwa .col,#s-naqab .col,#s-news .col{padding:22px 18px;border-radius:18px}}
-@supports not (backdrop-filter:blur(1px)){#s-hero .col,#s-alquaa .col,#s-liwa .col,#s-naqab .col,#s-news .col{background:rgba(42,32,22,.72)}}
+@media(max-width:760px){#s-hero .col,#s-alquaa .col,#s-liwa .col,#s-naqab .col,#s-news .col{padding:22px 18px;border-radius:0}}
+@supports not (backdrop-filter:blur(1px)){#s-hero .col,#s-alquaa .col,#s-liwa .col,#s-naqab .col,#s-news .col{background:rgba(17,26,31,.72)}}
 /* the design card and waitlist box already carry their own glass: flatten them inside the panel */
 .stop .col .design-card{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.16);box-shadow:none}
 /* the shop hero */
-.hero-c{background:rgba(42,32,22,.42);-webkit-backdrop-filter:blur(16px) saturate(1.15);backdrop-filter:blur(16px) saturate(1.15);
-  border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:34px 30px!important;box-shadow:0 24px 60px rgba(0,0,0,.28);
+.hero-c{background:rgba(17,26,31,.42);-webkit-backdrop-filter:blur(16px) saturate(1.15);backdrop-filter:blur(16px) saturate(1.15);
+  border:1px solid rgba(255,255,255,.14);border-radius:0;padding:34px 30px!important;box-shadow:0 24px 60px rgba(0,0,0,.28);
   width:fit-content;max-width:min(92vw,780px);margin:0 auto;box-sizing:border-box}
-@media(max-width:760px){.hero-c{padding:26px 18px!important;border-radius:18px;max-width:94vw}}
-@supports not (backdrop-filter:blur(1px)){.hero-c{background:rgba(42,32,22,.72)}}
+@media(max-width:760px){.hero-c{padding:26px 18px!important;border-radius:0;max-width:94vw}}
+@supports not (backdrop-filter:blur(1px)){.hero-c{background:rgba(17,26,31,.72)}}
 
 /* ===== homepage and shop: type one step larger (Faheem, 5 Sep: "still seems small") =====
    The two selling pages get a larger scale than the guides: copy 18-19px,
@@ -863,9 +861,9 @@ body.dark-bg .pdp-add:disabled{color:#F3DDB8;border-color:#6B6256}
    "Regular fit" and "Slim cut" ran together as one line of text */
 .catnav{display:grid;gap:10px;margin:18px 0 26px}
 @media(min-width:640px){.catnav{grid-template-columns:repeat(3,1fr)}}
-.catnav a{display:flex;flex-direction:column;gap:3px;padding:14px 16px;border:1px solid rgba(42,32,22,.16);border-radius:12px;background:#fff;text-decoration:none;color:#2A2016}
-.catnav a b{font-family:'Cormorant Garamond',serif;font-size-adjust:.44;font-size:19px;font-weight:600}
-.catnav a span{font-size:14px;color:#4A4136}
+.catnav a{display:flex;flex-direction:column;gap:3px;padding:14px 16px;border:1px solid rgba(17,26,31,.16);border-radius:0;background:#fff;text-decoration:none;color:#111A1F}
+.catnav a b{font-family:SB Display,SB Display Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.04em;font-size-adjust:.44;font-size:19px;font-weight:600}
+.catnav a span{font-size:14px;color:#444F52}
 /* size tables wider than a phone */
 @media(max-width:480px){
   table.sg{min-width:0;font-size:12.5px}
@@ -1042,7 +1040,7 @@ body.buy-page .pack-btn{font-size:15px!important}
 .read-place,.gal-model{font-size:14px!important;letter-spacing:.03em!important}
 /* this layer sets .gal-model to --txt-soft further up, which would mute the
    wrong-fit correction on the Regular pages back into fine print */
-.gal-model-alt{color:var(--txt,#2A2016)!important}
+.gal-model-alt{color:var(--txt,#111A1F)!important}
 /* "Sold out" sits UNDER the size letter inside the chip, so it cannot simply go to
    14px without stretching the whole size row - and body.buy-page .sz-out (0,2,1)
    outranks a bare .sz-out anyway. 13px, a chip wide enough to hold it, and a rule
@@ -1066,7 +1064,7 @@ body.buy-page .pdp-add .sb-price,.pdp-add .sb-price{font-size:inherit!important;
    the price is the headline figure and the breadcrumb sits on the cream reading
    surface, so both are released for this page only (19 Sep). */
 body.tote-page .tt-price .sb-price{font-size:inherit!important;letter-spacing:.01em!important;font-weight:inherit!important}
-body.tote-page .crumbs,body.tote-page .crumbs a{color:#6B6256!important}
+body.tote-page .crumbs,body.tote-page .crumbs a{color:#5A6568!important}
 body.tote-page .crumbs a{text-decoration:underline;text-underline-offset:2px}
 .pdp-size:disabled .sz-out,.pdp-size[disabled] .sz-out{text-decoration:none}
 .meta .sb-ship-uae,.meta .sb-ship-gcc,.meta .sb-ship-intl,.meta .hero-rv-n,.hero-ship span,.sb-ship-intl{font-size:14px!important;letter-spacing:.04em!important}
@@ -1084,8 +1082,8 @@ body.tote-page .crumbs a{text-decoration:underline;text-underline-offset:2px}
    file forbids everywhere else. The PDP already greys XL and says "Sold out";
    the shop grid showed no state at all to the eye. Same dashed-outline treatment
    the rest of the site uses for a disabled control. */
-.sring-qa-b:disabled,.sring-qa-b[disabled]{opacity:1!important;color:#6B6256!important;border:1.5px dashed #6B6256!important;background:transparent!important;text-decoration:line-through!important;text-decoration-thickness:1.5px;cursor:not-allowed}
-.sring-qa-b:disabled:hover,.sring-qa-b[disabled]:hover{background:transparent!important;color:#6B6256!important}
+.sring-qa-b:disabled,.sring-qa-b[disabled]{opacity:1!important;color:#5A6568!important;border:1.5px dashed #5A6568!important;background:transparent!important;text-decoration:line-through!important;text-decoration-thickness:1.5px;cursor:not-allowed}
+.sring-qa-b:disabled:hover,.sring-qa-b[disabled]:hover{background:transparent!important;color:#5A6568!important}
 /* footer social links were 134x16 - give them a real row to hit */
 .foot-soc a,.foot-links a{display:inline-block;padding:6px 0}
 
@@ -1111,19 +1109,19 @@ body.tote-page .crumbs a{text-decoration:underline;text-underline-offset:2px}
   body.buy-page .catnav a b{font-size:17px}
   body.buy-page .catnav a span{font-size:13px!important;line-height:1.4}
 }
-.pcard-bundle{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.03em;color:#7E4114;font-weight:700}
+.pcard-bundle{font-family:SB Label,SB Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.16em;font-size:12px;letter-spacing:.03em;color:#3B2F5C;font-weight:700}
 
 /* mini product strip at the top of location and guide pages (23 Sep 2026) */
-.minitee{display:flex;align-items:center;gap:14px;margin:18px 0 22px;padding:12px 14px;background:#fff;border:1px solid rgba(42,32,22,.14);border-radius:14px;box-shadow:0 6px 20px rgba(42,32,22,.07);color:#2A2016}
-.minitee-img{flex:0 0 72px;width:72px;height:90px;border-radius:9px;overflow:hidden;background:#FAF6EF;display:block}
+.minitee{display:flex;align-items:center;gap:14px;margin:18px 0 22px;padding:12px 14px;background:#fff;border:1px solid rgba(17,26,31,.14);border-radius:0;box-shadow:0 6px 20px rgba(17,26,31,.07);color:#111A1F}
+.minitee-img{flex:0 0 72px;width:72px;height:90px;border-radius:0;overflow:hidden;background:#E9ECE6;display:block}
 .minitee-img img{width:100%;height:100%;object-fit:cover;display:block}
 .minitee-txt{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
-.minitee-eye{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#7E4114;font-weight:700}
-.minitee-txt b{font-family:'Cormorant Garamond',serif;font-size-adjust:.44;font-size:20px;font-weight:600;line-height:1.2}
-.minitee-sub{font-size:14px;color:#4A4136}
-.minitee-sub .sb-price{font-size:14px!important;font-weight:700;color:#2A2016!important;letter-spacing:.01em!important}
-.minitee-go{flex:0 0 auto;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:#2A2016;color:#FAF6EF!important;font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap}
-.minitee-go:hover{background:#7E4114}
+.minitee-eye{font-family:SB Label,SB Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.16em;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#3B2F5C;font-weight:700}
+.minitee-txt b{font-family:SB Display,SB Display Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.04em;font-size-adjust:.44;font-size:20px;font-weight:600;line-height:1.2}
+.minitee-sub{font-size:14px;color:#444F52}
+.minitee-sub .sb-price{font-size:14px!important;font-weight:700;color:#111A1F!important;letter-spacing:.01em!important}
+.minitee-go{flex:0 0 auto;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:0;background:#111A1F;color:#E9ECE6!important;font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap}
+.minitee-go:hover{background:#3B2F5C}
 @media(max-width:520px){.minitee{flex-wrap:wrap}.minitee-txt{flex:1 1 0}.minitee-go{flex:1 0 100%;justify-content:center}}
 
 /* 24 Sep: size tables on phones. Five columns of '19″ / 48.3 cm' could not fit, so
@@ -1192,23 +1190,23 @@ html body h1 .w em,html body .hero-c h1 em,html body .j-title em,html body .cher
   color:inherit!important;text-shadow:inherit!important;font-weight:inherit!important;letter-spacing:inherit!important;font-family:inherit!important}
 
 /* Typography review, house rules (25 Sep 2026):
-   - Space Mono only for prices, size tables, coordinates, section numbers and short labels;
-     sentence-length lines move to Jost. */
+   - SB Label only for prices, size tables, coordinates, section numbers and short labels;
+     sentence-length lines move to Archivo. */
 html body .rv-src,html body .wl-msg,html body .news .wl-msg,html body .pdp-stock,html body .pdp-buy .pdp-stock{
-  font-family:Jost,system-ui,sans-serif!important;letter-spacing:0!important;text-transform:none!important}
+  font-family:Archivo,SB Fallback,system-ui,sans-serif!important;letter-spacing:0!important;text-transform:none!important}
 html body .rv-src{font-size:13px!important}
 html body .wl-msg{font-size:13.5px!important}
-html body .pdp-stock,html body .pdp-buy .pdp-stock{font-size:14px!important;font-weight:500;color:#7E4114}
+html body .pdp-stock,html body .pdp-buy .pdp-stock{font-size:14px!important;font-weight:500;color:#3B2F5C}
 @media(max-width:700px){html body .pdp-buy .pdp-stock{font-size:13.5px!important;line-height:1.3!important;margin:0 0 4px!important}}
-/* - one family per heading level: H3 is Cormorant everywhere (the guide pages had Space Mono,
-     the policies page Jost) */
-html body .guide-sec h3,html body.buy-page .guide-sec h3,html body section.policy h3{font-family:'Cormorant Garamond',Georgia,serif!important;
-  font-size:21px!important;font-weight:600!important;letter-spacing:0!important;text-transform:none!important;line-height:1.25!important;color:#2A2016}
+/* - one family per heading level: H3 is Cormorant everywhere (the guide pages had SB Label,
+     the policies page Archivo) */
+html body .guide-sec h3,html body.buy-page .guide-sec h3,html body section.policy h3{font-family:SB Display,SB Display Fallback,system-ui,sans-serif!important;text-transform:uppercase;letter-spacing:.04em;
+  font-size:21px!important;font-weight:600!important;letter-spacing:0!important;text-transform:none!important;line-height:1.25!important;color:#111A1F}
 html[dir="rtl"] body .guide-sec h3,html[dir="rtl"] body section.policy h3{font-family:inherit!important}
-/* - action buttons read as one set: Jost 600, sentence case (24 Oct 2026, aesthetic panel: was uppercase;
+/* - action buttons read as one set: Archivo 600, sentence case (24 Oct 2026, aesthetic panel: was uppercase;
      the shared button family in assets/sahra-system.css is sentence case) */
 html body .qa-open,html body .news-form button,html body .wl-form button,html body .tr-join form button{
-  text-transform:none!important;font-family:Jost,system-ui,sans-serif!important;font-weight:600!important;letter-spacing:.02em!important}
+  text-transform:none!important;font-family:Archivo,SB Fallback,system-ui,sans-serif!important;font-weight:600!important;letter-spacing:.02em!important}
 html body .qa-open{font-size:13px!important}
 html[dir="rtl"] body .qa-open,html[dir="rtl"] body .news-form button,html[dir="rtl"] body .wl-form button,html[dir="rtl"] body .tr-join form button{text-transform:none!important;letter-spacing:0!important}
 
@@ -1237,22 +1235,23 @@ html[dir="rtl"] body .qa-open,html[dir="rtl"] body .news-form button,html[dir="r
 /* fold-out titles are not section headings: they keep a quieter size */
 html body .folds summary h2,html body .fold summary h2{font-size:22px!important;line-height:1.25!important}
 @media(max-width:700px){html body .folds summary h2,html body .fold summary h2{font-size:19px!important}}
-/* the Al Quaa place band set its H2 in Jost bold; every H2 is Cormorant */
-html:not([dir="rtl"]) body .place-band h2{font-family:'Cormorant Garamond',Georgia,serif!important;font-weight:600!important;letter-spacing:0!important;text-transform:none!important}
+/* the Al Quaa place band set its H2 in Archivo bold; every H2 is Cormorant */
+html:not([dir="rtl"]) body .place-band h2{font-family:SB Display,SB Display Fallback,system-ui,sans-serif!important;text-transform:uppercase;letter-spacing:.04em;font-weight:600!important;letter-spacing:0!important;text-transform:none!important}
 /* 12 Nov 2026 (brand palette): the Instagram page lost its dark sky, so its crumbs are muted ink, not white */
-body.feed-page .crumbs,body.feed-page .crumbs a{color:#6B6256!important}
+body.feed-page .crumbs,body.feed-page .crumbs a{color:#5A6568!important}
 /* a focus ring on a dark page is sand, not clay (clay on ink measures 2:1) */
-body.dark-bg a:focus-visible,body.dark-bg button:focus-visible{outline-color:#F3DDB8!important}
+body.dark-bg a:focus-visible,body.dark-bg button:focus-visible{outline-color:#CFDAD5!important}
 </style>
-<link rel="stylesheet" href="/assets/sahra-welcome.css?v=3b8723af">
-<script src="/assets/sahra-welcome.js?v=1e922c06" data-sbw defer></script>
-<link rel="stylesheet" href="/assets/sahra-nav.css?v=0e04262e">
-<script src="/assets/sahra-nav.js?v=ee987bd5" data-sbn defer></script>
+<link rel="stylesheet" href="/assets/sahra-welcome.css?v=1f8b212d">
+<script src="/assets/sahra-welcome.js?v=580247dc" data-sbw defer></script>
+<link rel="stylesheet" href="/assets/sahra-nav.css?v=08e99f4b">
+<script src="/assets/sahra-nav.js?v=6addcb6f" data-sbn defer></script>
 
-<link rel="stylesheet" href="/assets/sahra-system.css?v=c94116de">
+<link rel="preload" href="/assets/fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/sahra-system.css?v=42f9aca9">
 <script src="/assets/sahra-measure.js?v=994865e3" defer></script>
 <link rel="preconnect" href="https://checkout.sahraandbeyond.ae">
-<script src="/assets/sahra-zoom.js?v=4e07cdf6" defer></script>
+<script src="/assets/sahra-zoom.js?v=a653e38c" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#shop">Skip to the collection</a>
@@ -1366,16 +1365,16 @@ body.dark-bg a:focus-visible,body.dark-bg button:focus-visible{outline-color:#F3
 
 
 <section class="shop" id="shop">
-  <div class="melt"><svg viewBox="0 0 1440 100" preserveAspectRatio="none"><path d="M0,100 L0,52 C240,12 480,86 720,50 C960,14 1200,80 1440,42 L1440,100 Z" fill="#FAF6EF"/></svg></div>
+  <div class="melt"><svg viewBox="0 0 1440 100" preserveAspectRatio="none"><path d="M0,100 L0,52 C240,12 480,86 720,50 C960,14 1200,80 1440,42 L1440,100 Z" fill="#E9ECE6"/></svg></div>
   <div class="wrap inner">
     <div class="sec-head reveal"><span class="eyebrow">The collection</span><h2>Designs with a place</h2><p>A small, considered range, each tied to a real spot on the map.</p></div>
     <div class="grid" id="grid">
-      <a class="card reveal tilt" href="/products/al-quaa-galaxy-regular/"><div class="card-img" data-cycle><img class="on" src="/shirts/alquaa-dune-back.webp" srcset="/shirts/card/alquaa-dune-back.webp 800w, /shirts/alquaa-dune-back.webp 1080w" sizes="(max-width:760px) 46vw, (max-width:1200px) calc((100vw - 100px)/3), 370px" decoding="async" alt="Al Quaa Galaxy — Regular, regular fit, worn in the dunes — the design across the back" loading="lazy"><img data-src="/shirts/alquaa-dune-front.webp" data-srcset="/shirts/card/alquaa-dune-front.webp 800w, /shirts/alquaa-dune-front.webp 1080w" sizes="(max-width:760px) 46vw, (max-width:1200px) calc((100vw - 100px)/3), 370px" decoding="async" alt="Al Quaa Galaxy — Regular, regular fit, worn in the dunes — the front, showing the set-in shoulder and the classic cut"></div><div class="card-body"><div class="card-place">Inspired by Al Quaa</div><div class="card-name">Al Quaa Galaxy — Regular</div><div class="card-price"><span class="sb-price" data-handle="al-quaa-galaxy-regular" data-aed="199">AED 199</span></div></div></a>
-      <a class="card reveal tilt" href="/products/al-quaa-galaxy-oversized/"><div class="card-img" data-cycle><img class="on" src="/shirts/alquaa-model-back.webp" srcset="/shirts/card/alquaa-model-back.webp 800w, /shirts/alquaa-model-back.webp 1076w" sizes="(max-width:760px) 46vw, (max-width:1200px) calc((100vw - 100px)/3), 370px" decoding="async" alt="Al Quaa Galaxy — Oversized, oversized fit — design across the back" loading="lazy"><img data-src="/shirts/alquaa-model-front.webp" data-srcset="/shirts/card/alquaa-model-front.webp 800w, /shirts/alquaa-model-front.webp 1067w" sizes="(max-width:760px) 46vw, (max-width:1200px) calc((100vw - 100px)/3), 370px" decoding="async" alt="Al Quaa Galaxy — Oversized, oversized fit, front view showing the drop shoulder and boxy body"><img data-src="/shirts/alquaa-lake-back-close.webp" data-srcset="/shirts/card/alquaa-lake-back-close.webp 800w, /shirts/alquaa-lake-back-close.webp 1080w" sizes="(max-width:760px) 46vw, (max-width:1200px) calc((100vw - 100px)/3), 370px" decoding="async" alt="The Al Quaa Galaxy tee from behind at golden hour — the Milky Way print across the back, close. Male model wears M in the Oversized fit."><img data-src="/shirts/alquaa-lake-back-her.webp" data-srcset="/shirts/card/alquaa-lake-back-her.webp 800w, /shirts/alquaa-lake-back-her.webp 1080w" sizes="(max-width:760px) 46vw, (max-width:1200px) calc((100vw - 100px)/3), 370px" decoding="async" alt="The Al Quaa Galaxy tee from behind by the lake — the Milky Way print across the back. Female model wears M in the Oversized fit."><img data-src="/shirts/alquaa-lake-front.webp" data-srcset="/shirts/card/alquaa-lake-front.webp 800w, /shirts/alquaa-lake-front.webp 1080w" sizes="(max-width:760px) 46vw, (max-width:1200px) calc((100vw - 100px)/3), 370px" decoding="async" alt="The Al Quaa Galaxy tee worn front-on against the evening sky — the gold embroidered mark on the chest. Male model wears M in the Oversized fit."><img data-src="/shirts/alquaa-lake-front-her.webp" data-srcset="/shirts/card/alquaa-lake-front-her.webp 800w, /shirts/alquaa-lake-front-her.webp 1080w" sizes="(max-width:760px) 46vw, (max-width:1200px) calc((100vw - 100px)/3), 370px" decoding="async" alt="The Al Quaa Galaxy tee, front — the gold embroidered sun-over-dunes mark and صحراء on the chest. Female model wears M in the Oversized fit."><img data-src="/shirts/alquaa-lake-back.webp" data-srcset="/shirts/card/alquaa-lake-back.webp 800w, /shirts/alquaa-lake-back.webp 1080w" sizes="(max-width:760px) 46vw, (max-width:1200px) calc((100vw - 100px)/3), 370px" decoding="async" alt="The Al Quaa Galaxy tee from behind as the sun sets over the lake — the Milky Way print across the back. Male model wears M in the Oversized fit."><img data-src="/shirts/alquaa-female-1.webp" data-srcset="/shirts/card/alquaa-female-1.webp 800w, /shirts/alquaa-female-1.webp 1453w" sizes="(max-width:760px) 46vw, (max-width:1200px) calc((100vw - 100px)/3), 370px" decoding="async" alt="The Al Quaa Galaxy tee worn in the Hajar mountains — the embroidered mark on the chest. Female model wears M in the Oversized fit."><img data-src="/shirts/alquaa-female-2.webp" data-srcset="/shirts/card/alquaa-female-2.webp 800w, /shirts/alquaa-female-2.webp 931w" sizes="(max-width:760px) 46vw, (max-width:1200px) calc((100vw - 100px)/3), 370px" decoding="async" alt="The Al Quaa Galaxy tee from behind, arms out against the mountains — the Milky Way print across the back. Female model wears M in the Oversized fit."><img data-src="/shirts/alquaa-model-dusk.webp" data-srcset="/shirts/card/alquaa-model-dusk.webp 800w, /shirts/alquaa-model-dusk.webp 1227w" sizes="(max-width:760px) 46vw, (max-width:1200px) calc((100vw - 100px)/3), 370px" decoding="async" alt="The Al Quaa Galaxy tee worn facing the last light, embroidered chest mark catching the gold"><img data-src="/shirts/alquaa-female-3.webp" data-srcset="/shirts/card/alquaa-female-3.webp 800w, /shirts/alquaa-female-3.webp 1498w" sizes="(max-width:760px) 46vw, (max-width:1200px) calc((100vw - 100px)/3), 370px" decoding="async" alt="The back of the Al Quaa Galaxy tee in the mountains at dusk, the Milky Way print catching the last light. Female model wears M in the Oversized fit."></div><div class="card-body"><div class="card-place">Inspired by Al Quaa</div><div class="card-name">Al Quaa Galaxy — Oversized</div><div class="card-price"><span class="sb-price" data-handle="al-quaa-galaxy-oversized" data-aed="199">AED 199</span></div></div></a>
-      <a class="card reveal tilt" href="/products/empty-quarter-regular/"><div class="card-img" data-cycle><img class="on" src="/shirts/emptyquarter-dune-front.webp" srcset="/shirts/card/emptyquarter-dune-front.webp 800w, /shirts/emptyquarter-dune-front.webp 1080w" sizes="(max-width:760px) 46vw, (max-width:1200px) calc((100vw - 100px)/3), 370px" decoding="async" alt="Empty Quarter — Regular, regular fit, worn in the dunes — the embroidered design on the chest" loading="lazy"><img data-src="/shirts/emptyquarter-dune-back.webp" data-srcset="/shirts/card/emptyquarter-dune-back.webp 800w, /shirts/emptyquarter-dune-back.webp 1080w" sizes="(max-width:760px) 46vw, (max-width:1200px) calc((100vw - 100px)/3), 370px" decoding="async" alt="Empty Quarter — Regular, regular fit, worn in the dunes — the front, showing the set-in shoulder and the classic cut"></div><div class="card-body"><div class="card-place">Inspired by Liwa</div><div class="card-name">Empty Quarter — Regular</div><div class="card-price"><span class="sb-price" data-handle="empty-quarter-regular" data-aed="199">AED 199</span></div></div></a>
-      <a class="card reveal tilt" href="/products/empty-quarter-oversized/"><div class="card-img" data-cycle><img class="on" src="/shirts/emptyquarter-model-stand.webp" srcset="/shirts/card/emptyquarter-model-stand.webp 800w, /shirts/emptyquarter-model-stand.webp 1067w" sizes="(max-width:760px) 46vw, (max-width:1200px) calc((100vw - 100px)/3), 370px" decoding="async" alt="Empty Quarter — Oversized, oversized fit — embroidered design on the front" loading="lazy"><img data-src="/shirts/emptyquarter-model-sunset.webp" data-srcset="/shirts/card/emptyquarter-model-sunset.webp 800w, /shirts/emptyquarter-model-sunset.webp 1234w" sizes="(max-width:760px) 46vw, (max-width:1200px) calc((100vw - 100px)/3), 370px" decoding="async" alt="Empty Quarter — Oversized, oversized fit, front view showing the drop shoulder and boxy body"><img data-src="/shirts/emptyquarter-lake-front.webp" data-srcset="/shirts/card/emptyquarter-lake-front.webp 800w, /shirts/emptyquarter-lake-front.webp 1080w" sizes="(max-width:760px) 46vw, (max-width:1200px) calc((100vw - 100px)/3), 370px" decoding="async" alt="The Empty Quarter tee, front — the tonal embroidered dunes, sun and صحراء on the chest, close. Male model wears M in the Oversized fit."><img data-src="/shirts/emptyquarter-lake-side.webp" data-srcset="/shirts/card/emptyquarter-lake-side.webp 800w, /shirts/emptyquarter-lake-side.webp 1080w" sizes="(max-width:760px) 46vw, (max-width:1200px) calc((100vw - 100px)/3), 370px" decoding="async" alt="The Empty Quarter tee at golden hour, three-quarter — the tonal embroidery catching the light. Male model wears M in the Oversized fit."><img data-src="/shirts/emptyquarter-model-front.webp" data-srcset="/shirts/card/emptyquarter-model-front.webp 800w, /shirts/emptyquarter-model-front.webp 1075w" sizes="(max-width:760px) 46vw, (max-width:1200px) calc((100vw - 100px)/3), 370px" decoding="async" alt="The Empty Quarter tee worn in the dunes — the tonal embroidered dunes, sun and صحراء wordmark across the chest"><img data-src="/shirts/emptyquarter-female-1.webp" data-srcset="/shirts/card/emptyquarter-female-1.webp 800w, /shirts/emptyquarter-female-1.webp 656w" sizes="(max-width:760px) 46vw, (max-width:1200px) calc((100vw - 100px)/3), 370px" decoding="async" alt="The Empty Quarter tee worn in the mountains, in profile — the tonal embroidered sun and dunes on the chest. Female model wears M in the Oversized fit."><img data-src="/shirts/emptyquarter-female-2.webp" data-srcset="/shirts/card/emptyquarter-female-2.webp 800w, /shirts/emptyquarter-female-2.webp 1091w" sizes="(max-width:760px) 46vw, (max-width:1200px) calc((100vw - 100px)/3), 370px" decoding="async" alt="The back of the Empty Quarter tee in the mountains — plain, with the back-neck embroidery. Female model wears M in the Oversized fit."><img data-src="/shirts/emptyquarter-female-3.webp" data-srcset="/shirts/card/emptyquarter-female-3.webp 800w, /shirts/emptyquarter-female-3.webp 915w" sizes="(max-width:760px) 46vw, (max-width:1200px) calc((100vw - 100px)/3), 370px" decoding="async" alt="The Empty Quarter tee worn on a mountain ridge — the tonal embroidered sun over the dunes across the chest. Female model wears M in the Oversized fit."><img data-src="/shirts/emptyquarter-female-4.webp" data-srcset="/shirts/card/emptyquarter-female-4.webp 800w, /shirts/emptyquarter-female-4.webp 1035w" sizes="(max-width:760px) 46vw, (max-width:1200px) calc((100vw - 100px)/3), 370px" decoding="async" alt="The Empty Quarter tee worn in the mountains, arms out — the tonal embroidery across the chest. Female model wears M in the Oversized fit."><img data-src="/shirts/emptyquarter-female-5.webp" data-srcset="/shirts/card/emptyquarter-female-5.webp 800w, /shirts/emptyquarter-female-5.webp 1131w" sizes="(max-width:760px) 46vw, (max-width:1200px) calc((100vw - 100px)/3), 370px" decoding="async" alt="The Empty Quarter tee worn seated on the rocks in the mountains. Female model wears M in the Oversized fit."><img data-src="/shirts/emptyquarter-female-6.webp" data-srcset="/shirts/card/emptyquarter-female-6.webp 800w, /shirts/emptyquarter-female-6.webp 656w" sizes="(max-width:760px) 46vw, (max-width:1200px) calc((100vw - 100px)/3), 370px" decoding="async" alt="The Empty Quarter tee in profile as the light drops over the mountains. Female model wears M in the Oversized fit."></div><div class="card-body"><div class="card-place">Inspired by Liwa</div><div class="card-name">Empty Quarter — Oversized</div><div class="card-price"><span class="sb-price" data-handle="empty-quarter-oversized" data-aed="199">AED 199</span></div></div></a>
-      <a class="card reveal tilt" href="/products/hajar-mountains-regular/"><div class="card-img" data-cycle><img class="on" src="/shirts/hajar-dune-back.webp" srcset="/shirts/card/hajar-dune-back.webp 800w, /shirts/hajar-dune-back.webp 1080w" sizes="(max-width:760px) 46vw, (max-width:1200px) calc((100vw - 100px)/3), 370px" decoding="async" alt="Hajar Mountains — Regular, regular fit, worn in the dunes — the design across the back" loading="lazy"><img data-src="/shirts/hajar-dune-front.webp" data-srcset="/shirts/card/hajar-dune-front.webp 800w, /shirts/hajar-dune-front.webp 1080w" sizes="(max-width:760px) 46vw, (max-width:1200px) calc((100vw - 100px)/3), 370px" decoding="async" alt="Hajar Mountains — Regular, regular fit, worn in the dunes — the front, showing the set-in shoulder and the classic cut"></div><div class="card-body"><div class="card-place">Inspired by Wadi Naqab</div><div class="card-name">Hajar Mountains — Regular</div><div class="card-price"><span class="sb-price" data-handle="hajar-mountains-regular" data-aed="199">AED 199</span></div></div></a>
-      <a class="card reveal tilt" href="/products/hajar-mountains-oversized/"><div class="card-img" data-cycle><img class="on" src="/shirts/hajar-lake-back-her.webp" srcset="/shirts/card/hajar-lake-back-her.webp 800w, /shirts/hajar-lake-back-her.webp 1080w" sizes="(max-width:760px) 46vw, (max-width:1200px) calc((100vw - 100px)/3), 370px" decoding="async" alt="Hajar Mountains — Oversized, oversized fit — design across the back" loading="lazy"><img data-src="/shirts/hajar-model-front.webp" data-srcset="/shirts/card/hajar-model-front.webp 800w, /shirts/hajar-model-front.webp 1157w" sizes="(max-width:760px) 46vw, (max-width:1200px) calc((100vw - 100px)/3), 370px" decoding="async" alt="Hajar Mountains — Oversized, oversized fit, front view showing the drop shoulder and boxy body"><img data-src="/shirts/hajar-lake-back-kneel.webp" data-srcset="/shirts/card/hajar-lake-back-kneel.webp 800w, /shirts/hajar-lake-back-kneel.webp 1080w" sizes="(max-width:760px) 46vw, (max-width:1200px) calc((100vw - 100px)/3), 370px" decoding="async" alt="The Hajar Mountains tee from behind, kneeling — the mountain print and the coordinates beneath it. Male model wears M in the Oversized fit."><img data-src="/shirts/hajar-lake-full.webp" data-srcset="/shirts/card/hajar-lake-full.webp 800w, /shirts/hajar-lake-full.webp 1080w" sizes="(max-width:760px) 46vw, (max-width:1200px) calc((100vw - 100px)/3), 370px" decoding="async" alt="The Hajar Mountains tee worn full-length with the sun behind the trees — the chest mark on the front. Male model wears M in the Oversized fit."><img data-src="/shirts/hajar-model-back.webp" data-srcset="/shirts/card/hajar-model-back.webp 800w, /shirts/hajar-model-back.webp 1078w" sizes="(max-width:760px) 46vw, (max-width:1200px) calc((100vw - 100px)/3), 370px" decoding="async" alt="The Hajar Mountains tee worn at sunset — the mountain print and Wadi Naqab coordinates across the back"><img data-src="/shirts/hajar-female-1.webp" data-srcset="/shirts/card/hajar-female-1.webp 800w, /shirts/hajar-female-1.webp 1308w" sizes="(max-width:760px) 46vw, (max-width:1200px) calc((100vw - 100px)/3), 370px" decoding="async" alt="The Hajar Mountains tee worn in the Hajar themselves — the contour-line mountain mark on the chest. Female model wears M in the Oversized fit."><img data-src="/shirts/hajar-female-2.webp" data-srcset="/shirts/card/hajar-female-2.webp 800w, /shirts/hajar-female-2.webp 878w" sizes="(max-width:760px) 46vw, (max-width:1200px) calc((100vw - 100px)/3), 370px" decoding="async" alt="The back of the Hajar Mountains tee in the mountains — the red-rock print across the back. Female model wears M in the Oversized fit."><img data-src="/shirts/hajar-female-3.webp" data-srcset="/shirts/card/hajar-female-3.webp 800w, /shirts/hajar-female-3.webp 1114w" sizes="(max-width:760px) 46vw, (max-width:1200px) calc((100vw - 100px)/3), 370px" decoding="async" alt="The Hajar Mountains tee worn on the ridge, the embroidered mark on the chest, hair in the wind. Female model wears M in the Oversized fit."><img data-src="/shirts/hajar-female-4.webp" data-srcset="/shirts/card/hajar-female-4.webp 800w, /shirts/hajar-female-4.webp 1545w" sizes="(max-width:760px) 46vw, (max-width:1200px) calc((100vw - 100px)/3), 370px" decoding="async" alt="The Hajar Mountains tee worn seated on the rocks at last light — the red-rock print showing at the side. Female model wears M in the Oversized fit."></div><div class="card-body"><div class="card-place">Inspired by Wadi Naqab</div><div class="card-name">Hajar Mountains — Oversized</div><div class="card-price"><span class="sb-price" data-handle="hajar-mountains-oversized" data-aed="199">AED 199</span></div></div></a>
+      <a class="card reveal tilt" href="/products/al-quaa-galaxy-regular/"><div class="card-img" data-cycle><img class="on" src="/shirts/alquaa-dune-back.webp" srcset="/shirts/card/alquaa-dune-back.webp 800w, /shirts/alquaa-dune-back.webp 1080w" sizes="(max-width:760px) 46vw, (max-width:1200px) calc((100vw - 100px)/3), 370px" decoding="async" alt="Al Quaa Galaxy — Regular, regular fit, worn in the dunes — the design across the back" loading="lazy"><img data-src="/shirts/alquaa-dune-front.webp" data-srcset="/shirts/card/alquaa-dune-front.webp 800w, /shirts/alquaa-dune-front.webp 1080w" sizes="(max-width:760px) 46vw, (max-width:1200px) calc((100vw - 100px)/3), 370px" decoding="async" alt="Al Quaa Galaxy — Regular, regular fit, worn in the dunes — the front, showing the set-in shoulder and the classic cut"></div><div class="card-body"><div class="card-place" data-pl="1">Al Quaa · Abu Dhabi</div><div class="card-name">Al Quaa Galaxy — Regular</div><div class="card-price"><span class="sb-price" data-handle="al-quaa-galaxy-regular" data-aed="199">AED 199</span></div></div></a>
+      <a class="card reveal tilt" href="/products/al-quaa-galaxy-oversized/"><div class="card-img" data-cycle><img class="on" src="/shirts/alquaa-model-back.webp" srcset="/shirts/card/alquaa-model-back.webp 800w, /shirts/alquaa-model-back.webp 1076w" sizes="(max-width:760px) 46vw, (max-width:1200px) calc((100vw - 100px)/3), 370px" decoding="async" alt="Al Quaa Galaxy — Oversized, oversized fit — design across the back" loading="lazy"><img data-src="/shirts/alquaa-model-front.webp" data-srcset="/shirts/card/alquaa-model-front.webp 800w, /shirts/alquaa-model-front.webp 1067w" sizes="(max-width:760px) 46vw, (max-width:1200px) calc((100vw - 100px)/3), 370px" decoding="async" alt="Al Quaa Galaxy — Oversized, oversized fit, front view showing the drop shoulder and boxy body"><img data-src="/shirts/alquaa-lake-back-close.webp" data-srcset="/shirts/card/alquaa-lake-back-close.webp 800w, /shirts/alquaa-lake-back-close.webp 1080w" sizes="(max-width:760px) 46vw, (max-width:1200px) calc((100vw - 100px)/3), 370px" decoding="async" alt="The Al Quaa Galaxy tee from behind at golden hour — the Milky Way print across the back, close. Male model wears M in the Oversized fit."><img data-src="/shirts/alquaa-lake-back-her.webp" data-srcset="/shirts/card/alquaa-lake-back-her.webp 800w, /shirts/alquaa-lake-back-her.webp 1080w" sizes="(max-width:760px) 46vw, (max-width:1200px) calc((100vw - 100px)/3), 370px" decoding="async" alt="The Al Quaa Galaxy tee from behind by the lake — the Milky Way print across the back. Female model wears M in the Oversized fit."><img data-src="/shirts/alquaa-lake-front.webp" data-srcset="/shirts/card/alquaa-lake-front.webp 800w, /shirts/alquaa-lake-front.webp 1080w" sizes="(max-width:760px) 46vw, (max-width:1200px) calc((100vw - 100px)/3), 370px" decoding="async" alt="The Al Quaa Galaxy tee worn front-on against the evening sky — the gold embroidered mark on the chest. Male model wears M in the Oversized fit."><img data-src="/shirts/alquaa-lake-front-her.webp" data-srcset="/shirts/card/alquaa-lake-front-her.webp 800w, /shirts/alquaa-lake-front-her.webp 1080w" sizes="(max-width:760px) 46vw, (max-width:1200px) calc((100vw - 100px)/3), 370px" decoding="async" alt="The Al Quaa Galaxy tee, front — the gold embroidered sun-over-dunes mark and صحراء on the chest. Female model wears M in the Oversized fit."><img data-src="/shirts/alquaa-lake-back.webp" data-srcset="/shirts/card/alquaa-lake-back.webp 800w, /shirts/alquaa-lake-back.webp 1080w" sizes="(max-width:760px) 46vw, (max-width:1200px) calc((100vw - 100px)/3), 370px" decoding="async" alt="The Al Quaa Galaxy tee from behind as the sun sets over the lake — the Milky Way print across the back. Male model wears M in the Oversized fit."><img data-src="/shirts/alquaa-female-1.webp" data-srcset="/shirts/card/alquaa-female-1.webp 800w, /shirts/alquaa-female-1.webp 1453w" sizes="(max-width:760px) 46vw, (max-width:1200px) calc((100vw - 100px)/3), 370px" decoding="async" alt="The Al Quaa Galaxy tee worn in the Hajar mountains — the embroidered mark on the chest. Female model wears M in the Oversized fit."><img data-src="/shirts/alquaa-female-2.webp" data-srcset="/shirts/card/alquaa-female-2.webp 800w, /shirts/alquaa-female-2.webp 931w" sizes="(max-width:760px) 46vw, (max-width:1200px) calc((100vw - 100px)/3), 370px" decoding="async" alt="The Al Quaa Galaxy tee from behind, arms out against the mountains — the Milky Way print across the back. Female model wears M in the Oversized fit."><img data-src="/shirts/alquaa-model-dusk.webp" data-srcset="/shirts/card/alquaa-model-dusk.webp 800w, /shirts/alquaa-model-dusk.webp 1227w" sizes="(max-width:760px) 46vw, (max-width:1200px) calc((100vw - 100px)/3), 370px" decoding="async" alt="The Al Quaa Galaxy tee worn facing the last light, embroidered chest mark catching the gold"><img data-src="/shirts/alquaa-female-3.webp" data-srcset="/shirts/card/alquaa-female-3.webp 800w, /shirts/alquaa-female-3.webp 1498w" sizes="(max-width:760px) 46vw, (max-width:1200px) calc((100vw - 100px)/3), 370px" decoding="async" alt="The back of the Al Quaa Galaxy tee in the mountains at dusk, the Milky Way print catching the last light. Female model wears M in the Oversized fit."></div><div class="card-body"><div class="card-place" data-pl="1">Al Quaa · Abu Dhabi</div><div class="card-name">Al Quaa Galaxy — Oversized</div><div class="card-price"><span class="sb-price" data-handle="al-quaa-galaxy-oversized" data-aed="199">AED 199</span></div></div></a>
+      <a class="card reveal tilt" href="/products/empty-quarter-regular/"><div class="card-img" data-cycle><img class="on" src="/shirts/emptyquarter-dune-front.webp" srcset="/shirts/card/emptyquarter-dune-front.webp 800w, /shirts/emptyquarter-dune-front.webp 1080w" sizes="(max-width:760px) 46vw, (max-width:1200px) calc((100vw - 100px)/3), 370px" decoding="async" alt="Empty Quarter — Regular, regular fit, worn in the dunes — the embroidered design on the chest" loading="lazy"><img data-src="/shirts/emptyquarter-dune-back.webp" data-srcset="/shirts/card/emptyquarter-dune-back.webp 800w, /shirts/emptyquarter-dune-back.webp 1080w" sizes="(max-width:760px) 46vw, (max-width:1200px) calc((100vw - 100px)/3), 370px" decoding="async" alt="Empty Quarter — Regular, regular fit, worn in the dunes — the front, showing the set-in shoulder and the classic cut"></div><div class="card-body"><div class="card-place" data-pl="1">Liwa · Abu Dhabi</div><div class="card-name">Empty Quarter — Regular</div><div class="card-price"><span class="sb-price" data-handle="empty-quarter-regular" data-aed="199">AED 199</span></div></div></a>
+      <a class="card reveal tilt" href="/products/empty-quarter-oversized/"><div class="card-img" data-cycle><img class="on" src="/shirts/emptyquarter-model-stand.webp" srcset="/shirts/card/emptyquarter-model-stand.webp 800w, /shirts/emptyquarter-model-stand.webp 1067w" sizes="(max-width:760px) 46vw, (max-width:1200px) calc((100vw - 100px)/3), 370px" decoding="async" alt="Empty Quarter — Oversized, oversized fit — embroidered design on the front" loading="lazy"><img data-src="/shirts/emptyquarter-model-sunset.webp" data-srcset="/shirts/card/emptyquarter-model-sunset.webp 800w, /shirts/emptyquarter-model-sunset.webp 1234w" sizes="(max-width:760px) 46vw, (max-width:1200px) calc((100vw - 100px)/3), 370px" decoding="async" alt="Empty Quarter — Oversized, oversized fit, front view showing the drop shoulder and boxy body"><img data-src="/shirts/emptyquarter-lake-front.webp" data-srcset="/shirts/card/emptyquarter-lake-front.webp 800w, /shirts/emptyquarter-lake-front.webp 1080w" sizes="(max-width:760px) 46vw, (max-width:1200px) calc((100vw - 100px)/3), 370px" decoding="async" alt="The Empty Quarter tee, front — the tonal embroidered dunes, sun and صحراء on the chest, close. Male model wears M in the Oversized fit."><img data-src="/shirts/emptyquarter-lake-side.webp" data-srcset="/shirts/card/emptyquarter-lake-side.webp 800w, /shirts/emptyquarter-lake-side.webp 1080w" sizes="(max-width:760px) 46vw, (max-width:1200px) calc((100vw - 100px)/3), 370px" decoding="async" alt="The Empty Quarter tee at golden hour, three-quarter — the tonal embroidery catching the light. Male model wears M in the Oversized fit."><img data-src="/shirts/emptyquarter-model-front.webp" data-srcset="/shirts/card/emptyquarter-model-front.webp 800w, /shirts/emptyquarter-model-front.webp 1075w" sizes="(max-width:760px) 46vw, (max-width:1200px) calc((100vw - 100px)/3), 370px" decoding="async" alt="The Empty Quarter tee worn in the dunes — the tonal embroidered dunes, sun and صحراء wordmark across the chest"><img data-src="/shirts/emptyquarter-female-1.webp" data-srcset="/shirts/card/emptyquarter-female-1.webp 800w, /shirts/emptyquarter-female-1.webp 656w" sizes="(max-width:760px) 46vw, (max-width:1200px) calc((100vw - 100px)/3), 370px" decoding="async" alt="The Empty Quarter tee worn in the mountains, in profile — the tonal embroidered sun and dunes on the chest. Female model wears M in the Oversized fit."><img data-src="/shirts/emptyquarter-female-2.webp" data-srcset="/shirts/card/emptyquarter-female-2.webp 800w, /shirts/emptyquarter-female-2.webp 1091w" sizes="(max-width:760px) 46vw, (max-width:1200px) calc((100vw - 100px)/3), 370px" decoding="async" alt="The back of the Empty Quarter tee in the mountains — plain, with the back-neck embroidery. Female model wears M in the Oversized fit."><img data-src="/shirts/emptyquarter-female-3.webp" data-srcset="/shirts/card/emptyquarter-female-3.webp 800w, /shirts/emptyquarter-female-3.webp 915w" sizes="(max-width:760px) 46vw, (max-width:1200px) calc((100vw - 100px)/3), 370px" decoding="async" alt="The Empty Quarter tee worn on a mountain ridge — the tonal embroidered sun over the dunes across the chest. Female model wears M in the Oversized fit."><img data-src="/shirts/emptyquarter-female-4.webp" data-srcset="/shirts/card/emptyquarter-female-4.webp 800w, /shirts/emptyquarter-female-4.webp 1035w" sizes="(max-width:760px) 46vw, (max-width:1200px) calc((100vw - 100px)/3), 370px" decoding="async" alt="The Empty Quarter tee worn in the mountains, arms out — the tonal embroidery across the chest. Female model wears M in the Oversized fit."><img data-src="/shirts/emptyquarter-female-5.webp" data-srcset="/shirts/card/emptyquarter-female-5.webp 800w, /shirts/emptyquarter-female-5.webp 1131w" sizes="(max-width:760px) 46vw, (max-width:1200px) calc((100vw - 100px)/3), 370px" decoding="async" alt="The Empty Quarter tee worn seated on the rocks in the mountains. Female model wears M in the Oversized fit."><img data-src="/shirts/emptyquarter-female-6.webp" data-srcset="/shirts/card/emptyquarter-female-6.webp 800w, /shirts/emptyquarter-female-6.webp 656w" sizes="(max-width:760px) 46vw, (max-width:1200px) calc((100vw - 100px)/3), 370px" decoding="async" alt="The Empty Quarter tee in profile as the light drops over the mountains. Female model wears M in the Oversized fit."></div><div class="card-body"><div class="card-place" data-pl="1">Liwa · Abu Dhabi</div><div class="card-name">Empty Quarter — Oversized</div><div class="card-price"><span class="sb-price" data-handle="empty-quarter-oversized" data-aed="199">AED 199</span></div></div></a>
+      <a class="card reveal tilt" href="/products/hajar-mountains-regular/"><div class="card-img" data-cycle><img class="on" src="/shirts/hajar-dune-back.webp" srcset="/shirts/card/hajar-dune-back.webp 800w, /shirts/hajar-dune-back.webp 1080w" sizes="(max-width:760px) 46vw, (max-width:1200px) calc((100vw - 100px)/3), 370px" decoding="async" alt="Hajar Mountains — Regular, regular fit, worn in the dunes — the design across the back" loading="lazy"><img data-src="/shirts/hajar-dune-front.webp" data-srcset="/shirts/card/hajar-dune-front.webp 800w, /shirts/hajar-dune-front.webp 1080w" sizes="(max-width:760px) 46vw, (max-width:1200px) calc((100vw - 100px)/3), 370px" decoding="async" alt="Hajar Mountains — Regular, regular fit, worn in the dunes — the front, showing the set-in shoulder and the classic cut"></div><div class="card-body"><div class="card-place" data-pl="1">Wadi Naqab · Ras Al Khaimah</div><div class="card-name">Hajar Mountains — Regular</div><div class="card-price"><span class="sb-price" data-handle="hajar-mountains-regular" data-aed="199">AED 199</span></div></div></a>
+      <a class="card reveal tilt" href="/products/hajar-mountains-oversized/"><div class="card-img" data-cycle><img class="on" src="/shirts/hajar-lake-back-her.webp" srcset="/shirts/card/hajar-lake-back-her.webp 800w, /shirts/hajar-lake-back-her.webp 1080w" sizes="(max-width:760px) 46vw, (max-width:1200px) calc((100vw - 100px)/3), 370px" decoding="async" alt="Hajar Mountains — Oversized, oversized fit — design across the back" loading="lazy"><img data-src="/shirts/hajar-model-front.webp" data-srcset="/shirts/card/hajar-model-front.webp 800w, /shirts/hajar-model-front.webp 1157w" sizes="(max-width:760px) 46vw, (max-width:1200px) calc((100vw - 100px)/3), 370px" decoding="async" alt="Hajar Mountains — Oversized, oversized fit, front view showing the drop shoulder and boxy body"><img data-src="/shirts/hajar-lake-back-kneel.webp" data-srcset="/shirts/card/hajar-lake-back-kneel.webp 800w, /shirts/hajar-lake-back-kneel.webp 1080w" sizes="(max-width:760px) 46vw, (max-width:1200px) calc((100vw - 100px)/3), 370px" decoding="async" alt="The Hajar Mountains tee from behind, kneeling — the mountain print and the coordinates beneath it. Male model wears M in the Oversized fit."><img data-src="/shirts/hajar-lake-full.webp" data-srcset="/shirts/card/hajar-lake-full.webp 800w, /shirts/hajar-lake-full.webp 1080w" sizes="(max-width:760px) 46vw, (max-width:1200px) calc((100vw - 100px)/3), 370px" decoding="async" alt="The Hajar Mountains tee worn full-length with the sun behind the trees — the chest mark on the front. Male model wears M in the Oversized fit."><img data-src="/shirts/hajar-model-back.webp" data-srcset="/shirts/card/hajar-model-back.webp 800w, /shirts/hajar-model-back.webp 1078w" sizes="(max-width:760px) 46vw, (max-width:1200px) calc((100vw - 100px)/3), 370px" decoding="async" alt="The Hajar Mountains tee worn at sunset — the mountain print and Wadi Naqab coordinates across the back"><img data-src="/shirts/hajar-female-1.webp" data-srcset="/shirts/card/hajar-female-1.webp 800w, /shirts/hajar-female-1.webp 1308w" sizes="(max-width:760px) 46vw, (max-width:1200px) calc((100vw - 100px)/3), 370px" decoding="async" alt="The Hajar Mountains tee worn in the Hajar themselves — the contour-line mountain mark on the chest. Female model wears M in the Oversized fit."><img data-src="/shirts/hajar-female-2.webp" data-srcset="/shirts/card/hajar-female-2.webp 800w, /shirts/hajar-female-2.webp 878w" sizes="(max-width:760px) 46vw, (max-width:1200px) calc((100vw - 100px)/3), 370px" decoding="async" alt="The back of the Hajar Mountains tee in the mountains — the red-rock print across the back. Female model wears M in the Oversized fit."><img data-src="/shirts/hajar-female-3.webp" data-srcset="/shirts/card/hajar-female-3.webp 800w, /shirts/hajar-female-3.webp 1114w" sizes="(max-width:760px) 46vw, (max-width:1200px) calc((100vw - 100px)/3), 370px" decoding="async" alt="The Hajar Mountains tee worn on the ridge, the embroidered mark on the chest, hair in the wind. Female model wears M in the Oversized fit."><img data-src="/shirts/hajar-female-4.webp" data-srcset="/shirts/card/hajar-female-4.webp 800w, /shirts/hajar-female-4.webp 1545w" sizes="(max-width:760px) 46vw, (max-width:1200px) calc((100vw - 100px)/3), 370px" decoding="async" alt="The Hajar Mountains tee worn seated on the rocks at last light — the red-rock print showing at the side. Female model wears M in the Oversized fit."></div><div class="card-body"><div class="card-place" data-pl="1">Wadi Naqab · Ras Al Khaimah</div><div class="card-name">Hajar Mountains — Oversized</div><div class="card-price"><span class="sb-price" data-handle="hajar-mountains-oversized" data-aed="199">AED 199</span></div></div></a>
       <a class="card reveal tilt" href="/products/sand-polo/"><div class="card-img" data-cycle><img class="on" src="/shirts/polo-dune-front.webp" srcset="/shirts/card/polo-dune-front.webp 800w, /shirts/polo-dune-front.webp 1080w" sizes="(max-width:760px) 46vw, (max-width:1200px) calc((100vw - 100px)/3), 370px" decoding="async" alt="The Sahra Polo in sand, worn against a 4x4 in the dunes — cotton piqué, three-button placket, embroidered mark on the chest" loading="lazy"><img data-src="/shirts/polo-dune-back.webp" data-srcset="/shirts/card/polo-dune-back.webp 800w, /shirts/polo-dune-back.webp 1080w" sizes="(max-width:760px) 46vw, (max-width:1200px) calc((100vw - 100px)/3), 370px" decoding="async" alt="The Sahra Polo held at the hem — the weight of the piqué and the side seam"></div><div class="card-body"><div class="card-name">The Sahra Polo</div><div class="card-price"><span class="sb-price" data-handle="sand-polo" data-aed="229">AED 229</span></div></div></a>
     </div>
     <div class="qual-band reveal">
@@ -1394,66 +1393,66 @@ body.dark-bg a:focus-visible,body.dark-bg button:focus-visible{outline-color:#F3
 
 <!--REVIEWS:START--><style>
 .rv-text.rv-long{display:-webkit-box;-webkit-line-clamp:4;line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
-.rv-open{display:inline-block;margin:-4px 0 10px;padding:8px 0;min-height:40px;border:0;background:none;color:#2A2016;font:500 14px Jost,system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-.reviews{border-top:1px solid var(--line,rgba(42,32,22,.12))}
+.rv-open{display:inline-block;margin:-4px 0 10px;padding:8px 0;min-height:40px;border:0;background:none;color:#111A1F;font:500 14px Archivo,SB Fallback,system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.reviews{border-top:1px solid var(--line,rgba(17,26,31,.12))}
 .rv-aggregate{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:24px}
-.rv-stars{color:#8F6212;letter-spacing:2px;font-size:17px}
-body.dark-bg .rv-stars{color:#F3DDB8}
-.rv-score{font-family:'Space Mono',monospace;font-size:18px;font-weight:700}
-.rv-count{font-size:13px;color:var(--txt-soft,#6B6256)}
+.rv-stars{color:#3B2F5C;letter-spacing:2px;font-size:17px}
+body.dark-bg .rv-stars{color:#CFDAD5}
+.rv-score{font-family:SB Label,SB Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.16em;font-size:18px;font-weight:700}
+.rv-count{font-size:13px;color:var(--txt-soft,#5A6568)}
 .rv-list{display:grid;grid-template-columns:1fr 1fr;gap:16px;list-style:none;padding:0;margin:0}
-.rv-card{border:1px solid var(--line,rgba(42,32,22,.12));border-radius:2px;padding:20px}
+.rv-card{border:1px solid var(--line,rgba(17,26,31,.12));border-radius:0;padding:20px}
 .rv-card .rv-stars{font-size:14px;margin-bottom:8px;display:block}
 .rv-title{display:block;font-size:15px;margin-bottom:6px}
 .rv-text{font-size:14.5px;font-style:italic;line-height:1.65;margin:0 0 10px}
 html[lang=ar] .rv-text[lang=en]{direction:ltr;text-align:left}
 .rv-photos{display:flex;gap:8px;margin-bottom:10px}
-.rv-photo{width:72px;height:72px;object-fit:cover;border-radius:2px}
-.rv-meta{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.5px;color:var(--txt-soft,#6B6256)}
+.rv-photo{width:72px;height:72px;object-fit:cover;border-radius:0}
+.rv-meta{font-family:SB Label,SB Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.16em;font-size:11px;letter-spacing:.5px;color:var(--txt-soft,#5A6568)}
 .rv-reply{font-size:13.5px;line-height:1.6;margin:12px 0 0;padding-left:12px;
-  border-left:2px solid var(--line,rgba(42,32,22,.12))}
+  border-left:2px solid var(--line,rgba(17,26,31,.12))}
 .pcard-rv{display:flex;align-items:center;gap:7px;margin:2px 0 8px}
 .pcard-rv .rv-stars{font-size:13px;letter-spacing:1px}
-.pcard-rv-n{font-family:'Space Mono',monospace;font-size:11px;color:var(--txt-soft,#6B6256)}
-.rv-band{background:#FAF6EF;color:#2A2016;padding:60px 24px;border-top:1px solid rgba(42,32,22,.10)}
+.pcard-rv-n{font-family:SB Label,SB Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.16em;font-size:11px;color:var(--txt-soft,#5A6568)}
+.rv-band{background:#E9ECE6;color:#111A1F;padding:60px 24px;border-top:1px solid rgba(17,26,31,.10)}
 .rv-band .wrap{max-width:1100px;margin:0 auto}
-.rv-band .eyebrow{display:block;margin-bottom:14px;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#7E4114}
-.rv-band .rv-card{background:#fff;border:1px solid rgba(42,32,22,.14)}
-.rv-band .rv-stars{color:#8F6212}
-.rv-band .rv-score{color:#2A2016}
-.rv-band .rv-count,.rv-band .rv-meta{color:#6B6256}
+.rv-band .eyebrow{display:block;margin-bottom:14px;font-family:SB Label,SB Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.16em;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#3B2F5C}
+.rv-band .rv-card{background:#fff;border:1px solid rgba(17,26,31,.14)}
+.rv-band .rv-stars{color:#3B2F5C}
+.rv-band .rv-score{color:#111A1F}
+.rv-band .rv-count,.rv-band .rv-meta{color:#5A6568}
 .rv-compact .rv-card:nth-child(n+4){display:none}
-.rv-showall{display:block;margin:6px auto 0;padding:12px 22px;border:1px solid #2A2016;border-radius:999px;background:#fff;color:#2A2016;font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.09em;text-transform:uppercase;cursor:pointer}
-.rv-showall:hover{background:#2A2016;color:#fff}
-.rv-band .rv-text{color:#2A2016;font-style:italic}
-.rv-src{margin:18px 0 0;font-family:'Space Mono',monospace;font-size:11.5px;letter-spacing:.3px;color:var(--txt-soft,#6B6256)}
+.rv-showall{display:block;margin:6px auto 0;padding:12px 22px;border:1px solid #111A1F;border-radius:0;background:#fff;color:#111A1F;font-family:SB Label,SB Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.16em;font-size:12px;letter-spacing:.09em;text-transform:uppercase;cursor:pointer}
+.rv-showall:hover{background:#111A1F;color:#fff}
+.rv-band .rv-text{color:#111A1F;font-style:italic}
+.rv-src{margin:18px 0 0;font-family:SB Label,SB Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.16em;font-size:11.5px;letter-spacing:.3px;color:var(--txt-soft,#5A6568)}
 .rv-src a{color:inherit;text-decoration:underline;text-underline-offset:3px}
-.rv-band .rv-src{color:#6B6256}
+.rv-band .rv-src{color:#5A6568}
 .rv-filters{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin:0 0 16px}
 .rv-chips{display:flex;flex-wrap:wrap;gap:8px}
-.rv-chip{font-family:'Space Mono',monospace;font-size:11.5px;letter-spacing:.3px;padding:9px 14px;min-height:40px;border:1px solid rgba(42,32,22,.58);border-radius:999px;background:#fff;color:#2A2016;cursor:pointer}
-.rv-chip.on{background:#2A2016;color:#fff;border-color:#2A2016}
-.rv-chip:focus-visible{outline:2px solid #7E4114;outline-offset:2px}
-.rv-sort{display:inline-flex;align-items:center;gap:8px;font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:1.5px;text-transform:uppercase;color:#6B6256}
-.rv-sort select{font-family:'Space Mono',monospace;font-size:12px;padding:8px 12px;min-height:40px;border:1px solid rgba(42,32,22,.58);border-radius:999px;background:#fff;color:#2A2016;cursor:pointer}
-.rv-more{display:inline-block;margin-top:10px;font-family:'Space Mono',monospace;font-size:11.5px;letter-spacing:.3px;color:#7E4114;text-decoration:underline;text-underline-offset:3px}
-.rv-more:hover{color:#2A2016}
-.rv-photo-a{display:inline-block;line-height:0;border-radius:2px;cursor:zoom-in;transition:transform .2s}
+.rv-chip{font-family:SB Label,SB Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.16em;font-size:11.5px;letter-spacing:.3px;padding:9px 14px;min-height:40px;border:1px solid rgba(17,26,31,.58);border-radius:0;background:#fff;color:#111A1F;cursor:pointer}
+.rv-chip.on{background:#111A1F;color:#fff;border-color:#111A1F}
+.rv-chip:focus-visible{outline:2px solid #3B2F5C;outline-offset:2px}
+.rv-sort{display:inline-flex;align-items:center;gap:8px;font-family:SB Label,SB Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.16em;font-size:10.5px;letter-spacing:1.5px;text-transform:uppercase;color:#5A6568}
+.rv-sort select{font-family:SB Label,SB Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.16em;font-size:12px;padding:8px 12px;min-height:40px;border:1px solid rgba(17,26,31,.58);border-radius:0;background:#fff;color:#111A1F;cursor:pointer}
+.rv-more{display:inline-block;margin-top:10px;font-family:SB Label,SB Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.16em;font-size:11.5px;letter-spacing:.3px;color:#3B2F5C;text-decoration:underline;text-underline-offset:3px}
+.rv-more:hover{color:#111A1F}
+.rv-photo-a{display:inline-block;line-height:0;border-radius:0;cursor:zoom-in;transition:transform .2s}
 .rv-photo-a:hover{transform:scale(1.04)}
-.rv-photo-a:focus-visible{outline:2px solid #7E4114;outline-offset:2px}
-.rv-photo{width:84px;height:84px;object-fit:cover;border-radius:2px;border:1px solid rgba(42,32,22,.18)}
-#sbRvLB{position:fixed;inset:0;z-index:9999;background:rgba(42,32,22,.92);display:flex;align-items:center;justify-content:center;cursor:zoom-out}
-#sbRvLB img{max-width:92vw;max-height:86vh;border-radius:3px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.rv-photo-a:focus-visible{outline:2px solid #3B2F5C;outline-offset:2px}
+.rv-photo{width:84px;height:84px;object-fit:cover;border-radius:0;border:1px solid rgba(17,26,31,.18)}
+#sbRvLB{position:fixed;inset:0;z-index:9999;background:rgba(17,26,31,.92);display:flex;align-items:center;justify-content:center;cursor:zoom-out}
+#sbRvLB img{max-width:92vw;max-height:86vh;border-radius:0;box-shadow:0 20px 60px rgba(0,0,0,.5)}
 #sbRvLB button{position:absolute;top:16px;right:16px;width:48px;height:48px;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:30px;line-height:1;cursor:pointer}
 #sbRvLB button:hover{background:rgba(255,255,255,.28)}
-#sbRvLB button:focus-visible{outline:2px solid #F3DDB8;outline-offset:2px}
+#sbRvLB button:focus-visible{outline:2px solid #CFDAD5;outline-offset:2px}
 @media(max-width:760px){.rv-list{grid-template-columns:1fr}}
-.rv-about{display:block;font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:.8px;text-transform:uppercase;color:#6B6256;margin:4px 0 2px}
-.rv-scope{font-size:14px;color:#4A4136;margin:-6px 0 14px}
+.rv-about{display:block;font-family:SB Label,SB Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.16em;font-size:10.5px;letter-spacing:.8px;text-transform:uppercase;color:#5A6568;margin:4px 0 2px}
+.rv-scope{font-size:14px;color:#444F52;margin:-6px 0 14px}
 .pdp-quotes{list-style:none;margin:14px 0 4px;padding:0;display:grid;gap:8px}
-.pdp-quotes li{font-size:14px;line-height:1.5;padding:10px 12px;border-left:2px solid var(--accent,#7E4114);background:rgba(255,255,255,.35);border-radius:0 10px 10px 0}
+.pdp-quotes li{font-size:14px;line-height:1.5;padding:10px 12px;border-left:2px solid var(--accent,#3B2F5C);background:rgba(255,255,255,.35);border-radius:0}
 .pdp-quotes q{font-style:italic}
-.pdp-quotes span{display:block;font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:.6px;color:#6B6256;margin-top:4px;text-transform:uppercase}
+.pdp-quotes span{display:block;font-family:SB Label,SB Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.16em;font-size:10.5px;letter-spacing:.6px;color:#5A6568;margin-top:4px;text-transform:uppercase}
 </style>
   <section class="reviews rv-band" aria-labelledby="rvb-h">
     <div class="wrap">
@@ -1599,7 +1598,7 @@ document.querySelectorAll('[data-rv-filters]').forEach(function(bar){
 </section>
 
 <section class="story-sec" id="story">
-  <div class="melt"><svg viewBox="0 0 1440 100" preserveAspectRatio="none"><path d="M0,100 L0,50 C260,90 520,20 760,54 C1000,86 1220,26 1440,56 L1440,100 Z" fill="#FAF6EF"/></svg></div>
+  <div class="melt"><svg viewBox="0 0 1440 100" preserveAspectRatio="none"><path d="M0,100 L0,50 C260,90 520,20 760,54 C1000,86 1220,26 1440,56 L1440,100 Z" fill="#E9ECE6"/></svg></div>
   <div class="wrap inner"><div class="story" style="grid-template-columns:1fr;max-width:640px;margin:0 auto;text-align:center">
     <div class="reveal">
       <span class="eyebrow">Our story</span>
@@ -1629,7 +1628,7 @@ document.querySelectorAll('[data-rv-filters]').forEach(function(bar){
   <div class="foot-brand">Sahra &amp; Beyond</div>
   <div class="foot-tag">Designed in the UAE for everyone who loves it.</div>
   <div class="foot-links"><a href="https://checkout.sahraandbeyond.ae/account" rel="nofollow">Orders</a><a href="/t-shirts/">Shop</a><a href="#places">Places</a><a href="/about/">About</a><a href="/policies.html#shipping">Shipping &amp; returns</a><a href="/policies.html#privacy">Privacy</a><a href="/policies.html#terms">Terms</a><a href="/policies.html#contact">Contact</a><a href="https://wa.me/971585449946" target="_blank" rel="noopener">WhatsApp us</a></div>
-  <div class="foot-soc" style="font-size:13px;font-family:'Space Mono',monospace;letter-spacing:1px"><a href="https://instagram.com/sahraandbeyond.ae" target="_blank" rel="noopener" aria-label="Instagram">Instagram — @sahraandbeyond.ae</a></div>
+  <div class="foot-soc" style="font-size:13px;font-family:SB Label,SB Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.16em;letter-spacing:1px"><a href="https://instagram.com/sahraandbeyond.ae" target="_blank" rel="noopener" aria-label="Instagram">Instagram — @sahraandbeyond.ae</a></div>
   <div class="foot-copy">© 2026 Sahra &amp; Beyond · Designed in the UAE</div>
   <div class="foot-notop" style="font-size:12px;line-height:1.5;max-width:520px;margin:8px auto 0;opacity:.8">Sahra &amp; Beyond is a UAE clothing brand. Our place guides are free and independent: we don&rsquo;t run, sell or book tours, trips or transport.</div>
 <div style="margin:12px 0 4px"><span data-sb-curslot></span></div></footer>
@@ -2139,7 +2138,7 @@ document.querySelectorAll('[data-rv-filters]').forEach(function(bar){
       /* Clear, never inherit: a cloned card kept its template's place line for
          any product with no place tag - the polo rendered "Inspired by Al Quaa"
          (Faheem, 31 Aug). `if(x) set(x)` silently keeps the template's value. */
-      var pl=card.querySelector('.card-place');if(pl)pl.textContent=p.place?('Inspired by '+p.place):'';
+      var pl=card.querySelector('.card-place');if(pl){var hr=card.getAttribute('href')||'';/* 29 Nov 2026 (Passport): the build writes the place label (place and emirate, data-pl); keep it when the card is still the same piece */if(!p.place)pl.textContent='';else if(!(pl.getAttribute('data-pl')&&p.handle&&hr.indexOf('/'+p.handle+'/')>-1)){pl.textContent=p.place;if(pl.removeAttribute)pl.removeAttribute('data-pl');}}
       var nm=card.querySelector('.card-name');if(nm)nm.textContent=p.title;
       var pr=card.querySelector('.card-price');if(pr){var sp=pr.querySelector('.sb-price')||pr;if(!(window.SahraMarket&&SahraMarket.currency&&SahraMarket.currency()!=='AED')){sp.textContent=money(p.price,p.cur);}if(sp.setAttribute&&p.cur==='AED'){sp.setAttribute('data-aed',String(Math.round(parseFloat(p.price))));}}
       // Point the card at its product page. Resolve from the Shopify handle, else from the title;
@@ -2486,7 +2485,7 @@ document.querySelectorAll('[data-rv-filters]').forEach(function(bar){
 })();
 </script>
 
-<script src="/assets/sahra-cart.js?v=adbda19d" defer></script>
-<script src="/assets/sahra-market.js?v=f4f99b0d" defer></script>
+<script src="/assets/sahra-cart.js?v=9097385a" defer></script>
+<script src="/assets/sahra-market.js?v=c24ef9ff" defer></script>
 </body>
 </html>

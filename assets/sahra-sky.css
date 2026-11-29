@@ -22,18 +22,18 @@ body::before,body::after{display:none!important}
 header,.hdr,main,.ftr,footer,section,.loc-hero,nav,.wrap{position:relative;z-index:1}
 
 /* the hero was the window onto the sky; it is now a solid ink ground under its photo */
-.loc-hero{background-color:#2A2016!important}
+.loc-hero{background-color:#111A1F!important}
 
 /* the reading column always has something solid under it */
-main{background:rgba(250,246,239,.972);border-radius:18px 18px 0 0;
-  box-shadow:0 22px 70px rgba(42,32,22,.16)}
-.ftr{background:rgba(250,246,239,.972);border-radius:0 0 18px 18px;
-  box-shadow:0 22px 70px rgba(42,32,22,.16)}
+main{background:rgba(233,236,230,.972);border-radius:0;
+  box-shadow:0 22px 70px rgba(17,26,31,.16)}
+.ftr{background:rgba(233,236,230,.972);border-radius:0;
+  box-shadow:0 22px 70px rgba(17,26,31,.16)}
 /* on phones the column is full-bleed, so square the corners off */
 @media(max-width:820px){
   main,.ftr{border-radius:0;box-shadow:none}
 }
 /* the header sits on the sky and needs its own backing */
-.hdr{background:rgba(250,246,239,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.hdr{background:rgba(233,236,230,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 
 @media(prefers-reduced-motion:reduce){#sb-sky{display:none}}

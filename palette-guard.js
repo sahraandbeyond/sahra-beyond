@@ -1,6 +1,10 @@
 #!/usr/bin/env node
 /**
- * palette-guard.js — one brand palette on every page (12 Nov 2026).
+ * palette-guard.js — one brand palette on every page (12 Nov 2026; 29 Nov 2026 the "Passport" standard).
+ *
+ * 29 Nov 2026: Faheem switched the brand to the "Passport" standard (claude/BRAND-STANDARD-Passport-v1-29-Nov-2026.md,
+ * section 3): Salt Flat Cool, Khor Water, Al Quaa Night, Night Soft, Night Mute, Liwa Dusk, Frond and Line. The old
+ * house-look set (Cream, Sand, Clay, Gold, Ink, Soft, Mute) is retired and now fails this guard.
  *
  * Faheem, 12 Nov 2026, shown two colour sets side by side: "B" (the website's house-look set), for every surface.
  * MASTER_BRIEF §1 "Brand identity and house look" holds the table. This guard reads the CSS of every built page
@@ -14,11 +18,11 @@
  */
 'use strict';
 const fs = require('fs'); const path = require('path'); const ROOT = __dirname;
-const PALETTE = { ink: '2A2016', cream: 'FAF6EF', sand: 'F3DDB8', clay: '7E4114', gold: '8F6212', soft: '4A4136', mute: '6B6256' };
+const PALETTE = { ground: 'E9ECE6', panel: 'CFDAD5', ink: '111A1F', soft: '444F52', mute: '5A6568', accent: '3B2F5C', frond: 'C6D34A', line: 'BFC6C0' };
 /* For function, not branding. */
-const FUNCTIONAL = { white: 'FFFFFF', black: '000000' /* shadows only */, green: '3F6B3A' /* in stock, wadis on the map */, 'trail blue': '4096A0' /* thin rule, tag or map dot only */ };
+const FUNCTIONAL = { white: 'FFFFFF', black: '000000' /* shadows only */, green: '3F6B3A' /* in stock, wadis on the map */, error: 'A8321F', 'trail blue': '4096A0' /* thin rule, tag or map dot only */, 'frond hover': 'B6C244' /* Frond darkened 8% (5a) */ };
 /* Tints of ink on cream, as solid values: hairlines and quiet panels. */
-const TINTS = { line: 'E5E1D9' /* ink 10% on cream */, panel: 'F2EDE6' /* ink 4% on cream */ };
+const TINTS = {};
 /* Garment colours shown as swatches and photo backdrops (product specs, not brand colours), and third-party marks. */
 const GARMENT = (() => { const out = new Set(); try { const d = path.join(ROOT, 'content', 'products');
   fs.readdirSync(d).filter(f => f.endsWith('.json')).forEach(f => { const j = JSON.parse(fs.readFileSync(path.join(d, f), 'utf8')); if (j.colourHex) out.add(String(j.colourHex).replace('#', '').toUpperCase()); }); } catch (e) {} return out; })();
@@ -57,7 +61,7 @@ if (require.main === module) {
   if (!off.size) { console.log('palette-guard: every colour on every page is in the brand palette or an allowed exception.'); process.exit(0); }
   console.log(`palette-guard: ${off.size} colour(s) outside the brand palette`);
   [...off.entries()].sort((a, b) => b[1].size - a[1].size).slice(0, 40).forEach(([h, s]) => console.log(`  ✗ #${h} on ${s.size} page(s), e.g. ${[...s].slice(0, 2).join(', ')}`));
-  console.log('  The palette is in MASTER_BRIEF §1 "Brand identity and house look". Use a palette value, or a tint of ink.');
+  console.log('  The palette is the "Passport" standard, section 3 (claude/BRAND-STANDARD-Passport-v1-29-Nov-2026.md). Use a palette value, or a tint of Night.');
   process.exit(1);
 }
 module.exports = { PALETTE, FUNCTIONAL, TINTS, scan };

@@ -1,9 +1,9 @@
 /* Shared RTL layer for Arabic pages. Copied from the shell CSS in build.js (21 Sep 2026 rules), so pages
    that are not built through shell() get the same Arabic typography and bidi fixes. */
 [dir="rtl"]{
-  --serif:'Amiri', 'Cormorant Garamond', Georgia, serif;
-  --sans:'IBM Plex Sans Arabic', Jost, system-ui, sans-serif;
-  --mono:'IBM Plex Sans Arabic', Jost, system-ui, sans-serif;
+  --serif:'Noto Kufi Arabic', 'SB Display',system-ui,sans-serif;
+  --sans:'Noto Sans Arabic', Archivo, system-ui, sans-serif;
+  --mono:'Noto Sans Arabic', Archivo, system-ui, sans-serif;
 }
 /* the Latin wordmark (.brand-sahra/.brand-beyond in the header, .logo-a/.logo-b on the product
    template) is excluded, so it keeps the face and tracking it has on the English page */
@@ -111,7 +111,7 @@ html[dir="rtl"] .loc-hero .loc-hero-inner:not(#sb-ar-a) .lh-k,
 html[dir="rtl"] .loc-hero .loc-hero-inner:not(#sb-ar-a) .lede,
 html[dir="rtl"] .loc-hero .loc-hero-inner:not(#sb-ar-a) .lg-ar,
 html[dir="rtl"] .loc-hero .loc-hero-inner:not(#sb-ar-a) .crumbs{text-align:right!important}
-html[dir="rtl"] .loc-hero h1:not(#sb-ar-a)::after{background:linear-gradient(270deg,#F3DDB8,rgba(243,221,184,0))!important}
+html[dir="rtl"] .loc-hero h1:not(#sb-ar-a)::after{background:linear-gradient(270deg,#CFDAD5,rgba(207,218,213,0))!important}
 html[dir="rtl"] .tr-hero .tr-tagline:not(#sb-ar-a){direction:rtl;unicode-bidi:isolate}
 
 /* S8. Tables, captions, the packing list, the guide disclaimer and the product accordion
@@ -157,7 +157,7 @@ html[dir="rtl"] .sb-qty:not(#sb-ar-a){direction:ltr}
 /* N3. Card and wallet names in the payment line stay whole Latin runs */
 html[dir="rtl"] .ss-trust:not(#sb-ar-a),html[dir="rtl"] .sb-pay-uae:not(#sb-ar-a){unicode-bidi:plaintext}
 /* N4. The gallery caption starts on the right and may take two lines in Arabic instead of an ellipsis */
-html[dir="rtl"] .ss-cap:not(#sb-ar-a){left:auto;right:12px;white-space:normal;text-overflow:clip;border-radius:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+html[dir="rtl"] .ss-cap:not(#sb-ar-a){left:auto;right:12px;white-space:normal;text-overflow:clip;border-radius:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 /* N12. "· Pantone 19-4011 TCX": the code is a Latin run; the bullet stays in front of it */
 html[dir="rtl"] .cw-txt:not(#sb-ar-a){unicode-bidi:isolate}
 /* N10. The place-guide tab strip scrolls: a soft edge on the left says there is more */
@@ -187,8 +187,8 @@ html[dir="rtl"] .hring-arrow.next:not(#sb-ar-a){right:auto;left:8px}
 /* Western digits in a heading face without Arabic (a Latin display serif on some sections) default to
    old-style figures, so "2 في 1" read as "2 في I"; lining figures throughout */
 html[dir="rtl"] :is(h1,h2,h3,h4):not(#sb-ar-a){font-variant-numeric:lining-nums}
-/* Labels the English pages set in Space Mono (eyebrows, card tags, "View the tee" links, mock-up badges,
-   review meta). Space Mono has no Arabic, so the Arabic fell back to a monospaced face and read as
+/* Labels the English pages set in SB Label (eyebrows, card tags, "View the tee" links, mock-up badges,
+   review meta). SB Label has no Arabic, so the Arabic fell back to a monospaced face and read as
    loose, disconnected letters (seen on the mirrored homepage, 31 Oct 2026). Arabic pages use the sans. */
 html[dir="rtl"] :is(.design-card .go,#s-hero.hx .hx-place,#s-hero.hx .hx-mk,.hring-card .hring-mk,.ig-eyebrow,.ig-follow,
   .ig-mock,.ig-kind,.ig-ago,.ig-foot-line,.cut-b,.lh-k,.foot-guides b,.eyebrow,.card-tag,.card-place,.qa-l,.qa-w,.qa-b,

@@ -20,23 +20,23 @@
 
 .sbw-bar{
   position:relative;z-index:62;display:block;width:100%;border:0;cursor:pointer;
-  background:linear-gradient(101deg,#F3DDB8 0%,#F3DDB8 38%,#F3DDB8 72%,#F3DDB8 100%);
-  color:#2A2016;font-family:var(--mono,'Space Mono',monospace);
+  background:linear-gradient(101deg,#CFDAD5 0%,#CFDAD5 38%,#CFDAD5 72%,#CFDAD5 100%);
+  color:#111A1F;font-family:SB Label,SB Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.16em;
   font-size:11.5px;letter-spacing:2px;text-transform:uppercase;line-height:1.45;
   padding:10px 16px;text-align:center;overflow:hidden;
   -webkit-appearance:none;appearance:none;
 }
-.sbw-bar:hover{background:linear-gradient(101deg,#F3DDB8 0%,#F3DDB8 38%,#F3DDB8 72%,#F3DDB8 100%)}
-.sbw-bar:focus-visible{outline:3px solid #2A2016;outline-offset:-3px}
+.sbw-bar:hover{background:linear-gradient(101deg,#CFDAD5 0%,#CFDAD5 38%,#CFDAD5 72%,#CFDAD5 100%)}
+.sbw-bar:focus-visible{outline:3px solid #111A1F;outline-offset:-3px}
 .sbw-bar-in{position:relative;z-index:2;display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center}
 .sbw-amt{font-weight:700;letter-spacing:2.4px}
-.sbw-sep{color:#7E4114}
+.sbw-sep{color:#3B2F5C}
 .sbw-go{
   display:inline-flex;align-items:center;gap:6px;
-  background:#2A2016;color:#F3DDB8;border-radius:999px;
+  background:#111A1F;color:#CFDAD5;border-radius:0;
   padding:4px 13px;letter-spacing:1.6px;font-size:10.5px;white-space:nowrap;
 }
-.sbw-bar:hover .sbw-go{background:#2A2016}
+.sbw-bar:hover .sbw-go{background:#111A1F}
 /* decorative — carries no words */
 .sbw-sheen{
   position:absolute;top:0;left:-40%;width:28%;height:100%;z-index:1;pointer-events:none;
@@ -45,7 +45,7 @@
 }
 /* transform, not left: animating left re-lays out the bar every frame and registers as layout shift (CLS) forever (28 Sep 2026) */
 @keyframes sbw-sweep{0%{transform:translateX(0)}55%{transform:translateX(565%)}100%{transform:translateX(565%)}}
-.sbw-dot{width:6px;height:6px;border-radius:50%;background:#7E4114;animation:sbw-pulse 1.7s ease-in-out infinite}
+.sbw-dot{width:6px;height:6px;border-radius:50%;background:#3B2F5C;animation:sbw-pulse 1.7s ease-in-out infinite}
 @keyframes sbw-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.55)}}
 @media(max-width:620px){
   .sbw-bar{font-size:10px;letter-spacing:1.1px;padding:9px 12px}
@@ -64,37 +64,37 @@
 /* ---------------------------------------------------------------- modal */
 .sbw-modal[hidden]{display:none!important}
 .sbw-modal{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px}
-.sbw-scrim{position:absolute;inset:0;background:rgba(42,32,22,.80);backdrop-filter:blur(3px)}
+.sbw-scrim{position:absolute;inset:0;background:rgba(17,26,31,.80);backdrop-filter:blur(3px)}
 .sbw-card{
   position:relative;width:min(520px,100%);max-height:calc(100vh - 40px);overflow-y:auto;
-  background:#2A2016;color:#FAF6EF;border:1px solid rgba(243,221,184,.42);
-  border-radius:18px;padding:38px 30px 30px;text-align:center;
+  background:#111A1F;color:#E9ECE6;border:1px solid rgba(207,218,213,.42);
+  border-radius:0;padding:38px 30px 30px;text-align:center;
   box-shadow:0 30px 90px rgba(0,0,0,.6);
   animation:sbw-in .42s cubic-bezier(.16,1,.3,1) both;
 }
 @keyframes sbw-in{from{transform:translateY(22px) scale(.97)}to{transform:none}}
 .sbw-glow{
   position:absolute;left:50%;top:-58px;width:300px;height:170px;margin-left:-150px;
-  background:radial-gradient(ellipse at center,rgba(243,221,184,.30),rgba(243,221,184,0) 70%);
+  background:radial-gradient(ellipse at center,rgba(207,218,213,.30),rgba(207,218,213,0) 70%);
   pointer-events:none;
 }
 .sbw-close{
   /* above the tote photo band (24 Sep: the photo was painted over the ×, so it could not be tapped) */
   position:absolute;right:8px;top:8px;z-index:5;width:44px;height:44px;display:flex;align-items:center;justify-content:center;
-  background:rgba(42,32,22,.55)!important;border-radius:50%;color:#FAF6EF!important;background:none;border:0;color:#E5E1D9;
+  background:rgba(17,26,31,.55)!important;border-radius:50%;color:#E9ECE6!important;background:none;border:0;color:#BFC6C0;
   font-size:27px;line-height:1;padding:0;cursor:pointer;
 }
-.sbw-close:hover{color:#F3DDB8}
+.sbw-close:hover{color:#CFDAD5}
 .sbw-eyebrow{
-  font-family:var(--mono,'Space Mono',monospace);font-size:10.5px;letter-spacing:3px;
-  text-transform:uppercase;color:#F3DDB8;margin-bottom:16px;
+  font-family:SB Label,SB Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.16em;font-size:10.5px;letter-spacing:3px;
+  text-transform:uppercase;color:#CFDAD5;margin-bottom:16px;
 }
 .sbw-big{
-  font-family:var(--serif,'Cormorant Garamond',Georgia,serif);font-weight:700;
-  font-size:clamp(58px,15vw,88px);line-height:.92;color:#F3DDB8;letter-spacing:-.02em;
+  font-family:SB Display,SB Display Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.04em;font-weight:700;
+  font-size:clamp(58px,15vw,88px);line-height:.92;color:#CFDAD5;letter-spacing:-.02em;
 }
 .sbw-big small{display:block;font-size:.26em;letter-spacing:3px;font-weight:400;
-  font-family:var(--mono,'Space Mono',monospace);color:#FAF6EF;margin-top:12px;text-transform:uppercase}
+  font-family:SB Label,SB Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.16em;color:#E9ECE6;margin-top:12px;text-transform:uppercase}
 /* Rebuilt 19 Sep (Faheem: the eye must land on BOTH fifties; the card was
    crowded and the photo small and off to one side). Three moves: the tote is a
    full-bleed band across the top of the card, the two halves of the offer are a
@@ -102,34 +102,34 @@
    fine print. The card pads 38px 30px, so the band cancels that with negative
    margins and takes the card's own top radius. */
 .sbw-hero{
-  position:relative;margin:-38px -30px 20px;border-radius:17px 17px 0 0;overflow:hidden;
-  background:#2A2016;aspect-ratio:1160/580;
+  position:relative;margin:-38px -30px 20px;border-radius:0;overflow:hidden;
+  background:#111A1F;aspect-ratio:1160/580;
 }
 .sbw-hero img{width:100%;height:100%;object-fit:cover;display:block}
 .sbw-hero::after{
   content:"";position:absolute;inset:auto 0 0 0;height:62%;pointer-events:none;
-  background:linear-gradient(180deg,rgba(42,32,22,0),rgba(42,32,22,.88));
+  background:linear-gradient(180deg,rgba(17,26,31,0),rgba(17,26,31,.88));
 }
 .sbw-hero figcaption{
   position:absolute;left:0;right:0;bottom:10px;z-index:2;
-  font-family:var(--mono,'Space Mono',monospace);font-size:10.5px;letter-spacing:2.2px;
-  text-transform:uppercase;color:#F3DDB8;
+  font-family:SB Label,SB Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.16em;font-size:10.5px;letter-spacing:2.2px;
+  text-transform:uppercase;color:#CFDAD5;
 }
 .sbw-pair{
   display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 20px;
 }
 .sbw-tile{
-  border:1px solid rgba(243,221,184,.38);border-radius:12px;
-  background:rgba(243,221,184,.07);padding:16px 10px 14px;
+  border:1px solid rgba(207,218,213,.38);border-radius:0;
+  background:rgba(207,218,213,.07);padding:16px 10px 14px;
 }
 .sbw-tile b{
-  display:block;font-family:var(--serif,'Cormorant Garamond',Georgia,serif);font-size-adjust:.44;
-  font-weight:700;font-size:clamp(34px,8.6vw,46px);line-height:.95;color:#F3DDB8;letter-spacing:-.01em;
+  display:block;font-family:SB Display,SB Display Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.04em;font-size-adjust:.44;
+  font-weight:700;font-size:clamp(34px,8.6vw,46px);line-height:.95;color:#CFDAD5;letter-spacing:-.01em;
   white-space:nowrap;
 }
 .sbw-tile span{
-  display:block;margin-top:8px;font-family:var(--mono,'Space Mono',monospace);
-  font-size:10.5px;letter-spacing:2px;text-transform:uppercase;color:#FAF6EF;line-height:1.7;
+  display:block;margin-top:8px;font-family:SB Label,SB Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.16em;
+  font-size:10.5px;letter-spacing:2px;text-transform:uppercase;color:#E9ECE6;line-height:1.7;
 }
 /* The AED 100 sum (19 Sep). Set as a receipt total, not a third tile: a hairline
    above it, no border of its own and no gold fill, so it reads as the total of
@@ -139,45 +139,45 @@
    without it outranking the two halves it is made of. */
 .sbw-sum{
   display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:0 10px;
-  margin:0 0 18px;padding-top:13px;border-top:1px solid rgba(243,221,184,.30);
+  margin:0 0 18px;padding-top:13px;border-top:1px solid rgba(207,218,213,.30);
 }
-.sbw-sum small{font-family:var(--mono,'Space Mono',monospace);font-size:10.5px;letter-spacing:2px;
-  text-transform:uppercase;color:#FAF6EF}
-.sbw-sum b{font-family:var(--serif,'Cormorant Garamond',Georgia,serif);font-size-adjust:.44;
-  font-weight:700;font-size:clamp(32px,8vw,38px);line-height:1;color:#F3DDB8;
+.sbw-sum small{font-family:SB Label,SB Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.16em;font-size:10.5px;letter-spacing:2px;
+  text-transform:uppercase;color:#E9ECE6}
+.sbw-sum b{font-family:SB Display,SB Display Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.04em;font-size-adjust:.44;
+  font-weight:700;font-size:clamp(32px,8vw,38px);line-height:1;color:#CFDAD5;
   letter-spacing:-.01em;white-space:nowrap}
 .sbw-plus{
-  font-family:var(--sans,Jost,system-ui,sans-serif);font-size:15px;line-height:1.4;
-  color:#FAF6EF;margin:12px 0 4px;
+  font-family:Archivo,SB Fallback,system-ui,sans-serif;font-size:15px;line-height:1.4;
+  color:#E9ECE6;margin:12px 0 4px;
 }
-.sbw-plus span{color:#F3DDB8;font-weight:600;margin-right:4px}
-.sbw-plus b{color:#F3DDB8;font-weight:600;white-space:nowrap}
-.sbw-rule{width:58px;height:2px;background:#F3DDB8;margin:20px auto}
+.sbw-plus span{color:#CFDAD5;font-weight:600;margin-right:4px}
+.sbw-plus b{color:#CFDAD5;font-weight:600;white-space:nowrap}
+.sbw-rule{width:58px;height:2px;background:#CFDAD5;margin:20px auto}
 .sbw-list{list-style:none;margin:0 0 22px;padding:0;text-align:left;display:inline-block}
 .sbw-list li{
-  font-family:var(--sans,Jost,system-ui,sans-serif);font-size:14.5px;line-height:1.5;
-  color:#FAF6EF;padding:7px 0 7px 26px;position:relative;
+  font-family:Archivo,SB Fallback,system-ui,sans-serif;font-size:14.5px;line-height:1.5;
+  color:#E9ECE6;padding:7px 0 7px 26px;position:relative;
 }
-.sbw-list li::before{content:"✦";position:absolute;left:0;top:7px;color:#F3DDB8}
+.sbw-list li::before{content:"✦";position:absolute;left:0;top:7px;color:#CFDAD5}
 .sbw-form{display:flex;gap:8px;margin-bottom:12px}
 .sbw-form input{
-  flex:1;min-width:0;background:#2A2016;border:1px solid rgba(243,221,184,.40);
-  border-radius:8px;padding:14px 15px;color:#FAF6EF;font-size:16px;
-  font-family:var(--sans,Jost,system-ui,sans-serif);
+  flex:1;min-width:0;background:#111A1F;border:1px solid rgba(207,218,213,.40);
+  border-radius:0;padding:14px 15px;color:#E9ECE6;font-size:16px;
+  font-family:Archivo,SB Fallback,system-ui,sans-serif;
 }
-.sbw-form input::placeholder{color:#6B6256}
-.sbw-form input:focus{outline:2px solid #F3DDB8;outline-offset:1px;border-color:#F3DDB8}
+.sbw-form input::placeholder{color:#5A6568}
+.sbw-form input:focus{outline:2px solid #CFDAD5;outline-offset:1px;border-color:#CFDAD5}
 .sbw-form button{
-  background:#F3DDB8;color:#2A2016;border:0;border-radius:8px;cursor:pointer;
-  padding:14px 22px;font-family:var(--mono,'Space Mono',monospace);
+  background:#CFDAD5;color:#111A1F;border:0;border-radius:0;cursor:pointer;
+  padding:14px 22px;font-family:SB Label,SB Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.16em;
   font-size:11.5px;letter-spacing:1.6px;text-transform:uppercase;white-space:nowrap;
 }
-.sbw-form button:hover{background:#F3DDB8}
-.sbw-form button:disabled{cursor:default;background:#6B6256;color:#2A2016}
-.sbw-fine{font-family:var(--sans,Jost,system-ui,sans-serif);font-size:12px;line-height:1.5;color:#E5E1D9}
-.sbw-err{display:none;color:#F3DDB8;font-size:13px;margin-bottom:10px;font-family:var(--sans,Jost,system-ui,sans-serif)}
+.sbw-form button:hover{background:#CFDAD5}
+.sbw-form button:disabled{cursor:default;background:#5A6568;color:#111A1F}
+.sbw-fine{font-family:Archivo,SB Fallback,system-ui,sans-serif;font-size:12px;line-height:1.5;color:#BFC6C0}
+.sbw-err{display:none;color:#CFDAD5;font-size:13px;margin-bottom:10px;font-family:Archivo,SB Fallback,system-ui,sans-serif}
 .sbw-modal.is-err .sbw-err{display:block}
-.sbw-modal.is-err .sbw-form input{border-color:#F3DDB8}
+.sbw-modal.is-err .sbw-form input{border-color:#CFDAD5}
 
 /* success */
 .sbw-won{display:none}
@@ -185,22 +185,22 @@
 .sbw-modal.is-won .sbw-ask{display:none}
 .sbw-code{
   display:flex;align-items:center;justify-content:space-between;gap:12px;
-  border:2px dashed #F3DDB8;border-radius:10px;padding:15px 18px;margin:6px 0 16px;
+  border:2px dashed #CFDAD5;border-radius:0;padding:15px 18px;margin:6px 0 16px;
 }
 .sbw-code b{
-  font-family:var(--mono,'Space Mono',monospace);font-size:21px;letter-spacing:3px;color:#F3DDB8;font-weight:700;
+  font-family:SB Label,SB Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.16em;font-size:21px;letter-spacing:3px;color:#CFDAD5;font-weight:700;
 }
 .sbw-copy{
-  background:none;border:1px solid #F3DDB8;color:#F3DDB8;border-radius:6px;cursor:pointer;
-  padding:8px 13px;font-family:var(--mono,'Space Mono',monospace);font-size:10.5px;letter-spacing:1.4px;text-transform:uppercase;
+  background:none;border:1px solid #CFDAD5;color:#CFDAD5;border-radius:0;cursor:pointer;
+  padding:8px 13px;font-family:SB Label,SB Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.16em;font-size:10.5px;letter-spacing:1.4px;text-transform:uppercase;
 }
-.sbw-copy:hover{background:#F3DDB8;color:#2A2016}
+.sbw-copy:hover{background:#CFDAD5;color:#111A1F}
 .sbw-shop{
-  display:block;background:#F3DDB8;color:#2A2016;text-decoration:none;border-radius:8px;
-  padding:15px;font-family:var(--mono,'Space Mono',monospace);font-size:12px;
+  display:block;background:#CFDAD5;color:#111A1F;text-decoration:none;border-radius:0;
+  padding:15px;font-family:SB Label,SB Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.16em;font-size:12px;
   letter-spacing:2px;text-transform:uppercase;margin-bottom:14px;
 }
-.sbw-shop:hover{background:#F3DDB8}
+.sbw-shop:hover{background:#CFDAD5}
 
 /* side by side the input collapses to ~135px on a 390px phone and the
    placeholder truncates — on the one control the whole offer depends on */
@@ -209,7 +209,7 @@
   .sbw-form button{width:100%}
   .sbw-card{padding:34px 22px 26px}
   .sbw-list li{font-size:14px;padding-left:24px}
-  .sbw-hero{margin:-34px -22px 16px;border-radius:17px 17px 0 0}
+  .sbw-hero{margin:-34px -22px 16px;border-radius:0}
   .sbw-pair{gap:9px}
   .sbw-tile{padding:13px 8px 12px}
   .sbw-tile span{font-size:9.5px;letter-spacing:1.6px}
@@ -238,15 +238,15 @@
 /* ------------------------------------------------ teaser (23 Sep 2026)
    Product pages and ad landings: a small offer chip instead of the modal. */
 .sbw-teaser{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:110;display:flex;align-items:stretch;
-  background:#2A2016;color:#F3DDB8;border-radius:999px;box-shadow:0 10px 30px rgba(42,32,22,.28);
-  font-family:var(--mono,'Space Mono',monospace);font-size:11px;letter-spacing:1.2px;text-transform:uppercase;
+  background:#111A1F;color:#CFDAD5;border-radius:0;box-shadow:0 10px 30px rgba(17,26,31,.28);
+  font-family:SB Label,SB Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.16em;font-size:11px;letter-spacing:1.2px;text-transform:uppercase;
   transform:translateY(140%);opacity:0;transition:transform .45s cubic-bezier(.4,0,.2,1),opacity .3s,bottom .35s}
 .sbw-teaser.on{transform:none;opacity:1}
 .sbw-teaser.lift{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 .sbw-teaser button{background:none;border:0;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer;min-height:44px}
 .sbw-teaser-go{padding:0 6px 0 18px;font-weight:700}
-.sbw-teaser-x{padding:0 16px 0 10px;font-size:17px;line-height:1;color:#F3DDB8}
-.sbw-teaser button:focus-visible{outline:2px solid #F3DDB8;outline-offset:-4px;border-radius:999px}
+.sbw-teaser-x{padding:0 16px 0 10px;font-size:17px;line-height:1;color:#CFDAD5}
+.sbw-teaser button:focus-visible{outline:2px solid #CFDAD5;outline-offset:-4px;border-radius:0}
 @media(prefers-reduced-motion:reduce){.sbw-teaser{transition:none}}
 
 /* 23 Sep 2026 (CRO review): the offer bar is injected by script into the
@@ -332,18 +332,18 @@ body.sbw-on #mode-note{display:none!important}
 .sbw-host>.sb-ship-uae,.sbw-host>.sb-ship-gcc,.sbw-host>.sb-ship-intl,.sbw-host>:not(.sbw-wrap){display:none!important}
 body.sbw-on>.note{display:none!important}
 
-/* Arabic pages (30 Sep 2026): Arabic script must not be letter-spaced or set in Space Mono
+/* Arabic pages (30 Sep 2026): Arabic script must not be letter-spaced or set in SB Label
    (tracking breaks the joins between letters), so the bar, teaser and card switch to the
    /ar/ face. The code itself stays monospaced. */
-html[lang="ar"] .sbw-bar,html[lang="ar"] .sbw-teaser,html[lang="ar"] .sbw-card{font-family:'IBM Plex Sans Arabic',system-ui,sans-serif!important}
+html[lang="ar"] .sbw-bar,html[lang="ar"] .sbw-teaser,html[lang="ar"] .sbw-card{font-family:'Noto Sans Arabic',system-ui,sans-serif!important}
 html[lang="ar"] .sbw-bar *,html[lang="ar"] .sbw-teaser *,html[lang="ar"] .sbw-card *{letter-spacing:0!important;text-transform:none!important}
 html[lang="ar"] .sbw-bar{font-size:12.5px}
-html[lang="ar"] .sbw-code b{font-family:var(--mono,'Space Mono',monospace)!important;letter-spacing:.08em!important}
+html[lang="ar"] .sbw-code b{font-family:SB Label,SB Fallback,system-ui,sans-serif!important;text-transform:uppercase;letter-spacing:.16em;letter-spacing:.08em!important}
 @media(max-width:620px){html[lang="ar"] .sbw-bar{font-size:12px}html[lang="ar"] .sbw-go{font-size:11px}}
 /* 12 Oct 2026: clear of the ambient-sound button (home and /shop/, desktop) */
 .sbw-teaser.sbw-teaser-amb{left:74px}
 /* 13 Oct 2026: ad visits - the bar shows the code itself and copies it on tap */
-.sbw-bar-code .sbw-code-t{font-family:'Space Mono',ui-monospace,monospace;font-weight:700;letter-spacing:1.4px;background:rgba(42,32,22,.1);border:1px dashed rgba(42,32,22,.55);padding:1px 6px;border-radius:4px}
+.sbw-bar-code .sbw-code-t{font-family:SB Label,SB Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.16em;font-weight:700;letter-spacing:1.4px;background:rgba(17,26,31,.1);border:1px dashed rgba(17,26,31,.55);padding:1px 6px;border-radius:0}
 .sbw-bar-code.sbw-copied .sbw-bcopy{background:#3F6B3A;color:#fff}
 @media(max-width:620px){
   .sbw-bar-code .sbw-bar-in>.sbw-amt,.sbw-bar-code .sbw-bar-in>.sbw-sep{display:inline}
@@ -357,7 +357,7 @@ html[lang="ar"] .sbw-code b{font-family:var(--mono,'Space Mono',monospace)!impor
    is the message; the delivery line rides beside it only where both fit on one line.
    Phones get two lines rather than an ellipsis: the stage wording is Faheem's and is
    never cut. */
-a.sbw-bar,a.sbw-bar:visited{text-decoration:none;color:#2A2016}
+a.sbw-bar,a.sbw-bar:visited{text-decoration:none;color:#111A1F}
 .sbw-msg{font-weight:700;letter-spacing:1.6px}
 @media(max-width:1239px){.sbw-wrap .sbw-shipwrap{display:none!important}}
 /* 12 Nov 2026 (Faheem: "Top banner should also say shipping worldwide"): where the delivery line cannot sit beside the
@@ -370,21 +370,21 @@ a.sbw-bar,a.sbw-bar:visited{text-decoration:none;color:#2A2016}
   .sbw-note .sbw-msg{white-space:normal;text-align:center;letter-spacing:.5px;line-height:1.3;font-size:10px}
   .sbw-note .sbw-dot{flex:0 0 auto}
 }
-html[lang="ar"] .sbw-note .sbw-msg{font-family:var(--mono,'Space Mono',monospace)!important;text-transform:uppercase!important}
+html[lang="ar"] .sbw-note .sbw-msg{font-family:SB Label,SB Fallback,system-ui,sans-serif!important;text-transform:uppercase;letter-spacing:.16em;text-transform:uppercase!important}
 
 /* 23 Oct 2026 (Faheem: "The font on top bar and 'free next day delivery' line is not approved. It's
    inconsistent with rest of the site"). The bar carries sentences, so it is set like the rest of the
-   site's UI text: Jost, sentence case, normal tracking (MASTER_BRIEF typography, 18 Sep 2026: Jost for
-   body and UI; Space Mono only for short eyebrows and labels). */
+   site's UI text: Archivo, sentence case, normal tracking (MASTER_BRIEF typography, 18 Sep 2026: Archivo for
+   body and UI; SB Label only for short eyebrows and labels). */
 .sbw-bar,.sbw-bar .sbw-msg,.sbw-bar .sbw-amt,.sbw-bar .sbw-go,.sbw-bar .sbw-shipwrap,.sbw-bar .sbw-shipwrap *,
 html[lang="ar"] .sbw-note .sbw-msg,.sb-topbar,.sb-topbar *{
-  font-family:var(--sans,Jost,system-ui,sans-serif)!important;text-transform:none!important;letter-spacing:.01em!important}
+  font-family:Archivo,SB Fallback,system-ui,sans-serif!important;text-transform:none!important;letter-spacing:.01em!important}
 .sbw-bar{font-size:14px;line-height:1.4}
 .sbw-bar .sbw-msg{font-weight:600}
 @media(max-width:620px){.sbw-bar{font-size:12.5px}.sbw-note .sbw-msg{font-size:12.5px!important;letter-spacing:0!important}}
-/* the same for the other delivery / trust lines that were set in Space Mono capitals (/shop/ trust row,
+/* the same for the other delivery / trust lines that were set in SB Label capitals (/shop/ trust row,
    the no-JS delivery note) */
-.trust-row div,body>.note,body>.note *{font-family:var(--sans,Jost,system-ui,sans-serif)!important;text-transform:none!important;letter-spacing:.01em!important}
+.trust-row div,body>.note,body>.note *{font-family:Archivo,SB Fallback,system-ui,sans-serif!important;text-transform:none!important;letter-spacing:.01em!important}
 .trust-row div{font-size:14px!important;font-weight:500}
 
 /* ==========================================================================
@@ -396,15 +396,15 @@ html[lang="ar"] .sbw-note .sbw-msg,.sb-topbar,.sb-topbar *{
    .sbc-bis    "Tell me when it's back" on a sold-out size or a fit that is back soon (sahra-specimen.js)
    ========================================================================== */
 .sbc-form{display:flex;gap:8px;margin:14px 0 0;max-width:460px}
-.sbc-form input{flex:1;min-width:0;height:48px;padding:0 16px;box-sizing:border-box;border:1px solid rgba(42,32,22,.28);border-radius:999px;background:#FFFFFF;color:#2A2016;font:400 16px/1 Jost,system-ui,sans-serif}
-.sbc-form input:focus-visible{outline:2px solid #7E4114;outline-offset:2px;border-color:#7E4114}
-.sbc-form button{flex:none;height:48px;padding:0 20px;border:0;border-radius:999px;background:#2A2016;color:#FAF6EF;font:600 15px/1 Jost,system-ui,sans-serif!important;letter-spacing:.01em!important;text-transform:none!important;cursor:pointer;white-space:nowrap}
-.sbc-form button:hover{background:#7E4114}
-.sbc-form button:focus-visible{outline:2px solid #7E4114;outline-offset:2px}
+.sbc-form input{flex:1;min-width:0;height:48px;padding:0 16px;box-sizing:border-box;border:1px solid rgba(17,26,31,.28);border-radius:0;background:#FFFFFF;color:#111A1F;font:400 16px/1 Archivo,SB Fallback,system-ui,sans-serif}
+.sbc-form input:focus-visible{outline:2px solid #3B2F5C;outline-offset:2px;border-color:#3B2F5C}
+.sbc-form button{flex:none;height:48px;padding:0 20px;border:0;border-radius:0;background:#111A1F;color:#E9ECE6;font:600 15px/1 Archivo,SB Fallback,system-ui,sans-serif!important;letter-spacing:.01em!important;text-transform:none!important;cursor:pointer;white-space:nowrap}
+.sbc-form button:hover{background:#3B2F5C}
+.sbc-form button:focus-visible{outline:2px solid #3B2F5C;outline-offset:2px}
 .sbc-form button:disabled{opacity:.7;cursor:default}
-.sbc-err{display:none;margin:10px 0 0;color:#7E4114;font:500 14.5px/1.45 Jost,system-ui,sans-serif}
+.sbc-err{display:none;margin:10px 0 0;color:#3B2F5C;font:500 14.5px/1.45 Archivo,SB Fallback,system-ui,sans-serif}
 .err .sbc-err{display:block!important}
-.sbc-ok{display:none;margin:12px 0 0;color:#3F6B3A;font:500 15.5px/1.5 Jost,system-ui,sans-serif}
+.sbc-ok{display:none;margin:12px 0 0;color:#3F6B3A;font:500 15.5px/1.5 Archivo,SB Fallback,system-ui,sans-serif}
 .done .sbc-form{display:none}
 .done .sbc-ok{display:block}
 .sbc-ok-no,.sbc-ok-sent,.done .sbc-ok-no,.done .sbc-ok-sent,.done.w-no .sbc-ok,.done.w-sent .sbc-ok{display:none}
@@ -422,57 +422,57 @@ html body .news[data-waitlist-wrap].done.w-no .news-ok-no,html body .news[data-w
 /* the sheet: a card at the foot of the screen on a phone, in the corner on a computer; not a pop-up over the page */
 .sbc-sheet{position:fixed;z-index:140;left:0;right:0;bottom:0;padding:0 10px calc(10px + env(safe-area-inset-bottom,0px));pointer-events:none}
 .sbc-sheet[hidden]{display:none!important}
-.sbc-card{position:relative;max-width:440px;margin:0 auto;padding:22px 20px 16px;background:#FAF6EF;color:#2A2016;border:1px solid rgba(42,32,22,.12);border-radius:20px;box-shadow:0 18px 50px rgba(0,0,0,.22);pointer-events:auto;
+.sbc-card{position:relative;max-width:440px;margin:0 auto;padding:22px 20px 16px;background:#E9ECE6;color:#111A1F;border:1px solid rgba(17,26,31,.12);border-radius:0;box-shadow:0 18px 50px rgba(0,0,0,.22);pointer-events:auto;
   transform:translateY(24px);opacity:0;transition:transform .32s cubic-bezier(.2,.8,.2,1),opacity .26s}
 .sbc-sheet.on .sbc-card{transform:none;opacity:1}
 @media(min-width:900px){.sbc-sheet{left:auto;right:24px;bottom:100px;padding:0}.sbc-card{width:400px}}
 @media(prefers-reduced-motion:reduce){.sbc-card{transition:none}}
-.sbc-eye{display:block;font:500 12.5px/1.2 Jost,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#7E4114;margin:0 0 6px}
-.sbc-card h2{font-family:'Cormorant Garamond',Georgia,serif;font-size-adjust:.44;font-weight:600;font-size:30px;line-height:1.08;margin:0 36px 8px 0;color:#2A2016;text-wrap:balance}
+.sbc-eye{display:block;font:500 12.5px/1.2 Archivo,SB Fallback,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#3B2F5C;margin:0 0 6px}
+.sbc-card h2{font-family:SB Display,SB Display Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.04em;font-size-adjust:.44;font-weight:600;font-size:30px;line-height:1.08;margin:0 36px 8px 0;color:#111A1F;text-wrap:balance}
 .sbc-sheet[dir="rtl"] .sbc-card h2{margin:0 0 8px 36px}
-.sbc-p{margin:0;font:400 15.5px/1.55 Jost,system-ui,sans-serif;color:#4A4136}
-.sbc-fine{margin:12px 0 0;font:400 13px/1.5 Jost,system-ui,sans-serif;color:#6B6256}
-.sbc-no{border:0;background:none;padding:0 0 0 6px;font:inherit;color:#2A2016;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:24px}
-.sbc-x{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;border-radius:50%;background:none;color:#2A2016;font-size:18px;line-height:1;cursor:pointer}
+.sbc-p{margin:0;font:400 15.5px/1.55 Archivo,SB Fallback,system-ui,sans-serif;color:#444F52}
+.sbc-fine{margin:12px 0 0;font:400 13px/1.5 Archivo,SB Fallback,system-ui,sans-serif;color:#5A6568}
+.sbc-no{border:0;background:none;padding:0 0 0 6px;font:inherit;color:#111A1F;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:24px}
+.sbc-x{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;border-radius:50%;background:none;color:#111A1F;font-size:18px;line-height:1;cursor:pointer}
 .sbc-sheet[dir="rtl"] .sbc-x{right:auto;left:10px}
-.sbc-x:hover{background:rgba(42,32,22,.06)}
-.sbc-x:focus-visible,.sbc-no:focus-visible{outline:2px solid #7E4114;outline-offset:2px}
+.sbc-x:hover{background:rgba(17,26,31,.06)}
+.sbc-x:focus-visible,.sbc-no:focus-visible{outline:2px solid #3B2F5C;outline-offset:2px}
 .sbc-card .sbc-form{max-width:none}
 /* the buy bar sits at the foot of product pages on a phone: the card rises above it */
 @media(max-width:899px){html.ss-page .sbc-sheet{bottom:var(--ss-h,112px)}}
 
 /* the bag line */
-.sbc-bag{margin:0 0 12px;padding:10px 12px;border:1px dashed rgba(42,32,22,.25);border-radius:12px;background:#FFFFFF}
-.sbc-bag-t{display:block;width:100%;border:0;background:none;padding:2px 0;text-align:inherit;font:500 14.5px/1.45 Jost,system-ui,sans-serif;color:#2A2016;cursor:pointer;min-height:24px}
-.sbc-bag-t u{color:#7E4114;text-underline-offset:3px;white-space:nowrap}
+.sbc-bag{margin:0 0 12px;padding:10px 12px;border:1px dashed rgba(17,26,31,.25);border-radius:0;background:#FFFFFF}
+.sbc-bag-t{display:block;width:100%;border:0;background:none;padding:2px 0;text-align:inherit;font:500 14.5px/1.45 Archivo,SB Fallback,system-ui,sans-serif;color:#111A1F;cursor:pointer;min-height:24px}
+.sbc-bag-t u{color:#3B2F5C;text-underline-offset:3px;white-space:nowrap}
 .sbc-bag .sbc-form{margin-top:10px}
 .sbc-bag .sbc-form input,.sbc-bag .sbc-form button{height:44px}
 .sbc-bag.done .sbc-bag-t{display:none}
 .sb-cap-done .sbc-bag:not(.done){display:none}
 
 /* the block on product pages and the tile on /shop/ */
-.sbc-blk{max-width:900px;margin:28px auto;padding:26px 22px;background:#F3DDB8;color:#2A2016;border-radius:18px}
-.sbc-blk .sbc-eye{color:#7E4114}
-.sbc-blk h2{font-family:'Cormorant Garamond',Georgia,serif;font-size-adjust:.44;font-weight:600;font-size:clamp(28px,6vw,38px);line-height:1.08;margin:0 0 8px;color:#2A2016;text-wrap:balance}
+.sbc-blk{max-width:900px;margin:28px auto;padding:26px 22px;background:#CFDAD5;color:#111A1F;border-radius:0}
+.sbc-blk .sbc-eye{color:#3B2F5C}
+.sbc-blk h2{font-family:SB Display,SB Display Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.04em;font-size-adjust:.44;font-weight:600;font-size:clamp(28px,6vw,38px);line-height:1.08;margin:0 0 8px;color:#111A1F;text-wrap:balance}
 .sbc-blk .sbc-p{max-width:60ch}
-.sbc-blk .sbc-ok{color:#2A2016}
+.sbc-blk .sbc-ok{color:#111A1F}
 @media(min-width:900px){.sbc-blk{padding:32px 34px}}
 .pcards .sbc-tile{grid-column:1/-1;margin:6px 0}
 
 /* Tell me when it's back */
-.sbc-bis{margin:10px 0 0;font:400 15px/1.5 Jost,system-ui,sans-serif;color:#2A2016}
-.sbc-bis-t{border:0;background:none;padding:0;font:inherit;font-weight:500;color:#7E4114;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:24px}
-.sbc-bis-f{margin-top:8px;padding:14px;border:1px solid rgba(42,32,22,.15);border-radius:14px;background:#FFFFFF}
+.sbc-bis{margin:10px 0 0;font:400 15px/1.5 Archivo,SB Fallback,system-ui,sans-serif;color:#111A1F}
+.sbc-bis-t{border:0;background:none;padding:0;font:inherit;font-weight:500;color:#3B2F5C;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:24px}
+.sbc-bis-f{margin-top:8px;padding:14px;border:1px solid rgba(17,26,31,.15);border-radius:0;background:#FFFFFF}
 .sbc-bis-f[hidden]{display:none}
-.sbc-bis-f label{display:block;font:500 14px/1.4 Jost,system-ui,sans-serif;margin:0 0 6px}
+.sbc-bis-f label{display:block;font:500 14px/1.4 Archivo,SB Fallback,system-ui,sans-serif;margin:0 0 6px}
 .sbc-bis-sz{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 4px}
-.sbc-bis-sz button{min-width:48px;height:40px;padding:0 12px;border:1px solid rgba(42,32,22,.3);border-radius:999px;background:#FFFFFF;color:#2A2016;font:500 15px/1 Jost,system-ui,sans-serif;cursor:pointer}
-.sbc-bis-sz button[aria-pressed="true"]{background:#2A2016;color:#FAF6EF;border-color:#2A2016}
-.sbc-bis-sz button:focus-visible{outline:2px solid #7E4114;outline-offset:2px}
+.sbc-bis-sz button{min-width:48px;height:40px;padding:0 12px;border:1px solid rgba(17,26,31,.3);border-radius:0;background:#FFFFFF;color:#111A1F;font:500 15px/1 Archivo,SB Fallback,system-ui,sans-serif;cursor:pointer}
+.sbc-bis-sz button[aria-pressed="true"]{background:#111A1F;color:#E9ECE6;border-color:#111A1F}
+.sbc-bis-sz button:focus-visible{outline:2px solid #3B2F5C;outline-offset:2px}
 .sbc-bis .sbc-form{margin-top:10px}
 /* the page-wide input and legibility rules (legibility.js, the homepage's own form styles) are more specific than the
    ones above: the sign-up fields keep their size everywhere */
-html body .sbc-form input[type=email]{height:48px!important;min-height:48px!important;padding:0 16px!important;font-size:16px!important;line-height:1!important;border-radius:999px!important;margin:0!important}
+html body .sbc-form input[type=email]{height:48px!important;min-height:48px!important;padding:0 16px!important;font-size:16px!important;line-height:1!important;border-radius:0!important;margin:0!important}
 html body .sbc-bag .sbc-form input[type=email]{height:44px!important;min-height:44px!important}
 @media(max-width:620px){
   .sbc-card{padding:18px 18px 12px}
@@ -487,10 +487,10 @@ html body .sbc-blk h2{font-size:clamp(28px,6vw,38px)!important;line-height:1.08!
 @media(max-width:620px){html body .sbc-card h2{font-size:25px!important}html body .sbc-card .sbc-p{font-size:15px!important;line-height:1.5!important}}
 
 /* 14 Nov 2026: the welcome code as one quiet line on product pages */
-.sbc-link{max-width:760px;margin:28px auto 8px;padding:0 16px;text-align:center;font:400 15px/1.5 Jost,system-ui,sans-serif;color:#4A4136}
+.sbc-link{max-width:760px;margin:28px auto 8px;padding:0 16px;text-align:center;font:400 15px/1.5 Archivo,SB Fallback,system-ui,sans-serif;color:#444F52}
 html body p.sbc-link{font-size:15px!important;line-height:1.5!important}
 .sbc-link a{color:inherit;text-decoration:none}
-.sbc-link a span{color:#7E4114;text-decoration:underline;text-underline-offset:3px}
+.sbc-link a span{color:#3B2F5C;text-decoration:underline;text-underline-offset:3px}
 html.sb-cap-done .sbc-link{display:none}
 /* 18 Nov 2026 (persona audit): the delivery line beside the house line follows the market too */
 .sbw-msg-ship .sb-ship-gcc,.sbw-msg-ship .sb-ship-intl{display:none}

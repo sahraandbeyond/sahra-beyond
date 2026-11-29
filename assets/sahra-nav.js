@@ -281,7 +281,7 @@ function sbStage() {
       bar.querySelector('a').addEventListener('click', function () { done(); try { if (window.track) track('language_switch', { to: 'ar', from_path: location.pathname, via: 'ar_offer' }); } catch (e) {} });
       bar.querySelector('button').addEventListener('click', function () { done(); bar.remove(); });
       if (!document.getElementById('sbl-offer-css')) { var st = document.createElement('style'); st.id = 'sbl-offer-css';
-        st.textContent = '.sbl-offer{display:flex;align-items:center;justify-content:center;gap:10px;padding:6px 16px 6px 44px;position:relative;background:#F3DDB8;color:#2A2016;font:500 14px/1.4 system-ui,sans-serif}.sbl-offer a{color:#2A2016;text-decoration:underline;text-underline-offset:3px;min-height:32px;display:inline-flex;align-items:center}.sbl-offer button{position:absolute;left:6px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;background:none;color:#2A2016;font-size:20px;cursor:pointer}';
+        st.textContent = '.sbl-offer{display:flex;align-items:center;justify-content:center;gap:10px;padding:6px 16px 6px 44px;position:relative;background:#CFDAD5;color:#111A1F;font:500 14px/1.4 system-ui,sans-serif}.sbl-offer a{color:#111A1F;text-decoration:underline;text-underline-offset:3px;min-height:32px;display:inline-flex;align-items:center}.sbl-offer button{position:absolute;left:6px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;background:none;color:#111A1F;font-size:20px;cursor:pointer}';
         document.head.appendChild(st); }
     } catch (e) {}
   }

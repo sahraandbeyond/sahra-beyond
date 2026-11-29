@@ -294,7 +294,7 @@ for (const file of ['index.html', 'classic/index.html', 'homepage-preview.html']
       check('the clone prices itself', (cl.querySelector('.sb-price') || {}).getAttribute('data-handle') === 'hajar-mountains-oversized');
       const pl2 = cl.querySelector('.card-place');
       check('the clone carries its own place, not the template\'s',
-        !pl2 || (pl2.textContent || '').trim() === 'Inspired by Wadi Naqab', 'clone says "' + ((pl2 || {}).textContent || '') + '"');
+        !pl2 || (pl2.textContent || '').trim() === 'Wadi Naqab', 'clone says "' + ((pl2 || {}).textContent || '') + '"');
     }
   }
 
@@ -366,7 +366,7 @@ for (const file of ['index.html', 'classic/index.html', 'homepage-preview.html']
     const p = PRODUCTS.find(x => x.handle === PROD(c.getAttribute('href')));
     const pl = c.querySelector('.card-place');
     const txt = pl ? (pl.textContent || '').trim() : '';
-    return p && p.place && txt !== ('Inspired by ' + p.place);
+    return p && p.place && txt !== p.place && txt.indexOf(p.place + ' · ') !== 0;   /* 29 Nov 2026 (Passport): the place label, "Al Quaa · Abu Dhabi" */
   }).map(c => PROD(c.getAttribute('href')));
   check('every place line matches its own product', strays.length === 0, 'wrong: ' + strays.join(', '));
 }
@@ -1110,7 +1110,7 @@ console.log('\n\x1b[1mhomepage - the scroll journey\x1b[0m');
     check('r117: the bag no longer says Trail has no size chart; it links to the Trail chart', (function () { var c = rd('assets/sahra-cart.js'); return !/No size chart yet/.test(c) && /size-guide\/#trail/.test(c) && /trailChart/.test(c); })());
     /* 10 Nov 2026 (r118, site scorecard; Faheem: "Quiet it today", "One-row buy bar", "Reviews and fit line") */
     var kfb = rd('products/khor-fakkan-bay-tee-regular/index.html'), scss = rd('assets/sahra-specimen.css'), wel = rd('assets/sahra-welcome.js');
-    check('r118: the filled % off pill is off cards; the percentage shows once, as plain text, beside a product page price (from 16 Nov, the 11.11 sale over: no struck price left on the home page)', Date.now() >= Date.parse('2026-11-15T20:00:00Z') ? !/<s class="sbs-was/.test(page) : /sbs-t\{display:none/.test(page) && /html\[data-sale="1"\] \.ss-price sbs-t\.sbs-tag/.test(page) && !/sbs-t\{[^}]*background:#7E4114/.test(page) && /<s class="sbs-was|sbs-was/.test(page));
+    check('r118: the filled % off pill is off cards; the percentage shows once, as plain text, beside a product page price (from 16 Nov, the 11.11 sale over: no struck price left on the home page)', Date.now() >= Date.parse('2026-11-15T20:00:00Z') ? !/<s class="sbs-was/.test(page) : /sbs-t\{display:none/.test(page) && /html\[data-sale="1"\] \.ss-price sbs-t\.sbs-tag/.test(page) && !/sbs-t\{[^}]*background:#3B2F5C/.test(page) && /<s class="sbs-was|sbs-was/.test(page));
     check('r118: the sale line in the top bar shows on shopping pages only', /var SHOPPING = /.test(wel) && /STAGES\[k\]\.promo && !SHOPPING/.test(wel));
     check('tabby (14 Nov, r140: "Line under price only"): the price line shows Tabby\'s badge, no widget box, and Tabby\'s legal line', /with <img class="sb-tlogo"/.test(kfb) && !/with Tabby</.test(kfb) && !/class="ss-trust"/.test(kfb) && !/sb-tabby-pdp/.test(kfb) && /Tabby LLC/.test(kfb) && /Tabby LLC/.test(rd('products/al-quaa-galaxy-regular/index.html')) && !/sb-tabby-pdp/.test(rd('products/al-quaa-galaxy-regular/index.html')));
     check('r140: the stars sit under the title, above the price; the eyebrow names the place without "Drawn from"; the size the model wears is not repeated in the help line', (function (h) { var a = h.indexOf('class="ss-h1"'), r = h.indexOf('class="pdp-rating', a) > 0 ? h.indexOf('class="pdp-rating', a) : h.indexOf('rating', a), pr = h.indexOf('class="ss-pr"', a); return a > 0 && r > a && r < pr && !/class="ss-eb"[^]*?Drawn from[^]*?<\/p>/.test(h.slice(h.indexOf('class="ss-eb"'), h.indexOf('class="ss-eb"') + 400)) && !/size finder<\/a>\. Model wears/.test(h); })(rd('products/al-quaa-galaxy-regular/index.html')));
@@ -1303,10 +1303,10 @@ console.log('\n\x1b[1mStage 3 - the house look on every listing page\x1b[0m');
   {
     const PG = require('./palette-guard.js'); const sc = PG.scan();
     check('palette: no colour outside the brand palette on any built page', sc.off.size === 0, [...sc.off.keys()].slice(0, 6).join(' '));
-    check('palette: the seven brand colours are the house-look values', PG.PALETTE.ink === '2A2016' && PG.PALETTE.cream === 'FAF6EF' && PG.PALETTE.sand === 'F3DDB8' && PG.PALETTE.clay === '7E4114' && PG.PALETTE.gold === '8F6212' && PG.PALETTE.soft === '4A4136' && PG.PALETTE.mute === '6B6256');
+    check('palette: the eight Passport colours (29 Nov 2026)', PG.PALETTE.ground === 'E9ECE6' && PG.PALETTE.panel === 'CFDAD5' && PG.PALETTE.ink === '111A1F' && PG.PALETTE.soft === '444F52' && PG.PALETTE.mute === '5A6568' && PG.PALETTE.accent === '3B2F5C' && PG.PALETTE.frond === 'C6D34A' && PG.PALETTE.line === 'BFC6C0');
     const ab = fs.readFileSync(path.join(__dirname, 'about', 'index.html'), 'utf8'), sh = fs.readFileSync(path.join(__dirname, 'sahel', 'index.html'), 'utf8');
     check('palette: About and Sahel carry no navy or purple ground', !/#0E0A1F|#14102A|#39295A|#0E1A2E|#0B1526|rgba?\(20, ?16, ?42|rgba?\(14, ?26, ?46/i.test(ab + sh));
-    check('palette: the sign-up block is a solid ink ground', /\.news\{[^}]*#2A2016/.test(fs.readFileSync(path.join(__dirname, 'men', 'index.html'), 'utf8')));
+    check('palette: the sign-up block is a solid ink ground', /\.news\{[^}]*#111A1F/.test(fs.readFileSync(path.join(__dirname, 'men', 'index.html'), 'utf8')));
   }
   /* 12 Nov 2026 (Faheem: "Why does judge me review sync keep failing"; "As written, automatic"). A new
      Judge.me review must never need a new Arabic dictionary entry, or the twice-daily sync stops at the
@@ -1347,7 +1347,7 @@ console.log('\n\x1b[1mStage 3 - the house look on every listing page\x1b[0m');
      phone the sizes and Add to bag also sit under the price, with the bar at the bottom when that place is off screen */
   {
     const pq = fs.readFileSync(path.join(__dirname, 'products', 'al-quaa-galaxy-regular', 'index.html'), 'utf8');
-    check('product pages: the only scroll colour stop is cream, so the page never fades dark', (pq.match(/data-bg="#[0-9A-Fa-f]{6}"/g) || []).join() === 'data-bg="#FAF6EF"');
+    check('product pages: the only scroll colour stop is cream, so the page never fades dark', (pq.match(/data-bg="#[0-9A-Fa-f]{6}"/g) || []).join() === 'data-bg="#E9ECE6"');
     const sjs = fs.readFileSync(path.join(__dirname, 'assets', 'sahra-specimen.js'), 'utf8'), scss2 = fs.readFileSync(path.join(__dirname, 'assets', 'sahra-specimen.css'), 'utf8');
     check('product pages: on a phone the sizes and Add to bag have a place under the price as well as the bar', /phM\.className = 'ssb-ph ssb-ph-m'/.test(sjs) && /head\.parentNode\.insertBefore\(phM, head\.nextSibling\)/.test(sjs) && /\.ssb-ph\.ssb-ph-m\{order:4;height:auto\}/.test(scss2) && /html body \.ssb\.inl\{position:relative/.test(scss2) && /@media\(min-width:900px\)\{\.ssb-ph-m\{display:none\}\}/.test(scss2));
     check('analytics: a size or an add from the bar is told apart from the one under the price', /via: floating \? 'specimen-bar' : 'specimen'/.test(sjs) && /'specimen-bar':'Product page bar'/.test(fs.readFileSync(path.join(__dirname, 'ga4.js'), 'utf8')));
@@ -1397,7 +1397,7 @@ console.log('\n\x1b[1mStage 3 - the house look on every listing page\x1b[0m');
   const nw = fs.readFileSync(path.join(__dirname, 'new', 'index.html'), 'utf8');
   check('/new/: #sahel and #trail still land', (nw.match(/id="sahel"/g) || []).length === 1 && (nw.match(/<article id="trail" class="pcard/g) || []).length === 1);
   const sh = fs.readFileSync(path.join(__dirname, 'sahel', 'index.html'), 'utf8'), shop = sh.slice(sh.indexOf('<section class="sh-shop"'));
-  check('/sahel/: the pieces are the house card on a plain ground, one per design', /html body\.sahel-page \.sh-shop\{background:#FAF6EF/.test(sh) && (shop.match(/<div class="pcards nb-pc">/g) || []).length === 1 && !/class="nb-c"/.test(shop.slice(0, shop.indexOf('</section>'))) && !/<div class="sfp">/.test(shop) && /data-handle="ras-al-khor-hoodie-oversized"/.test(shop) && /data-handle="ras-al-khor-hoodie"/.test(shop));   /* 22 Nov (r155): one card per fit */
+  check('/sahel/: the pieces are the house card on a plain ground, one per design', /html body\.sahel-page \.sh-shop\{background:#E9ECE6/.test(sh) && (shop.match(/<div class="pcards nb-pc">/g) || []).length === 1 && !/class="nb-c"/.test(shop.slice(0, shop.indexOf('</section>'))) && !/<div class="sfp">/.test(shop) && /data-handle="ras-al-khor-hoodie-oversized"/.test(shop) && /data-handle="ras-al-khor-hoodie"/.test(shop));   /* 22 Nov (r155): one card per fit */
   const HC = require('./house.js').CSS;
   check('the house stylesheet names seven text sizes and eight text colours', ['--h-label:11px', '--h-small:13px', '--h-body:15px', '--h-lead:17px', '--h-h3:22px', '--h-h2:clamp('].every(x => HC.indexOf(x) > -1) && ['--h-ink', '--h-soft', '--h-mute', '--h-clay', '--h-green', '--h-gold', '--h-cream', '--h-sand'].every(x => HC.indexOf(x + ':') > -1));
   check('the house card hides the spec chips and gives the fit switch a real tap target', /\.pcard-spec,html body\.ls-page \.pcard-col,html body\.ls-page \.pcard-bundle\{display:none!important\}/.test(HC) && /\.sfp-sw button\{position:relative;min-height:28px/.test(HC));
@@ -1405,7 +1405,7 @@ console.log('\n\x1b[1mStage 3 - the house look on every listing page\x1b[0m');
   /* 11 Nov 2026 (r123; Faheem: "Bring it into the house look next"): the homepage's product blocks */
   {
     const lines = hp.slice(hp.indexOf('<div class="hl" id="lines">'), hp.indexOf('id="s-reviews"'));
-    check('homepage: Sahel and Sahra Trail are the house product card, one per design, on a plain ground', (lines.match(/<div class="pcards nb-pc hl-g">/g) || []).length === 2 && !/class="nb-c"/.test(lines) && !/<div class="sfp">/.test(lines) && /html body #s-collection\{background:#FAF6EF\}/.test(hp));
+    check('homepage: Sahel and Sahra Trail are the house product card, one per design, on a plain ground', (lines.match(/<div class="pcards nb-pc hl-g">/g) || []).length === 2 && !/class="nb-c"/.test(lines) && !/<div class="sfp">/.test(lines) && /html body #s-collection\{background:#E9ECE6\}/.test(hp));
     check('homepage: carries the base product-card rules and the house card', /<!--HOMECARD:START--><style>\/\* ---- Product cards/.test(hp) && /<style id="home-house">/.test(hp) && /html body \.hl \.pcard\{/.test(hp));
     check('homepage: its size-chip script leaves the product card\'s Quick add alone', /forEach\(function \(r\) \{ if \(!r\.closest\('\.pcard'\)\) watch\(r\); \}\)/.test(hp));
     check('homepage: the Founding Edition grid keeps its seven cards', (hp.match(/<a class="card" href="\/products\/[^"]+\/">/g) || []).length === 7);
@@ -1437,7 +1437,7 @@ console.log('\n\x1b[1mlegibility layer - every page\x1b[0m');
   check('legibility.js exports the CSS', typeof L.CSS === 'string' && L.CSS.length > 2000);
   check('body copy floor: 16px, weight 400', /body\{font-size:16px;font-weight:400\}/.test(L.CSS));
   check('mono labels floor: 12px', /\.eyebrow,[^{]*\{font-size:12px!important/.test(L.CSS));
-  check('secondary copy darker than #6B6256 (via --txt-soft)', /:root\{--txt-soft:#4A4136/.test(L.CSS) && /body\.dark-bg\{--txt-soft:rgba\(250,246,239,\.86\)/.test(L.CSS));
+  check('secondary copy darker than #5A6568 (via --txt-soft)', /:root\{--txt-soft:#444F52/.test(L.CSS) && /body\.dark-bg\{--txt-soft:rgba\(233,236,230,\.86\)/.test(L.CSS));
   check('product page: grid column may shrink, thumbs wrap (the phone clipping)', /\.pdp>\*\{min-width:0\}/.test(L.CSS) && /\.gal-thumbs\{flex-wrap:wrap\}/.test(L.CSS));
   check('closed mobile menu is hidden (its shadow dimmed the top bar)', /\.m-panel:not\(\.open\)\{visibility:hidden\}/.test(L.CSS) && /\.m-panel\.open\{visibility:visible/.test(L.CSS));
   check('no text muted by opacity in the layer', !/opacity:0?\.[0-8]\d*/.test(L.CSS.replace(/\.pdp-add:disabled\{opacity:1/g, '')));
@@ -1510,7 +1510,7 @@ console.log('\n\x1b[1memail capture\x1b[0m');
   check('api: a first-time sign-up earns welcome-code and welcome-code-sent, a buyer neither', /const WELCOME = \['welcome-code', 'welcome-code-sent'\]/.test(api) && /numberOfOrders/.test(api));
   check('api: back in stock tag bis-<handle>-<size>', /tags\.push\('bis-' \+ bisPiece/.test(api));
   const css = rd('assets/sahra-welcome.css');
-  check('no colour outside the palette in the capture styles', !/#(?!2A2016|FAF6EF|F3DDB8|7E4114|4A4136|6B6256|FFFFFF|3F6B3A)[0-9A-Fa-f]{6}/.test(css.slice(css.indexOf('13 Nov 2026 — email capture'))));
+  check('no colour outside the palette in the capture styles', !/#(?!111A1F|E9ECE6|CFDAD5|3B2F5C|444F52|5A6568|BFC6C0|C6D34A|FFFFFF|3F6B3A|A8321F)[0-9A-Fa-f]{6}/.test(css.slice(css.indexOf('13 Nov 2026 — email capture'))));
 }
 console.log('\n' + (fail ? '\x1b[31m' : '\x1b[32m') + pass + ' passed, ' + fail + ' failed\x1b[0m');
 process.exit(fail ? 1 : 0);

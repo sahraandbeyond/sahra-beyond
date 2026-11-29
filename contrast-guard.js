@@ -24,9 +24,19 @@ const ROOT = __dirname;
    justified the change. Keyed on the exact literal so a background that
    legitimately still needs the old tone can be excluded by context below. */
 const RETIRED = {
-  '#7C7365': ['#6B6256', 'muted ink on cream measured 4.33:1'],
-  '#7C7264': ['#6B6256', 'muted ink on cream measured 4.33:1'],
-  '#8A8073': ['#6B6256', 'muted ink on cream measured 3.60:1'],
+  '#7C7365': ['#5A6568', 'muted ink on cream measured 4.33:1'],
+  '#7C7264': ['#5A6568', 'muted ink on cream measured 4.33:1'],
+  '#8A8073': ['#5A6568', 'muted ink on cream measured 3.60:1'],
+  /* 29 Nov 2026: brand standard "Passport" retired the whole house-look palette (tools/brand-passport-migrate.py) */
+  '#2A2016': ['#111A1F', 'Ink retired; Al Quaa Night on Salt measures 14.8:1'],
+  '#4A4136': ['#444F52', 'Soft retired; Night Soft on Salt measures 7.1:1'],
+  '#6B6256': ['#5A6568', 'Mute retired; Night Mute on Salt measures 5.0:1 (captions and place labels only)'],
+  '#7E4114': ['#3B2F5C', 'Clay retired; Liwa Dusk on Salt measures 10.1:1'],
+  '#8F6212': ['#3B2F5C', 'Gold retired; Liwa Dusk on Salt measures 10.1:1'],
+  '#FAF6EF': ['#E9ECE6', 'Cream retired; Salt Flat Cool is the ground and the text on dark'],
+  '#F3DDB8': ['#CFDAD5', 'Sand retired; Khor Water on Night measures 12.3:1'],
+  '#E5E1D9': ['#BFC6C0', 'the cream hairline tint retired; Line is the hairline'],
+  '#F2EDE6': ['#CFDAD5', 'the cream panel tint retired; Khor Water is the panel'],
 };
 
 /* Selectors whose text must never be muted with opacity, and the floor we
