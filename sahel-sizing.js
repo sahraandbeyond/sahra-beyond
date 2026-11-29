@@ -55,7 +55,7 @@ function table(key, polo) {
   const t = D[key];
   const sizes = t.rows.map(r => r[0]);
   return `<div class="ssz-wrap"><table class="ssz">
-    <caption>${polo ? 'The Sahel Polo &middot; the Relaxed tee sizes' : `Sahel &middot; ${t.label.replace(/^Sahel /, '')}`} &middot; measured flat</caption>
+    <caption>${polo ? 'The Sahel Polo' : `Sahel &middot; ${t.label.replace(/^Sahel /, '')}`} &middot; measured flat</caption>
     <thead><tr><th scope="col">Measurement</th>${sizes.map(z => `<th scope="col">${z}</th>`).join('')}</tr></thead>
     <tbody>${t.cols.map((c, ci) => `<tr><th scope="row">${c}</th>${t.rows.map(r => `<td>${cell(r[1 + ci * 2], r[2 + ci * 2])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 }
@@ -64,8 +64,14 @@ function method(key) {
   return `<details class="ssz-how"><summary>How these are measured</summary><ul>${rows.map(m => `<li>${m}</li>`).join('')}</ul><p>${D.tolerance}</p></details>`;
 }
 /* the block for a product page or the size guide */
+const ONE = '<p class="sz-note sz-one">Chest is measured across, pit to pit, in inches and centimetres. <a href="/size-guide/#measure">How we measure</a></p>';
 function block(key, opts = {}) {
   const t = D[key];
+  /* r170 (29 Nov 2026, text panel; Faheem: the line difference "Nowhere on product pages"): a product page gets the table and
+     one line; the fit advice, the line note and the measuring method stay on the size guide */
+  if (opts.lean) return `${table(key, opts.polo)}${ONE}`;
+  /* r170: on the size guide, the heading, the fit in one line and the table; the page has one measuring block */
+  if (opts.guide) return `${opts.heading ? `<h3 class="ssz-h">${t.label}</h3>` : ''}<p class="ssz-intent">${t.intent}</p>${table(key, opts.polo)}`;
   return `${opts.heading ? `<h3 class="ssz-h">${t.label}</h3>` : ''}${opts.polo ? '<p class="ssz-intent"><strong>The Sahel Polo has the same sizes as the Sahel Relaxed tee</strong>, so this is its chart.</p>' : `<p class="ssz-intent">${t.intent}</p>`}
   ${table(key, opts.polo)}
   <p class="ssz-diff"><strong>${key === 'teeOversized' ? 'The Founding Edition Oversized chart.' : 'Not the Founding Edition chart.'}</strong> ${D.compare[key]}</p>
@@ -91,4 +97,4 @@ table.ssz td small{display:block;font-size:12px;color:#6B6256}
 table.ssz.ssz-match td small,table.ssz.ssz-match th small{display:inline;font-size:12.5px;font-weight:400}
 .po-match .po-ask,.ssz-match-l{font:15px/1.55 Jost,system-ui,sans-serif;margin:0 0 4px}
 `;
-module.exports = { D, keyFor, table, block, CSS, foundingToSuper, superRows };
+module.exports = { ONE, D, keyFor, table, block, CSS, foundingToSuper, superRows };

@@ -308,7 +308,7 @@ function productSection(handle, productName, designHandles, opts) {
           ${stars(r.rating)}
           ${about}
           ${r.title ? `<strong class="rv-title" data-ar-rule="ugc">${esc(r.title)}</strong>` : ''}
-          <p class="rv-text" data-ar-rule="ugc"${/[\u0600-\u06FF]/.test(r.body || '') ? ' lang="ar"' : ' lang="en"'}>${esc(r.body)}</p>
+          <p class="rv-text${LONG(r.body)}" data-ar-rule="ugc"${/[\u0600-\u06FF]/.test(r.body || '') ? ' lang="ar"' : ' lang="en"'}>${esc(r.body)}</p>${MORE(r.body)}
           ${photos ? `<span class="rv-photos">${photos}</span>` : ''}
           <span class="rv-meta" data-ar-rule="rv-meta|${r.verified ? 1 : 0}|${ym(r.date)}">${esc(r.name)}${r.verified ? ' · Verified buyer' : ''}${when ? ' · ' + when : ''}</span>
           ${r.reply ? `<p class="rv-reply" data-ar-rule="rv-reply"><strong>Sahra &amp; Beyond:</strong> ${esc(r.reply)}</p>` : ''}
@@ -454,7 +454,12 @@ function homepageBand(opts) {
    decorative (aria-hidden, figure shown in text beside them), so the bar is the
    3:1 non-text guidance, met in both themes: 3.68 on cream, 10.4 on dark.
    NOTE: keep comments OUT of the template below - it ships to every page. */
+/* r170 (29 Nov 2026, text panel): a long review shows four lines and a "Read more"; the full text stays in the page */
+const LONG = b => String(b || '').length > 260 ? ' rv-long' : '';
+const MORE = b => LONG(b) ? '<button type="button" class="rv-open" onclick="this.previousElementSibling.classList.remove(\'rv-long\');this.hidden=true">Read more</button>' : '';
 const CSS = `
+.rv-text.rv-long{display:-webkit-box;-webkit-line-clamp:4;line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.rv-open{display:inline-block;margin:-4px 0 10px;padding:8px 0;min-height:40px;border:0;background:none;color:#2A2016;font:500 14px Jost,system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .reviews{border-top:1px solid var(--line,rgba(42,32,22,.12))}
 .rv-aggregate{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:24px}
 .rv-stars{color:#8F6212;letter-spacing:2px;font-size:17px}

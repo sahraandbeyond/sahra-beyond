@@ -706,6 +706,8 @@ body.dark-bg .sec .faq summary:hover{color:var(--clay-deep)}
 body.dark-bg .sec .rv-stars,body.dark-bg .sec .rv-card .rv-stars{color:#8F6212}
 
 
+.rv-text.rv-long{display:-webkit-box;-webkit-line-clamp:4;line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.rv-open{display:inline-block;margin:-4px 0 10px;padding:8px 0;min-height:40px;border:0;background:none;color:#2A2016;font:500 14px Jost,system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .reviews{border-top:1px solid var(--line,rgba(42,32,22,.12))}
 .rv-aggregate{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:24px}
 .rv-stars{color:#8F6212;letter-spacing:2px;font-size:17px}
@@ -989,7 +991,7 @@ h1 .nw{white-space:nowrap}
 <link rel="stylesheet" href="/assets/sahra-sky.css?v=e5762a32">
 <link rel="stylesheet" href="/assets/sahra-cart.css?v=459d07a2">
 <link rel="preload" as="image" href="/shirts/card/alquaa-model-back.webp" imagesrcset="/shirts/card/alquaa-model-back.webp 538w, /shirts/alquaa-model-back.webp 1076w" imagesizes="(max-width: 899px) 92vw, 560px" fetchpriority="high">
-<link rel="stylesheet" href="/assets/sahra-specimen.css?v=d9eafa84">
+<link rel="stylesheet" href="/assets/sahra-specimen.css?v=255acb34">
 <script>try{var g=sessionStorage.getItem('sb_geo');if(g&&/^[A-Z]{2}$/.test(g)){document.documentElement.setAttribute('data-market',g==='AE'?'uae':(['SA','QA','OM','BH','KW'].indexOf(g)>-1?'gcc':'intl'));}}catch(e){}</script>
 <link rel="alternate" hreflang="en" href="https://www.sahraandbeyond.ae/products/al-quaa-galaxy-oversized/">
 <link rel="alternate" hreflang="ar" href="https://www.sahraandbeyond.ae/ar/products/al-quaa-galaxy-oversized/">
@@ -1633,8 +1635,8 @@ body.dark-bg a:focus-visible,body.dark-bg button:focus-visible{outline-color:#F3
           <span class="rv-stars" aria-hidden="true">★★★★★</span>
           
           
-          <p class="rv-text" data-ar-rule="ugc" lang="en">Super satisfied customer here!
-From the user-friendly website and fast delivery to how beautifully the package was presented, everything was such a great experience. And the quality of the shirt? Definitely not cheap material, I was genuinely impressed! Plus, they’re super generous because you even get a FREE tote bag with your order! Already loving my tee and can’t wait to see what new designs they come up with next!</p>
+          <p class="rv-text rv-long" data-ar-rule="ugc" lang="en">Super satisfied customer here!
+From the user-friendly website and fast delivery to how beautifully the package was presented, everything was such a great experience. And the quality of the shirt? Definitely not cheap material, I was genuinely impressed! Plus, they’re super generous because you even get a FREE tote bag with your order! Already loving my tee and can’t wait to see what new designs they come up with next!</p><button type="button" class="rv-open" onclick="this.previousElementSibling.classList.remove('rv-long');this.hidden=true">Read more</button>
           <span class="rv-photos"><a class="rv-photo-a" href="https://review-images.judgeme.com/sahra-beyond/1789322158__1789322135952-img_5559__original.jpeg?quality=80&amp;width=1024" target="_blank" rel="noopener" aria-label="Open customer photo full size"><img class="rv-photo" src="https://review-images.judgeme.com/sahra-beyond/1789322158__1789322135952-img_5559__original.jpeg?quality=80&amp;width=1024" alt="Customer photo of Al Quaa Galaxy — Oversized" width="84" height="84" loading="lazy" data-ar-rule="rv-alt|Al Quaa Galaxy — Oversized"></a></span>
           <span class="rv-meta" data-ar-rule="rv-meta|1|2026-09">Lizz · Verified buyer · September 2026</span>
           
@@ -1655,12 +1657,12 @@ Highly recommended plus the packaging was superb!</p>
           <span class="rv-stars" aria-hidden="true">★★★★★</span>
           
           
-          <p class="rv-text" data-ar-rule="ugc" lang="en">The shirt is amazing, minimalist and elegant, just the way I like it and living in Dubai for more than 10 years makes it better as I get to wear something that symbolizes UAE. 
+          <p class="rv-text rv-long" data-ar-rule="ugc" lang="en">The shirt is amazing, minimalist and elegant, just the way I like it and living in Dubai for more than 10 years makes it better as I get to wear something that symbolizes UAE. 
 
 Quality of the product is great. 
 
 
-Delivery was fast as well, ordered it at night and got the product the following day and to top it off, I even get a massive discount on my next order.</p>
+Delivery was fast as well, ordered it at night and got the product the following day and to top it off, I even get a massive discount on my next order.</p><button type="button" class="rv-open" onclick="this.previousElementSibling.classList.remove('rv-long');this.hidden=true">Read more</button>
           
           <span class="rv-meta" data-ar-rule="rv-meta|1|2026-09">Jeffrey Lumabas · Verified buyer · September 2026</span>
           
@@ -1669,7 +1671,7 @@ Delivery was fast as well, ordered it at night and got the product the following
           <span class="rv-stars" aria-hidden="true">★★★★★</span>
           
           
-          <p class="rv-text" data-ar-rule="ugc" lang="en">Love the concept behind Sahra &amp; Beyond. Al Quaa brings back some of my favourite memories of stargazing with friends, which made this design especially meaningful to me. The fabric feels great, the print quality is excellent, and even the packaging reflects the thought that has gone into the brand.</p>
+          <p class="rv-text rv-long" data-ar-rule="ugc" lang="en">Love the concept behind Sahra &amp; Beyond. Al Quaa brings back some of my favourite memories of stargazing with friends, which made this design especially meaningful to me. The fabric feels great, the print quality is excellent, and even the packaging reflects the thought that has gone into the brand.</p><button type="button" class="rv-open" onclick="this.previousElementSibling.classList.remove('rv-long');this.hidden=true">Read more</button>
           
           <span class="rv-meta" data-ar-rule="rv-meta|1|2026-09">Saleha Ali · Verified buyer · September 2026</span>
           
@@ -1729,7 +1731,6 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
         <details class="pdp-ans pdp-ans-story" open>
           <summary>The story behind the tee</summary>
           <p class="lede">A true drop-shoulder cut — the seam sits 2–3&Prime; below your natural shoulder. Width, not length, is what makes the silhouette. The Milky Way as it rises over Al Quaa — one of the darkest accessible skies in the Emirates. A subtle <span lang="ar">صحراء</span> mark on the chest, the galaxy across the back.</p>
-          <p class="occasion">✦ Made for stargazing nights &amp; desert camps under a truly dark sky</p>
         </details>
         <details class="pdp-ans pdp-ans-details">
           <summary>Details <span class="pdp-ans-hint">Salute · unisex S–XL</span></summary>
@@ -1756,7 +1757,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
       <span>7–14 working days: <span class="sb-amt" data-aed="80">AED 80</span></span>
       <span>Duties and import taxes are payable on arrival</span></div>
   </div>
-          <p class="pdp-ans-foot">Order by 2 pm UAE time on a working day for same-day dispatch. Returns within 14 days, unworn with tags: free within the UAE; international customers cover return postage. We issue refunds within 5–7 working days of the return arriving. <a href="/policies.html#shipping">Full policy &rarr;</a></p>
+          <p class="pdp-ans-foot">Returns must be unworn with tags; outside the UAE you cover return postage. Refunds are issued within 5–7 working days of the return arriving. <a href="/policies.html#shipping">Full policy &rarr;</a></p>
         </details>
         <details class="pdp-ans">
           <summary>Fit at a glance</summary>
@@ -1769,18 +1770,16 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
         <details class="pdp-ans pdp-ans-cotton">
           <summary>About the cotton <span class="pdp-ans-hint">Combed ring-spun</span></summary>
           <div class="fbars"><div class="fbar"><span class="fbar-l">Weight</span><span class="fbar-t" role="img" aria-label="Weight: Heavyweight, 4 of 4"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="fbar-v">Heavyweight</span></div><div class="fbar"><span class="fbar-l">Softness</span><span class="fbar-t" role="img" aria-label="Softness: Soft, 3 of 4"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span class="fbar-v">Soft</span></div><div class="fbar"><span class="fbar-l">Stretch</span><span class="fbar-t" role="img" aria-label="Stretch: Non-stretch, 1 of 4"><i class="on"></i><i></i><i></i><i></i></span><span class="fbar-v">Non-stretch</span></div><div class="fbar"><span class="fbar-l">Breathability</span><span class="fbar-t" role="img" aria-label="Breathability: Airy, 3 of 4"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span class="fbar-v">Airy</span></div></div>
-          <p class="pdp-ans-foot">It is a heavyweight cloth, more substantial than the high-street shirt you probably own, which is what lets it hang straight instead of clinging. The yarn is combed and ring-spun: combing strips out the short fibres and ring-spinning twists what is left into a smoother, stronger thread, so the cloth is dense rather than fuzzy and softens with every wash without going thin. 100% cotton, no polyester — a poly blend traps heat, which is the wrong trade in the Gulf. Pre-washed, so it holds its size.
-            <a href="/fabric/">The fabric guide &rarr;</a></p>
+          <p class="pdp-ans-foot">Heavyweight 100% combed ring-spun cotton, no polyester, pre-washed so it holds its size. It hangs straight instead of clinging.
+            <a href="/fabric/">How our cotton compares &rarr;</a></p>
         </details>
         <details class="pdp-ans pdp-ans-print">
           <summary>About direct-to-garment print</summary>
           <p class="pdp-ans-foot">Direct-to-garment printing sits in the fabric rather than on top of it, so the graphic stays soft and the cotton stays breathable — no plastic panel on your back. The graphic on the back is printed direct-to-garment, but the logo on the front is stitched — raised thread you notice by touch. Two techniques on one shirt.</p>
-          <p class="pdp-ans-foot">The ink is sprayed into the fibres and heat-cured, so it flexes with the cloth instead of cracking. Wash cold and inside out, hang to dry, and never iron directly on the print.
-            <a href="#fabric">Fabric &amp; construction &darr;</a></p>
         </details>
         <details class="pdp-ans">
           <summary>Top questions</summary>
-          <p class="pdp-ans-foot"><strong>Is the print going to crack?</strong><br>DTG ink bonds into the cotton rather than sitting on top as a thick layer, so it flexes with the fabric instead of cracking. Washing cold and hanging to dry — rather than tumble drying — is what makes the difference long term.</p><p class="pdp-ans-foot"><strong>Are these unisex? Will they fit women?</strong><br>Yes — every t-shirt we make is cut unisex, in one run of sizes from S to XL. There is no separate men's or women's version and no difference in the cut. Because the size chart lists the garment measured flat rather than a body size, the reliable way to choose is to measure a t-shirt you already like the fit of and match the numbers. Plenty of people wear both fits; use the chart to pick your size.</p><p class="pdp-ans-foot"><strong>Will it shrink?</strong><br>The fabric is pre-washed to minimise shrinkage. Wash cold and hang dry and you should see very little movement. Hot washes and tumble dryers are what cause shrinkage.</p>
+          <p class="pdp-ans-foot"><strong>Are these unisex? Will they fit women?</strong><br>Yes. Every tee is cut unisex, in one run of sizes from S to XL, with no separate men's or women's version. Use the size finder, or match a tee you already like to the size chart.</p><p class="pdp-ans-foot"><strong>Will it shrink?</strong><br>The fabric is pre-washed to minimise shrinkage. Wash cold and hang dry and you should see very little movement. Hot washes and tumble dryers are what cause shrinkage.</p><p class="pdp-ans-foot"><strong>What if I order the wrong size?</strong><br>Exchanges within the UAE are free, subject to stock, within 14 days of delivery — as long as it's unworn, unwashed and still has tags. Email hello@sahraandbeyond.ae with your order number and we'll arrange it.</p>
           <p class="pdp-ans-foot"><a href="#faq">All questions &darr;</a></p>
         </details>
       </section>
@@ -1789,42 +1788,31 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
 <div class="wrap lean-first"><section class="sec reveal" id="fit">
     <span class="snum">01 — The oversized fit</span>
     <h2>Oversized fit: drop shoulder, <em>worn on its own</em></h2>
-    <p>Take your normal size for the intended relaxed fit; size down only if you want it just slightly loose. This is not simply a size up — the shoulder is deliberately dropped and the body cut wider, so it reads as a silhouette rather than a big t-shirt. Designed to be worn on its own; the drop shoulder fights a fitted jacket.</p>
-    <p><strong>Cut unisex</strong> — one cut worn by everyone, in S, M, L and XL. The measurements below are the garment, not a body, so use them rather than guessing from a menswear or womenswear size.</p>
     <div class="sfind" id="size-finder" data-sizefinder data-sf='{"pieces":[{"kind":"garment","fitKey":"oversized","id":"founding-oversized","label":"Founding Edition, Oversized","labelAr":"الإصدار التأسيسي، أوفرسايز","target":23,"sizes":[["S",114.2,69.8],["M",119.4,72.4],["L",127,74.9],["XL",134.6,77.5]]}],"handle":"al-quaa-galaxy-oversized","color":"#282B34"}'></div>
     <div class="sz-wrap">
       <table class="sz">
-        <caption class="sz-cap">Founding Edition &middot; Oversized fit &middot; garment measured flat</caption>
+        <caption class="sz-cap">Oversized fit &middot; measured flat</caption>
         <thead><tr><th>Size</th><th>Chest</th><th>Length</th><th>Shoulder</th><th>Sleeve</th></tr></thead>
         <tbody><tr><th scope="row">S</th><td><span class="sz-in">22.5&Prime;</span><span class="sz-sep"> / </span><span class="sz-cm">57.1&nbsp;cm</span></td><td><span class="sz-in">27.5&Prime;</span><span class="sz-sep"> / </span><span class="sz-cm">69.8&nbsp;cm</span></td><td><span class="sz-in">21&Prime;</span><span class="sz-sep"> / </span><span class="sz-cm">53.3&nbsp;cm</span></td><td><span class="sz-in">9&Prime;</span><span class="sz-sep"> / </span><span class="sz-cm">22.9&nbsp;cm</span></td></tr><tr><th scope="row">M</th><td><span class="sz-in">23.5&Prime;</span><span class="sz-sep"> / </span><span class="sz-cm">59.7&nbsp;cm</span></td><td><span class="sz-in">28.5&Prime;</span><span class="sz-sep"> / </span><span class="sz-cm">72.4&nbsp;cm</span></td><td><span class="sz-in">22&Prime;</span><span class="sz-sep"> / </span><span class="sz-cm">55.9&nbsp;cm</span></td><td><span class="sz-in">9.5&Prime;</span><span class="sz-sep"> / </span><span class="sz-cm">24.1&nbsp;cm</span></td></tr><tr><th scope="row">L</th><td><span class="sz-in">25&Prime;</span><span class="sz-sep"> / </span><span class="sz-cm">63.5&nbsp;cm</span></td><td><span class="sz-in">29.5&Prime;</span><span class="sz-sep"> / </span><span class="sz-cm">74.9&nbsp;cm</span></td><td><span class="sz-in">23.5&Prime;</span><span class="sz-sep"> / </span><span class="sz-cm">59.7&nbsp;cm</span></td><td><span class="sz-in">10&Prime;</span><span class="sz-sep"> / </span><span class="sz-cm">25.4&nbsp;cm</span></td></tr><tr><th scope="row">XL</th><td><span class="sz-in">26.5&Prime;</span><span class="sz-sep"> / </span><span class="sz-cm">67.3&nbsp;cm</span></td><td><span class="sz-in">30.5&Prime;</span><span class="sz-sep"> / </span><span class="sz-cm">77.5&nbsp;cm</span></td><td><span class="sz-in">25&Prime;</span><span class="sz-sep"> / </span><span class="sz-cm">63.5&nbsp;cm</span></td><td><span class="sz-in">10.5&Prime;</span><span class="sz-sep"> / </span><span class="sz-cm">26.7&nbsp;cm</span></td></tr></tbody>
       </table>
     </div>
-    <p class="sz-note">A true drop-shoulder oversized cut &mdash; the shoulder seam sits 2&ndash;3&Prime; below the natural shoulder point. Width, not length, is what creates the silhouette.</p>
-    <p class="sz-note"><strong>This chart is for the Founding Edition.</strong> Sahel pieces are cut on their own pattern and run larger, with <a href="/size-guide/#sahel">their own chart</a>.</p>
-    <p class="sz-note">Compare the two cuts: <a href="/t-shirts/regular/">regular fit t-shirts</a> &middot; <a href="/t-shirts/oversized/">oversized t-shirts and the drop shoulder</a>.</p>
-    <details class="sz-method"><summary>How these are measured</summary>
-      <ul><li><strong>Chest</strong> &mdash; garment laid flat, measured straight across from armhole seam to armhole seam (pit&#8209;to&#8209;pit), 1&Prime; below the armhole.</li><li><strong>Length</strong> &mdash; from the highest point of the shoulder, at the collar seam, straight down to the bottom hem.</li><li><strong>Shoulder</strong> &mdash; seam to seam across the back, between the shoulder seam points.</li><li><strong>Sleeve</strong> &mdash; from the shoulder seam to the sleeve opening edge.</li></ul>
-      <p>Tolerance is &plusmn;0.5&Prime; (&plusmn;1.3&nbsp;cm) on every measurement. Garments outside that are rejected at QC.</p>
-    </details>
-    <div class="note-box">Prefer the regular cut? <a href="/products/al-quaa-galaxy-regular/">See the same design in Regular &rarr;</a> &nbsp;&middot;&nbsp; Full chart for both fits on the <a href="/size-guide/">size guide</a>.</div>
+    <p class="sz-note sz-one">Chest is measured across, pit to pit, in inches and centimetres. <a href="/size-guide/#measure">How we measure</a></p>
   </section>
   <section class="sec reveal" id="design">
     <span class="snum">02 — The design, in brief</span>
     <h2>A night sky you can actually <em>stand under</em></h2>
     <p>Most galaxy prints are stock art. This one starts from a real place on the map — the sky as it looks from Al Quaa, where there is no city glow to wash it out. A galaxy t-shirt drawn from a real night sky rather than stock art — the desert at Al Quaa, printed across the back.</p>
-    <p>Drawn from <a href="/locations/al-quaa-desert/">Al Quaa, Abu Dhabi</a>. The full story of the place and the artwork is on the <a href="/products/al-quaa-galaxy-regular/">regular-fit page</a>; this page is about the cut.</p>
+    <p>Drawn from <a href="/locations/al-quaa-desert/">Al Quaa, Abu Dhabi</a>. </p>
     <p>Planning a trip? <a href="/stargazing/">Where to see the Milky Way in the UAE</a> &rarr;</p>
   </section>
   <section class="sec reveal" id="fabric">
-    <span class="snum">03 — Fabric &amp; care</span>
-    <h2>Same cloth, cut wider</h2>
-    <p>The same combed ring-spun cotton as the regular fit, with the DTG print. Direct-to-garment printing sits in the fabric rather than on top of it, so the graphic stays soft and the cotton stays breathable — no plastic panel on your back.</p>
+    <span class="snum">03 — Care</span>
+    <h2>Care</h2>
     <ul class="care">      <li>Machine wash cold, inside out — heat is what fades a print fastest.</li>
       <li>Wash with similar colours, on a gentle cycle.</li>
       <li>Hang to dry. Tumble drying is the main cause of shrinkage and cracking.</li>
       <li>Do not iron directly on the print — iron inside out if you need to.</li>
       <li>Skip bleach and fabric softener; softener coats the fibres and dulls the finish.</li></ul>
-    <p>How a heavyweight tee compares with the shirt you already own is on our <a href="/fabric/">fabric page</a>.</p>
   </section>
 </div>
 
@@ -1835,18 +1823,17 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
 
   
 
-  <section class="sec reveal" id="delivery"><h2 class="dl-vh">Delivery, returns and exchanges</h2><p class="dl-foot">Order by 2 pm UAE time on a working day for same-day dispatch. Returns within 14 days, unworn with tags: free within the UAE; international customers cover return postage. We issue refunds within 5–7 working days of the return arriving. <a href="/policies.html#shipping">Full policy</a></p></section>
+  <section class="sec reveal" id="delivery"><h2 class="dl-vh">Delivery, returns and exchanges</h2><p class="dl-foot">Returns must be unworn with tags; outside the UAE you cover return postage. Refunds are issued within 5–7 working days of the return arriving. <a href="/policies.html#shipping">Full policy</a></p></section>
 
   <section class="sec reveal" id="faq">
     <span class="snum">07 — Questions</span>
     <h2>Before you <em>order</em></h2>
     <div class="faq">
-      <details><summary>Is the print going to crack?</summary><p>DTG ink bonds into the cotton rather than sitting on top as a thick layer, so it flexes with the fabric instead of cracking. Washing cold and hanging to dry — rather than tumble drying — is what makes the difference long term.</p></details>
-      <details><summary>Are these unisex? Will they fit women?</summary><p>Yes — every t-shirt we make is cut unisex, in one run of sizes from S to XL. There is no separate men's or women's version and no difference in the cut. Because the size chart lists the garment measured flat rather than a body size, the reliable way to choose is to measure a t-shirt you already like the fit of and match the numbers. Plenty of people wear both fits; use the chart to pick your size.</p></details>
+      <details><summary>Are these unisex? Will they fit women?</summary><p>Yes. Every tee is cut unisex, in one run of sizes from S to XL, with no separate men's or women's version. Use the size finder, or match a tee you already like to the size chart.</p></details>
       <details><summary>Will it shrink?</summary><p>The fabric is pre-washed to minimise shrinkage. Wash cold and hang dry and you should see very little movement. Hot washes and tumble dryers are what cause shrinkage.</p></details>
-      <details><summary>Is a heavyweight tee too warm for UAE weather?</summary><p>It's a heavyweight tee, so it's more substantial than a thin fast-fashion shirt — that's what gives it structure and longevity. It's 100% cotton and the DTG print keeps the fabric breathable rather than sealing it, so it stays wearable. What governs how a cotton shirt wears in the heat is airflow rather than weight: cloth held slightly off the skin lets air move underneath it, cloth pulled taut against the skin does not. So for peak summer the looser cut helps more than a lighter cloth would — the Oversized fit sits further off the body than the Regular.</p></details>
       <details><summary>What if I order the wrong size?</summary><p>Exchanges within the UAE are free, subject to stock, within 14 days of delivery — as long as it's unworn, unwashed and still has tags. Email hello@sahraandbeyond.ae with your order number and we'll arrange it.</p></details>
       <details class="sb-ship-uae"><summary>Can I pay with Tabby?</summary><p>Yes. Choose Tabby at checkout to split your purchase into 4 interest-free payments, with no fees when you pay on time. The first payment is taken when you order and the rest every two weeks. If you return something, we refund it through Tabby and your payment plan is updated.</p></details>
+      <details><summary>Is cash on delivery available?</summary><p>No. Pay by Apple Pay, Google Pay, card or Tabby.</p></details>
     </div>
   </section>
 
@@ -2279,7 +2266,7 @@ var TOUCH=matchMedia('(hover: none), (pointer: coarse)').matches;
 })();
 </script>
 <script src="/assets/sahra-cart.js?v=5dbf950c" defer></script>
-<script src="/assets/sahra-specimen.js?v=43647000" defer></script>
+<script src="/assets/sahra-specimen.js?v=6a4f6d99" defer></script>
 <script src="/assets/sahra-sizefinder.js?v=7773d11b" defer></script>
 <script src="/assets/sahra-market.js?v=f4f99b0d" defer></script>
 <script>(function(){

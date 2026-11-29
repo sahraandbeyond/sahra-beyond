@@ -122,6 +122,8 @@ function careList(list){
 /* 15 Oct 2026: Tabby (pay in 4) is live at checkout for UAE orders. Shared answer on every product page; hidden for GCC and international visitors.
    Copy follows Tabby's guidelines: "payments", never "instalments"; no credit or loan language; interest named only to say there is none. */
 const TABBY_FAQ = '      <details class="sb-ship-uae"><summary>Can I pay with Tabby?</summary><p>Yes. Choose Tabby at checkout to split your purchase into 4 interest-free payments, with no fees when you pay on time. The first payment is taken when you order and the rest every two weeks. If you return something, we refund it through Tabby and your payment plan is updated.</p></details>';
+/* r170 (29 Nov 2026, text panel): asked by shoppers who never reach the payment line */
+const COD_FAQ = '      <details><summary>Is cash on delivery available?</summary><p>No. Pay by Apple Pay, Google Pay, card or Tabby.</p></details>';
 function tabbyQ(price){ var v = Math.round(Number(price) * 25) / 100; return v % 1 === 0 ? v.toFixed(0) : v.toFixed(2); }
 function faqList(list){
   return (list||[]).map(function(f){
@@ -207,24 +209,17 @@ function page(p, all, SITE, SHOP_URL, LAUNCHED){
   const FIT_HTML = (p.sizingApplies === false ? `<section class="sec reveal" id="fit"><span class="snum">04 — Size &amp; fit</span><h2>Sizing</h2><p>${SIZING.polo && SIZING.polo.note ? SIZING.polo.note : ""}</p><div class="note-box">Want the measurements before it drops? Email <a href="mailto:hello@sahraandbeyond.ae">hello@sahraandbeyond.ae</a> and we will send them the moment they are signed off.</div></section>` : `<section class="sec reveal" id="fit">
     <span class="snum">04 — Size &amp; fit</span>
     <h2>${p.fitHeading || 'Size &amp; <em>fit</em>'}</h2>
-    <p>${p.fitWho || ''}</p>
-    <p>${p.garment === 'polo' ? '<strong>Men&rsquo;s cut</strong>, in S, M, L and XL. The measurements below are the garment, not a body, so use them rather than guessing from the letter size you usually wear.' : '<strong>Cut unisex</strong> — one cut worn by everyone, in S, M, L and XL. The measurements below are the garment, not a body, so use them rather than guessing from a menswear or womenswear size.'}${esc(p.fitExtra||"")}</p>
-    ${/* 25 Sep 2026: size finder for people buying for someone else (assets/sahra-sizefinder.js) */''}${SFD.mount(SFD.forFounding(p), { handle: p.id, color: p.colourHex })}
+    ${/* r170 (29 Nov 2026, text panel; Faheem: "Users would not care if founding and Sahel are different"): the finder, the
+       table and one line. The fit advice, the line note, the cut links, the measuring method and the tolerance moved to
+       /size-guide/ (#measure), which every chart links to. */''}${SFD.mount(SFD.forFounding(p), { handle: p.id, color: p.colourHex })}
     <div class="sz-wrap">
       <table class="sz">
-        <caption class="sz-cap">Founding Edition &middot; ${p.fit === 'oversized' ? 'Oversized fit' : 'Regular fit'} &middot; garment measured flat</caption>
+        <caption class="sz-cap">${p.fit === 'oversized' ? 'Oversized fit' : 'Regular fit'} &middot; measured flat</caption>
         <thead><tr><th>Size</th><th>Chest</th><th>Length</th><th>Shoulder</th><th>Sleeve</th></tr></thead>
         <tbody>${sizeRows(p.fit === 'oversized' ? SIZING.oversized : SIZING.regular)}</tbody>
       </table>
     </div>
-    <p class="sz-note">${p.fit === 'oversized' ? SIZING.oversizedIntent : SIZING.regularIntent}</p>
-    ${/* 27 Oct 2026 (Faheem): the two lines size differently, and the page says so */''}<p class="sz-note"><strong>This chart is for the Founding Edition.</strong> Sahel pieces are cut on their own pattern and run larger, with <a href="/size-guide/#sahel">their own chart</a>.</p>
-    ${p.garment === 'polo' ? '' : '<p class="sz-note">Compare the two cuts: <a href="/t-shirts/regular/">regular fit t-shirts</a> &middot; <a href="/t-shirts/oversized/">oversized t-shirts and the drop shoulder</a>.</p>'}
-    <details class="sz-method"><summary>How these are measured</summary>
-      <ul>${(SIZING.method||[]).map(function(m){return '<li>'+m+'</li>';}).join('')}</ul>
-      <p>${SIZING.tolerance}</p>
-    </details>
-    ${p.siblingOf ? `<div class="note-box">Prefer the ${p.fit === 'oversized' ? 'regular' : 'oversized'} cut? <a href="/products/${p.siblingOf}-${p.fit === 'oversized' ? 'regular' : 'oversized'}/">See the same design in ${p.fit === 'oversized' ? 'Regular' : 'Oversized'} &rarr;</a> &nbsp;&middot;&nbsp; Full chart for both fits on the <a href="/size-guide/">size guide</a>.</div>` : `<div class="note-box">Full measurements for both t-shirt fits are on the <a href="/size-guide/">size guide</a>.</div>`}
+    <p class="sz-note sz-one">Chest is measured across, pit to pit, in inches and centimetres. <a href="/size-guide/#measure">How we measure</a></p>
   </section>`);
   return `<!doctype html>
 <html lang="en" data-market="uae">
@@ -1121,7 +1116,7 @@ ${SP.top(SPS, {
   h1: esc(productH1(p)).replace('T-Shirt', '<span class="nw">T-Shirt</span>'),
   rating: RV.ratingLine(designHandles(p)),
   proof: RV.proofQuote(designHandles(p), { handle: p.id }),   /* 18 Nov 2026 (persona audit): one buyer's words under the stars */
-  help: `<p class="ss-help">${p.garment === 'polo' ? 'The polo is graded to the Regular tee chart. ' : ''}<span class="sb-ship-uae ss-exch">Free size exchanges in the UAE.</span> ${/* 17 Nov 2026 (WhatsApp fit help, Faheem: "Under the sizes"): the free size exchange beside the size choice, UAE visitors only. 12 Nov 2026 (Faheem: "Instead of saying not sure of your size, let's just say something like find your fit with our size finder and this takes the user to the height etc criteria") */''}${/* 14 Nov 2026 (r139 scorecard): the size the model wears is already on the photo, so it is not repeated here */''}</p>${SFD.glance(SFD.forFounding(p), { handle: p.id })}`,
+  help: `<p class="ss-help">${p.garment === 'polo' ? 'The polo is graded to the Regular tee chart. ' : ''}<span class="sb-ship-uae ss-exch">Free size exchanges in the UAE.</span> ${/* 17 Nov 2026 (WhatsApp fit help, Faheem: "Under the sizes"): the free size exchange beside the size choice, UAE visitors only. 12 Nov 2026 (Faheem: "Instead of saying not sure of your size, let's just say something like find your fit with our size finder and this takes the user to the height etc criteria") */''}${/* 14 Nov 2026 (r139 scorecard): the size the model wears is already on the photo, so it is not repeated here */''}</p>${/* r170 (29 Nov 2026, text panel, Faheem chose B): the four example people are gone; the size finder answers it */''}`,
   extra: `<p class="po-tabby-fine sb-ship-uae">Pay Later (Short Term Credit) is provided by Tabby LLC. Terms and conditions apply. For more information or to contact us, visit tabby.ai.</p>`   /* 14 Nov 2026 (r139 scorecard, Tabby as one line: Tabby's required legal line, as on the Sahel and Trail pages). 14 Nov 2026 (review panel): the pair strip, the Why/Unsure block and the two quotes repeated the reviews, the size help and the cross-sell */
 })}
 </div>
@@ -1131,7 +1126,6 @@ ${/* 14 Nov 2026 (review panel: proof belongs next to the decision): the reviews
         ${/* 13 Oct 2026 (retention audit, rank 8): the story is why people clicked the ad, so it starts open */''}<details class="pdp-ans pdp-ans-story" open>
           <summary>The story behind the ${p.garment === 'polo' ? 'polo' : 'tee'}</summary>
           <p class="lede">${p.lede}</p>
-          <p class="occasion">✦ ${p.occasion}</p>
         </details>
         <details class="pdp-ans pdp-ans-details">
           <summary>Details <span class="pdp-ans-hint">${p.colourName ? esc(p.colourName) + ' · ' : ''}${p.garment === 'polo' ? 'men&rsquo;s' : 'unisex'} S–XL</span></summary>
@@ -1169,9 +1163,9 @@ ${/* 14 Nov 2026 (review panel: proof belongs next to the decision): the reviews
           <summary>About the cotton <span class="pdp-ans-hint">${p.garment === 'polo' ? 'Cotton piqué' : 'Combed ring-spun'}</span></summary>
           ${fabricBars(p.garment)}
           <p class="pdp-ans-foot">${p.garment === 'polo'
-            ? 'Piqué is a different knit from the tees. Piqué\'s fine waffle structure is what gives a polo its hand and lets the collar stand after a season instead of curling. 100% cotton, no polyester, pre-washed so it holds its size.'
-            : 'It is a heavyweight cloth, more substantial than the high-street shirt you probably own, which is what lets it hang straight instead of clinging. The yarn is combed and ring-spun: combing strips out the short fibres and ring-spinning twists what is left into a smoother, stronger thread, so the cloth is dense rather than fuzzy and softens with every wash without going thin. 100% cotton, no polyester — a poly blend traps heat, which is the wrong trade in the Gulf. Pre-washed, so it holds its size.'}
-            <a href="/fabric/">The fabric guide &rarr;</a></p>
+            ? '100% cotton piqué, pre-washed so it holds its size. The piqué knit lets the collar stand instead of curling.'
+            : 'Heavyweight 100% combed ring-spun cotton, no polyester, pre-washed so it holds its size. It hangs straight instead of clinging.'}
+            ${/* r170 (29 Nov 2026, text panel): the yarn explainer moved to /fabric/, linked here */''}<a href="/fabric/">How our cotton compares &rarr;</a></p>
         </details>
         <details class="pdp-ans pdp-ans-print">
           <summary>${isDTG(p) ? 'About direct-to-garment print' : (p.garment === 'polo' ? 'About the embroidery' : 'About tonal embroidery')}</summary>
@@ -1179,14 +1173,10 @@ ${/* 14 Nov 2026 (review panel: proof belongs next to the decision): the reviews
             var c = (p.constructionCards || []).filter(function (x) { return /mbroider/.test(x.t || ''); })[0];
             return c ? ' ' + esc(c.b) : '';
           })()}</p>
-          <p class="pdp-ans-foot">${isDTG(p)
-            ? 'The ink is sprayed into the fibres and heat-cured, so it flexes with the cloth instead of cracking. Wash cold and inside out, hang to dry, and never iron directly on the print.'
-            : 'Thread is stitched through the cloth, not applied to it. Wash cold and inside out to protect the stitching, hang to dry, and do not iron directly over it.'}
-            <a href="#fabric">Fabric &amp; construction &darr;</a></p>
         </details>
         ${(p.faq && p.faq.length) ? `<details class="pdp-ans">
           <summary>Top questions</summary>
-          ${p.faq.slice(0, 3).map(function (q) { return '<p class="pdp-ans-foot"><strong>' + esc(q.q) + '</strong><br>' + esc(q.a) + '</p>'; }).join('')}
+          ${p.faq.filter(function (f) { return !/embroidery different|too warm|print going to crack|work for layering/i.test(f.q); }).slice(0, 3).map(function (q) { return '<p class="pdp-ans-foot"><strong>' + esc(q.q) + '</strong><br>' + esc(q.a) + '</p>'; }).join('')}
           <p class="pdp-ans-foot"><a href="#faq">All questions &darr;</a></p>
         </details>` : ''}
       </section>
@@ -1197,15 +1187,13 @@ ${LEAN ? `<div class="wrap lean-first">${FIT_HTML.replace('04 — Size &amp; fit
     <span class="snum">02 — The design, in brief</span>
     <h2>${p.designHeading}</h2>
     <p>${esc(p.designIntro)}</p>
-    <p>${p.placeSlug ? `Drawn from <a href="/locations/${p.placeSlug}/">${esc(p.placeName)}, ${esc(p.placeEmirate)}</a>. ` : ''}The full story of the place and the artwork is on the <a href="/products/${REG}/">regular-fit page</a>; this page is about the cut.</p>
+    <p>${p.placeSlug ? `Drawn from <a href="/locations/${p.placeSlug}/">${esc(p.placeName)}, ${esc(p.placeEmirate)}</a>. ` : ''}</p>
     ${guideLink(p) ? `<p>Planning a trip? ${guideLink(p)} &rarr;</p>` : ''}
   </section>
   <section class="sec reveal" id="fabric">
-    <span class="snum">03 — Fabric &amp; care</span>
-    <h2>Same cloth, cut wider</h2>
-    <p>The same combed ring-spun cotton as the regular fit, with the ${esc(p.printCardTitle || 'same decoration')}. ${esc(p.printCardBody || '')}</p>
+    <span class="snum">03 — Care</span>
+    <h2>Care</h2>
     <ul class="care">${careList(p.care)}</ul>
-    <p>How a heavyweight tee compares with the shirt you already own is on our <a href="/fabric/">fabric page</a>.</p>
   </section>
 </div>` : ''}${!LEAN && p.placeSlug ? `<section class="place-band">
   <div class="wrap place-inner">
@@ -1219,11 +1207,6 @@ ${LEAN ? `<div class="wrap lean-first">${FIT_HTML.replace('04 — Size &amp; fit
       </div>
       <a class="btn" href="/locations/${p.placeSlug}/">Read the place story</a>
       ${guideLink(p) ? `<p class="pguide" style="margin-top:12px;font-size:14.5px">Planning a trip? ${guideLink(p)} &rarr;</p>` : ''}
-    </div>
-    <div class="sky-card reveal">
-      <b>${esc(p.skyLabel)}</b>
-      <p>${String(p.skyCopy || '').replace(/^The scale runs from remote desert to inner city\.\s*/, '')}</p>
-      ${/* 1 Oct 2026: no unsourced darkness ratings (handover: no Bortle numbers); readers can check a map */''}<small>Check any spot yourself on a <a href="https://www.lightpollutionmap.info" target="_blank" rel="noopener nofollow">light-pollution map</a>.</small>
     </div>
   </div>
 </section>` : ``}
@@ -1249,15 +1232,6 @@ ${cards(p.designCards)}
         {t:'Taped collar &amp; shoulders', b:'Seam tape across the collar and shoulders reinforces the points that carry the most stress — the difference between one season and several.'}
       ]).map(function(c){return '<div class="item"><b>'+c.t+'</b><span>'+c.b+'</span></div>';}).join('')}
     </div>
-    <div class="cols stagger">
-      <div class="item"><b>${esc(p.printCardTitle)}</b><span>${esc(p.printCardBody)}</span></div>
-      <div class="item"><b>${p.fitsCardTitle || 'Unisex, two fits'}</b><span>${p.fitsCardBody || 'Regular (straight, set shoulder) or Oversized (relaxed, drop-shoulder). Same tee, two very different silhouettes.'}</span></div>
-      <div class="item"><b>Designed in the UAE, made in Pakistan</b><span>Original artwork, drawn from a real place in the Emirates, cut and sewn in Pakistan.</span></div>
-    </div>
-    <div class="note-box">${(function(){
-      /* 27 Nov 2026 (Faheem: GSM figures "Off product pages, keep /fabric/"): the feel in words here, the numbers on /fabric/ */
-      return 'Wondering how our cotton compares with the tees you already own, and which weight makes sense in a Gulf summer? We wrote it out in full in our <a href="/fabric/">fabric guide</a>.';
-    })()}</div>
   </section>`}
 
   ${LEAN ? '' : FIT_HTML}
@@ -1265,7 +1239,6 @@ ${cards(p.designCards)}
   ${LEAN ? '' : `<section class="sec reveal" id="care">
     <span class="snum">05 — Care</span>
     <h2>${p.careHeading}</h2>
-    <p>${esc(p.careIntro)}</p>
     <ul class="care">
 ${careList(p.care)}
     </ul>
@@ -1278,8 +1251,9 @@ ${careList(p.care)}
     <span class="snum">07 — Questions</span>
     <h2>Before you <em>order</em></h2>
     <div class="faq">
-${faqList(p.faq)}
+${faqList((p.faq || []).filter(function (f) { return !/embroidery different|too warm|print going to crack|work for layering/i.test(f.q);   /* r170: these answers live on /fabric/ */ }))}
 ${TABBY_FAQ}
+${COD_FAQ}
     </div>
   </section>
 

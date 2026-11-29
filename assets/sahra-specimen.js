@@ -71,7 +71,7 @@
     if (!chs) return;
     document.body.appendChild(chs);
     var body = chs.querySelector('[data-chs]');
-    [].forEach.call(src.querySelectorAll('.ssz-wrap, .sz-wrap, h3.ssz-h, .ssz-intent, .ssz-diff, .po-match, details.ssz-how'), function (n) {
+    [].forEach.call(src.querySelectorAll('.ssz-wrap, .sz-wrap, h3.ssz-h, .ssz-intent, .ssz-diff, .po-match, details.ssz-how, .sz-one'), function (n) {
       if (n.closest('.ssz-wrap, .sz-wrap') && n.className.indexOf('wrap') < 0) return;
       body.appendChild(clean(n.cloneNode(true)));
     });

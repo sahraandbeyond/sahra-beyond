@@ -409,6 +409,8 @@ html.ss-page body #more.sec{padding:36px 2px 12px!important;border-top:1px solid
 @media(min-width:900px){html.ss-page body .pdp-rv-up .sec.reviews,html.ss-page body #more.sec{padding-left:32px!important;padding-right:32px!important}}
 html.ss-page #reviews .rv-text{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
 html.ss-page #reviews .rv-list:not(.rv-compact) .rv-text{-webkit-line-clamp:unset;display:block}
+/* r170 (29 Nov 2026, text panel): a long review shows four lines and its Read more button (reviews-render.js) */
+html.ss-page #reviews .rv-list .rv-text.rv-long{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 /* the details groups keep the page's 16px gutters on a phone */
 @media(max-width:899px){html body .pdp-acc{width:calc(100% - 32px)}html body .po-wrap>details.pdp-acc{width:auto}}
 /* the row of pieces: two by two on a phone */
@@ -535,6 +537,11 @@ html body .ss-chs-b{display:flex;flex-direction:column;gap:12px}
 html body .ss-chs-b>*{margin:0}
 html body .ss-chs-b .ssz-wrap,html body .ss-chs-b .sz-wrap{overflow-x:auto;border-radius:12px;background:#FFFFFF}
 html body .ss-chs-b table{font-size:14px}
+/* r170 (29 Nov 2026): the Founding Edition table caption in the sheet matches the Sahel one; the one line under every chart links like the rest */
+html body .ss-chs-b table caption{caption-side:top;text-align:left;color:#6B6256;padding:10px 12px 4px}
+html body .ss-chs-b table.sz th:first-child{padding-left:12px}
+.sz-one{font-size:14.5px;line-height:1.55;color:#4A4136}
+.sz-one a{color:#7E4114;text-decoration:underline;text-underline-offset:3px}
 html body .ss-chs .ss-chv-a{margin-top:14px}
 html.ss-chs-on,html.ss-chs-on body{overflow:hidden}
 @media(min-width:900px){html body .ss-chs{align-items:center}html body .ss-chs-p{border-radius:22px;max-height:82vh;padding:22px 24px}}

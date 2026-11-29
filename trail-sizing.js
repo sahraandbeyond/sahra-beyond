@@ -56,9 +56,12 @@ function piece(key, opts = {}) {
 const own = () => `<p class="ssz-diff"><strong>Sahra Trail is its own pattern.</strong> ${D.own}</p>`;
 const between = what => `<p class="ssz-intent ssz-note">Between sizes? <a href="${WA}?text=${encodeURIComponent('Hi, a size question about ' + what + ' before I order.')}" target="_blank" rel="noopener">Message us</a>.</p>`;
 /* the whole block for a product page ('tee', 'short' or 'kit') or the size guide ('all') */
-function block(key) {
+function block(key, opts = {}) {
   const both = key === 'kit' || key === 'all';
   const keys = both ? ['tee', 'short'] : [key];
+  /* r170 (29 Nov 2026, text panel): a product page gets the body table, the garment table(s) and one line */
+  if (opts.lean) return `${body(both ? 'both' : key)}${keys.map(k => (both ? `<h3 class="ssz-h">${D[k].label}</h3>` : '') + table(k)).join('')}<p class="sz-note sz-one">Measured flat, in centimetres and inches. <a href="/size-guide/#measure">How we measure</a></p>`;
+  if (opts.guide) return `${body(both ? 'both' : key)}${keys.map(k => piece(k, { heading: true })).join('')}`;   /* r170: the size guide has one measuring block */
   return `${body(both ? 'both' : key)}
   ${keys.map(k => piece(k, { heading: true })).join('')}
   ${own()}

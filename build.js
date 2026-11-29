@@ -3071,6 +3071,20 @@ function sizeFinderTop() {
   const SFD = require('./sizefinder-data.js');
   return `<section class="guide-sec" id="finder"><h2>Find your size</h2><p class="sgintent">Choose a piece, then your height and weight. Every chart is below.</p>${SFD.mount(SFD.all(), { inline: true }) + SFD.SCRIPT}</section>`;
 }
+/* r170 (29 Nov 2026, text panel: "How these are measured" ran about six times on this page): once, for every line */
+const SG_TABS = `<style>.sg-tabs{position:sticky;top:0;z-index:5;background:var(--cream,#FAF6EF);padding:10px 0;margin:0 0 4px}.sg-tabs a[aria-selected="true"]{background:#2A2016;color:#FAF6EF}html.sg-js .sg-tp:not(.on){display:none}</style><script>(function(){var d=document,de=d.documentElement,ts=[].slice.call(d.querySelectorAll('.sg-tabs [data-tab]'));if(!ts.length)return;de.classList.add('sg-js');
+function show(k,scroll){var p=d.getElementById(k);if(!p||!p.classList.contains('sg-tp'))return false;[].forEach.call(d.querySelectorAll('.sg-tp'),function(x){x.classList.toggle('on',x===p)});ts.forEach(function(t){t.setAttribute('aria-selected',t.getAttribute('data-tab')===k?'true':'false')});if(scroll)d.querySelector('.sg-tabs').scrollIntoView({block:'start'});return true}
+ts.forEach(function(t){t.addEventListener('click',function(e){e.preventDefault();var k=t.getAttribute('data-tab');show(k,false);try{history.replaceState(null,'','#'+k)}catch(x){}})});
+var h=(location.hash||'').slice(1),r='';try{r=new URL(d.referrer).pathname}catch(x){}
+var P=function(x){return r.indexOf(x)===0},from=P('/products/sahra-trail')||P('/products/trailhead')||P('/trail')?'trail':['al-quaa-galaxy','hajar-mountains','empty-quarter','sand-polo'].some(function(x){return P('/products/'+x)})?'founding':P('/products/')?'sahel':'';
+if(!show(h,!!h))show(from||'founding',false);
+addEventListener('hashchange',function(){show(location.hash.slice(1),true)});})();</script>`;
+function measureHtml() {
+  const m = (SIZING.method || []).map(x => `<li>${x}</li>`);
+  m.push('<li><strong>Hem and cuff</strong> (hoodies) &mdash; the opening measured flat, straight across.</li>');
+  m.push('<li><strong>Sahra Trail</strong> &mdash; the tee sleeve runs from the neck point to the cuff (a raglan sleeve has no shoulder seam); the short is measured flat at the waistband, at the hip 2.5&nbsp;cm below the crotch, and down the inseam to the hem of the outer short.</li>');
+  return `<section class="guide-sec" id="measure"><h2>How we measure</h2><p class="sgintent">Measured flat, so the chest is half the way round: double it to compare with your own body.</p><ul class="sgmethod">${m.join('')}</ul><p class="sgnote">Tees, polos and hoodies: &plusmn;0.5&Prime; (&plusmn;1.3&nbsp;cm). Sahra Trail: &plusmn;1&nbsp;cm. Garments outside that are rejected at QC.</p></section>`;
+}
 function sizeTableHtml() {
   if (!SIZING.regular || !SIZING.regular.length) return '';
   const cell = (i,c) => `<span class="sz-in">${i}&Prime;</span><span class="sz-sep"> / </span><span class="sz-cm">${c}&nbsp;cm</span>`;
@@ -3087,7 +3101,8 @@ function sizeTableHtml() {
   const SFD = require('./sizefinder-data.js');
   const finder = SFD.mount(SFD.all(), { inline: true }) + SFD.SCRIPT;
   /* 27 Nov 2026 (site audit): the finder moved to the top of the size guide (sizeFinderTop) */
-  return tbl('Founding Edition, Regular fit','regular',SIZING.regularIntent||'') + tbl('Founding Edition, Oversized fit','oversized',SIZING.oversizedIntent||'') + method + polo;
+  /* r170 (29 Nov 2026, text panel): one measuring block for every chart now sits below the tabs (measureHtml) */
+  return tbl('Founding Edition, Regular fit','regular',SIZING.regularIntent||'') + tbl('Founding Edition, Oversized fit','oversized',SIZING.oversizedIntent||'') + polo;
 }
 
 /* The GSM comparison table.
@@ -3141,7 +3156,7 @@ const COMMERCE = [
     faqs: [
       ['Where can I buy UAE t-shirts online?', 'Here. Sahra & Beyond is a clothing brand designed in the UAE, and every t-shirt is drawn from a real place in the Emirates: the Al Quaa night sky, the Hajar peaks, the Liwa dunes and, in Sahel, the coast. They are cotton, sizes S to XL: the Founding Edition in Regular and Oversized fits, Sahel in Relaxed and Super Oversized, from AED 139, with next-day delivery across the UAE when you order by 2 pm, free on orders over AED 100.'],
       ['Where do you ship?', 'We ship worldwide from the UAE. In the UAE: next-day delivery to all seven emirates, free on orders over AED 100 and AED 15 below that — order by 2 pm and it arrives the next working day. GCC (Saudi Arabia, Qatar, Oman, Bahrain, Kuwait): 3–5 working days, AED 50, free over AED 229. Everywhere else: 7–14 working days, AED 80. Any import duties on international orders are payable on arrival. Exact cost always appears at checkout before you pay.'],
-      ['What size should I order?', 'The Founding Edition tees come in Regular and Oversized fits and the Sahel tees in Relaxed and Super Oversized, S to XL; the polos come in one fit. Our size guide has full flat-lay measurements for both lines, plus a method for measuring a t-shirt you already own to find your match. The Founding Edition and Sahel are cut differently: Sahel runs larger, so use the Sahel chart for a Sahel tee rather than the size you took before.'],
+      ['What size should I order?', 'The tees come in S to XL, in Regular and Oversized, Relaxed and Super Oversized depending on the design; the polos come in one fit. Each piece has its own size chart and a size finder on its page, and the size guide has every chart. Exchanges within the UAE are free within 14 days.'],   /* r170 (29 Nov 2026): no line-difference note on listings */
       ['What is the cotton, exactly?', '100% combed ring-spun cotton, with no polyester. Combing strips out the short fibres and ring-spinning twists what remains into a smoother, stronger yarn — that is where the weight and the hand come from. We describe the yarn we actually buy and make no certification claims we cannot show you.']
     ]
   },
@@ -3246,7 +3261,8 @@ const COMMERCE = [
     h1: 'Size guide: Founding Edition, Sahel and Sahra Trail',   /* r167 (audit round 2): the page has the Trail charts too */
     title: 'Size Guide: T-Shirts, Hoodies & Sahra Trail | Sahra & Beyond',
     desc: 'Flat-lay measurements for Sahra & Beyond tees and hoodies. The Founding Edition and Sahel are cut differently, so each has its own chart, in inches and centimetres.',
-    intro: "Each line has its own charts, because they are cut differently. The Founding Edition (Al Quaa Galaxy, Hajar Mountains, Empty Quarter and the Sahra Polo) has one chart. Sahel, the Coast Edition, has its own, and runs larger: a Sahel Relaxed S is 22″ across the chest, a Founding Edition Regular S is 19″. Sahra Trail has its own charts too. Use the chart for the piece you are buying, and go by the measurement rather than the size you usually take.\n\nOur t-shirts and hoodies are cut unisex — one cut worn by everyone, in sizes S to XL, with no separate men's or women's version — and the tees come in Regular and Oversized for the Founding Edition, and in Relaxed, Oversized and Super Oversized (drop shoulder) for Sahel. The polos are a men's cut, S to XL, in one fit. Every figure below is a garment measurement taken flat, not a body measurement. Both inches and centimetres are shown.",
+    /* r170 (29 Nov 2026, text panel; Faheem: the line difference only here, not on product pages): two short paragraphs */
+    intro: "Every figure is the garment measured flat, in inches and centimetres. Use the size finder, or lay a tee you already like flat and match it to the chart for your piece. Exchanges are free in the UAE.\n\nSahel runs larger than the Founding Edition: a Sahel Relaxed S is 22″ across the chest, a Founding Edition Regular S is 19″. Go by the measurement rather than the letter.",
     sizeTable: true,
     sections: [
       { h2: 'Regular or oversized?', body: "Regular is a classic straight cut with the shoulder seam at your natural shoulder, and it layers cleanly under a shacket or jacket. Check your size in the chart before you order: measure a shirt you like flat, pit to pit, and match the number.\n\nOversized is a deliberately wider cut with a dropped shoulder and more room through the body. It is designed to be worn on its own rather than layered. The oversized cut already adds width, so compare the chart rather than going by the letter." },
@@ -3485,9 +3501,8 @@ COMMERCE.forEach(P => {
   }
   /* the size guide keeps its essay open (people come to read it); the buying
      pages fold theirs under the products */
-  const sectionsHtml = P.slug === 'size-guide'
-    ? (P.sections || []).map(x => `<section class="guide-sec"><h2>${esc(x.h2)}</h2><div class="content">${paras(x.body)}</div></section>`).join('')
-    : foldsBlock(P.sections, P.foldsTitle || 'Fabric, cut and make');
+  /* r170 (29 Nov 2026, text panel): the size guide's essays fold closed too; they stay in the page for search */
+  const sectionsHtml = foldsBlock(P.sections, P.slug === 'size-guide' ? 'More on fit' : (P.foldsTitle || 'Fabric, cut and make'));
   const faqHtml = (P.faqs && P.faqs.length)
     ? `<section class="faq"><h2>Frequently asked questions</h2>${P.faqs.map(q => `<details><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join('')}</section>` : '';
   const body = `
@@ -3516,10 +3531,12 @@ COMMERCE.forEach(P => {
     ${P.catNav || Array.isArray(P.items) ? `<div class="content">${paras(P.intro)}</div>` : ''}
     ${P.slug === 't-shirts' ? RV.homepageBand({ compact: true }) : ''}
     ${P.sizeTable ? sizeFinderTop() : ''}
-    ${P.sizeTable ? `<nav class="sg-jump" aria-label="Size charts"><a href="#founding">Founding Edition chart</a><a href="#sahel">Sahel chart</a><a href="#trail">Sahra Trail chart</a></nav>
-    <section class="guide-sec" id="founding"><h2>Founding Edition</h2><p class="sgintent">For Al Quaa Galaxy, Hajar Mountains, Empty Quarter and the Sahra Polo. Not for Sahel or Sahra Trail pieces, which have their own charts below.</p>${sizeTableHtml()}</section>
-    <section class="guide-sec" id="sahel"><h2>Sahel, the Coast Edition</h2><p class="sgintent">For the Khor Fakkan Bay, Al Hamra Pearl Diver, Al Aqah Reef, Al Qudra Lakes and Shams tees and the Barr &amp; Bahr, Ras Al Khor and Khor Fakkan hoodies. Sahel Relaxed and Super Oversized are cut on their own pattern and run larger than the Founding Edition; Sahel Oversized is our original Oversized cut, on the Founding Edition Oversized chart. Super Oversized has a dropped shoulder. The Sahel Polo has the same sizes as the Sahel Relaxed tee, so use the Relaxed chart below.</p>${SAHEL_SZ.block('teeRegular', { heading: true })}${SAHEL_SZ.block('teeOversized', { heading: true })}${SAHEL_SZ.block('teeSuperOversized', { heading: true })}<h3 class="ssz-h">From the Founding Edition Oversized to Super Oversized</h3>${SAHEL_SZ.foundingToSuper()}${SAHEL_SZ.block('hoodieOversized', { heading: true })}${SAHEL_SZ.block('hoodie', { heading: true })}${/* 14 Nov 2026: the Oversized fit is back (Faheem) */''}<style>${SAHEL_SZ.CSS}.sg-jump{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 6px}.sg-jump a{display:inline-flex;align-items:center;min-height:40px;padding:0 18px;border:1px solid #2A2016;border-radius:999px;color:#2A2016;text-decoration:none;font:500 14px Jost,system-ui,sans-serif}#founding,#sahel,#trail{scroll-margin-top:96px}${TRAIL_SZ.CSS}</style></section>
-    <section class="guide-sec" id="trail"><h2>Sahra Trail</h2><p class="sgintent">For the Sahra Trail Tee and the Sahra Trail 2-in-1 Short, and for the Sahra Trail Kit, where you choose a size for each. The Trailhead Bag is one size.</p>${TRAIL_SZ.block('all')}</section>${collectionBlock(null, false)}` : ''}
+    ${P.sizeTable ? `${/* r170 (29 Nov 2026, text panel): the three charts as tabs, one at a time; every chart stays in the page for search.
+       The tab opens from the address (#founding, #sahel, #trail) or from the product page the shopper came from. */''}<nav class="sg-jump sg-tabs" role="tablist" aria-label="Size charts"><a role="tab" href="#founding" data-tab="founding">Founding Edition</a><a role="tab" href="#sahel" data-tab="sahel">Sahel</a><a role="tab" href="#trail" data-tab="trail">Sahra Trail</a></nav>
+    <section class="guide-sec sg-tp" id="founding" role="tabpanel"><h2>Founding Edition</h2><p class="sgintent">Al Quaa Galaxy, Hajar Mountains, Empty Quarter and the Sahra Polo.</p>${sizeTableHtml()}</section>
+    <section class="guide-sec sg-tp" id="sahel" role="tabpanel"><h2>Sahel, the Coast Edition</h2><p class="sgintent">The Khor Fakkan Bay, Al Hamra Pearl Diver, Al Aqah Reef, Al Qudra Lakes and Shams tees, the Barr &amp; Bahr, Ras Al Khor and Khor Fakkan hoodies, and the Sahel Polo, which has the Relaxed tee sizes.</p>${SAHEL_SZ.block('teeRegular', { heading: true, guide: true })}${SAHEL_SZ.block('teeOversized', { heading: true, guide: true })}${SAHEL_SZ.block('teeSuperOversized', { heading: true, guide: true })}${SAHEL_SZ.block('hoodieOversized', { heading: true, guide: true })}${SAHEL_SZ.block('hoodie', { heading: true, guide: true })}<style>${SAHEL_SZ.CSS}.sg-jump{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 6px}.sg-jump a{display:inline-flex;align-items:center;min-height:40px;padding:0 18px;border:1px solid #2A2016;border-radius:999px;color:#2A2016;text-decoration:none;font:500 14px Jost,system-ui,sans-serif}#founding,#sahel,#trail{scroll-margin-top:96px}${TRAIL_SZ.CSS}</style></section>
+    <section class="guide-sec sg-tp" id="trail" role="tabpanel"><h2>Sahra Trail</h2><p class="sgintent">The Sahra Trail Tee and 2-in-1 Short, and the Kit, where you choose a size for each. The Trailhead Bag is one size.</p>${TRAIL_SZ.block('all', { guide: true })}</section>
+    ${measureHtml()}${SG_TABS}` : ''}
     ${P.gsmTable ? `<section class="guide-sec" id="gsm-table"><h2>Every t-shirt weight, compared</h2><p class="sgintent">GSM is grams per square metre &mdash; how much a square metre of the cloth weighs. It is the single most useful number on a t-shirt spec, and almost nobody selling t-shirts in the UAE explains it. Here is the whole scale.</p>${gsmTableHtml()}</section>` : ''}
     ${sectionsHtml}
     ${P.related ? `<nav class="catnav" aria-label="Related">${P.related.map(r => `<a href="${r[0]}"><b>${esc(r[1])}</b><span>${esc(r[2])}</span></a>`).join('')}</nav>` : ''}
@@ -3771,7 +3788,7 @@ COMMERCE.forEach(P => {
     const other = FITS.filter(x => x !== F).map(x => `<a href="/${x.slug}/">${x.h1}</a>`).join(' &middot; ');
     page({ slug: F.slug, h1: F.h1, grad: 'Dunes', title: F.title, desc: F.desc, lede: F.lede,
       block: houseGrid({ founding: fl, news: nl, fits: false, label: F.h1 }),
-      body: `<div class="content">${F.fit === 'Oversized' ? '<p><a href="/t-shirts/oversized/">All oversized t-shirts, with the fit explained &rarr;</a></p>' : ''}<p><strong>About the sizes.</strong> The Founding Edition and Sahel are cut on different patterns, so each piece has its own size chart on its page. Everything comes in S to XL, cut unisex except the polos, which are men's. <a href="/size-guide/">Find your size &rarr;</a></p><p>Other fits: ${other}.</p></div>`,
+      body: `<div class="content">${F.fit === 'Oversized' ? '<p><a href="/t-shirts/oversized/">All oversized t-shirts, with the fit explained &rarr;</a></p>' : ''}<p><strong>About the sizes.</strong> Each piece has its own size chart and a size finder on its page. Everything comes in S to XL, cut unisex except the polos, which are men's. <a href="/size-guide/">Find your size &rarr;</a></p><p>Other fits: ${other}.</p></div>`,
       items: fItems(fl).concat(nItems(nl)) });
   });
   page({ slug: 'under-150', h1: 'Under AED 150', grad: 'Dunes',

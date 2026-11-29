@@ -14,5 +14,6 @@ const CARDS = `<div class="shipcards">
       <span>7–14 working days: <span class="sb-amt" data-aed="80">AED 80</span></span>
       <span>Duties and import taxes are payable on arrival</span></div>
   </div>`;
-const FOOT = 'Order by 2 pm UAE time on a working day for same-day dispatch. Returns within 14 days, unworn with tags: free within the UAE; international customers cover return postage. We issue refunds within 5–7 working days of the return arriving.';
+/* r170 (29 Nov 2026, text panel): the order-by time and the 14 days are already on the cards above */
+const FOOT = 'Returns must be unworn with tags; outside the UAE you cover return postage. Refunds are issued within 5–7 working days of the return arriving.';
 module.exports = { CARDS, FOOT };

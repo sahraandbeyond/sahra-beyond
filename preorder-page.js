@@ -453,7 +453,7 @@ function firstReviews() {
     if (pick.length < 2) return '';
     const month = iso => { const d = new Date(iso); return isNaN(d) ? '' : d.toLocaleString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' }); };
     return `<section class="po-rv" id="first-reviews" aria-labelledby="poRvH"><h2 id="poRvH">From buyers of our first pieces</h2>
-    <p class="po-small">This piece is new and has no reviews of its own yet. These are from customers who bought the Founding Edition.</p>
+    <p class="po-small">This piece is new and has no reviews of its own yet. These are from customers who bought our first pieces.</p>
     <ul class="po-rv-l">${pick.map(r => `<li><b class="po-rv-s" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</b><p data-ar-rule="ugc">${esc(r.body)}</p><span data-ar-rule="rv-meta|1|${String(r.date || '').slice(0, 7)}">${esc(r.name.trim())} \u00b7 Verified buyer${month(r.date) ? ' \u00b7 ' + month(r.date) : ''}</span><span class="po-rv-on" data-ar-rule="rv-bought|${RV.arg(RV.productName(r.product) || '')}">Bought: ${esc(RV.productName(r.product) || 'a Founding Edition piece')}</span></li>`).join('')}</ul>
     <p class="po-small"><a href="/#s-reviews"><span data-ar-rule="rv-all|${total}">All ${total} reviews &rarr;</span></a></p></section>`;
   } catch (e) { return ''; }
@@ -506,11 +506,11 @@ function productPage(p, all, SITE, stage) {
   /* 17 Nov 2026 (WhatsApp fit help, Faheem): the WhatsApp question now sits once, under the fit (specimen.js waLine), so the
      "Still unsure? Message us." links are gone from this line; it carries the free size exchange instead (UAE visitors only) */
   const exch = `<span class="sb-ship-uae ss-exch"> Free size exchanges in the UAE.</span>`;
-  const glance = paused ? '' : SFD.glance(SFD.forNewLine(p, SZ, TSZ), { handle: p.handle });
+  const glance = '';   /* r170 (29 Nov 2026, text panel, Faheem chose B): no example-people fit guide; the size finder answers it */
   const help = p.oneSize || paused ? '' : SZ.keyFor(p) ? `${fitLine}<p class="ss-help">${find}${worn}${exch}</p>${glance}` : TSZ.keyFor(p) ? `<p class="ss-help">${find}Sahra Trail has its own sizes, separate from our tees.${exch}</p>` : `<p class="ss-help">No size chart for this piece yet.${exch}</p>`;
   const sup = (p.fitsList || []).find(f => f.fit === 'Super Oversized' && f.onSale), reg = (p.fitsList || []).find(f => f.fit === 'Regular' && f.onSale);
   const pausedChart = paused && p.line === 'sahel' && p.fit === 'Oversized'
-    ? `<section class="po-size" id="size-chart"><h2>Size chart</h2><p class="po-ask">The Oversized chart will be published when the fit returns. Until then, see ${[sup ? `<a href="/products/${sup.handle}/#size-chart">Super Oversized</a>` : '', reg ? `<a href="/products/${reg.handle}/#size-chart">Relaxed</a>` : ''].filter(Boolean).join(' and ')}.</p><p class="po-small" style="margin-top:12px">Every chart, both lines: <a href="/size-guide/#sahel">the size guide &rarr;</a></p></section>` : '';
+    ? `<section class="po-size" id="size-chart"><h2>Size chart</h2><p class="po-ask">The Oversized chart will be published when the fit returns. Until then, see ${[sup ? `<a href="/products/${sup.handle}/#size-chart">Super Oversized</a>` : '', reg ? `<a href="/products/${reg.handle}/#size-chart">Relaxed</a>` : ''].filter(Boolean).join(' and ')}.</p><p class="po-small" style="margin-top:12px">Every chart: <a href="/size-guide/#sahel">the size guide &rarr;</a></p></section>` : '';
   return `${stageHead()}${SP.preload(S)}${SP.HEAD}<style>${CSS}</style>
 <main class="po-main">
   ${SP.top(S, {
@@ -536,7 +536,7 @@ function productPage(p, all, SITE, stage) {
       <p class="po-small" style="margin-top:12px">${p.images.length && p.images.every(i => i.mock) ? 'The studio images are mock-ups. We will add photos of the real pieces when they arrive.' : p.images.some(i => i.mock) ? (p.images[0].mock ? 'The images marked Mock-up are studio mock-ups; the close-ups are photographed from the sample.' : 'Photographed from the real piece. The image marked Mock-up is a studio mock-up until that side is photographed.') : p.inHand ? 'Photographed from the real bag, on a studio backdrop.' : p.images.some(i => i.studio) ? '' : p.line === 'sahel' ? 'Photographed from the real piece.' : ''} Designed in the UAE.</p></div>
   </section></details>
   ${fabricCareHtml(p)}${DELIVERY_HTML}
-  ${pausedChart}${(SZ.keyFor(p) || TSZ.keyFor(p) || sf) ? `<details class="pdp-acc po-acc" id="size-chart-g"><summary class="pdp-acc-h"><span>${p.kit ? 'Size charts' : 'Size chart'}</span><i aria-hidden="true">+</i></summary>${sf ? sf + SFD.SCRIPT : ''}${SZ.keyFor(p) ? `<section class="po-size" id="size-chart"><h2>Size chart</h2>${/* 30 Oct 2026 (r89): the Founding Edition to Sahel size note sits with the chart */''}${/polo/i.test(p.kind || '') ? '' : foundingMatch(SZ.keyFor(p))}${SZ.block(SZ.keyFor(p), { polo: /polo/i.test(p.kind || '') })}<p class="po-small" style="margin-top:12px">Every chart, both lines: <a href="/size-guide/#sahel">the size guide &rarr;</a></p></section>` : ''}${TSZ.keyFor(p) ? `<section class="po-size" id="size-chart"><h2>${p.kit ? 'Size charts' : 'Size chart'}</h2>${TSZ.block(TSZ.keyFor(p))}<p class="po-small" style="margin-top:12px">Every chart: <a href="/size-guide/#trail">the size guide &rarr;</a></p></section>` : ''}</details>` : ''}
+  ${pausedChart}${(SZ.keyFor(p) || TSZ.keyFor(p) || sf) ? `<details class="pdp-acc po-acc" id="size-chart-g"><summary class="pdp-acc-h"><span>${p.kit ? 'Size charts' : 'Size chart'}</span><i aria-hidden="true">+</i></summary>${sf ? sf + SFD.SCRIPT : ''}${SZ.keyFor(p) ? `<section class="po-size" id="size-chart"><h2>Size chart</h2>${/* r170 (29 Nov 2026, Faheem: the Founding/Sahel difference "Nowhere on product pages"): the table and one line */''}${SZ.block(SZ.keyFor(p), { polo: /polo/i.test(p.kind || ''), lean: true })}</section>` : ''}${TSZ.keyFor(p) ? `<section class="po-size" id="size-chart"><h2>${p.kit ? 'Size charts' : 'Size chart'}</h2>${TSZ.block(TSZ.keyFor(p), { lean: true })}</section>` : ''}</details>` : ''}
   ${others.length ? `<section class="po-more"><h2>${p.line === 'sahel' ? 'More from Sahel' : 'More from Sahra Trail'}</h2><div class="po-cards">${others.map(card).join('')}</div></section>` : ''}
   ${/* 14 Nov 2026 (Faheem: "One row + Next piece"): the other new line and the Founding Edition rows moved to the homepage and shop */''}${require('./capture.js').link('pdp')}
   </div>
@@ -574,13 +574,13 @@ function crossLines(p, card) {
   const other = pickNew(o => o.line !== p.line && o.line !== undefined && !o.inHand, true).slice(0, 4);
   const fe = FOUNDING.map(([h, n, img, alt, pr]) => `<a class="po-card" href="/products/${h}/"><div class="po-fig" data-cycle>${foundingImgs(h, img, alt)}</div><b>${n}</b><span><span class="sb-price" data-handle="${h}" data-aed="${pr}">${money(pr)}</span> &middot; in stock</span></a>`).join('');
   return `${other.length ? `<section class="po-more po-cross"><h2>${p.line === 'sahel' ? (IN_HAND ? 'Also new: Sahra Trail' : 'Also on pre-order: Sahra Trail') : (IN_HAND ? 'Also new: Sahel' : 'Also on pre-order: Sahel')}</h2><div class="po-cards">${other.map(card).join('')}</div></section>` : ''}
-  <section class="po-more po-cross"><h2>The Founding Edition, in stock</h2><p class="po-small" style="margin:-4px 0 14px">Ships next working day.<span class="sb-aed-only"> Any two AED 199 tees for AED 359.</span> They have their own size chart.</p><div class="po-cards">${fe}</div></section>`;
+  <section class="po-more po-cross"><h2>The Founding Edition, in stock</h2><p class="po-small" style="margin:-4px 0 14px">Ships next working day.<span class="sb-aed-only"> Any two AED 199 tees for AED 359.</span></p><div class="po-cards">${fe}</div></section>`;
 }
 /* the reverse row, for the Founding Edition product pages (build-products.js) */
 function foundingCross() {
   const list = ['khor-fakkan-bay-tee-regular', 'al-aqah-reef-tee-regular', 'ras-al-khor-hoodie', 'sahra-trail-kit'].map(h => products().find(x => x.handle === h)).filter(Boolean).map(p => onSale(p) ? p : products().find(x => x.handle === 'the-sahel-polo')).filter(Boolean);
   return newBlock({ compact: true, list, heading: 'Also new: Sahel and Sahra Trail', kicker: inc('st1', '<span class="st1">On pre-order &middot; 20% off until Thu 29 Oct</span>') + '<span class="st02">New</span>',
-    lede: 'Sahel, the Coast Edition, and Sahra Trail running wear.' + (IN_HAND ? ' In stock, shipping next working day.' : ' Pre-orders ship from Fri 30 Oct.') + ' Sahel has <a href="/size-guide/#sahel">its own size chart</a>.', fitsLabel: true, more: '/new/', moreText: 'See every new piece' });
+    lede: 'Sahel, the Coast Edition, and Sahra Trail running wear.' + (IN_HAND ? ' In stock, shipping next working day.' : ' Pre-orders ship from Fri 30 Oct.'), fitsLabel: true, more: '/new/', moreText: 'See every new piece' });
 }
 
 function collectionPage(all) {
@@ -762,12 +762,12 @@ function newBlock({ list, heading, lede, kicker, fitsLabel, more = '/new/', more
 const newLede = () => inc('st0', `<span class="st0">On pre-order from Wed 28 Oct at 8 AM, UAE time.</span>`)
   + inc('st1', `<span class="st1">Pre-order is open: 20% off these new pieces until Thu 29 Oct, 23:59. Ships from Fri 30 Oct.</span>`)
   + `<span class="st2">${IN_HAND ? '' : 'Pre-orders ship from Fri 30 Oct.'}</span>`
-  + ' Sahel has <a href="/size-guide/#sahel">its own size chart</a>, cut larger than the Founding Edition. Sahra Trail has <a href="/size-guide/#trail">its own chart</a> too. The Sahel Polo takes the same sizes as the Sahel Relaxed tee.';   /* 27 Nov 2026 (audit): was "No chart yet for the Sahel Polo", stale since 18 Nov */
+  + ' Every piece has its own size chart and a size finder on its page.';   /* r170 (29 Nov 2026, text panel): no line-difference note on the listings */   /* 27 Nov 2026 (audit): was "No chart yet for the Sahel Polo", stale since 18 Nov */
 
 /* 10 Nov 2026 (landing-page audit): the Sahra Trail blocks carried the Sahel lede ("Sahel has its own size chart..."), which
    is about another line. Trail gets its own line: the true state of its sizing, and nothing about Sahel. */
 /* 10 Nov 2026 (later): the Trail charts are published (trail-sizing.js), so the line points at them */
-const trailLede = () => 'Sahra Trail has <a href="/size-guide/#trail">its own size chart</a>. It is a separate pattern, so your size in our tees does not carry over.';
+const trailLede = () => 'Men&rsquo;s cuts, S to XL, each with its own size chart and a size finder on its page.';   /* r170 */
 /* 23 Oct 2026 (site review): a place guide whose place became a Sahel piece shows that piece
    (Khor Fakkan, Al Jazirah Al Hamra, Al Aqah / Snoopy Island, Ras Al Khor), on the place page and on
    the guides that name the place. Same stage rules as everywhere else. */
@@ -1057,7 +1057,7 @@ html[dir="rtl"] .hl-swipe i{animation-name:hlNudgeR}@keyframes hlNudgeR{0%,100%{
   <section class="hl-sec" id="home-sahel" aria-labelledby="hlS">
     <p class="nb-k">${k('Sahel, the Coast Edition')}</p>
     <h3 id="hlS">Sahel: nine designs, from the coast to Al Qudra</h3>
-    <p class="nb-l">Five tees, three hoodies and a polo, drawn from Khor Fakkan, Al Aqah, Al Jazirah Al Hamra, Ras Al Khor and the Al Qudra lakes. ${inc('st1', '<span class="st1">Ships from Fri 30 Oct. </span>')}Sahel has <a href="/size-guide/#sahel">its own size chart</a>, cut larger than the Founding Edition.</p>
+    <p class="nb-l">Five tees, three hoodies and a polo, drawn from Khor Fakkan, Al Aqah, Al Jazirah Al Hamra, Ras Al Khor and the Al Qudra lakes.${inc('st1', '<span class="st1"> Ships from Fri 30 Oct.</span>')}</p>${/* r170 (29 Nov 2026, Faheem: shoppers do not care that the lines are cut differently) */''}
     <p class="hl-swipe" aria-hidden="true"><b>Swipe to see all ${sahel.length} designs</b> <i>&rarr;</i></p>
     <div class="pcards nb-pc hl-g">${sahel.map(p => designCards(p, true)).join('')}<a class="hl-all" href="/sahel/#pieces" data-track="home_lines_sahel"><b>All of Sahel</b><small>Every piece, every fit, the story behind the coast.</small><span>${inc('st1', '<span class="st1">Pre-order Sahel</span>')}<span class="st02">Shop Sahel</span> &rarr;</span></a></div>
     <div class="hl-track" aria-hidden="true"><i></i></div>
@@ -1065,7 +1065,7 @@ html[dir="rtl"] .hl-swipe i{animation-name:hlNudgeR}@keyframes hlNudgeR{0%,100%{
   <section class="hl-sec" id="home-trail" aria-labelledby="hlT">
     <p class="nb-k">${k('Sahra Trail running wear')}</p>
     <h3 id="hlT">Sahra Trail: the tee, the 2-in-1 short and the kit</h3>
-    <p class="nb-l">Running wear marked with the Two Ridges, plus the Trailhead Bag. Men&rsquo;s cuts; the bag is one size. Sahra Trail has <a href="/size-guide/#trail">its own size chart</a>.</p>
+    <p class="nb-l">Running wear marked with the Two Ridges, plus the Trailhead Bag. Men&rsquo;s cuts; the bag is one size.</p>
     <p class="hl-swipe" aria-hidden="true"><b>Swipe to see all ${trail.filter(onSale).length} pieces</b> <i>&rarr;</i></p>
     <div class="pcards nb-pc hl-g">${trail.filter(onSale).map(p => designCards(p, false)).join('')}</div>
     <div class="hl-track" aria-hidden="true"><i></i></div>
