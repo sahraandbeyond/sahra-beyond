@@ -515,6 +515,21 @@ console.log('\n\x1b[1mshop page - the free tote is never listed\x1b[0m');
     check('r168: the Sahel Polo chart slide names the polo', /<span class="ss-chv-fit">, Sahel Polo<\/span>/.test(rp('products/the-sahel-polo/index.html')));
     check('r168: the Kit teaser\'s AED figures follow the visitor\'s currency', /<span class="pdp-acc-ts">[^]*?<span class="sb-amt" data-aed="139" data-of="sahra-trail-tee">AED 139<\/span>/.test(rp('products/sahra-trail-kit/index.html')));
   }
+  { /* r172 (29 Nov 2026): The Sahra Passport (Faheem: "Everything tomorrow"), EN and AR */
+    const rp = f => { try { return fs.readFileSync(path.join(__dirname, f), 'utf8'); } catch (e) { return ''; } };
+    const en = rp('passport/index.html'), ar = rp('ar/passport/index.html'), PJ = rp('assets/sahra-passport.js');
+    const vis = h => h.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, '').replace(/<[^>]+>/g, ' ');
+    check('r172: /passport/ and /ar/passport/ exist with the checkpoints, the app and the privacy and safety copy', /id="pp-app"/.test(en) && /id="pp-data"/.test(en) && /We never store it/.test(en) && /adults 18 and over/.test(en) && /id="pp-app"/.test(ar) && /dir="rtl"/.test(ar) && /لا نخزّنه أبدًا/.test(ar));
+    check('r172: no exclamation marks, no GSM and never "founding pricing" on the passport pages', !/!/.test(vis(en)) && !/!/.test(vis(ar)) && !/GSM|founding pricing/i.test(vis(en)));
+    check('r172: a "Stamp here" line on product and place pages; assigned places never say "drawn from"', /class="pp-here"[^]*?drawn from Al Quaa/.test(rp('products/al-quaa-galaxy-regular/index.html')) && /class="pp-here"[^]*?Hunt this piece at Dibba/.test(rp('products/barr-and-bahr-hoodie/index.html')) && !/drawn from Dibba/.test(rp('products/barr-and-bahr-hoodie/index.html')) && /class="pp-here"/.test(rp('locations/hatta/index.html')) && /class="pp-here"/.test(rp('ar/products/barr-and-bahr-hoodie/index.html')));
+    check('r172: the browser side signs in with Shopify (PKCE), asks before using location and tracks through window.track only', /code_challenge_method: 'S256'/.test(PJ) && /sb_pp_c/.test(PJ) && /track\('stamp_collected'/.test(PJ) && !/gtag\(/.test(PJ) && /T = AR \?/.test(PJ));
+    let srv = 1; try { require('child_process').execFileSync(process.execPath, [path.join(__dirname, 'tools', 'passport-test.js')], { stdio: 'pipe', env: Object.assign({}, process.env, { PASSPORT_MOCK: '1' }) }); } catch (e) { srv = 0; }
+    check('r172: the passport server checks pass (tools/passport-test.js, offline)', srv === 1);
+  }
+  { /* r171 (29 Nov 2026): send the bag on WhatsApp (Faheem chose it to reach shoppers who leave in the bag) */
+    const CT = fs.readFileSync(path.join(__dirname, 'assets', 'sahra-cart.js'), 'utf8');
+    check('r171: the bag offers "Send your bag to us on WhatsApp" with the pieces, sizes and total written, EN and AR, and tracks the tap', /id="sbBagWa" href="https:\/\/wa\.me\/971585449946"/.test(CT) && /waBag: 'Questions\? Send your bag to us on WhatsApp'/.test(CT) && /waBag: 'هل لديك سؤال؟ أرسل لنا سلّتك عبر واتساب'/.test(CT) && /track\('bag_whatsapp'/.test(CT) && /T\('waTotal'\)/.test(CT));
+  }
   { /* r170 (29 Nov 2026): text panel (Faheem chose A, B, C, D and the homepage trims; the line difference nowhere on product pages) */
     const rp = f => { try { return fs.readFileSync(path.join(__dirname, f), 'utf8'); } catch (e) { return ''; } };
     const eq = rp('products/empty-quarter-oversized/index.html'), eqr = rp('products/empty-quarter-regular/index.html'), kf = rp('products/khor-fakkan-bay-tee-regular/index.html'), po = rp('products/the-sahel-polo/index.html'), sg = rp('size-guide/index.html'), ar = rp('ar/products/empty-quarter-oversized/index.html');

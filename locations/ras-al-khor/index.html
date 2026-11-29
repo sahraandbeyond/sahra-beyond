@@ -316,6 +316,10 @@ html[data-market="intl"] .sb-ship-intl{display:inline}
   object-fit:cover;object-position:center 30%;padding:0}
 [data-cycle] img.on{opacity:1;z-index:3;will-change:opacity}
 [data-cycle] img.was{opacity:1;transition:none;z-index:2;will-change:opacity}
+/* 26 Nov 2026: a card that borrows another fit's model photos says which fit the model wears */
+[data-cycle]>i.cyc-worn{position:absolute;left:8px;top:8px;max-width:calc(100% - 16px);z-index:5;padding:3px 8px;border-radius:99px;background:rgba(250,246,239,.92);color:#2A2016;font:500 10.5px/1.2 Jost,system-ui,sans-serif;font-style:normal;letter-spacing:0;text-transform:none;pointer-events:none}
+[dir=rtl] [data-cycle]>i.cyc-worn{font-family:inherit}
+[dir=rtl] [data-cycle]>i.cyc-worn{left:auto;right:8px}
 /* .was is the OUTGOING frame, pinned fully opaque beneath the incoming one
    for the length of the fade. Fading both at once left the stack only 75%
    covered at the midpoint (1 - .5*.5), so the card's sand gradient pulsed
@@ -1062,6 +1066,8 @@ img,svg,video{max-width:100%;height:auto}
 @media(hover:none){*{-webkit-tap-highlight-color:rgba(243,221,184,.25)}}
 
 
+.rv-text.rv-long{display:-webkit-box;-webkit-line-clamp:4;line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.rv-open{display:inline-block;margin:-4px 0 10px;padding:8px 0;min-height:40px;border:0;background:none;color:#2A2016;font:500 14px Jost,system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .reviews{border-top:1px solid var(--line,rgba(42,32,22,.12))}
 .rv-aggregate{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:24px}
 .rv-stars{color:#8F6212;letter-spacing:2px;font-size:17px}
@@ -1073,6 +1079,7 @@ body.dark-bg .rv-stars{color:#F3DDB8}
 .rv-card .rv-stars{font-size:14px;margin-bottom:8px;display:block}
 .rv-title{display:block;font-size:15px;margin-bottom:6px}
 .rv-text{font-size:14.5px;font-style:italic;line-height:1.65;margin:0 0 10px}
+html[lang=ar] .rv-text[lang=en]{direction:ltr;text-align:left}
 .rv-photos{display:flex;gap:8px;margin-bottom:10px}
 .rv-photo{width:72px;height:72px;object-fit:cover;border-radius:2px}
 .rv-meta{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.5px;color:var(--txt-soft,#6B6256)}
@@ -1123,20 +1130,20 @@ body.dark-bg .rv-stars{color:#F3DDB8}
 
 </style>
 <link rel="stylesheet" href="/assets/sahra-sky.css?v=e5762a32">
-<link rel="stylesheet" href="/assets/sahra-cart.css?v=14244266">
+<link rel="stylesheet" href="/assets/sahra-cart.css?v=a1456765">
 
 <link rel="alternate" hreflang="en" href="https://www.sahraandbeyond.ae/locations/ras-al-khor/">
 <link rel="alternate" hreflang="ar" href="https://www.sahraandbeyond.ae/ar/locations/ras-al-khor/">
 <link rel="alternate" hreflang="x-default" href="https://www.sahraandbeyond.ae/locations/ras-al-khor/">
-<link rel="stylesheet" href="/assets/sahra-welcome.css?v=5bfed8d6">
-<script src="/assets/sahra-welcome.js?v=95727f74" data-sbw defer></script>
+<link rel="stylesheet" href="/assets/sahra-welcome.css?v=3b8723af">
+<script src="/assets/sahra-welcome.js?v=1e922c06" data-sbw defer></script>
 <link rel="stylesheet" href="/assets/sahra-nav.css?v=0e04262e">
 <script src="/assets/sahra-nav.js?v=ee987bd5" data-sbn defer></script>
 <link rel="stylesheet" href="/assets/sahra-system.css?v=c94116de">
 <script src="/assets/sahra-measure.js?v=994865e3" defer></script>
 <link rel="preconnect" href="https://checkout.sahraandbeyond.ae">
 <script src="/assets/sahra-zoom.js?v=4e07cdf6" defer></script>
-<style data-legib>
+<style data-skip>.sb-skip{position:fixed;top:8px;inset-inline-start:8px;z-index:100000;padding:10px 16px;border-radius:8px;background:#2A2016;color:#FAF6EF!important;font:600 15px/1.2 Jost,system-ui,sans-serif;text-decoration:none;transform:translateY(-200%)}.sb-skip:focus{transform:none;outline:2px solid #F3DDB8;outline-offset:2px}</style><style data-legib>
 /* ---- Type change, 18 Sep 2026: Cormorant Garamond + Jost (Faheem) ----
    Cormorant runs small (x-height .386/em against Playfair's .514), so every
    rule that sets the serif family carries font-size-adjust:.44 - it renders at
@@ -1686,7 +1693,7 @@ body.feed-page .crumbs,body.feed-page .crumbs a{color:#6B6256!important}
 body.dark-bg a:focus-visible,body.dark-bg button:focus-visible{outline-color:#F3DDB8!important}
 </style>
 </head>
-<body class="lg-page">
+<body class="lg-page"><a class="sb-skip" href="#sb-main">Skip to content</a>
 <header class="hdr sb-top"><a class="brand" href="/"><img src="/logo/mark-full-dark.png" alt="Sahra &amp; Beyond" width="375" height="160"><span class="brand-text"><span class="brand-sahra">Sahra</span><span class="brand-beyond">&amp; Beyond</span><span class="brand-sahra sb-house">Designed in the UAE for everyone who loves it.</span></span></a><nav class="hdr-nav"><a href="/#collection">Collection</a><a href="/shop/">Shop</a><a href="/places/" class="active">Places</a><a href="/t-shirts/">T-Shirts</a><a href="/polos/">Polos</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav><button class="mnav" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button></header>
 
   <section class="loc-hero lg-hero has-photo" style="--hero-grad:linear-gradient(160deg,#2A2016 0%,#2A2016 44%,#2A2016 76%,#2A2016 100%)">
@@ -1713,7 +1720,7 @@ body.dark-bg a:focus-visible,body.dark-bg button:focus-visible{outline-color:#F3
 .sb-notop-w{position:relative;z-index:3;background:#FAF6EF;padding:16px 16px 6px}.sb-notop-w .sb-notop{margin:0 auto}
 @media(max-width:700px){.sb-notop{font-size:13.5px;padding:12px 14px;margin-top:14px}.sb-notop-w{padding:14px 14px 4px}}</style><aside class="sb-notop" role="note" aria-label="About Sahra &amp; Beyond"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 3.5 4 5.8 2.5 10l3.3 1.4V20.5h12.4V11.4l3.3-1.4L20 5.8l-4.5-2.3c-.6 1.5-1.9 2.4-3.5 2.4s-2.9-.9-3.5-2.4Z"/></svg><p><b>We make clothes, not trips.</b> Sahra &amp; Beyond is a UAE clothing brand, and this is a free guide to places that inspire our designs. We don&rsquo;t run, sell or book tours, trips or transport; any prices here are charged by the sites and operators named. <a href="/shop/" data-track="notop_shop">See the clothes &rarr;</a></p></aside></div>
   <nav class="lg-tabs" aria-label="On this page"><div class="lg-tabs-in"><a href="#overview">Overview</a><a href="#getting-there">Getting there</a><a href="#when-to-go">When to go</a><a href="#safety">Safety</a><a href="#pack">Pack</a><a href="#faq">FAQ</a><a href="#tee">Wear the place</a></div></nav>
-  <main class="lg-main">
+  <main id="sb-main" class="lg-main">
     <div class="lg-side">
     <section class="lg-glance lg-rise" aria-label="At a glance">
     <div class="lg-gg">
@@ -1778,6 +1785,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 [data-cycle] img.on{opacity:1;z-index:3;will-change:opacity}
 [data-cycle] img.was{opacity:1;transition:none;z-index:2;will-change:opacity}
 [data-cycle]>i,[data-cycle]>em,[data-cycle]>figcaption{z-index:5!important}
+[data-cycle]>i.cyc-worn{position:absolute;left:8px;top:8px;max-width:calc(100% - 16px);padding:3px 8px;border-radius:99px;background:rgba(250,246,239,.92);color:#2A2016;font:500 10.5px/1.2 Jost,system-ui,sans-serif;font-style:normal;letter-spacing:0;text-transform:none;pointer-events:none}
+[dir=rtl] [data-cycle]>i.cyc-worn{font-family:inherit}
+[dir=rtl] [data-cycle]>i.cyc-worn{left:auto;right:8px}
 .spb-f i{position:absolute;left:8px;top:8px;font:10px/1 'Space Mono',ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;font-style:normal;padding:5px 7px;border-radius:4px;background:rgba(250,246,239,.92);color:#2A2016}
 .spb-k{font:12px/1.4 'Space Mono',ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:#F3DDB8;margin:0 0 8px}
 .spb h2{font:600 clamp(26px,3vw,34px)/1.1 'Cormorant Garamond',Georgia,serif;margin:0 0 8px;color:#FAF6EF}
@@ -1825,17 +1835,17 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <section class="faq lg-rise" id="faq"><h2><svg class="lg-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.8 9.5a2.3 2.3 0 1 1 3.2 2.1c-.7.3-1 .8-1 1.5v.4M12 16.5h.01"/></svg> Questions people ask about Ras Al Khor Wildlife Sanctuary</h2><details class="lg-q"><summary>Is Ras Al Khor Wildlife Sanctuary open now?</summary><p>We could not confirm it. Khaleej Times reported a temporary closure for redevelopment on 4 July 2025, and uaebirding noted the same in September 2025. Dubai Municipality's Book a visit page, last checked October 2026, marks only the Mangrove Hide as temporarily closed. Call the Municipality helpline on 800900 before travelling.</p></details><details class="lg-q"><summary>Is it free, and do I need a permit?</summary><p>The Municipality's visitor pages list no fee, and Khaleej Times and Visit Dubai describe the hides as free (last checked October 2026). Families and individuals do not need a permit but must complete walk-in registration and may be asked for an Emirates ID. Schools, universities, tour companies and media groups must pre-book through the Municipality's online portal; media filming needs a No Objection Certificate (nrs@dm.gov.ae).</p></details><details class="lg-q"><summary>Which bird hides are there, and which are open?</summary><p>Three: Mangrove Hide, Flamingo Hide and Lagoon Hide. On its Book a visit page, last checked October 2026, Dubai Municipality marks the Mangrove Hide as temporarily closed, describes the Flamingo Hide for flamingos all year round, and pitches the Lagoon Hide at experienced birdwatchers. It does not give a separate open or closed notice for the last two, so confirm by phone.</p></details><details class="lg-q"><summary>When can I see flamingos?</summary><p>Dubai Municipality says flamingos are at the Flamingo Hide all year round, and uaebirding says the hide always has greater flamingos present. The Municipality adds that winter is the peak for bird numbers, with up to 25,000 birds.</p></details><details class="lg-q"><summary>Can I get there by metro or bus?</summary><p>PropertyFinder suggests the Dubai Metro Green Line to Al Jadaf or Creek station and then a short taxi ride. We have not confirmed any bus routes with the RTA. uaebirding says most taxi drivers know the Mangrove Hide.</p></details><details class="lg-q"><summary>Can I fly a drone or take photographs?</summary><p>Photographers can walk in with registration. Phones are listed as not allowed inside the hides, and the Municipality tells visitors to bring a camera. Its visitor rules do not mention drones, but they ban noise-producing equipment and approaching wildlife, and UAE recreational drone rules (GCAA CAR-UAR) require flight approval. Treat drones as not allowed unless the Municipality approves in writing.</p></details></section>
     <section class="ig-rail-sec lg-rise" aria-label="From our Instagram">
   <div class="ig-head"><h2 class="ig-eyebrow">From our Instagram</h2><a class="ig-follow" href="/feed/">All posts &rarr;</a></div>
-  <div class="ig-rail ig-rail-short"><article class="ig-card has-slides" data-id="DgKzUsIMhug" data-date="2026-11-25T15:00:11.369Z" data-slides="/uploads/ig/s/DgKzUsIMhug/01.webp|/uploads/ig/s/DgKzUsIMhug/02.webp|/uploads/ig/s/DgKzUsIMhug/03.webp|/uploads/ig/s/DgKzUsIMhug/04.webp|/uploads/ig/s/DgKzUsIMhug/05.webp|/uploads/ig/s/DgKzUsIMhug/06.webp|/uploads/ig/s/DgKzUsIMhug/07.webp">
+  <div class="ig-rail ig-rail-short"><article class="ig-card has-slides" data-id="DfOz8YECKIS" data-date="2026-11-02T07:51:10.561Z" data-slides="/uploads/ig/s/DfOz8YECKIS/01.mp4|/uploads/ig/s/DfOz8YECKIS/02.mp4|/uploads/ig/s/DfOz8YECKIS/03.mp4|/uploads/ig/s/DfOz8YECKIS/04.mp4|/uploads/ig/s/DfOz8YECKIS/05.mp4|/uploads/ig/s/DfOz8YECKIS/06.mp4">
   <div class="ig-media">
-    <img class="ig-cover" src="/uploads/ig/DgKzUsIMhug-540.webp" srcset="/uploads/ig/DgKzUsIMhug-540.webp 540w, /uploads/ig/DgKzUsIMhug.webp 1080w" sizes="(max-width:760px) 62vw, 220px" width="540" height="675" loading="lazy" decoding="async" alt="">
-    <div class="ig-seg" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    <a class="ig-open" href="https://www.instagram.com/sahraandbeyond.ae/p/DgKzUsIMhug/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a>
+    <img class="ig-cover" src="/uploads/ig/DfOz8YECKIS-540.webp" srcset="/uploads/ig/DfOz8YECKIS-540.webp 540w, /uploads/ig/DfOz8YECKIS.webp 1080w" sizes="(max-width:760px) 62vw, 220px" width="540" height="675" loading="lazy" decoding="async" alt="">
+    <div class="ig-seg" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+    <a class="ig-open" href="https://www.instagram.com/sahraandbeyond.ae/p/DfOz8YECKIS/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a>
     <button class="ig-tap ig-prev" type="button" aria-label="Previous slide" hidden></button><button class="ig-tap ig-next" type="button" aria-label="Next slide" hidden></button><span class="ig-sr" aria-live="polite"></span>
-    <span class="ig-kind">Carousel · 7 slides</span>
+    <span class="ig-kind">Carousel · 6 slides</span>
   </div>
   <div class="ig-txt">
-    <span class="ig-ago" data-date="2026-11-25T15:00:11.369Z">Posted yesterday</span>
-    <h3 class="ig-label"><a href="https://www.instagram.com/sahraandbeyond.ae/p/DgKzUsIMhug/" target="_blank" rel="noopener" aria-label="The story behind the Ras Al Khor Hoodie: the head of the creek, the flamingos and the coast in sand thread on @sahraandbeyond.ae, opens on Instagram">The story behind the Ras Al Khor Hoodie: the head of the creek, the flamingos and the coast in sand thread</a></h3>
+    <span class="ig-ago" data-date="2026-11-02T07:51:10.561Z">Posted 3 weeks ago</span>
+    <h3 class="ig-label"><a href="https://www.instagram.com/sahraandbeyond.ae/p/DfOz8YECKIS/" target="_blank" rel="noopener" aria-label="The Ras Al Khor Hoodie on the model: the flamingos on the back on @sahraandbeyond.ae, opens on Instagram">The Ras Al Khor Hoodie on the model: the flamingos on the back</a></h3>
     <a class="ig-wear" href="/products/ras-al-khor-hoodie/">The Ras Al Khor Hoodie &rarr;</a>
   </div>
 </article></div>
@@ -1846,7 +1856,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <details class="lg-fold lg-srcf lg-rise" id="sources"><summary><span class="lg-fi"><svg class="lg-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span><span class="lg-ft"><b>Sources</b><small>Where the facts on this page come from</small></span><span class="lg-fx" aria-hidden="true"></span></summary><div class="lg-fb"><ol class="lg-src"><li><a href="https://www.dm.gov.ae/dubai-protected-areas/wildlife/" target="_blank" rel="noopener nofollow">Dubai Municipality: Ras Al Khor Wildlife Sanctuary (Dubai Protected Areas)</a></li><li><a href="https://www.dm.gov.ae/dubai-protected-areas/plan-your-visit/" target="_blank" rel="noopener nofollow">Dubai Municipality: Plan Your Visit (hours, rules)</a></li><li><a href="https://www.dm.gov.ae/dubai-protected-areas/book-a-visit/" target="_blank" rel="noopener nofollow">Dubai Municipality: Book a visit (hides, registration, groups)</a></li><li><a href="https://www.dm.gov.ae/contact/" target="_blank" rel="noopener nofollow">Dubai Municipality: Contact (helpline 800900)</a></li><li><a href="https://rsis.ramsar.org/ris/1715" target="_blank" rel="noopener nofollow">Ramsar Sites Information Service: Ras Al Khor Wildlife Sanctuary (site 1715)</a></li><li><a href="https://en.wikipedia.org/wiki/Ras_Al_Khor" target="_blank" rel="noopener nofollow">Wikipedia: Ras Al Khor</a></li><li><a href="https://www.uaebirding.com/ras-al-khor" target="_blank" rel="noopener nofollow">uaebirding: Ra's al-Khor Wildlife Reserve</a></li><li><a href="https://www.birdingplaces.eu/en/birdingplaces/united-arab-emirates/ras-al-khor-wildlife-sanctuary" target="_blank" rel="noopener nofollow">Birding Places: Ras al Khor Wildlife Sanctuary</a></li><li><a href="https://www.khaleejtimes.com/travel/uae-attractions/ras-al-khor-sanctuary-temporary-closure" target="_blank" rel="noopener nofollow">Khaleej Times: Dubai temporarily closes Ras Al Khor sanctuary for Dh650-million development</a></li><li><a href="https://gulfconstructiononline.com/ArticleTA/434521/Dubai-Municipality-awards-contract-for-first-phase-of-Ras-Al-Khor-Sanctuary-" target="_blank" rel="noopener nofollow">Gulf Construction: Dubai Municipality awards contract for first phase of Ras Al Khor Sanctuary</a></li><li><a href="https://economymiddleeast.com/news/dubai-municipality-awards-contract-for-first-phase-of-177-million-ras-al-khor-sanctuary-project/" target="_blank" rel="noopener nofollow">Economy Middle East: first phase of the Ras Al Khor Sanctuary Project</a></li><li><a href="https://www.thenationalnews.com/news/uae/2025/06/30/dubai-approves-dh650-million-ras-al-khor-wildlife-sanctuary-project/" target="_blank" rel="noopener nofollow">The National: Dubai approves Dh650 million Ras Al Khor Wildlife Sanctuary project</a></li><li><a href="https://www.visitdubai.com/en/places-to-visit/ras-al-khor-wildlife-sanctuary" target="_blank" rel="noopener nofollow">Visit Dubai: Ras Al Khor Wildlife Sanctuary</a></li><li><a href="https://www.propertyfinder.ae/blog/your-guide-to-ras-al-khor-wildlife-sanctuary/" target="_blank" rel="noopener nofollow">PropertyFinder: Your guide to Ras Al Khor Wildlife Sanctuary</a></li><li><a href="https://www.bayut.com/mybayut/ras-al-khor-wildlife-sanctuary/" target="_blank" rel="noopener nofollow">MyBayut: Ras Al Khor Wildlife Sanctuary</a></li><li><a href="https://www.gcaa.gov.ae/en/epublication/EPublications/Civil%20Aviation%20Regulations%20(CARs)/EMERGING%20TECHNOLOGIES/UNMANNED%20AIR%20SYSTEMS%20(UAS)/CAR-UAR%20-%20UNMANNED%20AIRCRAFT%20UA%20RECREATIONAL%20FLIGHTS%20-%20ISSUE%2004.pdf" target="_blank" rel="noopener nofollow">GCAA: Unmanned Aircraft Recreational Flights, CAR-UAR Issue 04</a></li></ol><p class="lg-credit2">Photo: <a href="https://commons.wikimedia.org/wiki/File:Wings_of_Grace.jpg" target="_blank" rel="noopener nofollow">Mohammed Abdul Haris</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener nofollow">CC BY-SA 4.0</a>, Wikimedia Commons (resized)</p></div></details>
     <section class="related lg-rise"><h2>Near Ras Al Khor Wildlife Sanctuary</h2><div class="cards"><a class="card" data-id="half-desert" data-cat="Dunes" data-em="Dubai" data-v="2wd" data-diff="Easy" data-m="222100000122" href="/locations/half-desert/"><span class="card-thumb" style="background-image:url('/uploads/thumbs/half-desert.webp')" role="img" aria-label="A 4x4 on a sand bank above still water at sunset, near Half Desert"></span><span class="card-body"><strong>Half Desert</strong><i class="lg-near">about 15 km away</i><em>Dubai · Dunes</em><span>Half Desert is a stretch of old road near Al Awir where drifting dunes have half-buried the tarmac — a favourite easy spot to learn desert driving or take a photo of sand reclaiming a road.</span></span></a><a class="card" data-id="desert-camping-lake-view" data-cat="Camping" data-em="Dubai" data-v="high-clearance" data-diff="Moderate" data-m="222000000122" href="/locations/desert-camping-lake-view/"><span class="card-thumb" style="background-image:url('/uploads/thumbs/desert-camping-lake-view.webp')" role="img" aria-label="A small tent pitched on sand among desert shrubs at dusk, Al Qudra"></span><span class="card-body"><strong>Al Qudra Desert Lake</strong><i class="lg-near">about 40 km away</i><em>Dubai · Camping</em><span>A small, undocumented lake inside Dubai's Al Qudra Lakes cluster, a couple of kilometres from Love Lake — quieter than the named lakes nearby, with no facilities at all.</span></span></a><a class="card" data-id="love-lake" data-cat="Camping" data-em="Dubai" data-v="2wd" data-diff="Easy" data-m="222211111222" href="/locations/love-lake/"><span class="card-thumb" style="background-image:url('/uploads/thumbs/love-lake.webp')" role="img" aria-label="Love Lake"></span><span class="card-body"><strong>Love Lake</strong><i class="lg-near">about 40 km away</i><em>Dubai · Camping</em><span>Two heart-shaped artificial lakes in Dubai's Al Marmoom reserve, reached by paved road. A free photo, picnic and camping spot with resident birdlife.</span></span></a><a class="card" data-id="crescent-moon-lake" data-cat="Camping" data-em="Dubai" data-v="4wd" data-diff="Moderate" data-m="222200000222" href="/locations/crescent-moon-lake/"><span class="card-thumb" style="background-image:url('/uploads/thumbs/crescent-moon-lake.webp')" role="img" aria-label="An Arabian oryx crossing a sandy track in the Al Qudra desert"></span><span class="card-body"><strong>Crescent Moon Lake</strong><i class="lg-near">about 45 km away</i><em>Dubai · Camping</em><span>A crescent-shaped artificial lake off the beaten track in Dubai's Al Qudra desert, known for oryx sightings at dawn. Reaching it needs a 4x4 — there's no paved road for the final stretch.</span></span></a></div><p class="lg-all"><a href="/places/">All places on the map &rarr;</a></p></section>
     </div>
-  </main><script>
+  <style>.pp-here{margin:18px 0;padding:14px 16px;border-radius:16px;background:#F2EDE6;border:1px solid rgba(126,65,20,.2);font-size:15.5px;line-height:1.5;color:#2A2016}.pp-here a{color:inherit;text-decoration:none}.pp-here b{display:block;font:700 11px 'Space Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:#7E4114;margin-bottom:4px}.pp-here span{text-decoration:underline;text-underline-offset:3px;color:#7E4114;font-weight:600}</style><p class="pp-here"><a href="/passport/"><b>Stamp here</b>Ras Al Khor is a checkpoint in The Sahra Passport, and the Ras Al Khor Hoodie is drawn from here. Collect the stamp for AED 15 store credit. <span>How it works</span></a></p>
+</main><script>
 (function(){
   var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   /* live weather */
@@ -2025,8 +2036,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   addEventListener('keydown',function(e){if(e.key==='Escape')close();});})();</script>
 <script>/* time-limited notes (e.g. this month's dark-sky window) hide themselves once their date passes, even before the next build */(function(){var t=new Date().toISOString().slice(0,10);[].forEach.call(document.querySelectorAll('[data-until]'),function(e){if(t>e.getAttribute('data-until'))e.hidden=true;});})();</script>
 <!-- one cart and one sky for the whole site, so pages cannot drift apart -->
-<script src="/assets/sahra-cart.js?v=b49c99d0" defer></script>
-<script src="/assets/sahra-market.js?v=be20a079" defer></script>
+<script src="/assets/sahra-cart.js?v=adbda19d" defer></script>
+<script src="/assets/sahra-market.js?v=f4f99b0d" defer></script>
 <script>(function(){
 var cards=[].slice.call(document.querySelectorAll('.ig-card'));if(!cards.length&&!document.querySelector('.ig-foot-card'))return;
 var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;

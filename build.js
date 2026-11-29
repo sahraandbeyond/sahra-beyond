@@ -2745,6 +2745,19 @@ if (SHOP_FROM_TEMPLATE && (LAUNCHED || REVEALED)) (function () {
   write('contact/index.html', shell({ title, desc, canonical, jsonld, bodyHtml: body, image: SITE + '/icon-512.png', activeNav: 'contact' }));
 })();
 
+// ---- The Sahra Passport (29 Nov 2026) ----------------------------------------
+// Faheem, 29 Nov 2026: a stamp game at the real places behind the pieces, paying store credit. The page is static
+// so the Arabic mirror follows it; the live part is assets/sahra-passport.js and api/passport.js. See passport-page.js.
+(function () {
+  const PP = require('./passport-page.js');
+  const canonical = `${SITE}/passport/`;
+  const title = 'The Sahra Passport: Collect Stamps Across the UAE | Sahra & Beyond';
+  const desc = 'Collect a stamp at the real UAE places behind our pieces, from Al Quaa to Khor Fakkan, and earn store credit with every stamp.';
+  const jsonld = [{ "@context": "https://schema.org", "@type": "WebPage", "name": "The Sahra Passport", "url": canonical, "description": desc,
+    "publisher": { "@type": "Organization", "name": "Sahra & Beyond", "url": SITE } }];
+  write('passport/index.html', shell({ title, desc, canonical, jsonld, bodyHtml: `<style>${PP.CSS}</style>` + PP.body(), image: SITE + '/icon-512.png' }));
+})();
+
 // ---- The Sahra Tote (19 Sep 2026) ------------------------------------------
 // Faheem: put the tote on the store at AED 50 AND keep giving it free with every
 // order, so a buyer can see what the gift is worth. The listing is what makes
@@ -4168,6 +4181,7 @@ const entries = [{ u: `${SITE}/`, m: buildDate, p: '1.0' }]
   .concat([{ u: `${SITE}/trail/`, m: buildDate, p: '0.8' }])
   .concat(['', ...require('./trail-hikes.js').ORDER.concat(require('./trail-hikes.js').EXTRA).map(x => x + '/')].map(x => ({ u: `${SITE}/trail/hikes/${x}`, m: buildDate, p: '0.7' })))   /* Sahra Trail hikes for the QR cards (6 Oct 2026) */
   .concat([{ u: `${SITE}/trail/running-in-the-uae/`, m: buildDate, p: '0.7' }])   /* 23 Nov 2026: the trail running guide */
+  .concat([{ u: `${SITE}/passport/`, m: buildDate, p: '0.7' }])   /* The Sahra Passport (29 Nov 2026) */
   .concat([{ u: `${SITE}/sahel/`, m: buildDate, p: '0.8' }])   /* Sahel teaser page (6 Oct 2026) */
   .concat([{ u: `${SITE}/hoodies/`, m: buildDate, p: '0.9' }])   /* /hoodies/ live from 23 Oct 2026 */
     .concat(['men', 'women', 'under-150', 'fit/regular', 'fit/oversized', 'fit/super-oversized'].map(x => ({ u: `${SITE}/${x}/`, m: buildDate, p: '0.8' })))   /* fit pages: 20 Nov 2026 */   /* 24 Oct 2026 */
@@ -5231,6 +5245,8 @@ require('./trail-hikes.js')({ shell, write, SITE, esc, root: __dirname, notOpera
 /* Arabic mirror of every other indexable page (30 Oct 2026, Faheem: "create Arabic pages for all
    our site ... make them live"). See ar-mirror.js. Runs before the site-wide walkers below so the
    Arabic pages get the same bar, nav, pixels, asset hashes, WebP and legibility layer. */
+/* 29 Nov 2026: the Sahra Passport's Stamp here line on product and place pages, before the mirror so /ar/ gets it */
+{ const n = require('./passport-page.js').inject(ROOT); console.log('  \u2713 passport: Stamp here line on ' + n + ' page(s)'); }
 require('./ar-mirror.js').build();
 
 /* 11.11 sale (r99, 3 Nov 2026, Faheem): until Sun 15 Nov 23:59 UAE every price of a sale product, EN and /ar/,

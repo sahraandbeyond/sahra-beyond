@@ -316,6 +316,10 @@ html[data-market="intl"] .sb-ship-intl{display:inline}
   object-fit:cover;object-position:center 30%;padding:0}
 [data-cycle] img.on{opacity:1;z-index:3;will-change:opacity}
 [data-cycle] img.was{opacity:1;transition:none;z-index:2;will-change:opacity}
+/* 26 Nov 2026: a card that borrows another fit's model photos says which fit the model wears */
+[data-cycle]>i.cyc-worn{position:absolute;left:8px;top:8px;max-width:calc(100% - 16px);z-index:5;padding:3px 8px;border-radius:99px;background:rgba(250,246,239,.92);color:#2A2016;font:500 10.5px/1.2 Jost,system-ui,sans-serif;font-style:normal;letter-spacing:0;text-transform:none;pointer-events:none}
+[dir=rtl] [data-cycle]>i.cyc-worn{font-family:inherit}
+[dir=rtl] [data-cycle]>i.cyc-worn{left:auto;right:8px}
 /* .was is the OUTGOING frame, pinned fully opaque beneath the incoming one
    for the length of the fade. Fading both at once left the stack only 75%
    covered at the midpoint (1 - .5*.5), so the card's sand gradient pulsed
@@ -1062,6 +1066,8 @@ img,svg,video{max-width:100%;height:auto}
 @media(hover:none){*{-webkit-tap-highlight-color:rgba(243,221,184,.25)}}
 
 
+.rv-text.rv-long{display:-webkit-box;-webkit-line-clamp:4;line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.rv-open{display:inline-block;margin:-4px 0 10px;padding:8px 0;min-height:40px;border:0;background:none;color:#2A2016;font:500 14px Jost,system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .reviews{border-top:1px solid var(--line,rgba(42,32,22,.12))}
 .rv-aggregate{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:24px}
 .rv-stars{color:#8F6212;letter-spacing:2px;font-size:17px}
@@ -1073,6 +1079,7 @@ body.dark-bg .rv-stars{color:#F3DDB8}
 .rv-card .rv-stars{font-size:14px;margin-bottom:8px;display:block}
 .rv-title{display:block;font-size:15px;margin-bottom:6px}
 .rv-text{font-size:14.5px;font-style:italic;line-height:1.65;margin:0 0 10px}
+html[lang=ar] .rv-text[lang=en]{direction:ltr;text-align:left}
 .rv-photos{display:flex;gap:8px;margin-bottom:10px}
 .rv-photo{width:72px;height:72px;object-fit:cover;border-radius:2px}
 .rv-meta{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.5px;color:var(--txt-soft,#6B6256)}
@@ -1123,23 +1130,23 @@ body.dark-bg .rv-stars{color:#F3DDB8}
 
 </style>
 <link rel="stylesheet" href="/assets/sahra-sky.css?v=e5762a32">
-<link rel="stylesheet" href="/assets/sahra-cart.css?v=14244266">
+<link rel="stylesheet" href="/assets/sahra-cart.css?v=a1456765">
 
 <link rel="alternate" hreflang="en" href="https://www.sahraandbeyond.ae/locations/ras-al-khor/">
 <link rel="alternate" hreflang="ar" href="https://www.sahraandbeyond.ae/ar/locations/ras-al-khor/">
 <link rel="alternate" hreflang="x-default" href="https://www.sahraandbeyond.ae/locations/ras-al-khor/">
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/sahra-rtl.css?v=d330296d">
-<script src="/assets/sahra-ar-ui.js?v=78db0744" defer></script>
-<link rel="stylesheet" href="/assets/sahra-welcome.css?v=5bfed8d6">
-<script src="/assets/sahra-welcome.js?v=95727f74" data-sbw defer></script>
+<script src="/assets/sahra-ar-ui.js?v=929a93e4" defer></script>
+<link rel="stylesheet" href="/assets/sahra-welcome.css?v=3b8723af">
+<script src="/assets/sahra-welcome.js?v=1e922c06" data-sbw defer></script>
 <link rel="stylesheet" href="/assets/sahra-nav.css?v=0e04262e">
 <script src="/assets/sahra-nav.js?v=ee987bd5" data-sbn defer></script>
 <link rel="stylesheet" href="/assets/sahra-system.css?v=c94116de">
 <script src="/assets/sahra-measure.js?v=994865e3" defer></script>
 <link rel="preconnect" href="https://checkout.sahraandbeyond.ae">
 <script src="/assets/sahra-zoom.js?v=4e07cdf6" defer></script>
-<style data-legib>
+<style data-skip>.sb-skip{position:fixed;top:8px;inset-inline-start:8px;z-index:100000;padding:10px 16px;border-radius:8px;background:#2A2016;color:#FAF6EF!important;font:600 15px/1.2 Jost,system-ui,sans-serif;text-decoration:none;transform:translateY(-200%)}.sb-skip:focus{transform:none;outline:2px solid #F3DDB8;outline-offset:2px}</style><style data-legib>
 /* ---- Type change, 18 Sep 2026: Cormorant Garamond + Jost (Faheem) ----
    Cormorant runs small (x-height .386/em against Playfair's .514), so every
    rule that sets the serif family carries font-size-adjust:.44 - it renders at
@@ -1689,7 +1696,7 @@ body.feed-page .crumbs,body.feed-page .crumbs a{color:#6B6256!important}
 body.dark-bg a:focus-visible,body.dark-bg button:focus-visible{outline-color:#F3DDB8!important}
 </style>
 </head>
-<body class="lg-page">
+<body class="lg-page"><a class="sb-skip" href="#sb-main">انتقل إلى المحتوى</a>
 <header class="hdr sb-top"><a class="brand" href="/ar/"><img src="/logo/mark-full-dark.png" alt="صحراء وما بعدها" width="375" height="160"><span class="brand-text"><span class="brand-sahra">Sahra</span><span class="brand-beyond">&amp; Beyond</span><span class="brand-sahra sb-house">صُمّم في الإمارات لكل من يحبّها.</span></span></a><nav class="hdr-nav"><a href="/ar/#collection">المجموعة</a><a href="/ar/shop/">المتجر</a><a href="/ar/places/" class="active">الأماكن</a><a href="/ar/t-shirts/">التيشيرتات</a><a href="/ar/polos/">البولو</a><a href="/ar/about/">من نحن</a><a href="/ar/contact/">تواصل معنا</a></nav><button class="mnav" type="button" aria-label="القائمة" aria-expanded="false"><span></span><span></span><span></span></button></header>
 
   <section class="loc-hero lg-hero has-photo" style="--hero-grad:linear-gradient(160deg,#2A2016 0%,#2A2016 44%,#2A2016 76%,#2A2016 100%)">
@@ -1716,7 +1723,7 @@ body.dark-bg a:focus-visible,body.dark-bg button:focus-visible{outline-color:#F3
 .sb-notop-w{position:relative;z-index:3;background:#FAF6EF;padding:16px 16px 6px}.sb-notop-w .sb-notop{margin:0 auto}
 @media(max-width:700px){.sb-notop{font-size:13.5px;padding:12px 14px;margin-top:14px}.sb-notop-w{padding:14px 14px 4px}}</style><aside class="sb-notop" role="note" aria-label="عن صحراء وما بعدها"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 3.5 4 5.8 2.5 10l3.3 1.4V20.5h12.4V11.4l3.3-1.4L20 5.8l-4.5-2.3c-.6 1.5-1.9 2.4-3.5 2.4s-2.9-.9-3.5-2.4Z"/></svg><p><b>نصنع الملابس، لا الرحلات.</b> صحراء وما بعدها علامة ملابس إماراتية، وهذا دليل مجاني للأماكن التي تُلهم تصاميمنا. لا ننظّم الجولات أو الرحلات أو وسائل النقل، ولا نبيعها ولا نحجزها؛ وأي أسعار مذكورة هنا تحدّدها الجهات والمواقع المذكورة. <a href="/ar/shop/" data-track="notop_shop">شاهد الملابس &larr;</a></p></aside></div>
   <nav class="lg-tabs" aria-label="في هذه الصفحة"><div class="lg-tabs-in"><a href="#overview">نظرة عامة</a><a href="#getting-there">الوصول</a><a href="#when-to-go">متى تذهب</a><a href="#safety">السلامة</a><a href="#pack">التجهيز</a><a href="#faq">أسئلة شائعة</a><a href="#tee">ارتدِ المكان</a></div></nav>
-  <main class="lg-main">
+  <main id="sb-main" class="lg-main">
     <div class="lg-side">
     <section class="lg-glance lg-rise" aria-label="في لمحة">
     <div class="lg-gg">
@@ -1781,6 +1788,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 [data-cycle] img.on{opacity:1;z-index:3;will-change:opacity}
 [data-cycle] img.was{opacity:1;transition:none;z-index:2;will-change:opacity}
 [data-cycle]>i,[data-cycle]>em,[data-cycle]>figcaption{z-index:5!important}
+[data-cycle]>i.cyc-worn{position:absolute;left:8px;top:8px;max-width:calc(100% - 16px);padding:3px 8px;border-radius:99px;background:rgba(250,246,239,.92);color:#2A2016;font:500 10.5px/1.2 Jost,system-ui,sans-serif;font-style:normal;letter-spacing:0;text-transform:none;pointer-events:none}
+[dir=rtl] [data-cycle]>i.cyc-worn{font-family:inherit}
+[dir=rtl] [data-cycle]>i.cyc-worn{left:auto;right:8px}
 .spb-f i{position:absolute;left:8px;top:8px;font:10px/1 'Space Mono',ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;font-style:normal;padding:5px 7px;border-radius:4px;background:rgba(250,246,239,.92);color:#2A2016}
 .spb-k{font:12px/1.4 'Space Mono',ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:#F3DDB8;margin:0 0 8px}
 .spb h2{font:600 clamp(26px,3vw,34px)/1.1 'Cormorant Garamond',Georgia,serif;margin:0 0 8px;color:#FAF6EF}
@@ -1827,17 +1837,17 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <section class="faq lg-rise" id="faq"><h2><svg class="lg-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.8 9.5a2.3 2.3 0 1 1 3.2 2.1c-.7.3-1 .8-1 1.5v.4M12 16.5h.01"/></svg> أسئلة يطرحها الناس عن محمية رأس الخور للحياة البرية</h2><details class="lg-q"><summary>هل محمية رأس الخور للحياة البرية مفتوحة الآن؟</summary><p>لم نستطع التأكد. أفادت خليج تايمز في 4 يوليو 2025 بإغلاق مؤقت بسبب أعمال التطوير، وذكر uaebirding الأمر نفسه في سبتمبر 2025. وتضع صفحة «احجز زيارة» لدى بلدية دبي، التي روجعت آخر مرة في أكتوبر 2026، علامة «مغلق مؤقتًا» على مخبأ المانغروف وحده. اتصل بالخط الساخن للبلدية على 800900 قبل السفر.</p></details><details class="lg-q"><summary>هل الدخول مجاني، وهل أحتاج تصريحًا؟</summary><p>لا تذكر صفحات الزوّار لدى البلدية أي رسوم، وتصف خليج تايمز وموقع «زر دبي» المخابئ بأنها مجانية (روجعت آخر مرة في أكتوبر 2026). لا يحتاج الأفراد والعائلات إلى تصريح، لكن عليهم إتمام التسجيل عند الوصول وقد يُطلب منهم إبراز الهوية الإماراتية. أما المدارس والجامعات وشركات الرحلات والمجموعات الإعلامية فعليها الحجز المسبق عبر البوابة الإلكترونية للبلدية؛ ويتطلب التصوير الإعلامي شهادة عدم ممانعة (nrs@dm.gov.ae).</p></details><details class="lg-q"><summary>ما المخابئ المتوفرة، وأيها مفتوح؟</summary><p>ثلاثة: مخبأ المانغروف ومخبأ الفلامنغو ومخبأ البحيرة. في صفحة «احجز زيارة» لدى بلدية دبي، التي روجعت آخر مرة في أكتوبر 2026، يُوضع على مخبأ المانغروف «مغلق مؤقتًا»، ويُوصف مخبأ الفلامنغو بأنه لمشاهدة الفلامنغو طوال العام، ويُوجَّه مخبأ البحيرة إلى مراقبي الطيور المتمرّسين. ولا تعلن البلدية إشعار فتح أو إغلاق منفصلًا للمخبأين الأخيرين، فتأكد عبر الاتصال الهاتفي.</p></details><details class="lg-q"><summary>متى أستطيع رؤية الفلامنغو؟</summary><p>تقول بلدية دبي إن الفلامنغو موجود عند مخبأ الفلامنغو طوال العام، ويقول uaebirding إن الفلامنغو الكبير موجود في المخبأ دائمًا. وتضيف البلدية أن الشتاء هو ذروة أعداد الطيور، بما يصل إلى 25,000 طائر.</p></details><details class="lg-q"><summary>هل أستطيع الوصول بالمترو أو الحافلة؟</summary><p>يقترح PropertyFinder استخدام الخط الأخضر لمترو دبي إلى محطة الجداف أو الخور ثم رحلة قصيرة بسيارة أجرة. ولم نتحقق من أي مسار حافلات مع هيئة الطرق والمواصلات. ويقول uaebirding إن معظم سائقي سيارات الأجرة يعرفون مخبأ المانغروف.</p></details><details class="lg-q"><summary>هل أستطيع تشغيل طائرة مسيّرة أو التصوير؟</summary><p>يستطيع المصوّرون الدخول بعد التسجيل. الهواتف غير مسموحة داخل المخابئ كما هو معلن، وتطلب البلدية من الزوّار إحضار كاميرا. ولا تذكر قواعد الزيارة الطائرات المسيّرة، لكنها تمنع المعدات المُصدرة للضوضاء والاقتراب من الحياة البرية، وتشترط قواعد الطائرات المسيّرة الترفيهية في الإمارات (GCAA CAR-UAR) موافقة على الطيران. اعتبر الطائرات المسيّرة غير مسموحة ما لم توافق عليها البلدية كتابيًا.</p></details></section>
     <section class="ig-rail-sec lg-rise" aria-label="من إنستغرام">
   <div class="ig-head"><h2 class="ig-eyebrow">من إنستغرام</h2><a class="ig-follow" href="/ar/feed/">كل المنشورات &larr;</a></div>
-  <div class="ig-rail ig-rail-short"><article class="ig-card has-slides" data-id="DgKzUsIMhug" data-date="2026-11-25T15:00:11.369Z" data-slides="/uploads/ig/s/DgKzUsIMhug/01.webp|/uploads/ig/s/DgKzUsIMhug/02.webp|/uploads/ig/s/DgKzUsIMhug/03.webp|/uploads/ig/s/DgKzUsIMhug/04.webp|/uploads/ig/s/DgKzUsIMhug/05.webp|/uploads/ig/s/DgKzUsIMhug/06.webp|/uploads/ig/s/DgKzUsIMhug/07.webp">
+  <div class="ig-rail ig-rail-short"><article class="ig-card has-slides" data-id="DfOz8YECKIS" data-date="2026-11-02T07:51:10.561Z" data-slides="/uploads/ig/s/DfOz8YECKIS/01.mp4|/uploads/ig/s/DfOz8YECKIS/02.mp4|/uploads/ig/s/DfOz8YECKIS/03.mp4|/uploads/ig/s/DfOz8YECKIS/04.mp4|/uploads/ig/s/DfOz8YECKIS/05.mp4|/uploads/ig/s/DfOz8YECKIS/06.mp4">
   <div class="ig-media">
-    <img class="ig-cover" src="/uploads/ig/DgKzUsIMhug-540.webp" srcset="/uploads/ig/DgKzUsIMhug-540.webp 540w, /uploads/ig/DgKzUsIMhug.webp 1080w" sizes="(max-width:760px) 62vw, 220px" width="540" height="675" loading="lazy" decoding="async" alt="">
-    <div class="ig-seg" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    <a class="ig-open" href="https://www.instagram.com/sahraandbeyond.ae/p/DgKzUsIMhug/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a>
+    <img class="ig-cover" src="/uploads/ig/DfOz8YECKIS-540.webp" srcset="/uploads/ig/DfOz8YECKIS-540.webp 540w, /uploads/ig/DfOz8YECKIS.webp 1080w" sizes="(max-width:760px) 62vw, 220px" width="540" height="675" loading="lazy" decoding="async" alt="">
+    <div class="ig-seg" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+    <a class="ig-open" href="https://www.instagram.com/sahraandbeyond.ae/p/DfOz8YECKIS/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a>
     <button class="ig-tap ig-prev" type="button" aria-label="الشريحة السابقة" hidden></button><button class="ig-tap ig-next" type="button" aria-label="الشريحة التالية" hidden></button><span class="ig-sr" aria-live="polite"></span>
-    <span class="ig-kind">منشور بشرائح · 7 شرائح</span>
+    <span class="ig-kind">منشور بشرائح · 6 شرائح</span>
   </div>
   <div class="ig-txt">
-    <span class="ig-ago" data-date="2026-11-25T15:00:11.369Z">نُشر أمس</span>
-    <h3 class="ig-label"><a href="https://www.instagram.com/sahraandbeyond.ae/p/DgKzUsIMhug/" target="_blank" rel="noopener" aria-label="القصة وراء هودي رأس الخور: نهاية الخور وطيور الفلامينغو والساحل بخيط رملي على @sahraandbeyond.ae، يُفتح على إنستغرام">القصة وراء هودي رأس الخور: نهاية الخور وطيور الفلامينغو والساحل بخيط رملي</a></h3>
+    <span class="ig-ago" data-date="2026-11-02T07:51:10.561Z">نُشر قبل 3 أسابيع</span>
+    <h3 class="ig-label"><a href="https://www.instagram.com/sahraandbeyond.ae/p/DfOz8YECKIS/" target="_blank" rel="noopener" aria-label="هودي رأس الخور على العارضة: طيور الفلامينغو على الظهر على @sahraandbeyond.ae، يُفتح على إنستغرام">هودي رأس الخور على العارضة: طيور الفلامينغو على الظهر</a></h3>
     <a class="ig-wear" href="/ar/products/ras-al-khor-hoodie/">هودي رأس الخور &larr;</a>
   </div>
 </article></div>
@@ -1848,7 +1858,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <details class="lg-fold lg-srcf lg-rise" id="sources"><summary><span class="lg-fi"><svg class="lg-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span><span class="lg-ft"><b>المصادر</b><small>من أين جاءت المعلومات في هذه الصفحة</small></span><span class="lg-fx" aria-hidden="true"></span></summary><div class="lg-fb"><ol class="lg-src"><li><a href="https://www.dm.gov.ae/dubai-protected-areas/wildlife/" target="_blank" rel="noopener nofollow">بلدية دبي: محمية رأس الخور للحياة البرية (المحميات الطبيعية في دبي)</a></li><li><a href="https://www.dm.gov.ae/dubai-protected-areas/plan-your-visit/" target="_blank" rel="noopener nofollow">بلدية دبي: خطّط لزيارتك (المواعيد والقواعد)</a></li><li><a href="https://www.dm.gov.ae/dubai-protected-areas/book-a-visit/" target="_blank" rel="noopener nofollow">بلدية دبي: احجز زيارة (المخابئ والتسجيل والمجموعات)</a></li><li><a href="https://www.dm.gov.ae/contact/" target="_blank" rel="noopener nofollow">بلدية دبي: تواصل معنا (الخط الساخن 800900)</a></li><li><a href="https://rsis.ramsar.org/ris/1715" target="_blank" rel="noopener nofollow">خدمة معلومات مواقع رامسار: محمية رأس الخور للحياة البرية (الموقع 1715)</a></li><li><a href="https://en.wikipedia.org/wiki/Ras_Al_Khor" target="_blank" rel="noopener nofollow">ويكيبيديا: رأس الخور</a></li><li><a href="https://www.uaebirding.com/ras-al-khor" target="_blank" rel="noopener nofollow">uaebirding: محمية رأس الخور للحياة البرية</a></li><li><a href="https://www.birdingplaces.eu/en/birdingplaces/united-arab-emirates/ras-al-khor-wildlife-sanctuary" target="_blank" rel="noopener nofollow">Birding Places: محمية رأس الخور للحياة البرية</a></li><li><a href="https://www.khaleejtimes.com/travel/uae-attractions/ras-al-khor-sanctuary-temporary-closure" target="_blank" rel="noopener nofollow">خليج تايمز: دبي تغلق محمية رأس الخور مؤقتًا لمشروع تطوير بقيمة 650 مليون درهم</a></li><li><a href="https://gulfconstructiononline.com/ArticleTA/434521/Dubai-Municipality-awards-contract-for-first-phase-of-Ras-Al-Khor-Sanctuary-" target="_blank" rel="noopener nofollow">Gulf Construction: بلدية دبي ترسي عقد المرحلة الأولى من محمية رأس الخور</a></li><li><a href="https://economymiddleeast.com/news/dubai-municipality-awards-contract-for-first-phase-of-177-million-ras-al-khor-sanctuary-project/" target="_blank" rel="noopener nofollow">Economy Middle East: المرحلة الأولى من مشروع محمية رأس الخور</a></li><li><a href="https://www.thenationalnews.com/news/uae/2025/06/30/dubai-approves-dh650-million-ras-al-khor-wildlife-sanctuary-project/" target="_blank" rel="noopener nofollow">ذا ناشيونال: دبي تعتمد مشروع محمية رأس الخور للحياة البرية بقيمة 650 مليون درهم</a></li><li><a href="https://www.visitdubai.com/en/places-to-visit/ras-al-khor-wildlife-sanctuary" target="_blank" rel="noopener nofollow">زر دبي: محمية رأس الخور للحياة البرية</a></li><li><a href="https://www.propertyfinder.ae/blog/your-guide-to-ras-al-khor-wildlife-sanctuary/" target="_blank" rel="noopener nofollow">PropertyFinder: دليلك إلى محمية رأس الخور للحياة البرية</a></li><li><a href="https://www.bayut.com/mybayut/ras-al-khor-wildlife-sanctuary/" target="_blank" rel="noopener nofollow">ماي بيوت: محمية رأس الخور للحياة البرية</a></li><li><a href="https://www.gcaa.gov.ae/en/epublication/EPublications/Civil%20Aviation%20Regulations%20(CARs)/EMERGING%20TECHNOLOGIES/UNMANNED%20AIR%20SYSTEMS%20(UAS)/CAR-UAR%20-%20UNMANNED%20AIRCRAFT%20UA%20RECREATIONAL%20FLIGHTS%20-%20ISSUE%2004.pdf" target="_blank" rel="noopener nofollow">الهيئة العامة للطيران المدني: رحلات الطائرات المسيّرة الترفيهية، CAR-UAR الإصدار 04</a></li></ol><p class="lg-credit2">الصورة: <a href="https://commons.wikimedia.org/wiki/File:Wings_of_Grace.jpg" target="_blank" rel="noopener nofollow">Mohammed Abdul Haris</a>، <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener nofollow">CC BY-SA 4.0</a>، ويكيميديا كومنز (بعد تغيير الحجم)</p></div></details>
     <section class="related lg-rise"><h2>بالقرب من محمية رأس الخور للحياة البرية</h2><div class="cards"><a class="card" data-id="half-desert" data-cat="Dunes" data-em="Dubai" data-v="2wd" data-diff="Easy" data-m="222100000122" href="/ar/locations/half-desert/"><span class="card-thumb" style="background-image:url('/uploads/thumbs/half-desert.webp')" role="img" aria-label="سيارة دفع رباعي على ضفة رملية فوق مياه ساكنة عند الغروب، قرب هاف ديزرت"></span><span class="card-body"><strong>هاف ديزرت</strong><i class="lg-near">على بعد نحو 15 كم</i><em>دبي · كثبان</em><span>هاف ديزرت امتداد من طريق قديم قرب العوير غطّت الكثبان المتحركة نصف إسفلته، وهو موقع سهل ومحبوب لتعلّم القيادة الصحراوية أو لالتقاط صورة لرمل يستعيد طريقه.</span></span></a><a class="card" data-id="desert-camping-lake-view" data-cat="Camping" data-em="Dubai" data-v="high-clearance" data-diff="Moderate" data-m="222000000122" href="/ar/locations/desert-camping-lake-view/"><span class="card-thumb" style="background-image:url('/uploads/thumbs/desert-camping-lake-view.webp')" role="img" aria-label="خيمة صغيرة منصوبة على الرمل بين شجيرات الصحراء عند الغروب، القدرة"></span><span class="card-body"><strong>بحيرة القدرة الصحراوية</strong><i class="lg-near">على بعد نحو 40 كم</i><em>دبي · تخييم</em><span>بحيرة صغيرة غير موثّقة ضمن مجموعة بحيرات القدرة في دبي، على بعد كيلومترين تقريبًا من بحيرة الحب، وهي أهدأ من البحيرات المعروفة بأسمائها في الجوار، ولا مرافق فيها على الإطلاق.</span></span></a><a class="card" data-id="love-lake" data-cat="Camping" data-em="Dubai" data-v="2wd" data-diff="Easy" data-m="222211111222" href="/ar/locations/love-lake/"><span class="card-thumb" style="background-image:url('/uploads/thumbs/love-lake.webp')" role="img" aria-label="بحيرة الحب"></span><span class="card-body"><strong>بحيرة الحب</strong><i class="lg-near">على بعد نحو 40 كم</i><em>دبي · تخييم</em><span>بحيرتان صناعيتان على شكل قلب في محمية المرموم بدبي، يُوصل إليهما بطريق معبّد. موقع مجاني للتصوير والنزهات والتخييم، مع طيور مقيمة.</span></span></a><a class="card" data-id="crescent-moon-lake" data-cat="Camping" data-em="Dubai" data-v="4wd" data-diff="Moderate" data-m="222200000222" href="/ar/locations/crescent-moon-lake/"><span class="card-thumb" style="background-image:url('/uploads/thumbs/crescent-moon-lake.webp')" role="img" aria-label="مها عربي يعبر مسارًا رمليًا في صحراء القدرة"></span><span class="card-body"><strong>بحيرة الهلال</strong><i class="lg-near">على بعد نحو 45 كم</i><em>دبي · تخييم</em><span>بحيرة صناعية على شكل هلال بعيدًا عن الطرق المعتادة في صحراء القدرة بدبي، معروفة برؤية المها عند الفجر. الوصول إليها يحتاج إلى دفع رباعي، إذ لا يوجد طريق معبّد في المقطع الأخير.</span></span></a></div><p class="lg-all"><a href="/ar/places/">كل الأماكن على الخريطة &larr;</a></p></section>
     </div>
-  </main><script>
+  <style>.pp-here{margin:18px 0;padding:14px 16px;border-radius:16px;background:#F2EDE6;border:1px solid rgba(126,65,20,.2);font-size:15.5px;line-height:1.5;color:#2A2016}.pp-here a{color:inherit;text-decoration:none}.pp-here b{display:block;font:700 11px 'Space Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:#7E4114;margin-bottom:4px}.pp-here span{text-decoration:underline;text-underline-offset:3px;color:#7E4114;font-weight:600}</style><p class="pp-here"><a href="/ar/passport/"><b>اختم هنا</b>رأس الخور نقطة تفتيش في جواز صحراء، ومنها استُوحي هودي رأس الخور. اجمع الختم واحصل على رصيد بقيمة 15 درهمًا في المتجر. <span>كيف يعمل</span></a></p>
+</main><script>
 (function(){
   var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   /* live weather */
@@ -2027,8 +2038,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   addEventListener('keydown',function(e){if(e.key==='Escape')close();});})();</script>
 <script>/* time-limited notes (e.g. this month's dark-sky window) hide themselves once their date passes, even before the next build */(function(){var t=new Date().toISOString().slice(0,10);[].forEach.call(document.querySelectorAll('[data-until]'),function(e){if(t>e.getAttribute('data-until'))e.hidden=true;});})();</script>
 <!-- one cart and one sky for the whole site, so pages cannot drift apart -->
-<script src="/assets/sahra-cart.js?v=b49c99d0" defer></script>
-<script src="/assets/sahra-market.js?v=be20a079" defer></script>
+<script src="/assets/sahra-cart.js?v=adbda19d" defer></script>
+<script src="/assets/sahra-market.js?v=f4f99b0d" defer></script>
 <script>(function(){
 var cards=[].slice.call(document.querySelectorAll('.ig-card'));if(!cards.length&&!document.querySelector('.ig-foot-card'))return;
 var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;

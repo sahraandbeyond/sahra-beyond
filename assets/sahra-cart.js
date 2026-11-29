@@ -431,7 +431,8 @@
       bagT: 'Add the Trailhead Bag, AED 50', bagSub: 'Canvas drawstring bag, one size', sahelMore: 'Six more Sahel designs: tees, hoodies and a polo.', seeAll: 'See them all', secondX: 'Add a second tee for the two-tee price, applied automatically.', shopTees: 'Shop tees',
       errUpdate: 'We could not update your bag. ', errAdd: 'We could not add that to your bag. Please try again, or message us on WhatsApp.', errSwap: 'We could not change the size. Your bag is unchanged.',
       expired: 'Your previous bag expired, so we started a new one. Please check the items below.', capMsg: 'That is as many of {t} as we can take in {s} for now, so it stays at {q}.',
-      errCur: 'We could not switch your bag’s currency. Your bag is unchanged. Please try again.'
+      errCur: 'We could not switch your bag’s currency. Your bag is unchanged. Please try again.',
+      waBag: 'Questions? Send your bag to us on WhatsApp', waHi: 'Hi Sahra & Beyond, I have a question about my bag:', waSize: 'size {s}', waTotal: 'Total: {t}', waQty: '\u00d7 {q}'
     },
     ar: {
       bag: 'السلة', yourBag: 'سلّتك', close: 'إغلاق السلة', empty: 'سلّتك فارغة.', emptySub: 'كل قطعة مستوحاة من مكان حقيقي في الإمارات.', shop: 'تسوّق كل القطع',
@@ -454,7 +455,8 @@
       bagT: 'أضف حقيبة ترايلهيد، 50 درهمًا', bagSub: 'حقيبة قماشية برباط، مقاس واحد', sahelMore: 'ستة تصاميم أخرى من ساحل: تيشيرتات وهودي وبولو.', seeAll: 'شاهدها كلها', secondX: 'أضف تيشيرتًا ثانيًا بسعر القطعتين، يُطبّق تلقائيًا.', shopTees: 'تسوّق التيشيرتات',
       errUpdate: 'تعذّر تحديث سلّتك. ', errAdd: 'تعذّرت الإضافة إلى سلّتك. حاول مرة أخرى أو راسلنا على واتساب.', errSwap: 'تعذّر تغيير المقاس. سلّتك كما هي.',
       expired: 'انتهت صلاحية سلّتك السابقة، فبدأنا سلة جديدة. تحقق من القطع أدناه.', capMsg: 'هذا أقصى ما يمكننا توفيره من {t} بمقاس {s} حاليًا، فتبقى الكمية {q}.',
-      errCur: 'تعذّر تغيير عملة سلّتك. سلّتك كما هي، حاول مرة أخرى.'
+      errCur: 'تعذّر تغيير عملة سلّتك. سلّتك كما هي، حاول مرة أخرى.',
+      waBag: 'هل لديك سؤال؟ أرسل لنا سلّتك عبر واتساب', waHi: 'مرحبًا صحراء وما بعدها، لدي سؤال عن سلّتي:', waSize: 'المقاس {s}', waTotal: 'المجموع: {t}', waQty: 'الكمية {q}'
     }
   };
   /* QA S4 (30 Oct 2026): Arabic names for the bag, the peek and the cross-sell, reusing the names already on the site
@@ -564,6 +566,11 @@
           '</div>' +
           '<a class="sb-go" id="sbGo" href="#">' + T('checkout') + '</a>' +
           '<p class="sb-pay"><span class="sb-pay-uae">' + T('payUae') + '</span><span class="sb-pay-x">' + T('payX') + '</span></p>' +
+          /* r171 (29 Nov 2026, Faheem chose "Send my bag on WhatsApp"): shoppers leave in the bag before Shopify has any contact
+             details, so the bag offers a WhatsApp message with the pieces, sizes and total already written. The shopper sends it. */
+          '<a class="sb-bwa" id="sbBagWa" href="https://wa.me/971585449946" target="_blank" rel="noopener noreferrer">' +
+            '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" width="18" height="18"><path fill="currentColor" d="M12.04 2A9.9 9.9 0 0 0 2.1 11.9c0 1.75.46 3.46 1.33 4.97L2 22l5.28-1.38a9.9 9.9 0 0 0 4.76 1.21h.01A9.9 9.9 0 0 0 22 11.94 9.9 9.9 0 0 0 12.04 2zm5.43 12.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15s-.77.96-.94 1.16c-.17.2-.35.22-.65.07a8.2 8.2 0 0 1-2.4-1.48 9 9 0 0 1-1.66-2.07c-.17-.3 0-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.38-.02-.53-.08-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/></svg>' +
+            '<span>' + T('waBag') + '</span></a>' +
         '</div>' +
       '</aside>' +
       /* the peek: rises after an add from a page; a tap opens the whole bag */
@@ -617,6 +624,7 @@
       setQty(line, next);
     });
     $('sbUndoB').addEventListener('click', undo);
+    $('sbBagWa').addEventListener('click', function () { try { if (window.track && CART && CART.lines) { var its = CART.lines.edges.map(function (e) { return e.node; }).filter(function (l) { return !isGift(l) && !isFreeBag(l); }).map(function (l) { return gaItem(l); }); track('bag_whatsapp', { items: its, via: 'bag' }); track('whatsapp_click', { placement: 'bag', items: its }); } if (window.sbMeta) window.sbMeta('Contact', { content_type: 'product', contact_reason: 'bag' }); } catch (e) {} });   /* r171: also whatsapp_click (placement bag), as every other WhatsApp link */
     /* the peek */
     $('sbPkOpen').addEventListener('click', function () { hidePeek(); open(); });
     $('sbPkX').addEventListener('click', hidePeek);
@@ -991,8 +999,8 @@
           : vs.map(function (v) { var on = v.id === m.id, ok = v.availableForSale;
               return '<button type="button" data-act="swap" data-line="' + esc(l.id) + '" data-vid="' + esc(v.id) + '" aria-pressed="' + on + '"' + (ok || on ? '' : ' disabled aria-label="' + esc(v.title + ', ' + T('soldOut')) + '"') + ' dir="ltr">' + esc(v.title) + '</button>'; }).join('')) + '</div>';
       }
-      var note = SAHEL_TEE.test(hh || '') ? '<span class="sb-fitn">' + T('sahelFit') + ' <a href="/size-guide/#sahel">' + T('sahelChart') + '</a></span>'
-        : /^sahra-trail-(tee|2-in-1-short|kit)$/.test(hh || '') ? '<span class="sb-fitn">' + T('trailFit') + ' <a href="/size-guide/#trail">' + T('trailChart') + '</a></span>' : '';   /* 10 Nov 2026: the Trail charts are published; the bag points at them as it does for Sahel */
+      /* r171 (29 Nov 2026, Faheem: the Sahel vs Founding Edition note out of the bag too, as on product pages) */
+      var note = /^sahra-trail-(tee|2-in-1-short|kit)$/.test(hh || '') ? '<span class="sb-fitn">' + T('trailFit') + ' <a href="/size-guide/#trail">' + T('trailChart') + '</a></span>' : '';   /* 10 Nov 2026: the Trail charts are published; the bag points at them as it does for Sahel */
       var qa = m.quantityAvailable, capped = (typeof qa === 'number') && q >= qa;
       return '<div class="sb-line" data-lid="' + esc(l.id) + '">' +
         '<a class="sb-th" href="' + href + '" tabindex="-1" aria-hidden="true">' + (img ? '<img src="' + esc(img) + '" alt="" width="64" height="80" loading="lazy">' : '<span class="sb-noimg"></span>') + (MOCKS[hh] ? '<i>Mock-up</i>' : '') + '</a>' +
@@ -1019,6 +1027,16 @@
     var cur = CART.cost.subtotalAmount.currencyCode, amt = parseFloat(CART.cost.subtotalAmount.amount) || 0;
     $('sbSub').textContent = money(CART.cost.subtotalAmount.amount, cur);
     $('sbGo').href = coUrl(CART.checkoutUrl);
+    /* r171: the WhatsApp message lists what is in the bag (not the free tote or bag) and the total */
+    try {
+      var wa = $('sbBagWa');
+      if (wa) {
+        var wl = realLines.map(function (l) { var m = l.merchandise, hh = m.product && m.product.handle, one = m.title === 'Default Title';
+          var kitT = hh === 'sahra-trail-kit' && / \/ /.test(m.title), sz = kitT ? T('teeShort', { a: m.title.split(' / ')[0], b: m.title.split(' / ')[1] }) : T('waSize', { s: m.title });
+          return '- ' + nameOf(hh, (m.product && m.product.title) || '') + (one ? '' : (AR ? '، ' : ', ') + sz) + (AR ? '، ' : ' ') + T('waQty', { q: l.quantity }); });
+        wa.href = 'https://wa.me/971585449946?text=' + encodeURIComponent(T('waHi') + '\n' + wl.join('\n') + '\n' + T('waTotal').replace('{t}', money(CART.cost.subtotalAmount.amount, cur)));
+      }
+    } catch (e) {}
     var mkt = market();
 
     /* the pair price, stated plainly; the one-tap second tee and the line cross-sells, as one compact row */

@@ -395,3 +395,8 @@ html body .sb-drawer .sb-fitn a,html body .sb-drawer .sb-bundle a,html body .sb-
 @media(min-height:740px){.sb-drawer .sb-bundle.sb-second{position:sticky;bottom:0;z-index:2;box-shadow:0 -6px 14px -10px rgba(42,32,22,.35)}}
 /* 27 Nov 2026 (site audit, large text at 150-200%): the added-to-bag peek stacks instead of clipping its words and Checkout */
 @media(max-width:359px){.sb-pk-main{flex-wrap:wrap;gap:8px}.sb-pk-view{flex-basis:100%}.sb-pk-f{flex-wrap:wrap}.sb-pk-f .sb-pk-go{flex:1 1 100%;text-align:center}}
+
+/* r171 (29 Nov 2026): send the bag on WhatsApp, under the payment line */
+.sb-drawer .sb-bwa{display:flex;align-items:center;justify-content:center;gap:8px;min-height:40px;margin:2px 0 0;color:#2A2016;font:500 14.5px/1.3 Jost,system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px;text-align:center}
+.sb-drawer .sb-bwa svg{flex:none;color:#3F6B3A}
+@media(max-height:640px){.sb-drawer .sb-bwa{min-height:36px;margin:0;font-size:13.5px}}

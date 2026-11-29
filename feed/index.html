@@ -316,6 +316,10 @@ html[data-market="intl"] .sb-ship-intl{display:inline}
   object-fit:cover;object-position:center 30%;padding:0}
 [data-cycle] img.on{opacity:1;z-index:3;will-change:opacity}
 [data-cycle] img.was{opacity:1;transition:none;z-index:2;will-change:opacity}
+/* 26 Nov 2026: a card that borrows another fit's model photos says which fit the model wears */
+[data-cycle]>i.cyc-worn{position:absolute;left:8px;top:8px;max-width:calc(100% - 16px);z-index:5;padding:3px 8px;border-radius:99px;background:rgba(250,246,239,.92);color:#2A2016;font:500 10.5px/1.2 Jost,system-ui,sans-serif;font-style:normal;letter-spacing:0;text-transform:none;pointer-events:none}
+[dir=rtl] [data-cycle]>i.cyc-worn{font-family:inherit}
+[dir=rtl] [data-cycle]>i.cyc-worn{left:auto;right:8px}
 /* .was is the OUTGOING frame, pinned fully opaque beneath the incoming one
    for the length of the fade. Fading both at once left the stack only 75%
    covered at the midpoint (1 - .5*.5), so the card's sand gradient pulsed
@@ -770,6 +774,8 @@ img,svg,video{max-width:100%;height:auto}
 @media(hover:none){*{-webkit-tap-highlight-color:rgba(243,221,184,.25)}}
 
 
+.rv-text.rv-long{display:-webkit-box;-webkit-line-clamp:4;line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.rv-open{display:inline-block;margin:-4px 0 10px;padding:8px 0;min-height:40px;border:0;background:none;color:#2A2016;font:500 14px Jost,system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .reviews{border-top:1px solid var(--line,rgba(42,32,22,.12))}
 .rv-aggregate{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:24px}
 .rv-stars{color:#8F6212;letter-spacing:2px;font-size:17px}
@@ -781,6 +787,7 @@ body.dark-bg .rv-stars{color:#F3DDB8}
 .rv-card .rv-stars{font-size:14px;margin-bottom:8px;display:block}
 .rv-title{display:block;font-size:15px;margin-bottom:6px}
 .rv-text{font-size:14.5px;font-style:italic;line-height:1.65;margin:0 0 10px}
+html[lang=ar] .rv-text[lang=en]{direction:ltr;text-align:left}
 .rv-photos{display:flex;gap:8px;margin-bottom:10px}
 .rv-photo{width:72px;height:72px;object-fit:cover;border-radius:2px}
 .rv-meta{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.5px;color:var(--txt-soft,#6B6256)}
@@ -831,20 +838,20 @@ body.dark-bg .rv-stars{color:#F3DDB8}
 
 </style>
 <link rel="stylesheet" href="/assets/sahra-sky.css?v=e5762a32">
-<link rel="stylesheet" href="/assets/sahra-cart.css?v=14244266">
+<link rel="stylesheet" href="/assets/sahra-cart.css?v=a1456765">
 
 <link rel="alternate" hreflang="en" href="https://www.sahraandbeyond.ae/feed/">
 <link rel="alternate" hreflang="ar" href="https://www.sahraandbeyond.ae/ar/feed/">
 <link rel="alternate" hreflang="x-default" href="https://www.sahraandbeyond.ae/feed/">
-<link rel="stylesheet" href="/assets/sahra-welcome.css?v=5bfed8d6">
-<script src="/assets/sahra-welcome.js?v=95727f74" data-sbw defer></script>
+<link rel="stylesheet" href="/assets/sahra-welcome.css?v=3b8723af">
+<script src="/assets/sahra-welcome.js?v=1e922c06" data-sbw defer></script>
 <link rel="stylesheet" href="/assets/sahra-nav.css?v=0e04262e">
 <script src="/assets/sahra-nav.js?v=ee987bd5" data-sbn defer></script>
 <link rel="stylesheet" href="/assets/sahra-system.css?v=c94116de">
 <script src="/assets/sahra-measure.js?v=994865e3" defer></script>
 <link rel="preconnect" href="https://checkout.sahraandbeyond.ae">
 <script src="/assets/sahra-zoom.js?v=4e07cdf6" defer></script>
-<style data-legib>
+<style data-skip>.sb-skip{position:fixed;top:8px;inset-inline-start:8px;z-index:100000;padding:10px 16px;border-radius:8px;background:#2A2016;color:#FAF6EF!important;font:600 15px/1.2 Jost,system-ui,sans-serif;text-decoration:none;transform:translateY(-200%)}.sb-skip:focus{transform:none;outline:2px solid #F3DDB8;outline-offset:2px}</style><style data-legib>
 /* ---- Type change, 18 Sep 2026: Cormorant Garamond + Jost (Faheem) ----
    Cormorant runs small (x-height .386/em against Playfair's .514), so every
    rule that sets the serif family carries font-size-adjust:.44 - it renders at
@@ -1394,84 +1401,19 @@ body.feed-page .crumbs,body.feed-page .crumbs a{color:#6B6256!important}
 body.dark-bg a:focus-visible,body.dark-bg button:focus-visible{outline-color:#F3DDB8!important}
 </style>
 </head>
-<body class="buy-page feed-page">
+<body class="buy-page feed-page"><a class="sb-skip" href="#sb-main">Skip to content</a>
 <header class="hdr sb-top"><a class="brand" href="/"><img src="/logo/mark-full-dark.png" alt="Sahra &amp; Beyond" width="375" height="160"><span class="brand-text"><span class="brand-sahra">Sahra</span><span class="brand-beyond">&amp; Beyond</span><span class="brand-sahra sb-house">Designed in the UAE for everyone who loves it.</span></span></a><nav class="hdr-nav"><a href="/#collection">Collection</a><a href="/shop/">Shop</a><a href="/places/">Places</a><a href="/t-shirts/">T-Shirts</a><a href="/polos/">Polos</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav><button class="mnav" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button></header>
 
-  <main class="feed-main" style="max-width:1180px;margin:0 auto;padding:28px clamp(16px,4vw,40px) 60px">
+  <main id="sb-main" class="feed-main" style="max-width:1180px;margin:0 auto;padding:28px clamp(16px,4vw,40px) 60px">
     <nav class="crumbs" style="margin-bottom:14px"><a href="/">Home</a> &rsaquo; <span>From our Instagram</span></nav>
     <div class="ig-feedhead">
   <p class="ig-eyebrow">@sahraandbeyond.ae</p>
   <h1>From our Instagram</h1>
   <p class="lede">Every post, newest first, and where it lives on the site. Tap the sides of a card to step through its slides; tap the middle to open it on Instagram.</p>
   <p class="ig-followrow"><a class="btn-ghost" href="https://www.instagram.com/sahraandbeyond.ae/" target="_blank" rel="noopener">Follow @sahraandbeyond.ae &#8599;</a></p>
-  <div class="ig-chips" role="group" aria-label="Filter posts"><button type="button" class="on" data-chip="all" aria-pressed="true">All</button><button type="button" data-chip="sahel" aria-pressed="false">Sahel</button><button type="button" data-chip="the-brand" aria-pressed="false">The brand</button><button type="button" data-chip="places" aria-pressed="false">Places</button><button type="button" data-chip="the-pieces" aria-pressed="false">The pieces</button><button type="button" data-chip="sahra-trail" aria-pressed="false">Sahra Trail</button><button type="button" data-chip="sizing-ordering" aria-pressed="false">Sizing &amp; ordering</button></div>
+  <div class="ig-chips" role="group" aria-label="Filter posts"><button type="button" class="on" data-chip="all" aria-pressed="true">All</button><button type="button" data-chip="sahel" aria-pressed="false">Sahel</button><button type="button" data-chip="the-pieces" aria-pressed="false">The pieces</button><button type="button" data-chip="places" aria-pressed="false">Places</button><button type="button" data-chip="sahra-trail" aria-pressed="false">Sahra Trail</button><button type="button" data-chip="sizing-ordering" aria-pressed="false">Sizing &amp; ordering</button><button type="button" data-chip="the-brand" aria-pressed="false">The brand</button></div>
 </div>
-<div class="ig-grid" data-newest="DgKzUsIMhug"><div class="ig-cell" data-topic="sahel"><article class="ig-card has-slides" data-id="DgKzUsIMhug" data-date="2026-11-25T15:00:11.369Z" data-slides="/uploads/ig/s/DgKzUsIMhug/01.webp|/uploads/ig/s/DgKzUsIMhug/02.webp|/uploads/ig/s/DgKzUsIMhug/03.webp|/uploads/ig/s/DgKzUsIMhug/04.webp|/uploads/ig/s/DgKzUsIMhug/05.webp|/uploads/ig/s/DgKzUsIMhug/06.webp|/uploads/ig/s/DgKzUsIMhug/07.webp">
-  <div class="ig-media">
-    <img class="ig-cover" src="/uploads/ig/DgKzUsIMhug-540.webp" srcset="/uploads/ig/DgKzUsIMhug-540.webp 540w, /uploads/ig/DgKzUsIMhug.webp 1080w" sizes="(max-width:760px) 46vw, 270px" width="540" height="675" loading="lazy" decoding="async" alt="">
-    <div class="ig-seg" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    <a class="ig-open" href="https://www.instagram.com/sahraandbeyond.ae/p/DgKzUsIMhug/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a>
-    <button class="ig-tap ig-prev" type="button" aria-label="Previous slide" hidden></button><button class="ig-tap ig-next" type="button" aria-label="Next slide" hidden></button><span class="ig-sr" aria-live="polite"></span>
-    <span class="ig-kind">Carousel · 7 slides</span>
-  </div>
-  <div class="ig-txt">
-    <span class="ig-ago" data-date="2026-11-25T15:00:11.369Z">Posted yesterday</span>
-    <h3 class="ig-label"><a href="https://www.instagram.com/sahraandbeyond.ae/p/DgKzUsIMhug/" target="_blank" rel="noopener" aria-label="The story behind the Ras Al Khor Hoodie: the head of the creek, the flamingos and the coast in sand thread on @sahraandbeyond.ae, opens on Instagram">The story behind the Ras Al Khor Hoodie: the head of the creek, the flamingos and the coast in sand thread</a></h3>
-    <a class="ig-wear" href="/products/ras-al-khor-hoodie/">The Ras Al Khor Hoodie &rarr;</a>
-  </div>
-</article></div><div class="ig-cell" data-topic="the-brand"><article class="ig-card" data-id="DgKKLCnJaQN" data-date="2026-11-25T09:00:36.519Z">
-  <div class="ig-media">
-    <img class="ig-cover" src="/uploads/ig/DgKKLCnJaQN-540.webp" srcset="/uploads/ig/DgKKLCnJaQN-540.webp 540w, /uploads/ig/DgKKLCnJaQN.webp 1080w" sizes="(max-width:760px) 46vw, 270px" width="540" height="675" loading="lazy" decoding="async" alt="">
-    
-    <a class="ig-open" href="https://www.instagram.com/sahraandbeyond.ae/reel/DgKKLCnJaQN/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a>
-    
-    <span class="ig-kind">Reel</span>
-  </div>
-  <div class="ig-txt">
-    <span class="ig-ago" data-date="2026-11-25T09:00:36.519Z">Posted yesterday</span>
-    <h3 class="ig-label"><a href="https://www.instagram.com/sahraandbeyond.ae/reel/DgKKLCnJaQN/" target="_blank" rel="noopener" aria-label="Into the Print: the Hajar Mountains Tee and the Al Aqah Reef Tee, real footage joined by AI-made transitions, a Reel on @sahraandbeyond.ae, opens on Instagram">Into the Print: the Hajar Mountains Tee and the Al Aqah Reef Tee, real footage joined by AI-made transitions</a></h3>
-    <a class="ig-wear" href="/products/hajar-mountains-regular/">The Hajar Mountains Tee &rarr;</a>
-  </div>
-</article></div><div class="ig-cell" data-topic="places"><article class="ig-card" data-id="DgIOmzlTCBa" data-date="2026-11-24T15:00:52.259Z">
-  <div class="ig-media">
-    <img class="ig-cover" src="/uploads/ig/DgIOmzlTCBa-540.webp" srcset="/uploads/ig/DgIOmzlTCBa-540.webp 540w, /uploads/ig/DgIOmzlTCBa.webp 1080w" sizes="(max-width:760px) 46vw, 270px" width="540" height="675" loading="lazy" decoding="async" alt="">
-    
-    <a class="ig-open" href="https://www.instagram.com/sahraandbeyond.ae/reel/DgIOmzlTCBa/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a>
-    
-    <span class="ig-kind">Reel</span>
-  </div>
-  <div class="ig-txt">
-    <span class="ig-ago" data-date="2026-11-24T15:00:52.259Z">Posted 2 days ago</span>
-    <h3 class="ig-label"><a href="https://www.instagram.com/sahraandbeyond.ae/reel/DgIOmzlTCBa/" target="_blank" rel="noopener" aria-label="One drive: Al Qudra Lakes for the last hour of light, in the Barr &amp; Bahr Hoodie, a Reel on @sahraandbeyond.ae, opens on Instagram">One drive: Al Qudra Lakes for the last hour of light, in the Barr &amp; Bahr Hoodie</a></h3>
-    <a class="ig-wear" href="/products/barr-and-bahr-hoodie/">The Barr &amp; Bahr Hoodie &rarr;</a>
-  </div>
-</article></div><div class="ig-cell" data-topic="sahel"><article class="ig-card has-slides" data-id="DgFpu9VFVmp" data-date="2026-11-23T15:00:11.523Z" data-slides="/uploads/ig/s/DgFpu9VFVmp/01.webp|/uploads/ig/s/DgFpu9VFVmp/02.webp|/uploads/ig/s/DgFpu9VFVmp/03.webp|/uploads/ig/s/DgFpu9VFVmp/04.webp|/uploads/ig/s/DgFpu9VFVmp/05.webp">
-  <div class="ig-media">
-    <img class="ig-cover" src="/uploads/ig/DgFpu9VFVmp-540.webp" srcset="/uploads/ig/DgFpu9VFVmp-540.webp 540w, /uploads/ig/DgFpu9VFVmp.webp 1080w" sizes="(max-width:760px) 46vw, 270px" width="540" height="675" loading="lazy" decoding="async" alt="">
-    <div class="ig-seg" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
-    <a class="ig-open" href="https://www.instagram.com/sahraandbeyond.ae/p/DgFpu9VFVmp/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a>
-    <button class="ig-tap ig-prev" type="button" aria-label="Previous slide" hidden></button><button class="ig-tap ig-next" type="button" aria-label="Next slide" hidden></button><span class="ig-sr" aria-live="polite"></span>
-    <span class="ig-kind">Carousel · 5 slides</span>
-  </div>
-  <div class="ig-txt">
-    <span class="ig-ago" data-date="2026-11-23T15:00:11.523Z">Posted 3 days ago</span>
-    <h3 class="ig-label"><a href="https://www.instagram.com/sahraandbeyond.ae/p/DgFpu9VFVmp/" target="_blank" rel="noopener" aria-label="The Sahel Polo on the model by the sea: the back, the antique-gold mark and the tipped sleeves on @sahraandbeyond.ae, opens on Instagram">The Sahel Polo on the model by the sea: the back, the antique-gold mark and the tipped sleeves</a></h3>
-    <a class="ig-wear" href="/products/the-sahel-polo/">The Sahel Polo &rarr;</a>
-  </div>
-</article></div><div class="ig-cell" data-topic="sahel"><article class="ig-card" data-id="DgFAmLOoLgG" data-date="2026-11-23T09:00:43.766Z">
-  <div class="ig-media">
-    <img class="ig-cover" src="/uploads/ig/DgFAmLOoLgG-540.webp" srcset="/uploads/ig/DgFAmLOoLgG-540.webp 540w, /uploads/ig/DgFAmLOoLgG.webp 1080w" sizes="(max-width:760px) 46vw, 270px" width="540" height="675" loading="lazy" decoding="async" alt="">
-    
-    <a class="ig-open" href="https://www.instagram.com/sahraandbeyond.ae/reel/DgFAmLOoLgG/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a>
-    
-    <span class="ig-kind">Reel</span>
-  </div>
-  <div class="ig-txt">
-    <span class="ig-ago" data-date="2026-11-23T09:00:43.766Z">Posted 3 days ago</span>
-    <h3 class="ig-label"><a href="https://www.instagram.com/sahraandbeyond.ae/reel/DgFAmLOoLgG/" target="_blank" rel="noopener" aria-label="The Sahel Polo by the sea: black mercerised piqué, gold tipping and the mark in antique-gold thread, a Reel on @sahraandbeyond.ae, opens on Instagram">The Sahel Polo by the sea: black mercerised piqué, gold tipping and the mark in antique-gold thread</a></h3>
-    <a class="ig-wear" href="/products/the-sahel-polo/">The Sahel Polo &rarr;</a>
-  </div>
-</article></div><div class="ig-cell" data-topic="sahel"><article class="ig-card" data-id="DgDE9jrh_Kz" data-date="2026-11-22T15:00:23.600Z">
+<div class="ig-grid" data-newest="DgDE9jrh_Kz"><div class="ig-cell" data-topic="sahel"><article class="ig-card" data-id="DgDE9jrh_Kz" data-date="2026-11-22T15:00:23.600Z">
   <div class="ig-media">
     <img class="ig-cover" src="/uploads/ig/DgDE9jrh_Kz-540.webp" srcset="/uploads/ig/DgDE9jrh_Kz-540.webp 540w, /uploads/ig/DgDE9jrh_Kz.webp 1080w" sizes="(max-width:760px) 46vw, 270px" width="540" height="675" loading="lazy" decoding="async" alt="">
     
@@ -1480,7 +1422,7 @@ body.dark-bg a:focus-visible,body.dark-bg button:focus-visible{outline-color:#F3
     <span class="ig-kind">Reel</span>
   </div>
   <div class="ig-txt">
-    <span class="ig-ago" data-date="2026-11-22T15:00:23.600Z">Posted 4 days ago</span>
+    <span class="ig-ago" data-date="2026-11-22T15:00:23.600Z">Posted 1 week ago</span>
     <h3 class="ig-label"><a href="https://www.instagram.com/sahraandbeyond.ae/reel/DgDE9jrh_Kz/" target="_blank" rel="noopener" aria-label="The Shams Tee at last light: one small mark in sand thread, on him and on her, a Reel on @sahraandbeyond.ae, opens on Instagram">The Shams Tee at last light: one small mark in sand thread, on him and on her</a></h3>
     <a class="ig-wear" href="/products/shams-tee-regular/">The Shams Tee &rarr;</a>
   </div>
@@ -1493,7 +1435,7 @@ body.dark-bg a:focus-visible,body.dark-bg button:focus-visible{outline-color:#F3
     <span class="ig-kind">Reel</span>
   </div>
   <div class="ig-txt">
-    <span class="ig-ago" data-date="2026-11-22T09:00:32.039Z">Posted 4 days ago</span>
+    <span class="ig-ago" data-date="2026-11-22T09:00:32.039Z">Posted 1 week ago</span>
     <h3 class="ig-label"><a href="https://www.instagram.com/sahraandbeyond.ae/reel/DgCbx3nBOnT/" target="_blank" rel="noopener" aria-label="The Khor Fakkan Bay Tee by the sea: bare ridges, a sweep of sand and a dhow across the back, a Reel on @sahraandbeyond.ae, opens on Instagram">The Khor Fakkan Bay Tee by the sea: bare ridges, a sweep of sand and a dhow across the back</a></h3>
     <a class="ig-wear" href="/products/khor-fakkan-bay-tee-regular/">The Khor Fakkan Bay Tee &rarr;</a>
   </div>
@@ -1506,7 +1448,7 @@ body.dark-bg a:focus-visible,body.dark-bg button:focus-visible{outline-color:#F3
     <span class="ig-kind">Reel</span>
   </div>
   <div class="ig-txt">
-    <span class="ig-ago" data-date="2026-11-21T15:01:04.371Z">Posted 5 days ago</span>
+    <span class="ig-ago" data-date="2026-11-21T15:01:04.371Z">Posted 1 week ago</span>
     <h3 class="ig-label"><a href="https://www.instagram.com/sahraandbeyond.ae/reel/DgAgPqNB4GS/" target="_blank" rel="noopener" aria-label="The Al Hamra Pearl Diver Tee by the sea: the diver on the rope across the back, the oyster on the chest, a Reel on @sahraandbeyond.ae, opens on Instagram">The Al Hamra Pearl Diver Tee by the sea: the diver on the rope across the back, the oyster on the chest</a></h3>
     <a class="ig-wear" href="/products/al-hamra-pearl-diver-tee-regular/">The Al Hamra Pearl Diver Tee &rarr;</a>
   </div>
@@ -1519,7 +1461,7 @@ body.dark-bg a:focus-visible,body.dark-bg button:focus-visible{outline-color:#F3
     <span class="ig-kind">Reel</span>
   </div>
   <div class="ig-txt">
-    <span class="ig-ago" data-date="2026-11-20T15:00:53.201Z">Posted 6 days ago</span>
+    <span class="ig-ago" data-date="2026-11-20T15:00:53.201Z">Posted 1 week ago</span>
     <h3 class="ig-label"><a href="https://www.instagram.com/sahraandbeyond.ae/reel/Df97ba8BiM-/" target="_blank" rel="noopener" aria-label="The Al Aqah Reef Tee by the sea: reef and rock across the back, a turtle on the front, a Reel on @sahraandbeyond.ae, opens on Instagram">The Al Aqah Reef Tee by the sea: reef and rock across the back, a turtle on the front</a></h3>
     <a class="ig-wear" href="/products/al-aqah-reef-tee-regular/">The Al Aqah Reef Tee &rarr;</a>
   </div>
@@ -1532,7 +1474,7 @@ body.dark-bg a:focus-visible,body.dark-bg button:focus-visible{outline-color:#F3
     <span class="ig-kind">Carousel · 7 slides</span>
   </div>
   <div class="ig-txt">
-    <span class="ig-ago" data-date="2026-11-20T07:55:55.898Z">Posted 6 days ago</span>
+    <span class="ig-ago" data-date="2026-11-20T07:55:55.898Z">Posted 1 week ago</span>
     <h3 class="ig-label"><a href="https://www.instagram.com/sahraandbeyond.ae/p/Df9Ky9QhSgp/" target="_blank" rel="noopener" aria-label="Our original Oversized fit is back: three Sahel pieces return and two new ones come in Oversized only on @sahraandbeyond.ae, opens on Instagram">Our original Oversized fit is back: three Sahel pieces return and two new ones come in Oversized only</a></h3>
     <a class="ig-wear" href="/sahel/">Sahel &rarr;</a>
   </div>
@@ -1545,7 +1487,7 @@ body.dark-bg a:focus-visible,body.dark-bg button:focus-visible{outline-color:#F3
     <span class="ig-kind">Carousel · 6 slides</span>
   </div>
   <div class="ig-txt">
-    <span class="ig-ago" data-date="2026-11-20T07:00:06.720Z">Posted 6 days ago</span>
+    <span class="ig-ago" data-date="2026-11-20T07:00:06.720Z">Posted 1 week ago</span>
     <h3 class="ig-label"><a href="https://www.instagram.com/sahraandbeyond.ae/p/Df9EaHzwnOp/" target="_blank" rel="noopener" aria-label="Mountain or desert: the Hajar Mountains Tee or the Empty Quarter Tee on @sahraandbeyond.ae, opens on Instagram">Mountain or desert: the Hajar Mountains Tee or the Empty Quarter Tee</a></h3>
     <a class="ig-wear" href="/t-shirts/">The tees &rarr;</a>
   </div>
@@ -1610,7 +1552,7 @@ body.dark-bg a:focus-visible,body.dark-bg button:focus-visible{outline-color:#F3
     <span class="ig-kind">Carousel · 4 slides</span>
   </div>
   <div class="ig-txt">
-    <span class="ig-ago" data-date="2026-11-15T15:00:46.882Z">Posted 1 week ago</span>
+    <span class="ig-ago" data-date="2026-11-15T15:00:46.882Z">Posted 2 weeks ago</span>
     <h3 class="ig-label"><a href="https://www.instagram.com/sahraandbeyond.ae/p/DfxDcRklrhE/" target="_blank" rel="noopener" aria-label="The Shams Tee on him and on her: one small mark in sand thread on the chest on @sahraandbeyond.ae, opens on Instagram">The Shams Tee on him and on her: one small mark in sand thread on the chest</a></h3>
     <a class="ig-wear" href="/products/shams-tee-regular/">The Shams Tee &rarr;</a>
   </div>
@@ -1623,7 +1565,7 @@ body.dark-bg a:focus-visible,body.dark-bg button:focus-visible{outline-color:#F3
     <span class="ig-kind">Reel</span>
   </div>
   <div class="ig-txt">
-    <span class="ig-ago" data-date="2026-11-14T15:00:59.148Z">Posted 1 week ago</span>
+    <span class="ig-ago" data-date="2026-11-14T15:00:59.148Z">Posted 2 weeks ago</span>
     <h3 class="ig-label"><a href="https://www.instagram.com/sahraandbeyond.ae/reel/Dfueq5Zme5K/" target="_blank" rel="noopener" aria-label="The Al Aqah Reef Tee on the model: a turtle on the chest, a reef across the back, a Reel on @sahraandbeyond.ae, opens on Instagram">The Al Aqah Reef Tee on the model: a turtle on the chest, a reef across the back</a></h3>
     <a class="ig-wear" href="/products/al-aqah-reef-tee-regular/">The Al Aqah Reef Tee &rarr;</a>
   </div>
@@ -1636,7 +1578,7 @@ body.dark-bg a:focus-visible,body.dark-bg button:focus-visible{outline-color:#F3
     <span class="ig-kind">Reel</span>
   </div>
   <div class="ig-txt">
-    <span class="ig-ago" data-date="2026-11-14T03:00:36.330Z">Posted 1 week ago</span>
+    <span class="ig-ago" data-date="2026-11-14T03:00:36.330Z">Posted 2 weeks ago</span>
     <h3 class="ig-label"><a href="https://www.instagram.com/sahraandbeyond.ae/reel/DftMOrIkiu5/" target="_blank" rel="noopener" aria-label="The Trail 2-in-1 Shorts and the Sahra Trail Kit: two layers, one stride, a Reel on @sahraandbeyond.ae, opens on Instagram">The Trail 2-in-1 Shorts and the Sahra Trail Kit: two layers, one stride</a></h3>
     <a class="ig-wear" href="/products/sahra-trail-2-in-1-short/">The Trail 2-in-1 Shorts &rarr;</a>
   </div>
@@ -1649,7 +1591,7 @@ body.dark-bg a:focus-visible,body.dark-bg button:focus-visible{outline-color:#F3
     <span class="ig-kind">Photo</span>
   </div>
   <div class="ig-txt">
-    <span class="ig-ago" data-date="2026-11-13T09:51:14.909Z">Posted 1 week ago</span>
+    <span class="ig-ago" data-date="2026-11-13T09:51:14.909Z">Posted 2 weeks ago</span>
     <h3 class="ig-label"><a href="https://www.instagram.com/sahraandbeyond.ae/p/DfrWbcCByo7/" target="_blank" rel="noopener" aria-label="Out of office until the inbox comes back, in the Hajar Mountains Tee on @sahraandbeyond.ae, opens on Instagram">Out of office until the inbox comes back, in the Hajar Mountains Tee</a></h3>
     <a class="ig-wear" href="/products/hajar-mountains-oversized/">The Hajar Mountains Tee &rarr;</a>
   </div>
@@ -1662,7 +1604,7 @@ body.dark-bg a:focus-visible,body.dark-bg button:focus-visible{outline-color:#F3
     <span class="ig-kind">Reel</span>
   </div>
   <div class="ig-txt">
-    <span class="ig-ago" data-date="2026-11-13T03:00:39.810Z">Posted 1 week ago</span>
+    <span class="ig-ago" data-date="2026-11-13T03:00:39.810Z">Posted 2 weeks ago</span>
     <h3 class="ig-label"><a href="https://www.instagram.com/sahraandbeyond.ae/reel/DfqncOUjBuM/" target="_blank" rel="noopener" aria-label="The Sahra Trail Tee before sunrise: reflective front and back, open mesh at the sides, a Reel on @sahraandbeyond.ae, opens on Instagram">The Sahra Trail Tee before sunrise: reflective front and back, open mesh at the sides</a></h3>
     <a class="ig-wear" href="/products/sahra-trail-tee/">The Sahra Trail Tee &rarr;</a>
   </div>
@@ -1740,7 +1682,7 @@ body.dark-bg a:focus-visible,body.dark-bg button:focus-visible{outline-color:#F3
     <span class="ig-kind">Carousel · 11 slides</span>
   </div>
   <div class="ig-txt">
-    <span class="ig-ago" data-date="2026-11-06T05:48:40.254Z">Posted 2 weeks ago</span>
+    <span class="ig-ago" data-date="2026-11-06T05:48:40.254Z">Posted 3 weeks ago</span>
     <h3 class="ig-label"><a href="https://www.instagram.com/sahraandbeyond.ae/p/DfY5GnyiOcA/" target="_blank" rel="noopener" aria-label="Which two would you take? Nine pieces from the 11.11 sale on @sahraandbeyond.ae, opens on Instagram">Which two would you take? Nine pieces from the 11.11 sale</a></h3>
     <a class="ig-wear" href="/shop/">The shop &rarr;</a>
   </div>
@@ -1831,7 +1773,7 @@ body.dark-bg a:focus-visible,body.dark-bg button:focus-visible{outline-color:#F3
     <span class="ig-kind">Carousel · 9 slides</span>
   </div>
   <div class="ig-txt">
-    <span class="ig-ago" data-date="2026-11-01T07:32:57.220Z">Posted 3 weeks ago</span>
+    <span class="ig-ago" data-date="2026-11-01T07:32:57.220Z">Posted 1 Nov</span>
     <h3 class="ig-label"><a href="https://www.instagram.com/sahraandbeyond.ae/p/DfMNECViL2Z/" target="_blank" rel="noopener" aria-label="The Al Hamra Pearl Diver Tee: down the rope to the oyster beds on @sahraandbeyond.ae, opens on Instagram">The Al Hamra Pearl Diver Tee: down the rope to the oyster beds</a></h3>
     <a class="ig-wear" href="/products/al-hamra-pearl-diver-tee-regular/">The Al Hamra Pearl Diver Tee &rarr;</a>
   </div>
@@ -1844,7 +1786,7 @@ body.dark-bg a:focus-visible,body.dark-bg button:focus-visible{outline-color:#F3
     <span class="ig-kind">Carousel · 9 slides</span>
   </div>
   <div class="ig-txt">
-    <span class="ig-ago" data-date="2026-10-31T11:58:04.022Z">Posted 3 weeks ago</span>
+    <span class="ig-ago" data-date="2026-10-31T11:58:04.022Z">Posted 31 Oct</span>
     <h3 class="ig-label"><a href="https://www.instagram.com/sahraandbeyond.ae/p/DfKGm6OiHXA/" target="_blank" rel="noopener" aria-label="The Khor Fakkan Bay Tee, with the artwork explained on @sahraandbeyond.ae, opens on Instagram">The Khor Fakkan Bay Tee, with the artwork explained</a></h3>
     <a class="ig-wear" href="/products/khor-fakkan-bay-tee-regular/">The Khor Fakkan Bay Tee &rarr;</a>
   </div>
@@ -2424,8 +2366,8 @@ body.dark-bg a:focus-visible,body.dark-bg button:focus-visible{outline-color:#F3
   addEventListener('keydown',function(e){if(e.key==='Escape')close();});})();</script>
 <script>/* time-limited notes (e.g. this month's dark-sky window) hide themselves once their date passes, even before the next build */(function(){var t=new Date().toISOString().slice(0,10);[].forEach.call(document.querySelectorAll('[data-until]'),function(e){if(t>e.getAttribute('data-until'))e.hidden=true;});})();</script>
 <!-- one cart and one sky for the whole site, so pages cannot drift apart -->
-<script src="/assets/sahra-cart.js?v=b49c99d0" defer></script>
-<script src="/assets/sahra-market.js?v=be20a079" defer></script>
+<script src="/assets/sahra-cart.js?v=adbda19d" defer></script>
+<script src="/assets/sahra-market.js?v=f4f99b0d" defer></script>
 <script>(function(){
 var cards=[].slice.call(document.querySelectorAll('.ig-card'));if(!cards.length&&!document.querySelector('.ig-foot-card'))return;
 var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
