@@ -515,6 +515,12 @@ console.log('\n\x1b[1mshop page - the free tote is never listed\x1b[0m');
     check('r168: the Sahel Polo chart slide names the polo', /<span class="ss-chv-fit">, Sahel Polo<\/span>/.test(rp('products/the-sahel-polo/index.html')));
     check('r168: the Kit teaser\'s AED figures follow the visitor\'s currency', /<span class="pdp-acc-ts">[^]*?<span class="sb-amt" data-aed="139" data-of="sahra-trail-tee">AED 139<\/span>/.test(rp('products/sahra-trail-kit/index.html')));
   }
+  { /* r173 (29 Nov 2026): passport flow fixes after the panel (Faheem: all stamps on the map, tap for details, "Open the map") */
+    const PJ = fs.readFileSync(path.join(__dirname, 'assets', 'sahra-passport.js'), 'utf8');
+    check('r173: the button says "Open the map" (EN) and "افتح الخريطة" (AR); the map is the "Stamp map"', /here: 'Open the map'/.test(PJ) && /here: 'افتح الخريطة'/.test(PJ) && /liveH: 'Stamp map'/.test(PJ) && !/I\u2019m here'|I’m here'/.test(PJ));
+    check('r173: every live stamp is a tappable pin; the window shows credit, golden times, distance, Directions with the passenger warning', /liveCps\(\)\.forEach\(function \(c\) \{\s*var e = document\.createElement\('button'\)/.test(PJ) && /function openPop\(/.test(PJ) && /google\.com\/maps\/dir/.test(PJ) && /passenger: 'Passenger only\. Do not read while driving\.'/.test(PJ));
+    check('r173: weak location says what is needed; success shows progress, next nearest and Share', /waitFix: 'Waiting for a precise location/.test(PJ) && /progress: 'Stamps \{n\} of \{t\}'/.test(PJ) && /function shareStamp\(/.test(PJ) && /track\('card_shared'/.test(PJ));
+  }
   { /* r172 (29 Nov 2026): The Sahra Passport (Faheem: "Everything tomorrow"), EN and AR */
     const rp = f => { try { return fs.readFileSync(path.join(__dirname, f), 'utf8'); } catch (e) { return ''; } };
     const en = rp('passport/index.html'), ar = rp('ar/passport/index.html'), PJ = rp('assets/sahra-passport.js');

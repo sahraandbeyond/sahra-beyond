@@ -17,15 +17,17 @@
   var byId = {}; DATA.cp.forEach(function (c) { byId[c.id] = c; });
 
   var T = AR ? {
-    liveH: 'اعثر على نقطة التفتيش', close: 'إغلاق', collect: 'اجمع الختم', holdStill: 'اثبت لحظة\u2026', nearest: 'أقرب نقطة تفتيش:', inside: 'أنت داخل الدائرة.',
-    toCircle: '{d} حتى الدائرة', accNow: 'دقة الموقع {a} م.', accWait: 'انتظر قراءة أدق أو اخرج إلى مكان مفتوح.', noMap: 'تعذّر تحميل الخريطة. ما زال بإمكانك جمع ختمك بالأسفل.', done: 'تم',
+    liveH: 'خريطة الأختام', close: 'إغلاق', collect: 'اجمع الختم', holdStill: 'اثبت لحظة\u2026', nearest: 'أقرب ختم:', inside: 'أنت داخل الدائرة.',
+    toCircle: '{d} حتى الدائرة', away: 'على بعد {d}', toGo: 'تبقّى {d}', waitFix: 'ننتظر موقعًا أدق (الآن {a} م، والمطلوب أقل من 100 م).', fixTip: 'اخرج إلى مكان مفتوح بعيدًا عن المباني العالية، وأبقِ هذه الصفحة مفتوحة.', showAll: 'عرض الكل',
+    onCheck: '{a} درهم عند جمع الختم', goldNow: 'النافذة الذهبية مفتوحة الآن: {a} درهم', goldTimes: 'ذهبي ({a} درهم): {m} و{e}', chipGot: 'تم جمعه', chipNot: 'لم يُعثر عليه بعد', nightNote: '{a} دراهم إضافية بعد حلول الظلام', dirs: 'الاتجاهات', passenger: 'للراكب فقط. لا تقرأ أثناء القيادة.', details: 'التفاصيل', starter: 'ختم بداية',
+    progress: 'الأختام {n} من {t}', nextNear: 'الأقرب التالي: {n}، {d}', share: 'شارك ختمي', shareText: 'جمعتُ ختم {n} في جواز صحراء.', copied: 'تم نسخ الرابط', copyLink: 'انسخ الرابط', places: '{n} مكانًا في أنحاء الإمارات. افتح الخريطة لتراها.', privacy: 'الخصوصية', thisApp: 'هذا التطبيق', accNow: 'دقة الموقع {a} م.', accWait: 'انتظر قراءة أدق أو اخرج إلى مكان مفتوح.', noMap: 'تعذّر تحميل الخريطة. ما زال بإمكانك جمع ختمك بالأسفل.', done: 'تم',
     signinH: 'ابدأ جوازك', signinP: 'سجّل الدخول ببريدك الإلكتروني. سيرسل لك Shopify رمزًا لمرة واحدة، والبريد نفسه يحفظ رصيدك في المتجر.',
     signin: 'تسجيل الدخول بالبريد الإلكتروني', mkt: 'أرسلوا لي رسائل صحراء وما بعدها عن القطع الجديدة والأماكن. (اختياري)',
     adult: 'جواز صحراء للبالغين من عمر 18 عامًا فما فوق.', wwwOnly: 'يعمل تسجيل الدخول على www.sahraandbeyond.ae فقط.',
-    inApp: 'الموقع لا يعمل داخل متصفح هذا التطبيق. اضغط على النقاط الثلاث واختر «فتح في المتصفح».',
+    inApp: 'الموقع لا يعمل داخل {app}. افتح هذه الصفحة في متصفح هاتفك: انسخ الرابط ثم الصقه في Safari أو Chrome.',
     opens: 'يفتح الجواز في {d}. يمكنك تسجيل الدخول الآن.', hi: 'مرحبًا', stamps: 'الأختام', month: 'رصيد هذا الشهر',
-    here: 'أنا هنا', park: 'توقّف أولًا، ثم اضغط. لا تستخدم الجواز أثناء القيادة.',
-    consentH: 'قبل أن نتحقق', consentP: 'ستفتح خريطة حيّة تتابع موقع هاتفك على هذه الصفحة. لا يُرسل الموقع إلى خادمنا إلا حين تضغط «اجمع الختم»، ثم يُتخلّص منه. لا نخزّنه أبدًا.',
+    here: 'افتح الخريطة', park: 'توقّف أولًا، ثم اضغط. لا تستخدم الجواز أثناء القيادة.',
+    consentH: 'قبل أن نتحقق', consentP: 'ستتابع خريطة حيّة موقع هاتفك على هذه الصفحة. حين تضغط «اجمع الختم»، تُرسل قراءتان للموقع بينهما ثوانٍ إلى خادمنا للتحقق من أنك هناك، ثم يُتخلّص منهما. لا نخزّنهما أبدًا.',
     agree: 'موافق، افتح الخريطة', cancel: 'إلغاء', locating: 'نحدد موقعك. أبقِ هاتفك ثابتًا…', checking: 'نتحقق…',
     okH: 'تم جمع الختم', golden: 'ختم ذهبي.', night: 'مكافأة الليل في القوع.', set7: 'أكملت الإمارات السبع.',
     creditNote: 'سيُضاف رصيد بقيمة {a} درهم إلى حسابك بعد 24 ساعة، وسنرسل لك بريدًا عند إضافته.', capNote: 'وصلت إلى حد رصيد الجواز لهذا الشهر، لذا لا يضيف هذا الختم رصيدًا.',
@@ -37,15 +39,17 @@
     signout: 'تسجيل الخروج', del: 'حذف جوازي', delQ: 'سيُحذف سجل أختامك، ونحتفظ فقط بالأماكن التي سبق أن مُنح عنها رصيد كي لا يُدفع مرتين. يبقى الرصيد المضاف في حسابك. هل تريد الحذف؟', delYes: 'نعم، احذف', deleted: 'تم حذف جوازك.',
     got: 'تم الجمع {d}', goldTag: 'ذهبي', signinFail: 'لم يكتمل تسجيل الدخول. حاول مرة أخرى.', ofCap: 'من {c} درهم'
   } : {
-    liveH: 'Find the checkpoint', close: 'Close', collect: 'Collect stamp', holdStill: 'Hold still a moment\u2026', nearest: 'Nearest checkpoint:', inside: 'You are inside the circle.',
-    toCircle: '{d} to the circle', accNow: 'Location accurate to {a} m.', accWait: 'Wait for a better fix or step into the open.', noMap: 'The map could not load. You can still collect your stamp below.', done: 'Done',
+    liveH: 'Stamp map', close: 'Close', collect: 'Collect stamp', holdStill: 'Hold still a moment\u2026', nearest: 'Nearest stamp:', inside: 'You are inside the circle.',
+    toCircle: '{d} to the circle', away: '{d} away', toGo: '{d} to go', waitFix: 'Waiting for a precise location (now {a} m, need under 100 m).', fixTip: 'Step outside, away from tall buildings, and keep this page open.', showAll: 'Show all',
+    onCheck: 'AED {a} on check-in', goldNow: 'Golden window open now: AED {a}', goldTimes: 'Golden (AED {a}): {m} and {e}', chipGot: 'Collected', chipNot: 'Not found yet', nightNote: 'AED {a} extra after dark', dirs: 'Directions', passenger: 'Passenger only. Do not read while driving.', details: 'Details', starter: 'Starter stamp',
+    progress: 'Stamps {n} of {t}', nextNear: 'Next nearest: {n}, {d}', share: 'Share my stamp', shareText: 'I collected the {n} stamp in The Sahra Passport.', copied: 'Link copied', copyLink: 'Copy link', places: '{n} places across the UAE. Open the map to see them.', privacy: 'Privacy', thisApp: 'this app\u2019s browser', accNow: 'Location accurate to {a} m.', accWait: 'Wait for a better fix or step into the open.', noMap: 'The map could not load. You can still collect your stamp below.', done: 'Done',
     signinH: 'Start your passport', signinP: 'Sign in with your email. Shopify sends you a one-time code, and the same email holds your store credit.',
     signin: 'Sign in with email', mkt: 'Email me about new pieces and places from Sahra & Beyond. (Optional)',
     adult: 'The Sahra Passport is for adults 18 and over.', wwwOnly: 'Sign-in works on www.sahraandbeyond.ae only.',
-    inApp: 'Location does not work inside this app’s browser. Tap the three dots and choose Open in browser.',
+    inApp: 'Location does not work inside {app}. Open this page in your phone\u2019s browser: copy the link, then paste it into Safari or Chrome.',
     opens: 'The passport opens on {d}. You can sign in now.', hi: 'Signed in as', stamps: 'Stamps', month: 'Credit this month',
-    here: 'I’m here', park: 'Park first, then tap. Never use the passport while driving.',
-    consentH: 'Before we check', consentP: 'A live map will follow your phone\u2019s location on this page. Your location goes to our server only when you tap Collect stamp, and is then discarded. We never store it.',
+    here: 'Open the map', park: 'Park first, then tap. Never use the passport while driving.',
+    consentH: 'Before we check', consentP: 'A live map will follow your phone\u2019s location on this page. When you tap Collect stamp, two location readings taken a few seconds apart go to our server to check you are there, and are then discarded. We never store them.',
     agree: 'OK, open the map', cancel: 'Cancel', locating: 'Finding you. Hold your phone still…', checking: 'Checking…',
     okH: 'Stamp collected', golden: 'A golden stamp.', night: 'The Al Quaa night bonus.', set7: 'You hold all seven emirates.',
     creditNote: 'AED {a} store credit will be added to your account in 24 hours, and we will email you when it lands.', capNote: 'You have reached this month’s passport credit, so this stamp adds no credit.',
@@ -67,7 +71,8 @@
   function swrite(k, v) { try { if (v == null) sessionStorage.removeItem(k); else sessionStorage.setItem(k, v); } catch (e) { } }
 
   var S = { session: read('sb_pp_s'), email: read('sb_pp_e'), state: null, msg: '', busy: false, ask: null };
-  var IN_APP = /Instagram|FBAN|FBAV|FB_IAB|TikTok|musical_ly|Bytedance|Snapchat|Line\//i.test(navigator.userAgent || '');
+  var UA = navigator.userAgent || '', IN_APP = /Instagram|FBAN|FBAV|FB_IAB|TikTok|musical_ly|Bytedance|Snapchat|Line\//i.test(UA);
+  var APP = /Instagram/i.test(UA) ? 'Instagram' : /FBAN|FBAV|FB_IAB/i.test(UA) ? 'Facebook' : /TikTok|musical_ly|Bytedance/i.test(UA) ? 'TikTok' : /Snapchat/i.test(UA) ? 'Snapchat' : '';
 
   function api(body) {
     return fetch('/api/passport', { method: 'POST', headers: Object.assign({ 'Content-Type': 'application/json' }, S.session ? { Authorization: 'Bearer ' + S.session } : {}), body: JSON.stringify(body) })
@@ -155,6 +160,75 @@
     return { type: 'Feature', geometry: { type: 'Polygon', coordinates: [pts] }, properties: {} };
   }
   function dist(m) { return m >= 1000 ? (m >= 10000 ? Math.round(m / 1000) : (m / 1000).toFixed(1)) + (AR ? ' كم' : ' km') : Math.max(10, Math.round(m / 10) * 10) + (AR ? ' م' : ' m'); }
+  /* sunrise and sunset for the golden window, the same formulas as the server (api/_sun.js) */
+  function sunTimes(lat, lng) {
+    var PI = Math.PI, rad = PI / 180, J1970 = 2440588, J2000 = 2451545, e = rad * 23.4397, now = new Date();
+    var noon = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), 8));   /* 12:00 UAE */
+    if (now.getUTCHours() >= 20) noon = new Date(noon.getTime() + 864e5);
+    var d = noon.valueOf() / 864e5 - 0.5 + J1970 - J2000, lw = rad * -lng, phi = rad * lat;
+    var n = Math.round(d - 0.0009 - lw / (2 * PI)), ds = 0.0009 + lw / (2 * PI) + n;
+    var M = rad * (357.5291 + 0.98560028 * ds), C = rad * (1.9148 * Math.sin(M) + 0.02 * Math.sin(2 * M) + 0.0003 * Math.sin(3 * M)), Lg = M + C + rad * 102.9372 + PI;
+    var dec = Math.asin(Math.sin(Lg) * Math.sin(e)), Jn = J2000 + ds + 0.0053 * Math.sin(M) - 0.0069 * Math.sin(2 * Lg);
+    var w = Math.acos((Math.sin(-0.833 * rad) - Math.sin(phi) * Math.sin(dec)) / (Math.cos(phi) * Math.cos(dec)));
+    var Js = J2000 + (0.0009 + (w + lw) / (2 * PI) + n) + 0.0053 * Math.sin(M) - 0.0069 * Math.sin(2 * Lg);
+    var j2d = function (j) { return new Date((j + 0.5 - J1970) * 864e5); };
+    return { rise: j2d(Jn - (Js - Jn)), set: j2d(Js) };
+  }
+  function hm(d) { try { return d.toLocaleTimeString(AR ? 'ar-AE' : 'en-AE', { hour: 'numeric', minute: '2-digit', timeZone: 'Asia/Dubai' }); } catch (e) { return ''; } }
+  function got(id) { var st = (S.state && S.state.stamps) || {}; return st[id] || null; }
+  function liveCps() { return DATA.cp.filter(function (c) { return c.lat != null; }); }
+  function art(c) { var x = got(c.id); return x && x.g && c.g ? c.g : c.i; }
+  function link(u) { return u ? (AR ? '/ar' + u : u) : ''; }
+  /* the tap-a-stamp window: what it is, what it pays, how far, how to get there */
+  function openPop(me, c) {
+    if (L !== me) return;
+    me.sel = c.id;
+    var el = me.box.querySelector('.pp-pop'), x = me.buf.length ? me.buf[me.buf.length - 1] : null, cr = DATA.credit || {};
+    var have = got(c.id), product = c.k === 'true' || c.k === 'assigned';
+    var amt = c.k === 'city' ? cr.city : c.k === 'stall' ? cr.stall : cr.stamp, gold = '';
+    if (product) {
+      var t = sunTimes(c.lat, c.lng), w = 30 * 60000, now = Date.now();
+      var open = [t.rise, t.set].some(function (z) { return Math.abs(now - z) <= w; });
+      gold = open ? f(T.goldNow, { a: cr.golden }) : f(T.goldTimes, { a: cr.golden, m: hm(new Date(t.rise - w)) + '–' + hm(new Date(+t.rise + w)), e: hm(new Date(t.set - w)) + '–' + hm(new Date(+t.set + w)) });
+    }
+    var dm = x ? Math.max(0, km(x.lat, x.lng, c.lat, c.lng) * 1000 - c.r) : null;
+    var dirs = 'https://www.google.com/maps/dir/?api=1&destination=' + c.lat + ',' + c.lng;
+    el.innerHTML = '<button type="button" class="pp-pop-x" aria-label="' + h(T.close) + '">×</button>' +
+      '<div class="pp-pop-row"><img src="' + h(art(c)) + '" alt="" width="64" height="79"><div>' +
+      '<b class="pp-pop-n">' + h(nm(c)) + '</b><span class="pp-pop-e">' + h(AR ? (EM_AR[c.e] || c.e) : c.e) + '</span>' +
+      '<span class="pp-chip' + (have ? ' on' : '') + '">' + h(have ? T.chipGot : T.chipNot) + '</span></div></div>' +
+      (have ? '' : '<p class="pp-pop-c">' + h(f(T.onCheck, { a: amt })) + (c.k === 'city' ? ' · ' + h(T.starter) : '') + '</p>') +
+      (gold && !have ? '<p class="pp-pop-g">' + h(gold) + '</p>' : '') + (c.nt && !have ? '<p class="pp-pop-g">' + h(f(T.nightNote, { a: cr.night })) + '</p>' : '') +
+      ((AR ? c.ha : c.he) ? '<p class="pp-pop-h">' + h(AR ? c.ha : c.he) + '</p>' : '') +
+      '<p class="pp-pop-d">' + (dm != null ? h(dm === 0 ? T.inside : f(dm > 1000 ? T.away : T.toGo, { d: dist(dm) })) : '') + '</p>' +
+      '<div class="pp-pop-b"><a class="pp-btn" href="' + h(dirs) + '" target="_blank" rel="noopener">' + h(T.dirs) + '</a>' +
+      (c.u ? '<a class="pp-btn pp-ghost" href="' + h(link(c.u)) + '">' + h(T.details) + '</a>' : '') + '</div>' +
+      '<p class="pp-small">' + h(T.passenger) + '</p>';
+    el.hidden = false; el.setAttribute('aria-label', nm(c));
+    el.querySelector('.pp-pop-x').addEventListener('click', function () { closePop(me); });
+    try { el.querySelector('.pp-pop-x').focus(); } catch (e) { }
+    el.querySelector('.pp-pop-b a').addEventListener('click', function () { track('passport_directions', { checkpoint: c.id }); });
+    if (me.map && me.ready) {
+      me.map.getSource('pp-cp').setData(circle(c.lat, c.lng, c.r));
+      Object.keys(me.pins || {}).forEach(function (id) { me.pins[id].getElement().classList.toggle('sel', id === c.id); });
+    }
+    track('passport_stamp_tap', { checkpoint: c.id });
+  }
+  function closePop(me) {
+    if (L !== me) return;
+    var was = me.sel; me.sel = null; var el = me.box.querySelector('.pp-pop'); el.hidden = true; el.innerHTML = '';
+    if (was && me.pins && me.pins[was]) { try { me.pins[was].getElement().focus({ preventScroll: true }); } catch (e) { } }
+    Object.keys(me.pins || {}).forEach(function (id) { me.pins[id].getElement().classList.remove('sel'); });
+    if (me.cp && me.map && me.ready) me.map.getSource('pp-cp').setData(circle(me.cp.lat, me.cp.lng, me.cp.r));
+  }
+  function showAll(me) {
+    if (L !== me || !me.map) return;
+    var gl = window.maplibregl, cs = liveCps(), b = new gl.LngLatBounds([cs[0].lng, cs[0].lat], [cs[0].lng, cs[0].lat]);
+    cs.forEach(function (c) { b.extend([c.lng, c.lat]); });
+    var x = me.buf.length ? me.buf[me.buf.length - 1] : null; if (x) b.extend([x.lng, x.lat]);
+    me.map.fitBounds(b, { padding: 50, duration: 800 });
+  }
+  var EM_AR = { 'Abu Dhabi': 'أبوظبي', 'Dubai': 'دبي', 'Sharjah': 'الشارقة', 'Ajman': 'عجمان', 'Umm Al Quwain': 'أم القيوين', 'Ras Al Khaimah': 'رأس الخيمة', 'Fujairah': 'الفجيرة' };
   var L = null;   /* the open live view; every callback checks it is still its own view (L === me) */
   function here() {
     if (S.busy || L) return;
@@ -172,7 +246,8 @@
     var box = document.createElement('div');
     box.className = 'pp-live'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', T.liveH);
     box.innerHTML = '<div class="pp-lv-top"><b class="pp-lv-h">' + h(T.liveH) + '</b><button type="button" class="pp-lv-x" aria-label="' + h(T.close) + '">×</button></div>' +
-      '<div class="pp-lv-map" id="pp-lv-map"><p class="pp-lv-wait">' + h(T.locating) + '</p></div>' +
+      '<div class="pp-lv-wrap"><div class="pp-lv-map" id="pp-lv-map"><p class="pp-lv-wait">' + h(T.locating) + '</p></div>' +
+      '<button type="button" class="pp-lv-all">' + h(T.showAll) + '</button><div class="pp-pop" role="dialog" hidden></div></div>' +
       '<div class="pp-lv-sheet"><p class="pp-lv-cp"></p><p class="pp-lv-d" aria-live="polite">' + h(T.locating) + '</p><p class="pp-lv-a"></p>' +
       '<button type="button" class="pp-btn pp-big pp-lv-go" disabled>' + h(T.collect) + '</button><p class="pp-small pp-lv-park">' + h(T.park) + '</p><div class="pp-lv-res"></div></div>';
     document.body.appendChild(box); document.documentElement.classList.add('pp-live-on');
@@ -180,6 +255,7 @@
     var q = function (s) { return me.box.querySelector(s); };
     q('.pp-lv-x').addEventListener('click', closeLive);
     q('.pp-lv-go').addEventListener('click', collect);
+    q('.pp-lv-all').addEventListener('click', function () { showAll(me); });
     document.addEventListener('keydown', escClose);
     try { q('.pp-lv-x').focus(); } catch (e) { }
     me.watch = navigator.geolocation.watchPosition(function (p) { onFix(me, p); }, function (e) {
@@ -204,12 +280,22 @@
         me.map.addLayer({ id: 'pp-cp-l', type: 'line', source: 'pp-cp', paint: { 'line-color': '#7E4114', 'line-width': 2.5, 'line-dasharray': [2, 1.5] } });
         me.map.addSource('pp-acc', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
         me.map.addLayer({ id: 'pp-acc-f', type: 'fill', source: 'pp-acc', paint: { 'fill-color': '#3F6B3A', 'fill-opacity': 0.12 } });
-        me.ready = true; if (me.buf.length) paintLive(me, me.buf[me.buf.length - 1]);
+        /* every live stamp on the map, tappable; collected in colour (gold if golden), the rest greyed */
+        me.pins = {};
+        liveCps().forEach(function (c) {
+          var e = document.createElement('button'); e.type = 'button'; e.className = 'pp-pinm' + (got(c.id) ? ' on' : '') + (got(c.id) && got(c.id).g ? ' gold' : '');
+          e.setAttribute('aria-label', nm(c)); e.innerHTML = '<img src="' + h(art(c)) + '" alt="">';
+          e.addEventListener('click', function (ev) { ev.stopPropagation(); openPop(me, c); });
+          me.pins[c.id] = new gl.Marker({ element: e }).setLngLat([c.lng, c.lat]).addTo(me.map);
+          e.setAttribute('aria-label', nm(c)); e.setAttribute('data-id', c.id);   /* MapLibre writes its own label */
+        });
+        me.map.on('click', function () { closePop(me); });
+        me.ready = true; if (me.buf.length) paintLive(me, me.buf[me.buf.length - 1]); else showAll(me);
       });
     }).catch(function () { noMap(me); });
     track('passport_live_open', {});
   }
-  function escClose(e) { if (e.key === 'Escape') closeLive(); }
+  function escClose(e) { if (e.key !== 'Escape') return; if (L && L.sel) closePop(L); else closeLive(); }
   function closeLive() {
     var me = L; if (!me) return;
     L = null;
@@ -248,29 +334,31 @@
     var inside = !!(n && n.d <= n.c.r), okAcc = x.acc <= 100;
     var older = me.buf.filter(function (y) { return calm(y, x); });
     q('.pp-lv-cp').textContent = n ? (T.nearest + ' ' + nm(n.c)) : T.farNone;
-    q('.pp-lv-d').textContent = !n ? '' : inside ? T.inside : f(T.toCircle, { d: dist(n.d - n.c.r) });
+    var gap = n ? n.d - n.c.r : 0;
+    if (me.sel && byId[me.sel]) { var sc = byId[me.sel], sd = Math.max(0, km(x.lat, x.lng, sc.lat, sc.lng) * 1000 - sc.r), pd = me.box.querySelector('.pp-pop-d'); if (pd) pd.textContent = sd === 0 ? T.inside : f(sd > 1000 ? T.away : T.toGo, { d: dist(sd) }); }
+    q('.pp-lv-d').textContent = !n ? '' : inside ? T.inside : f(gap > 1000 ? T.away : T.toGo, { d: dist(gap) });
     q('.pp-lv-d').className = 'pp-lv-d' + (inside ? ' in' : '');
-    q('.pp-lv-a').textContent = moving ? T.moving : !okAcc ? f(T.accNow, { a: Math.round(x.acc) }) + ' ' + T.accWait : f(T.accNow, { a: Math.round(x.acc) });
+    q('.pp-lv-a').textContent = moving ? T.moving : !okAcc ? f(T.waitFix, { a: Math.round(x.acc) }) + ' ' + T.fixTip : f(T.accNow, { a: Math.round(x.acc) });
+    q('.pp-lv-a').className = 'pp-lv-a' + (!okAcc || moving ? ' warn' : '');
     var go = q('.pp-lv-go');
     if (me.busy) { go.disabled = true; go.textContent = T.checking; }
     else { go.disabled = !(inside && okAcc && !moving && older.length > 0); go.textContent = inside && !older.length && okAcc && !moving ? T.holdStill : T.collect; }
     if (!me.map || !me.ready || !gl) return;
     if (!me.me) { var d = document.createElement('div'); d.className = 'pp-me'; d.innerHTML = '<i></i>'; me.me = new gl.Marker({ element: d }).setLngLat([x.lng, x.lat]).addTo(me.map); }
     else me.me.setLngLat([x.lng, x.lat]);
-    me.map.getSource('pp-acc').setData(circle(x.lat, x.lng, Math.min(x.acc, 2000)));
+    /* a weak fix (indoors, 2 km) gets no giant ring; the dot alone says where we think you are */
+    me.map.getSource('pp-acc').setData(x.acc <= 1000 ? circle(x.lat, x.lng, x.acc) : { type: 'FeatureCollection', features: [] });
     if (n && (!me.cp || me.cp.id !== n.c.id)) {
-      me.cp = n.c; me.map.getSource('pp-cp').setData(circle(n.c.lat, n.c.lng, n.c.r));
-      if (me.pin) me.pin.remove();
-      var e = document.createElement('div'); e.className = 'pp-pinm'; e.innerHTML = n.c.i ? '<img src="' + h(n.c.i) + '" alt="">' : '';
-      me.pin = new gl.Marker({ element: e }).setLngLat([n.c.lng, n.c.lat]).addTo(me.map);
+      me.cp = n.c; if (!me.sel) me.map.getSource('pp-cp').setData(circle(n.c.lat, n.c.lng, n.c.r));
+      Object.keys(me.pins || {}).forEach(function (id) { me.pins[id].getElement().classList.toggle('near', id === n.c.id); });
     }
     var key = n ? n.c.id : '';
-    if (me.fitted !== key) {
+    if (me.fitted !== key && !me.sel) {
       me.fitted = key;
       var b = new gl.LngLatBounds([x.lng, x.lat], [x.lng, x.lat]);
-      if (n && n.d < 60000) circle(n.c.lat, n.c.lng, n.c.r).geometry.coordinates[0].forEach(function (pt) { b.extend(pt); });
-      me.map.fitBounds(b, { padding: 60, maxZoom: 17, duration: me.fits ? 900 : 0 }); me.fits = (me.fits || 0) + 1;
-    } else if (!me.map.getBounds().contains([x.lng, x.lat])) me.map.easeTo({ center: [x.lng, x.lat], duration: 600 });
+      if (n) circle(n.c.lat, n.c.lng, n.c.r).geometry.coordinates[0].forEach(function (pt) { b.extend(pt); });
+      me.map.fitBounds(b, { padding: 70, maxZoom: 17, duration: me.fits ? 900 : 0 }); me.fits = (me.fits || 0) + 1;
+    } else if (!me.sel && !me.map.getBounds().contains([x.lng, x.lat])) me.map.easeTo({ center: [x.lng, x.lat], duration: 600 });
   }
   function collect() {
     var me = L; if (!me || me.busy) return;
@@ -278,7 +366,7 @@
     var a = null;
     for (var i = me.buf.length - 2; i >= 0; i--) { if (calm(me.buf[i], b)) { a = me.buf[i]; break; } }
     var n = nearest(b); if (!a || !n) return;
-    me.busy = true; var q = function (s) { return me.box.querySelector(s); }, go = q('.pp-lv-go');
+    me.busy = true; var q = function (s) { return me.box.querySelector(s); }, go = q('.pp-lv-go'), at = { lat: b.lat, lng: b.lng };
     go.disabled = true; go.textContent = T.checking;
     var again = function () { me.busy = false; paintLive(me, me.buf[me.buf.length - 1]); };
     api({ action: 'stamp', id: n.c.id, fix: { lat: b.lat, lng: b.lng, acc: b.acc, speed: b.speed },
@@ -295,22 +383,39 @@
         if (j.credit) track('credit_issued', { value: j.credit, currency: 'AED', checkpoint: j.id });
         S.result = { ok: nm(c), j: j };
         if (L !== me) { render(); return; }
-        me.done = true; me.busy = false; try { navigator.geolocation.clearWatch(me.watch); } catch (e) { } me.buf = [];
+        me.done = true; me.busy = false; try { navigator.geolocation.clearWatch(me.watch); } catch (e) { } me.buf = []; closePop(me);
         var extra = [j.golden ? T.golden : '', j.night ? T.night : '', j.set7 ? T.set7 : ''].filter(Boolean).join(' '), res = q('.pp-lv-res');
-        var art = j.golden && c.g ? c.g : c.i, rot = (Math.random() * 6 - 3).toFixed(1);
-        res.innerHTML = '<div class="pp-lv-stamp" style="--rot:' + rot + 'deg">' + (art ? '<img src="' + h(art) + '" alt="">' : '') + '</div><h3>' + h(T.okH) + ': ' + h(nm(c)) + '</h3>' +
+        var src = j.golden && c.g ? c.g : c.i, rot = (Math.random() * 6 - 3).toFixed(1);
+        res.innerHTML = '<div class="pp-lv-stamp" style="--rot:' + rot + 'deg">' + (src ? '<img src="' + h(src) + '" alt="">' : '') + '</div><h3>' + h(T.okH) + ': ' + h(nm(c)) + '</h3>' +
           (extra ? '<p>' + h(extra) + '</p>' : '') + (j.credit ? '<p>' + h(f(T.creditNote, { a: j.credit })) + '</p>' : '') + (j.capped ? '<p>' + h(T.capNote) + '</p>' : '') +
-          '<button type="button" class="pp-btn pp-lv-done">' + h(T.done) + '</button>';
+          '<p class="pp-lv-prog">' + h(f(T.progress, { n: liveCps().filter(function (k) { return got(k.id); }).length, t: liveCps().length })) + '</p>' +
+          (function () { var nx = null, nd = 1e12; liveCps().forEach(function (k) { if (got(k.id) || k.id === c.id) return; var dd = km(at.lat, at.lng, k.lat, k.lng) * 1000; if (dd < nd) { nd = dd; nx = k; } });
+            return nx ? '<p class="pp-small">' + h(f(T.nextNear, { n: nm(nx), d: dist(nd) })) + '</p>' : ''; })() +
+          '<div class="pp-row" style="justify-content:center"><button type="button" class="pp-btn pp-lv-share">' + h(T.share) + '</button><button type="button" class="pp-btn pp-ghost pp-lv-done">' + h(T.done) + '</button></div>';
         res.className = 'pp-lv-res ok'; ['.pp-lv-cp', '.pp-lv-d', '.pp-lv-a', '.pp-lv-go', '.pp-lv-park'].forEach(function (k) { var e = q(k); if (e) e.style.display = 'none'; });
         var dn = res.querySelector('.pp-lv-done'); dn.addEventListener('click', closeLive); try { dn.focus(); } catch (e) { }
-        if (me.pin) me.pin.getElement().classList.add('on');
+        res.querySelector('.pp-lv-share').addEventListener('click', function (ev) { shareStamp(c, j.golden, ev.currentTarget); });
+        if (me.pins && me.pins[c.id]) { var pe = me.pins[c.id].getElement(); pe.classList.add('on'); if (j.golden) pe.classList.add('gold'); var pi = pe.querySelector('img'); if (pi) pi.src = art(c); }
       } else {
         if (L !== me) return;
         var why = j.reason === 'far' ? f(T.far, { n: nm(n.c), d: j.away || '' }) : (T[j.reason] || (j.reason === 'slow_down' ? T.slow : T.err));
         var r = q('.pp-lv-res'); r.className = 'pp-lv-res no'; r.innerHTML = '<p>' + h(why) + '</p>';
         again();
       }
-    }).catch(function () { if (L !== me) return; var r = q('.pp-lv-res'); r.className = 'pp-lv-res no'; r.innerHTML = '<p>' + h(T.err) + '</p>'; again(); });
+    }).catch(function (err) { try { console.error('[passport] collect', err && err.message); } catch (x) { } if (L !== me) return; var r = q('.pp-lv-res'); r.className = 'pp-lv-res no'; r.innerHTML = '<p>' + h(T.err) + '</p>'; again(); });
+  }
+
+  /* share: the stamp image and a line, never the location or the credit */
+  function shareStamp(c, golden, btn) {
+    var url = 'https://www.sahraandbeyond.ae' + (AR ? '/ar/passport/' : '/passport/'), text = f(T.shareText, { n: nm(c) }), src = golden && c.g ? c.g : c.i;
+    track('card_shared', { checkpoint: c.id, golden: golden ? 1 : 0 });
+    var copy = function () { try { navigator.clipboard.writeText(text + ' ' + url).then(function () { btn.textContent = T.copied; }).catch(function () { }); } catch (e) { } };
+    if (!navigator.share) return copy();
+    fetch(src).then(function (r) { return r.blob(); }).then(function (bl) {
+      var file = new File([bl], c.id + '-stamp.webp', { type: bl.type || 'image/webp' });
+      var data = navigator.canShare && navigator.canShare({ files: [file] }) ? { files: [file], text: text + ' ' + url } : { text: text, url: url };
+      return navigator.share(data);
+    }).catch(function (e) { if (!e || e.name !== 'AbortError') { try { navigator.share({ text: text, url: url }).catch(function (e2) { if (!e2 || e2.name !== 'AbortError') copy(); }); } catch (x) { copy(); } } });
   }
 
   /* ---------- render ---------- */
@@ -332,7 +437,7 @@
   }
   function render() {
     var html = '';
-    if (IN_APP) html += '<p class="pp-warn">' + h(T.inApp) + '</p>';
+    if (IN_APP) html += '<div class="pp-warn"><p>' + h(f(T.inApp, { app: APP || T.thisApp })) + '</p><button type="button" class="pp-btn pp-ghost" id="pp-copy">' + h(T.copyLink) + '</button></div>';
     var open = new Date() >= new Date(DATA.launch);
     if (!S.session) {
       html += '<div class="pp-panel"><h2>' + h(T.signinH) + '</h2><p>' + h(T.signinP) + '</p>' +
@@ -349,11 +454,11 @@
         '<div class="pp-bar" aria-hidden="true"><i style="width:' + pct + '%"></i></div>' +
         (open ? '' : '<p class="pp-small">' + h(f(T.opens, { d: fmtLaunch() })) + '</p>');
       if (S.ask === 'consent') {
-        html += '<div class="pp-msg ok"><h3>' + h(T.consentH) + '</h3><p>' + h(T.consentP) + '</p><div class="pp-row"><button class="pp-btn" id="pp-ok" type="button">' + h(T.agree) + '</button><button class="pp-btn pp-ghost" id="pp-no" type="button">' + h(T.cancel) + '</button></div></div>';
+        html += '<div class="pp-msg ok"><h3>' + h(T.consentH) + '</h3><p>' + h(T.consentP) + ' <a href="#privacy">' + h(T.privacy) + '</a></p><div class="pp-row"><button class="pp-btn" id="pp-ok" type="button">' + h(T.agree) + '</button><button class="pp-btn pp-ghost" id="pp-no" type="button">' + h(T.cancel) + '</button></div></div>';
       } else if (S.ask === 'delete') {
         html += '<div class="pp-msg no"><p>' + h(T.delQ) + '</p><div class="pp-row"><button class="pp-btn" id="pp-dy" type="button">' + h(T.delYes) + '</button><button class="pp-btn pp-ghost" id="pp-dn" type="button">' + h(T.cancel) + '</button></div></div>';
       } else {
-        html += '<button class="pp-btn pp-big" id="pp-here" type="button" style="margin-top:12px"' + (S.busy || !open ? ' disabled' : '') + '>' + h(S.busy && S.msg ? S.msg : T.here) + '</button>' +
+        html += '<p style="margin:12px 0 0">' + h(f(T.places, { n: tot })) + '</p><button class="pp-btn pp-big" id="pp-here" type="button" style="margin-top:12px"' + (S.busy || !open ? ' disabled' : '') + '>' + h(S.busy && S.msg ? S.msg : T.here) + '</button>' +
           '<p class="pp-small" style="margin-top:10px">' + h(T.park) + '</p>';
       }
       if (S.result && S.result.ok) {
@@ -369,6 +474,7 @@
     var on = function (id, fn) { var e = document.getElementById(id); if (e) e.addEventListener('click', fn); };
     on('pp-in', function () { var m = document.getElementById('pp-mkt'); S.msg = ''; startSignin(!!(m && m.checked)); });
     on('pp-here', here);
+    on('pp-copy', function (ev) { var b = ev.currentTarget; try { navigator.clipboard.writeText(location.href.split('?')[0]).then(function () { b.textContent = T.copied; }); } catch (e) { } });
     on('pp-ok', function () { store('sb_pp_c', '1'); S.ask = null; here(); });
     on('pp-no', function () { S.ask = null; render(); });
     on('pp-out', signOut);
