@@ -39,7 +39,7 @@ function sbStage() {
     'Sahra Trail · activewear': 'صحراء تريل · ملابس رياضية', 'Running tee, 2-in-1 short and kit': 'تيشيرت جري وشورت 2 في 1 وطقم', 'Trail and run wear, designed in the UAE': 'ملابس للمسارات والجري، صُمّمت في الإمارات',
     'Sahra Trail Tee': 'تيشيرت صحراء تريل', 'Sahra Trail 2-in-1 Short': 'شورت صحراء تريل 2 في 1', 'The Kit, Tee + Short': 'الطقم: تيشيرت وشورت', 'The Trailhead Bag': 'حقيبة ترايلهيد',
     'See the pieces': 'شاهد القطع', 'Pre-order Sahra Trail': 'اطلب صحراء تريل مسبقًا', 'Shop Sahra Trail': 'تسوّق صحراء تريل', 'Open the shop menu': 'افتح قائمة المتجر', 'Shop menu': 'قائمة المتجر',
-    'New: Sahel and Sahra Trail': 'جديد: ساحل وصحراء تريل', 'Shop': 'المتجر', 'Sahel \u00b7 The Coast Edition': 'ساحل · إصدار الساحل', 'More': 'المزيد', 'About': 'من نحن', 'Contact': 'تواصل معنا', 'Guides': 'الأدلة' };
+    'New: Sahel and Sahra Trail': 'جديد: ساحل وصحراء تريل', 'Passport': 'جواز صحراء', 'The Sahra Passport': 'جواز صحراء', 'Shop': 'المتجر', 'Sahel \u00b7 The Coast Edition': 'ساحل · إصدار الساحل', 'More': 'المزيد', 'About': 'من نحن', 'Contact': 'تواصل معنا', 'Guides': 'الأدلة' };
   function T(x) { if (!AR) return x; var m = /^AED ([\d.]+)$/.exec(x); return m ? m[1] + ' درهمًا' : (TA[x] || x); }
   function U(h) { return AR && h && h.charAt(0) === '/' && h.indexOf('/ar/') !== 0 ? '/ar' + h : h; }
   var link = document.querySelector('.nav-links a[href="/shop/"], .hdr-nav a[href="/shop/"], .nav-links a[href="/ar/shop/"], .hdr-nav a[href="/ar/shop/"]');
@@ -139,6 +139,13 @@ function sbStage() {
     var a = bar.querySelector('a[href="' + U(h) + '"]');
     if (a) a.classList.add('sbn-hide');
   });
+  /* 30 Nov 2026 (Faheem: reach the passport from the homepage; chose a menu item): The Sahra Passport in the bar on every page */
+  if (!bar.querySelector('a[href="' + U('/passport/') + '"]')) {
+    var ppl = document.createElement('a'); ppl.href = U('/passport/'); ppl.className = 'sbn-pp'; ppl.textContent = T('Passport');
+    if (location.pathname.replace(/index\.html$/, '') === ppl.getAttribute('href')) ppl.setAttribute('aria-current', 'page');
+    var ref = bar.querySelector('a[href="' + U('/places/') + '"]') || bar.querySelector('a[href="' + U('/about/') + '"]');
+    bar.insertBefore(ppl, ref && ref.parentNode === bar ? ref : null);
+  }
 
   /* ---- open / close ---- */
   var hoverable = window.matchMedia('(hover:hover) and (min-width:821px)');
@@ -183,6 +190,8 @@ function sbStage() {
     /* 27 Oct 2026 (Faheem: "Menu shows the pre-order"): the new lines lead the phone menu */
     var nw = ma('/new/', sbStage() === 1 ? 'New: Sahel and Sahra Trail \u00b7 20% off' : 'New: Sahel and Sahra Trail');
     nw.className = 'sbn-mnew'; frag.appendChild(nw);
+    /* 30 Nov 2026 (Faheem: the passport from the menu): its own line under New */
+    var mpp = ma('/passport/', 'The Sahra Passport'); mpp.className = 'sbn-mpp'; frag.appendChild(mpp);
     frag.appendChild(mh('Shop'));
     var g = document.createElement('div'); g.className = 'sbn-gender';
     g.appendChild(ma('/men/', 'Men')); g.appendChild(ma('/women/', 'Women'));

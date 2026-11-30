@@ -18,6 +18,80 @@
   },
   "posts": [
     {
+      "id": "DgVGjUsMipZ",
+      "kind": "reel",
+      "label": "The Al Quaa Galaxy Tee in the dunes, on him and on her: the Milky Way in gold stipple across the back, a small mark on the chest",
+      "topic": "product",
+      "products": [
+        "al-quaa-galaxy-regular",
+        "al-quaa-galaxy-oversized"
+      ],
+      "places": [
+        "al-quaa-desert"
+      ],
+      "guides": [
+        "/stargazing/"
+      ],
+      "wear": [
+        "/products/al-quaa-galaxy-regular/",
+        "The Al Quaa Galaxy Tee"
+      ],
+      "src": "FEED-15-20-Nov-2026/p07_reel_al-quaa_looks-up/p07_reel_al-quaa_looks-up.mp4",
+      "srcNote": "Site cover is the posted cover, p07_reel_al-quaa_looks-up_COVER.jpg, cropped to 4:5 (real footage). The music is generated; the footage is real."
+    },
+    {
+      "id": "DgUdVJ7tpq7",
+      "kind": "reel",
+      "label": "Take Flight: the Barr & Bahr Hoodie goes to see the flamingos, real footage with one AI-made flight in the middle",
+      "topic": "sahel",
+      "wear": [
+        "/products/barr-and-bahr-hoodie/",
+        "The Barr & Bahr Hoodie"
+      ],
+      "src": "TRANSITION-REELS-29-Nov-2026/R1-take-flight/TakeFlight_R1_upload.mp4",
+      "srcNote": "The posted cover (cover_flamingos.jpg, frame 3.5 s) is a frame from the AI-made flight, so the site cover is the alternative cover_hook.jpg (frame 0, real footage of the Barr & Bahr Hoodie back), cropped to 4:5. The two hoodies, the lake and the flamingos behind the model are real; the post carries the AI label. The lake is never named. No products or places keys, so it stays off product pages (13 Oct rule) and place pages."
+    },
+    {
+      "id": "DgPF-l4hyCj",
+      "kind": "carousel",
+      "label": "Reef or bay: the Al Aqah Reef Tee or the Khor Fakkan Bay Tee, on the model by the sea",
+      "topic": "sahel",
+      "places": [
+        "snoopy-island",
+        "khor-fakkan-beach"
+      ],
+      "wear": [
+        "/sahel/",
+        "The Sahel collection"
+      ],
+      "src": "FEED-15-20-Nov-2026/p06_which-two_reef-or-bay",
+      "srcNote": "Slides are the six posted image slides, p06_which-two_reef-or-bay_01 to _06, as WebP; slide 6 shows the full prices, AED 199 each."
+    },
+    {
+      "id": "DgNYMHHthfS",
+      "kind": "reel",
+      "label": "The Dune Drop: our first pop-up announced, with real print close-ups and an AI-made reveal of the real poster",
+      "topic": "community",
+      "wear": [
+        "/t-shirts/",
+        "The tees"
+      ],
+      "src": "POPUP-28-Nov-2026/promo-reel/DuneDrop_v3_upload.mp4",
+      "srcNote": "Site cover is the posted cover, DuneDrop_v3_cover.jpg (the clean Dusk v2 poster, no offer on it), cropped to 4:5. The tarp-haul reveal is AI-made; the print close-ups, the polo shot and the poster are real; the post carries the AI label. The pop-up (NSM Family Fun Fair, Mirdif Hills Avenue, Sat 28 Nov) has happened. No products or places keys, so it stays off product and place pages."
+    },
+    {
+      "id": "DgMhMFQoDB3",
+      "kind": "carousel",
+      "label": "Our first pop-up: the NSM Family Fun Fair at Mirdif Hills Avenue, Saturday 28 November",
+      "topic": "community",
+      "wear": [
+        "/t-shirts/",
+        "The tees"
+      ],
+      "src": "POPUP-28-Nov-2026/social",
+      "srcNote": "Slides are the three posted image slides, popup-post_slide1_cover.png, popup-post_slide2_offer.jpg and popup-post_slide3_where.jpg, as WebP. Slide 2 shows the stall-only offer for 28 Nov (20% off and a free bag; website prices unchanged), which has ended."
+    },
+    {
       "id": "DgKzUsIMhug",
       "kind": "carousel",
       "label": "The story behind the Ras Al Khor Hoodie: the head of the creek, the flamingos and the coast in sand thread",

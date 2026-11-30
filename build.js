@@ -1144,7 +1144,7 @@ function robotsMeta(noindex) { return `<meta name="robots" content="${noindex ? 
 function footerHtml(ar) {
   /* 24 Nov 2026: the account links moved into the guides block ("Follow Sahra & Beyond", brand-entity.js) so every page has them once */
   return `${ar ? '' : `<div class="ftr-tagline">${esc(TAGLINE)}</div>`}
-  <div class="links"><a href="https://checkout.sahraandbeyond.ae/account" rel="nofollow">Orders</a> · <a href="/about/">About us</a> · <a href="/contact/">Contact</a></div>
+  <div class="links"><a href="https://checkout.sahraandbeyond.ae/account" rel="nofollow">Orders</a> · <a href="/passport/">The Sahra Passport</a> · <a href="/about/">About us</a> · <a href="/contact/">Contact</a></div>
   ${FG.guidesHtml(null, AR_CORE_PUBLIC)}
   ${IG.footerRowHtml()}
   <div class="links" style="margin:10px 0 2px"><span data-sb-curslot></span></div>
