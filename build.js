@@ -1144,7 +1144,7 @@ function robotsMeta(noindex) { return `<meta name="robots" content="${noindex ? 
 function footerHtml(ar) {
   /* 24 Nov 2026: the account links moved into the guides block ("Follow Sahra & Beyond", brand-entity.js) so every page has them once */
   return `${ar ? '' : `<div class="ftr-tagline">${esc(TAGLINE)}</div>`}
-  <div class="links"><a href="https://checkout.sahraandbeyond.ae/account" rel="nofollow">Orders</a> · <a href="/passport/">The Sahra Passport</a> · <a href="/about/">About us</a> · <a href="/contact/">Contact</a></div>
+  <div class="links"><a href="/account/">My account</a> · <a href="/passport/">The Sahra Passport</a> · <a href="/about/">About us</a> · <a href="/contact/">Contact</a></div>
   ${FG.guidesHtml(null, AR_CORE_PUBLIC)}
   ${IG.footerRowHtml()}
   <div class="links" style="margin:10px 0 2px"><span data-sb-curslot></span></div>
@@ -2754,6 +2754,18 @@ if (SHOP_FROM_TEMPLATE && (LAUNCHED || REVEALED)) (function () {
   const jsonld = [{ "@context": "https://schema.org", "@type": "WebPage", "name": "The Sahra Passport", "url": canonical, "description": desc,
     "publisher": { "@type": "Organization", "name": "Sahra & Beyond", "url": SITE } }];
   write('passport/index.html', shell({ title, desc, canonical, jsonld, bodyHtml: `<style>${PP.CSS}</style>` + PP.body(), image: SITE + '/icon-512.png' }));
+})();
+
+// ---- My account (1 Dec 2026) -------------------------------------------------
+// Faheem, 1 Dec 2026: a customer area (orders and tracking, passport stamps, store credit, name and addresses), signed in
+// with Shopify. Private, so noindex and out of the sitemap; the sb-mirror tag still gives it an Arabic page. See account-page.js.
+(function () {
+  const AC = require('./account-page.js');
+  const canonical = `${SITE}/account/`;
+  const title = 'My account | Sahra & Beyond';
+  const desc = 'Your Sahra & Beyond orders, passport stamps and store credit, in one place.';
+  const html = shell({ title, desc, canonical, jsonld: [], bodyHtml: `<style>${AC.CSS}</style>` + AC.body(), image: SITE + '/icon-512.png', noindex: true });
+  write('account/index.html', html.replace(/<\/head>/i, '<meta name="sb-mirror" content="1">\n</head>'));
 })();
 
 // ---- The Sahra Tote (19 Sep 2026) ------------------------------------------

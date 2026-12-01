@@ -184,3 +184,14 @@ html body :is(.logo,.brand,.sb-logo) img[src^="/logo/mark-full-"]{height:44px!im
 @media(min-width:900px){html body :is(.logo,.brand,.sb-logo) img[src^="/logo/mark-full-"]{height:52px!important}}
 @media(max-width:389px){html body :is(.logo,.brand,.sb-logo) img[src^="/logo/mark-full-"]{height:40px!important}}
 @media(max-width:340px){html body :is(.logo,.brand,.sb-logo) img[src^="/logo/mark-full-"]{height:36px!important}}
+/* My account icon (1 Dec 2026): just before the bag in every header */
+.sbn-acct{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;flex:0 0 auto;position:relative;color:inherit;text-decoration:none}
+.sbn-acct svg{display:block;width:23px;height:23px}
+.sbn-acct.in::after{content:"";position:absolute;top:8px;inset-inline-end:7px;width:7px;height:7px;border-radius:50%;background:#3F6B3A;box-shadow:0 0 0 2px #E9ECE6}
+.sbn-acct:focus-visible{outline:2px solid #3B2F5C;outline-offset:2px}
+.sbn-acct[aria-current="page"]{color:#3B2F5C}
+/* room for the icon: it sits close to the bag, the desktop links lose 4px a side, phones tighten the header gaps */
+.sbn-acct{margin-inline-end:-8px}
+@media(min-width:821px){html body .hdr .hdr-nav a,html body>nav#nav .nav-links a{padding-left:10px;padding-right:10px}}
+@media(max-width:560px){html body>nav#nav,html body>header.hdr{column-gap:4px!important}.sbn-acct{width:34px;margin-inline-end:-4px}}
+@media(max-width:400px){html body>nav#nav,html body>header.hdr{column-gap:2px!important}.sbn-acct{width:32px}}

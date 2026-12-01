@@ -39,7 +39,7 @@ function sbStage() {
     'Sahra Trail · activewear': 'صحراء تريل · ملابس رياضية', 'Running tee, 2-in-1 short and kit': 'تيشيرت جري وشورت 2 في 1 وطقم', 'Trail and run wear, designed in the UAE': 'ملابس للمسارات والجري، صُمّمت في الإمارات',
     'Sahra Trail Tee': 'تيشيرت صحراء تريل', 'Sahra Trail 2-in-1 Short': 'شورت صحراء تريل 2 في 1', 'The Kit, Tee + Short': 'الطقم: تيشيرت وشورت', 'The Trailhead Bag': 'حقيبة ترايلهيد',
     'See the pieces': 'شاهد القطع', 'Pre-order Sahra Trail': 'اطلب صحراء تريل مسبقًا', 'Shop Sahra Trail': 'تسوّق صحراء تريل', 'Open the shop menu': 'افتح قائمة المتجر', 'Shop menu': 'قائمة المتجر',
-    'New: Sahel and Sahra Trail': 'جديد: ساحل وصحراء تريل', 'Passport': 'جواز صحراء', 'The Sahra Passport': 'جواز صحراء', 'Shop': 'المتجر', 'Sahel \u00b7 The Coast Edition': 'ساحل · إصدار الساحل', 'More': 'المزيد', 'About': 'من نحن', 'Contact': 'تواصل معنا', 'Guides': 'الأدلة' };
+    'New: Sahel and Sahra Trail': 'جديد: ساحل وصحراء تريل', 'Passport': 'جواز صحراء', 'The Sahra Passport': 'جواز صحراء', 'My account': 'حسابي', 'Shop': 'المتجر', 'Sahel \u00b7 The Coast Edition': 'ساحل · إصدار الساحل', 'More': 'المزيد', 'About': 'من نحن', 'Contact': 'تواصل معنا', 'Guides': 'الأدلة' };
   function T(x) { if (!AR) return x; var m = /^AED ([\d.]+)$/.exec(x); return m ? m[1] + ' درهمًا' : (TA[x] || x); }
   function U(h) { return AR && h && h.charAt(0) === '/' && h.indexOf('/ar/') !== 0 ? '/ar' + h : h; }
   var link = document.querySelector('.nav-links a[href="/shop/"], .hdr-nav a[href="/shop/"], .nav-links a[href="/ar/shop/"], .hdr-nav a[href="/ar/shop/"]');
@@ -218,6 +218,8 @@ function sbStage() {
     frag.appendChild(ma('/about/', 'About'));
     frag.appendChild(ma('/contact/', 'Contact'));
     frag.appendChild(ma('/places/', 'Guides'));
+    /* 1 Dec 2026 (Faheem: a customer login area): My account, last in the menu, beside the header icon */
+    var mac = ma('/account/', 'My account'); mac.className = 'sbn-macct'; frag.appendChild(mac);
     m.appendChild(frag);
     if (keep && keep !== m.firstChild) m.insertBefore(keep, m.firstChild);
   }
@@ -239,6 +241,7 @@ function sbStage() {
       if (m) href = ar ? '/products/' + m[1] + '/' : '/ar/products/' + m[1] + '/';
       else if (!ar && /^\/shop\/?$/.test(p)) href = '/ar/shop/';
       else if (ar && /^\/ar\/shop\/?$/.test(p)) href = '/shop/';
+      else if (/^\/(ar\/)?account\/?$/.test(p)) href = ar ? '/account/' : '/ar/account/';   /* private, so no hreflang to read */
       else href = ar ? '/' : '/ar/';
     }
     var hdr = document.querySelector('.hdr') || document.getElementById('nav') || document.querySelector('body > nav') || document.querySelector('nav');
@@ -430,4 +433,34 @@ function sbStage() {
     var c = t.closest('#sbCartBtn, #cartBtn, .cart-btn, .sb-cart-btn');
     if (c && hdr.contains(c)) tr('header_cart', { path: path, depth: depth(), revealed: wasHidden });
   }, true);
+})();
+
+/* My account icon (1 Dec 2026). Faheem: "The site needs to have a customer login area"; he chose an account icon in the
+   menu. A person icon in the header, just before the bag, on every page, with a small dot once this browser is signed in. */
+(function () {
+  'use strict';
+  var AR = (document.documentElement.getAttribute('lang') || '').slice(0, 2) === 'ar';
+  var href = (AR ? '/ar' : '') + '/account/';
+  function signedIn() { try { return !!(localStorage.getItem('sb_ca') || localStorage.getItem('sb_pp_s')); } catch (e) { return false; } }
+  function place() {
+    var hdr = document.querySelector('.hdr') || document.getElementById('nav') || document.querySelector('body > nav') || document.querySelector('nav');
+    if (!hdr) return;
+    var a = hdr.querySelector('.sbn-acct');
+    if (!a) {
+      a = document.createElement('a'); a.className = 'sbn-acct'; a.href = href;
+      a.setAttribute('aria-label', AR ? '\u062d\u0633\u0627\u0628\u064a' : 'My account');
+      a.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.2" r="3.7"/><path d="M4.6 20.2c.9-3.8 3.9-6 7.4-6s6.5 2.2 7.4 6"/></svg>';
+      if (location.pathname.replace(/index\.html$/, '') === href) a.setAttribute('aria-current', 'page');
+      a.addEventListener('click', function () { try { if (window.track) window.track('header_account', { path: location.pathname, signed_in: signedIn() ? 1 : 0 }); } catch (e) {} });
+    }
+    a.classList.toggle('in', signedIn());
+    var cart = hdr.querySelector('#sbCartBtn, #cartBtn, .cart-btn, .sb-cart-btn');
+    var ref = cart || hdr.querySelector('.mnav');
+    if (ref && ref.parentNode) { if (ref.previousSibling !== a) ref.parentNode.insertBefore(a, ref); }
+    else if (a.parentNode !== hdr) hdr.appendChild(a);
+  }
+  place();
+  /* the bag button is added by sahra-cart.js, which runs after this script: move the icon in front of it once it exists */
+  document.addEventListener('DOMContentLoaded', place);
+  window.addEventListener('load', place);
 })();

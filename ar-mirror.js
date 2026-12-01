@@ -75,9 +75,12 @@ function englishPages() {
       const url = '/' + rel + (e.name === 'index.html' ? '' : e.name);
       if (HAND[url]) return;
       const src = fs.readFileSync(path.join(dir, e.name), 'utf8');
-      if (/<meta\s+name="robots"\s+content="[^"]*noindex/i.test(src)) return;
+      /* 1 Dec 2026: a private page (My account) is noindex but still needs its Arabic page; it says so with
+         <meta name="sb-mirror" content="1"> and is mirrored without a sitemap entry or hreflang */
+      const priv = /<meta\s+name="sb-mirror"\s+content="1"/i.test(src);
+      if (/<meta\s+name="robots"\s+content="[^"]*noindex/i.test(src) && !priv) return;
       if (/http-equiv="refresh"/i.test(src)) return;
-      out.push({ url, file: path.join(dir, e.name), rel: rel + e.name });
+      out.push(Object.assign({ url, file: path.join(dir, e.name), rel: rel + e.name }, priv ? { priv: true } : {}));
     });
   };
   walk(ROOT, '');
@@ -371,6 +374,7 @@ function addHreflangToEnglish(file, page) {
   /* the footer's العربية link goes to this page's own Arabic version, not the Arabic home */
   const lk = '<a href="/ar/" hreflang="ar" lang="ar">العربية</a>', lk2 = `<a href="${arUrl(page.url)}" hreflang="ar" lang="ar">العربية</a>`;
   if (src.indexOf(lk) !== -1) { src = src.split(lk).join(lk2); fs.writeFileSync(file, src); }
+  if (page.priv) return false;   /* noindex: no hreflang */
   if (/rel="alternate" hreflang="ar"/i.test(src.split(/<\/head>/i)[0])) return false;
   const enAbs = SITE + page.url, arAbs = SITE + arUrl(page.url);
   src = src.replace(/<link rel="alternate" hreflang="[^"]*" href="[^"]*">\n?/gi, '');
@@ -484,7 +488,7 @@ function build({ quiet } = {}) {
     fs.writeFileSync(dest, ar.replace(/(<span class="sb-price"[^>]*\bdata-aed="(\d+)"[^>]*>)AED \2(<\/span>)/g, '$1$2 درهمًا$3')); n++;
     if (addHreflangToEnglish(p.file, p)) h++;
   });
-  const sm = addToSitemap(pages.map(p => arUrl(p.url)));
+  const sm = addToSitemap(pages.filter(p => !p.priv).map(p => arUrl(p.url)));
   /* hand-written Arabic pages (none since 31 Oct 2026) keep their copy, but their links follow the mirror */
   Object.values(HAND).forEach(u => {
     const f = path.join(ROOT, u.replace(/^\//, ''), 'index.html');

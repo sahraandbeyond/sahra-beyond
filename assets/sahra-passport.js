@@ -106,7 +106,12 @@
       '&code=' + encodeURIComponent(code) + '&code_verifier=' + encodeURIComponent(verifier);
     fetch(TOKEN, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: form })
       .then(function (r) { return r.json(); })
-      .then(function (j) { if (!j || !j.access_token) throw new Error('token'); finishWithToken(j.access_token, mkt); })
+      .then(function (j) {
+        if (!j || !j.access_token) throw new Error('token');
+        /* 1 Dec 2026: keep the Shopify tokens too, so My account (/account/) opens without a second sign-in. Same shape as assets/sahra-account.js */
+        try { localStorage.setItem('sb_ca', JSON.stringify({ a: j.access_token, r: j.refresh_token || '', i: j.id_token || '', x: Date.now() + (Number(j.expires_in) || 3600) * 1000 })); } catch (e) { }
+        finishWithToken(j.access_token, mkt);
+      })
       .catch(function () { S.busy = false; S.msg = T.signinFail; render(); });
     return true;
   }
@@ -119,7 +124,14 @@
       track('passport_signin', { marketing: mkt ? 1 : 0 }); render();
     }).catch(function () { S.busy = false; S.msg = T.err; render(); });
   }
-  function signOut() { S.session = S.email = S.state = null; store('sb_pp_s', null); store('sb_pp_e', null); S.msg = ''; render(); }
+  /* one sign-in, one sign-out: My account too. 1 Dec 2026: also ends the Shopify session (as My account does), so the next person
+     on a shared phone is asked for their own email code. Deleting the passport signs out here only, to show its message. */
+  function signOut(local) {
+    var ca = null; try { ca = JSON.parse(read('sb_ca') || 'null'); } catch (e) { }
+    S.session = S.email = S.state = null; store('sb_pp_s', null); store('sb_pp_e', null); store('sb_ca', null); S.msg = '';
+    if (local !== true && ca && ca.i && WWW) { location.href = 'https://shopify.com/authentication/' + SHOP + '/logout?id_token_hint=' + encodeURIComponent(ca.i) + '&post_logout_redirect_uri=' + encodeURIComponent(REDIRECT); return; }
+    render();
+  }
 
   /* ---------- location ---------- */
   function km(a, b, c, d) { var R = 6371, r = Math.PI / 180, x = (c - a) * r, y = (d - b) * r; var q = Math.sin(x / 2) * Math.sin(x / 2) + Math.cos(a * r) * Math.cos(c * r) * Math.sin(y / 2) * Math.sin(y / 2); return 2 * R * Math.asin(Math.sqrt(q)); }
@@ -477,12 +489,12 @@
     on('pp-copy', function (ev) { var b = ev.currentTarget; try { navigator.clipboard.writeText(location.href.split('?')[0]).then(function () { b.textContent = T.copied; }); } catch (e) { } });
     on('pp-ok', function () { store('sb_pp_c', '1'); S.ask = null; here(); });
     on('pp-no', function () { S.ask = null; render(); });
-    on('pp-out', signOut);
+    on('pp-out', function () { signOut(); });
     on('pp-del', function () { S.ask = 'delete'; render(); });
     on('pp-dn', function () { S.ask = null; render(); });
     on('pp-dy', function () {
       S.ask = null; S.busy = true; render();
-      api({ action: 'delete' }).then(function (j) { S.busy = false; if (j.ok) { signOut(); S.msg = ''; app.insertAdjacentHTML('beforeend', '<p class="pp-msg ok">' + h(T.deleted) + '</p>'); store('sb_pp_c', null); } else { S.msg = T.err; render(); } });
+      api({ action: 'delete' }).then(function (j) { S.busy = false; if (j.ok) { signOut(true); S.msg = ''; app.insertAdjacentHTML('beforeend', '<p class="pp-msg ok">' + h(T.deleted) + '</p>'); store('sb_pp_c', null); } else { S.msg = T.err; render(); } });
     });
     paintStamps();
   }
