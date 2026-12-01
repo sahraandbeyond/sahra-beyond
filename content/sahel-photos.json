@@ -875,5 +875,44 @@
   "_note8": "8 Nov 2026 (Faheem): male model photos of the t-shirts, the Sahel Polo and Sahra Trail. He wears S Regular in the tees, S in the Khor Fakkan Bay Tee Super Oversized (the current oversized stock), M in the polo and M in the Trail tee and short. Appended after the 1 Nov photos on the tee pages (both models wear S). On the polo and Trail pages the model photos come first (Faheem: \"real photos first\"): the first one opens the product page (specimen.js PRE worn) and leads the cards (pieces / TRAIL images), then the studio images. Views say what is shown, never a place. Originals: Product Photos/Male model photos/2026-11-08/.",
   "_note9": "8 Nov 2026 (Faheem, on the Al Aqah Reef page: \"Replace front back and art with real model shots on all shirts\"; answers: female model first, male only to fill a gap; flat-lays out of the tabs (they stay on cards and share images); hide the art pins, keep the notes list; T-shirts only, not hoodies). `stage` gives each Sahel tee page its Back, Front and Art model photos; those photos are not repeated in the On the model row. Paused Oversized pages have no model photos and keep the flat-lays.",
   "_note10": "9 Nov 2026 (Faheem): a second Trail model, daylight shots, wears L in the tee and the short (the first Trail model wears M). Photos carry their own `size` where it differs from the page size; the On the model row then shows the size on each photo. The lunge photo opens the Kit and Tee pages, the side view of the short opens the Short page (Faheem: lead with these)."
+ },
+ "male": {
+  "_note": "30 Nov 2026 (Faheem: \"Why are male model shots missing from a lot of product photo slides?\"; chose \"Borrow across fits now\"). The 8 Nov male shoot covered one fit per design. Those photos also appear in the On the model row of the design's other fit pages, each labelled with the size and fit he wears (\"Wears S · Relaxed\"), as the cards do since 26 Nov. `from` is the fit page the photos belong to; views come from that page's onModel entry. Paused pages get none. The Al Qudra Lakes Tee and the hoodies have no male photos yet.",
+  "khor-fakkan-bay-tee": {
+   "from": "super-oversized",
+   "fit": "Super Oversized",
+   "ks": [
+    "pm-khor-fakkan-bay-tee-super-oversized-06-front-chest-mark",
+    "pm-khor-fakkan-bay-tee-super-oversized-07-back-arm-raised",
+    "pm-khor-fakkan-bay-tee-super-oversized-08-back-hands-on-hips",
+    "pm-khor-fakkan-bay-tee-super-oversized-09-back-print-close-up"
+   ]
+  },
+  "al-hamra-pearl-diver-tee": {
+   "from": "regular",
+   "fit": "Relaxed",
+   "ks": [
+    "pm-al-hamra-pearl-diver-tee-regular-06-back-arms-raised",
+    "pm-al-hamra-pearl-diver-tee-regular-07-front-arms-raised",
+    "pm-al-hamra-pearl-diver-tee-regular-08-chest-mark"
+   ]
+  },
+  "al-aqah-reef-tee": {
+   "from": "regular",
+   "fit": "Relaxed",
+   "ks": [
+    "pm-al-aqah-reef-tee-regular-06-back-print",
+    "pm-al-aqah-reef-tee-regular-07-turtle-close-up"
+   ]
+  },
+  "shams-tee": {
+   "from": "regular",
+   "fit": "Relaxed",
+   "ks": [
+    "pm-shams-tee-regular-06-front",
+    "pm-shams-tee-regular-07-back",
+    "pm-shams-tee-regular-08-side"
+   ]
+  }
  }
 }

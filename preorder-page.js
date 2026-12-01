@@ -129,6 +129,21 @@ const PHOTOS = PHOTOS_JSON.pieces || {};
    handle), with the size the model wears. They are not part of p.images, so the cards, place pins and share images keep
    the flat-lay; the product page shows them after its first photo (specimen.js onModel). Paused fits have none. */
 const ON_MODEL = PHOTOS_JSON.onModel || {};
+/* 30 Nov 2026 (Faheem: "Why are male model shots missing from a lot of product photo slides?"; chose "Borrow across fits now"):
+   the 8 Nov male shoot covered one fit per design (content/sahel-photos.json male). His photos also join the On the model row
+   of the design's other fit pages, each labelled with the size and fit he wears; never on a paused page, never twice. */
+const MALE = PHOTOS_JSON.male || {};
+function withMale(handle, key, own, stage) {
+  const B = MALE[key]; if (!B || handle === `${key}-${B.from}` || SP.PAUSED[handle] || SP.PAUSED[`${key}-${B.from}`]) return own;
+  const src = ON_MODEL[`${key}-${B.from}`] || {};
+  const all = (src.photos || []).concat(Object.values(src.stage || {}));
+  const used = new Set((own && own.photos || []).map(x => x.k).concat(Object.values(stage || {}).map(x => x.k)));
+  const add = B.ks.map(k => { const x = all.find(y => y.k === k); if (!x) throw new Error(`sahel-photos.json male.${key}: ${k} is not a photo of ${key}-${B.from}`); return x; })
+    .filter(x => (x.size || src.size) && !used.has(x.k) && used.add(x.k)).map(x => ({ k: x.k, view: x.view, size: x.size || src.size, worn: B.fit }));
+  if (!add.length) return own;
+  const base = own || { size: '', photos: [] };
+  return Object.assign({}, base, { photos: base.photos.concat(add) });
+}
 const photoList = key => (PHOTOS[key] || []).map(x => Object.assign({}, x, x.mock ? {} : { cap: '' }));
 /* one <img> for any pre-order image: its own width and height, the large file's real width in srcset, and contain for 2:3 */
 const isTall = im => (im.h || 900) / (im.w || 720) > 1.4;
@@ -284,7 +299,8 @@ function products() {
       fl.forEach(x => { x.label = FIT_LABEL(x.fit); });
       fl.forEach(({ fit: F, handle }) => out.push({ line: 'sahel', handle, title: `${p.name} &mdash; ${FIT_LABEL(F)}`, plain: `${plain} — ${FIT_LABEL(F)}`, name: p.name, fit: F, fitLabel: FIT_LABEL(F), fitsList: fl,
         colour: p.colour, price: p.price, story: p.story, details: FIT_DETAILS[F].concat(p.details), images: modelFirst(handle, `${p.name.replace(/^The /, '')} in ${FIT_LABEL(F)}`, images), place: p.place, key: p.key, seo: p.seo, kind: p.kind, md: p.md,
-        onModel: !SP.PAUSED[handle] && ON_MODEL[handle] && ON_MODEL[handle].photos ? ON_MODEL[handle] : null,
+        onModel: withMale(handle, p.key, !SP.PAUSED[handle] && ON_MODEL[handle] && ON_MODEL[handle].photos ? ON_MODEL[handle] : null,
+          (!SP.PAUSED[handle] && ON_MODEL[handle] && ON_MODEL[handle].stage) || (!ON_MODEL[handle] && !SP.PAUSED[handle] && ON_MODEL[`${p.key}-super-oversized`] && ON_MODEL[`${p.key}-super-oversized`].stage) || null),
         borrowedModel: !ON_MODEL[handle] && !SP.PAUSED[handle] && ON_MODEL[`${p.key}-super-oversized`] && ON_MODEL[`${p.key}-super-oversized`].stage ? { stage: ON_MODEL[`${p.key}-super-oversized`].stage, worn: 'Super Oversized' } : null }));
     }
     else out.push({ line: 'sahel', handle: p.key, title: p.name, plain, name: p.name, colour: p.colour, price: p.price, story: p.story, details: p.details, images, place: p.place, key: p.key, seo: p.seo, kind: p.kind, md: p.md,
@@ -497,7 +513,7 @@ function productPage(p, all, SITE, stage) {
   const paused = !onSale(p);
   /* 10 Nov 2026 (site scorecard, behavioural review: the fit answer sat four screens below the size buttons): the size the
      model wears is said beside the size help, where every photo on the page is the same size */
-  const worn = S.onModel && S.onModel.size ? `The model wears ${S.onModel.size}. ` : '';
+  const worn = S.onModel && (S.onModel.size || S.onModel.msize) ? `The model wears ${S.onModel.size || S.onModel.msize}. ` : '';   /* 30 Nov 2026: a row with photos borrowed from another fit still says the size, when every photo is the same size */
   /* 12 Nov 2026 (Size finder 2, Faheem: "On every product page"): the help line leads to the size finder, which opens as a sheet */
   const SFD = require('./sizefinder-data.js'), sf = paused ? '' : SFD.mount(SFD.forNewLine(p, SZ, TSZ), { handle: p.handle, color: p.colour });
   /* 27 Nov 2026 (size finder placement panel): the finder's way in is now the button above the sizes (specimen.js sheet()); this

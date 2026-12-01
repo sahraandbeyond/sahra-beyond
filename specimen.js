@@ -277,9 +277,12 @@ function modelAlt(p, view) {
 function onModelSet(p) {
   const M = p.onModel; if (!M || !M.photos || !M.photos.length) return null;
   /* 9 Nov 2026: a photo may carry its own size (two Trail models: L and M); the row then shows the size on each photo */
-  const photos = M.photos.map(x => Object.assign(pre(x.k), { alt: modelAlt(p, x.view), size: x.size || M.size || '' }));
-  const mixed = new Set(photos.map(x => x.size)).size > 1;
-  return { size: mixed ? '' : (M.size || ''), mixed, photos };
+  /* 30 Nov 2026: a photo borrowed from the design's other fit (preorder-page.js withMale) carries `worn`, the fit he wears;
+     its label then reads "Wears S · Relaxed" and the alt names that fit */
+  const photos = M.photos.map(x => Object.assign(pre(x.k), { alt: x.worn ? `Model wearing the ${String(p.name).replace(/&amp;/g, '&').replace(/^The /, '')} in ${x.worn}, ${x.view}` : modelAlt(p, x.view), size: x.size || M.size || '', worn: x.worn || '' }));
+  const mixed = new Set(photos.map(x => x.size + '|' + x.worn)).size > 1 || photos.some(x => x.worn);
+  const own = photos.filter(x => !x.worn), one = own.length && new Set(own.map(x => x.size)).size === 1 ? own[0].size : '';   /* the page's own fit only */
+  return { size: mixed ? '' : (M.size || ''), msize: one, mixed, photos };
 }
 
 /* ---- markup ---------------------------------------------------------------- */
@@ -300,7 +303,7 @@ function imgTag(v, first) {
    with no chart (one-size pieces) drops all three. */
 function chartOn(s) { return !s.oneSize && !PAUSED[s.handle]; }
 function chartFig(s) {
-  const msize = s.onModel && s.onModel.size ? s.onModel.size : '';
+  const msize = s.onModel && (s.onModel.size || s.onModel.msize) ? (s.onModel.size || s.onModel.msize) : '';
   const how = s.kit ? 'Measure your chest at its fullest point, with the tape level and snug, and find it in the chart.'
     : 'Lay a top you own flat and measure straight across the chest, just under the arms. Compare it with the chest row.';
   return `<figure class="ss-v ss-v-chart" id="ssV-chart" role="tabpanel" aria-labelledby="ssT-chart" data-v="chart" data-cap=""${msize ? ` data-msize="${esc(msize)}"` : ''}><div class="ss-chv"><p class="ss-chv-k"><span class="ss-chv-h">Size chart</span><span class="ss-chv-fit">${s.handle === 'the-sahel-polo' ? ', Sahel Polo' : ''}</span></p>${msize ? `<p class="ss-chv-mw"><i aria-hidden="true"></i>Model wears <bdi>${esc(msize)}</bdi></p>` : ''}<div class="ss-chv-t" data-chv></div><p class="ss-chv-m">${how}</p><p class="ss-chv-a"><a class="ss-chv-f" href="#size-finder" data-chf="slide">Find your size</a><button type="button" class="ss-chv-all" data-chart-open="slide">Full size chart</button></p></div></figure>`;
@@ -346,7 +349,7 @@ function stage(s, altBase) {
 function onModel(s) {
   const M = s.onModel; if (!M) return '';
   const sizes = '(max-width: 899px) calc(62vw - 20px), 250px';   /* 62% of the row inside its 16px gutters: a 3x phone takes the 720 file */
-  const figs = M.photos.map((v, i) => `<li><button type="button" class="ss-om-f" data-i="${i}" data-full="${v.full}"><img class="ss-om-img" data-src="${v.src}" data-srcset="${v.srcset}" data-sizes="${sizes}" width="${v.w}" height="${v.h}" alt="${esc(v.alt)}" loading="lazy" decoding="async">${M.mixed && v.size ? `<span class="ss-om-tag">Wears <bdi>${esc(v.size)}</bdi></span>` : ''}</button></li>`).join('');
+  const figs = M.photos.map((v, i) => `<li><button type="button" class="ss-om-f" data-i="${i}" data-full="${v.full}"><img class="ss-om-img" data-src="${v.src}" data-srcset="${v.srcset}" data-sizes="${sizes}" width="${v.w}" height="${v.h}" alt="${esc(v.alt)}" loading="lazy" decoding="async">${M.mixed && v.size ? `<span class="ss-om-tag">Wears <bdi>${esc(v.size)}</bdi>${v.worn ? ` &middot; ${esc(v.worn)}` : ''}</span>` : ''}</button></li>`).join('');
   return `<section class="ss-om" id="on-model" aria-labelledby="ssOmH" data-om>
       <div class="ss-om-hd"><h2 class="ss-om-h" id="ssOmH">On the model</h2>${M.size ? `<p class="ss-om-sz">Model wears <bdi>${esc(M.size)}</bdi></p>` : M.mixed ? '<p class="ss-om-sz">Size worn is on each photo</p>' : ''}<span class="ss-om-nav"><button type="button" class="ss-om-b" data-d="-1" aria-label="Previous photo">&lsaquo;</button><button type="button" class="ss-om-b" data-d="1" aria-label="Next photo">&rsaquo;</button></span></div>
       <ul class="ss-om-row">${figs}</ul>

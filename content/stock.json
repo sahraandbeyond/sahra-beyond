@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-30T05:11:37.895Z",
+ "updated": "2026-11-30T19:57:17.674Z",
  "stock": {
   "al-quaa-galaxy-regular": {
    "S": true,
    "M": true,
    "L": true,
-   "XL": true
+   "XL": false
   },
   "al-quaa-galaxy-oversized": {
    "S": false,
