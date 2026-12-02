@@ -1,9 +1,24 @@
 {
  "handle": "_shop",
- "count": 7,
+ "count": 8,
  "average": 5,
- "syncedAt": "2026-11-23",
+ "syncedAt": "2026-12-02",
  "reviews": [
+  {
+   "id": 1443147653,
+   "rating": 5,
+   "title": "",
+   "body": "The shorts are good for sports and daily use",
+   "name": "Dheer Khanchandani",
+   "date": "2026-12-02",
+   "verified": false,
+   "photos": [],
+   "handle": "judgeme-shop-reviews",
+   "externalId": 0,
+   "productTitle": "Judge.me Shop Reviews",
+   "reply": "",
+   "fit": null
+  },
   {
    "id": 1414523193,
    "rating": 5,
