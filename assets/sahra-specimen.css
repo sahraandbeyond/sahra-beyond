@@ -35,9 +35,7 @@ html body .ss .ss-crumb span{color:var(--ss-ink3)!important}
 .ss-v.on{opacity:1;z-index:2}
 /* 19 Nov 2026: the loop as the first view, for Meta ad visitors only (html.sb-vf); hidden for everyone else before the script runs */
 html:not(.sb-vf) .ss-v-loop,html:not(.sb-vf) .ss-tab-loop,.sb-vf .ss-loop-vf{display:none!important}
-.sb-vf .ss-stage:not(.vf-on) .ss-v-loop{opacity:1;z-index:3}
-.sb-vf .ss-stage:not(.vf-on) .ss-tab.on{background:transparent;box-shadow:none;color:var(--ss-ink2)}
-.sb-vf .ss-stage:not(.vf-on) .ss-tab-loop{background:var(--ss-paper);color:var(--ss-ink);box-shadow:0 1px 4px rgba(17,26,31,.14)}
+/* 2 Dec 2026: the three rules that showed the loop before the script ran are gone; the loop is the ad visitor's second view */
 html body .ss-stage .ss-v-loop .ss-img,html body .ss-stage .ss-lp-v{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover}
 html body .ss-stage .ss-lp-v{z-index:2}
 .ss-v-loop .ss-loop-t{z-index:4}
@@ -593,3 +591,40 @@ html body .ss-chs-or{font-size:14px;color:#5A6568}
 html body .ssb-r0 .ssb-ex{margin-left:auto;font:500 12.5px/1.2 Archivo,SB Fallback,system-ui,sans-serif;color:#3F6B3A;white-space:nowrap}
 @media(max-width:359px){html body .ssb-r0 .ssb-ex{display:none}}
 @media(min-width:900px){html body .ssb-r0 .ssb-ex{display:none}}
+/* ==== 2 Dec 2026 (Faheem: "Add to bag is getting cut off even after conversion fixes") ====
+   On 360-375 px phones the in-page buy box left Add to bag about 100 px, so it showed "ADD TO ...".
+   The row now wraps by content: when the button's full label does not fit beside the sizes, it moves to its own
+   full-width row under them. Wider phones keep the single row. Only the in-page box (.inl): the bar fixed to the bottom of
+   the screen keeps one row, and the kit bar has its own layout. */
+html body .ssb.inl:not(.kit) .ssb-r1{flex-wrap:wrap;row-gap:8px}
+html body .ssb.inl:not(.kit) .ssb-add{flex:1 1 auto;min-width:0;text-overflow:clip}
+/* ==== 2 Dec 2026 (product page panel; Faheem chose "Merge On the model") ====
+   The model photos from the old "On the model" row are now in the main photos, so a stage can hold up to 14 views. Past five,
+   the computer layout drops the word tabs for the dots the phone already uses, and two arrows step through the photos. */
+.ss-arw{display:none}
+@media(min-width:900px){
+  html body .ss-stage.many .ss-tabs{top:auto;bottom:14px;left:50%;right:auto;transform:translateX(-50%);width:auto;max-width:calc(100% - 120px);flex-wrap:wrap;justify-content:center;gap:10px;padding:7px 10px;background:rgba(233,236,230,.78);box-shadow:none}
+  html body .ss-stage.many .ss-tab{position:relative;flex:0 0 auto;width:8px;height:8px;min-height:0;padding:0;border-radius:50%;background:rgba(17,26,31,.32);font-size:0!important;color:transparent;box-shadow:none}
+  html body .ss-stage.many .ss-tab::after{content:"";position:absolute;inset:-10px -6px}
+  html body .ss-stage.many .ss-tab.on{background:#111A1F;box-shadow:none}
+  html body .ss-stage.many .ss-cap{top:14px;bottom:auto}
+  html body .ss-stage.many .ss-arw{display:flex;position:absolute;z-index:8;top:50%;transform:translateY(-50%);width:44px;height:44px;align-items:center;justify-content:center;border:0;border-radius:0;background:rgba(233,236,230,.9);color:#111A1F;font:400 30px/1 Archivo,SB Fallback,system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 8px rgba(17,26,31,.16)}
+  html body .ss-stage.many .ss-arw:hover{background:#E9ECE6}
+  html body .ss-stage.many .ss-arw:focus-visible{outline:2px solid #3B2F5C;outline-offset:2px}
+  html body .ss-stage.many .ss-arw-p{inset-inline-start:12px}
+  html body .ss-stage.many .ss-arw-n{inset-inline-end:12px}
+  html body .ss-stage.many.chart-on .ss-arw{top:auto;bottom:10px;transform:none}
+  /* the art note sits at the foot of the photo; the dots move above it */
+  html body .ss-stage.many.art-on .ss-tabs{bottom:80px}
+}
+/* ==== 2 Dec 2026 (product page panel; Faheem chose "Tidy the block under sizes") ====
+   The UAE promise is three short lines, each with its own tick, in place of one four-line paragraph */
+html body .ss p.ss-promise1.ss-p3{padding:0}
+.ss-promise1.ss-p3::before{content:none}
+.ss-p3 .ss-pl{position:relative;display:block;padding-inline-start:24px;margin-top:4px}
+.ss-p3 .ss-pl:first-child{margin-top:0}
+.ss-p3 .ss-pl::before{content:"";position:absolute;inset-inline-start:4px;top:6px;width:10px;height:5px;border-left:1.6px solid #3F6B3A;border-bottom:1.6px solid #3F6B3A;transform:rotate(-45deg)}
+/* the GCC and worldwide lines (one line each) keep a tick and a hanging indent; they show only in their market */
+html[data-market="gcc"] .ss-promise1.ss-p3 .sb-ship-gcc,html[data-market="intl"] .ss-promise1.ss-p3 .sb-ship-intl{display:block;position:relative;padding-inline-start:24px}
+.ss-promise1.ss-p3 :is(.sb-ship-gcc,.sb-ship-intl)::before{content:"";position:absolute;inset-inline-start:4px;top:6px;width:10px;height:5px;border-left:1.6px solid #3F6B3A;border-bottom:1.6px solid #3F6B3A;transform:rotate(-45deg)}
+html body p.po-tabby-fine.po-tabby-low{margin:18px 0 6px!important}

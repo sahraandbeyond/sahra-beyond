@@ -509,7 +509,7 @@ console.log('\n\x1b[1mshop page - the free tote is never listed\x1b[0m');
     const rp = f => { try { return fs.readFileSync(path.join(__dirname, f), 'utf8'); } catch (e) { return ''; } };
     const WL = rp('assets/sahra-welcome.js'), eq = rp('products/empty-quarter-regular/index.html');
     check('r168: the offer rewriter only touches whole amounts ("150 درهمًا" stays) and uses the site-wide rate', /\(\^\|\[\^\\d\.,\]\)50 درهمًا/.test(WL) && /window\.SBMoney\.rate\(\)/.test(WL));
-    check('r168: Founding pages use the shared delivery closing line with the refund timing', /<section class="sec reveal" id="delivery"><h2 class="dl-vh">Delivery, returns and exchanges<\/h2><p class="dl-foot">Returns must be unworn with tags[^<]*Refunds are issued within 5–7 working days/.test(eq) && !/Next-day UAE delivery and free/.test(eq));
+    check('r168: Founding pages use the shared delivery closing line with the refund timing', /<section class="sec reveal" id="delivery"><h2 class="dl-vh">Delivery, returns and exchanges<\/h2><p class="dl-foot">Pay by Apple Pay, Google Pay, card or Tabby; no cash on delivery\. Returns must be unworn with tags[^<]*Refunds are issued within 5–7 working days/.test(eq) && !/Next-day UAE delivery and free/.test(eq));
     check('r168: the top banner grows with large text instead of clipping', /\.sbw-wrap\{min-height:var\(--sbw-h\);overflow:hidden\}/.test(rp('assets/sahra-welcome.css')));
     check('r168: the size finder close button sits in the header corner at every text size', /\.sf3-hd \.sfx-x\{position:absolute;top:4px;inset-inline-end:4px\}/.test(rp('assets/sahra-sizefinder.js')));
     check('r168: the Sahel Polo chart slide names the polo', /<span class="ss-chv-fit">, Sahel Polo<\/span>/.test(rp('products/the-sahel-polo/index.html')));
@@ -1190,7 +1190,7 @@ console.log('\n\x1b[1mhomepage - the scroll journey\x1b[0m');
         var aw = fs.readFileSync(path.join(__dirname, 'activewear', 'index.html'), 'utf8');
         return ok && hood && sold && /"@type":\s*"FAQPage"/.test(aw) && /How much do I save with the Kit\?/.test(aw);
       })());
-      check('r146 payment: the Tabby line opens a plain explanation and the payment line says no cash on delivery', /class="ssb-tb ss-tb-open[^"]*" aria-expanded="false"/.test(hj) && /No interest, and no fees when you pay on time/.test(hj) && /<p class="ss-pay">.*No cash on delivery/.test(hj));
+      check('r146 payment: the Tabby line opens a plain explanation; r180: "No cash on delivery" is said in the delivery details, not on the payment line', /class="ssb-tb ss-tb-open[^"]*" aria-expanded="false"/.test(hj) && /No interest, and no fees when you pay on time/.test(hj) && !/<p class="ss-pay">[^\n]*No cash on delivery/.test(hj) && /no cash on delivery\. Returns must be unworn/.test(hj));
       check('r146 fit guide (r170: replaced by the size finder): no example-people fit guide on product pages', !/class="ss-glance"/.test(hj) && !/class="ss-glance"/.test(kfb));
       check('r146 stock: a size sold out at build is marked from the first paint (Hajar Oversized L), and "In stock" can step aside', (function () { try { const st = JSON.parse(rd('content/stock.json')).stock['hajar-mountains-oversized']; return st && st.L === false ? /<button type="button" data-size="L" aria-pressed="false" class="is-out" aria-disabled="true"/.test(hj) : true; } catch (e) { return false; } })() && /<span class="ss-instock">In stock\. <\/span>/.test(hj));
       check('r146 Arabic: English reviews carry an Arabic tag; the header switch says العربية; Arabic phones are offered the Arabic page', /<span class="rv-lang"[^>]*>بالإنجليزية<\/span>/.test(arh) && /'EN' : 'عربي'/.test(rd('assets/sahra-nav.js')) && /function offer\(\)/.test(rd('assets/sahra-nav.js')));
@@ -1297,7 +1297,7 @@ console.log('\n\x1b[1mStage 3 - the house look on every listing page\x1b[0m');
     check('analytics: the product page names the kit part and sends the fit link tap', /sp\.part = g/.test(specJs) && /tr\('fit_switch', \{ item_id: m\[1\]/.test(specJs));
     const menA = fs.readFileSync(path.join(__dirname, 'men', 'index.html'), 'utf8');
     check('analytics: the card fit switch sends the product, not a fixed line', !/line:'sahel'/.test(menA) && /track\('fit_switch',on&&on\.getAttribute\('data-handle'\)/.test(menA));
-    check('analytics: the release and the ad-session flag are written onto every event and onto the page view', add.site_build === 'r127' && add.ad_session === 0 && sz.site_build === 'r127' && /gtag\('config','G-[A-Z0-9]+',\{site_build:'r127',ad_session:window\.SB_AD\?1:0\}\)/.test(A.src));
+    check('analytics: the release and the ad-session flag are written onto every event and onto the page view', add.site_build === 'r179' && add.ad_session === 0 && sz.site_build === 'r179' && /gtag\('config','G-[A-Z0-9]+',\{site_build:'r179',ad_session:window\.SB_AD\?1:0\}\)/.test(A.src));
   }
   /* 12 Nov 2026: one brand palette (Faheem: "B"). */
   {

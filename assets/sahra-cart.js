@@ -1548,8 +1548,28 @@
      serves it when Arabic is published in the store's languages; otherwise it falls back to the
      default language, so the parameter is harmless either way. */
   function coUrl(url) {
-    if (!AR || !url || /[?&]locale=/.test(url)) return url;
-    return url + (url.indexOf('?') === -1 ? '?' : '&') + 'locale=ar';
+    if (!url) return url;
+    if (AR && !/[?&]locale=/.test(url)) url += (url.indexOf('?') === -1 ? '?' : '&') + 'locale=ar';
+    return url + coTags(url);
+  }
+  /* 2 Dec 2026 (Faheem: "We need to know exactly where all the users are coming from"). The order already carries where the
+     buyer came from as hidden attributes (sahra-measure.js), but the checkout link had no campaign tags, so Shopify's own
+     Analytics (sessions and sales by source, the customer journey on each order) showed every website order as coming from
+     www.sahraandbeyond.ae. The visitor's latest campaign tags (or the referring site), kept up to 30 days, now ride on the
+     checkout link. A visitor who never arrived with tags gets none, so a direct visit stays direct. */
+  function coTags(url) {
+    if (/[?&]utm_source=/.test(url)) return '';
+    try {
+      var a = JSON.parse(localStorage.getItem('sb_attr') || 'null'), l = a && a.last;
+      if (!l || !l.at || Date.now() - l.at > 30 * 864e5) return '';
+      var q = new URLSearchParams();
+      if (l.source) { ['source', 'medium', 'campaign', 'content', 'term'].forEach(function (k) { if (l[k]) q.set('utm_' + k, l[k]); }); }
+      else if (/^(gclid|gbraid|wbraid)$/.test(l.click || '')) { q.set('utm_source', 'google'); q.set('utm_medium', 'cpc'); }   /* a Google Ads click with no tags, as GA4 counts it */
+      else if (l.click === 'ttclid') { q.set('utm_source', 'tiktok'); q.set('utm_medium', 'paid'); }
+      else if (l.ref) { q.set('utm_source', l.ref); q.set('utm_medium', 'referral'); }
+      else return '';
+      return (url.indexOf('?') === -1 ? '?' : '&') + q.toString();
+    } catch (e) { return ''; }
   }
   function goCheckout(url) {
     url = coUrl(url);

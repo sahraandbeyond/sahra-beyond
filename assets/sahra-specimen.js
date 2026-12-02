@@ -122,13 +122,8 @@
   var cur = 0;
   figs.forEach(function (f, i) { if (f.classList.contains('on')) cur = i; });
   var lpf = stage && stage.querySelector('.ss-v-loop');
-  if (lpf) {
-    cur = figs.indexOf(lpf);
-    figs.forEach(function (x) { x.classList.toggle('on', x === lpf); });
-    tabs.forEach(function (t) { var on = t.getAttribute('data-v') === 'loop'; t.classList.toggle('on', on); t.setAttribute('aria-selected', on ? 'true' : 'false'); });
-    if (mockTag) mockTag.hidden = true; if (cap) cap.hidden = true;
-    stage.classList.add('vf-on');
-  }
+  /* 2 Dec 2026 (product page panel; Faheem chose "Model photo first for ads"): ad visitors no longer open on the loop. It is
+     their second view and plays only while it is shown (lpSync). */
 
   var hydrated = false;
   function hydrate() {
@@ -174,8 +169,9 @@
     cur = i;
     lpSync();
     if (k === 'chart' && !chSeen) { chSeen = true; tr('size_chart_view', { item_id: handle, via: why || '' }); }
+    if (f === lpf && !lpSeen) { lpSeen = true; tr('loop_view', { item_id: handle, via: why || '' }); }
   }
-  var chSeen = false;
+  var chSeen = false, lpSeen = false;
   /* the loop in the stage plays only while it is the photo shown, the stage is on screen and the tab is visible; it loads
      after the page has loaded. A visitor's pause holds. The button follows what the video really does. */
   var lpv = lpf && lpf.querySelector('video'), lpt = lpf && lpf.querySelector('.ss-loop-t'), lpHeld = false, lpReady = false, lpVis = false;
@@ -197,13 +193,16 @@
     if (document.readyState === 'complete') setTimeout(lpGo, 300); else addEventListener('load', function () { setTimeout(lpGo, 300); });
     setTimeout(lpGo, 8000);   /* a slow third-party request can hold the load event */
     if (lpt) lpt.addEventListener('click', function (e) { e.stopPropagation(); lpHeld = !lpHeld; lpSync(); tr(lpHeld ? 'loop_pause' : 'loop_play', { item_id: handle, where: 'stage' }); });
-    tr('loop_first', { item_id: handle });
   }
   tabs.forEach(function (t) {
     t.addEventListener('click', function () {
       var k = t.getAttribute('data-v');
       for (var i = 0; i < figs.length; i++) if (figs[i].getAttribute('data-v') === k) { show(i, 'tab'); tr('gallery_tab', { item_id: handle, view: k }); break; }
     });
+  });
+  /* 2 Dec 2026: a stage with more than five views shows dots at every width; on a computer two arrows step through it */
+  [].forEach.call(document.querySelectorAll('.ss-arw'), function (b) {
+    b.addEventListener('click', function (e) { e.stopPropagation(); show(cur + (+b.getAttribute('data-d') || 1), 'arrow'); tr('gallery_arrow', { item_id: handle, index: cur }); });
   });
   /* arrow keys move between the tabs (the WAI tabs pattern) */
   var tl = document.querySelector('.ss-tabs');
@@ -239,10 +238,10 @@
       }
     }, { passive: true });
     stage.addEventListener('click', function (e) {
-      if (swiped || (e.target.closest && e.target.closest('.ss-pin,.ss-tabs,.ss-note,.ss-loop-t,.ss-chv'))) return;
+      if (swiped || (e.target.closest && e.target.closest('.ss-pin,.ss-tabs,.ss-note,.ss-loop-t,.ss-chv,.ss-arw'))) return;
       zoom();
     });
-  } else if (stage) stage.addEventListener('click', function (e) { if (!(e.target.closest && e.target.closest('.ss-pin,.ss-tabs,.ss-note,.ss-chv'))) zoom(); });
+  } else if (stage) stage.addEventListener('click', function (e) { if (!(e.target.closest && e.target.closest('.ss-pin,.ss-tabs,.ss-note,.ss-chv,.ss-arw'))) zoom(); });
   if (stage) stage.addEventListener('keydown', function (e) { if (e.target === stage && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); zoom(); } });
   function zoom() {
     if (!window.SahraZoom || !figs.length) return;

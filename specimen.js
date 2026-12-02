@@ -232,6 +232,9 @@ function fromPreorder(p) {
   const views = ST ? ['back', 'front', 'art'].filter(k => ST[k]).map(k => Object.assign(pre(ST[k].k), { k, label: k[0].toUpperCase() + k.slice(1), cap: BM ? `Model wears ${BM.worn}` : '', name: ST[k].k, model: true, mAlt: BM ? `Model wearing the ${String(p.name).replace(/&amp;/g, '&')} in ${BM.worn}, ${ST[k].view}` : modelAlt(p, ST[k].view) }))
     : [mk('back', 'Back', D.back), mk('front', 'Front', D.front, D.frontCap), mk('art', 'Art', D.art, D.artCap), mk('worn', 'Worn', D.worn, D.wornCap)].filter(Boolean);
   if (D.face === 'worn' && views.some(v => v.k === 'worn')) views.unshift(views.splice(views.findIndex(v => v.k === 'worn'), 1)[0]);   /* the model photo is the first tab too */
+  const OM = onModelSet(p);
+  if (ST && !BM && OM && (OM.size || OM.msize)) views.forEach(v => { if (v.model && !v.cap) v.cap = `Model wears ${OM.size || OM.msize}`; });
+  mergeOnModel(views, OM);
   views.forEach(v => { if (v.h / v.w > 1.35) v.tall = true; });
   const fitted = !!(p.fit && p.fitsList);
   const spec = (p.details || []).filter(d => !/ fit$/.test(d)).map(d => String(d).replace(/^(\d{3})gsm/i, '$1 GSM').replace(/^Our mark/, 'Mark'));
@@ -248,7 +251,7 @@ function fromPreorder(p) {
     gift: !p.noTote && !/^sahra-trail-(tee|2-in-1-short|kit)$/.test(p.handle), trailBag: /^sahra-trail-(tee|2-in-1-short|kit)$/.test(p.handle),   /* 21 Nov 2026: Trail pieces earn the bag, not the tote */   /* 20 Nov 2026: the Trailhead Bag free with any Trail piece */
     chart: p.line === 'sahel' ? '#size-chart' : null,   /* 18 Nov 2026: the Sahel Polo has the Sahel Regular tee chart */
     chartNote: null, model: '', kit: !!p.kit, oneSize: !!p.oneSize,
-    onModel: onModelSet(p),
+    onModel: OM,
     loop: loopFor(p)
   };
 }
@@ -279,10 +282,27 @@ function onModelSet(p) {
   /* 9 Nov 2026: a photo may carry its own size (two Trail models: L and M); the row then shows the size on each photo */
   /* 30 Nov 2026: a photo borrowed from the design's other fit (preorder-page.js withMale) carries `worn`, the fit he wears;
      its label then reads "Wears S · Relaxed" and the alt names that fit */
-  const photos = M.photos.map(x => Object.assign(pre(x.k), { alt: x.worn ? `Model wearing the ${String(p.name).replace(/&amp;/g, '&').replace(/^The /, '')} in ${x.worn}, ${x.view}` : modelAlt(p, x.view), size: x.size || M.size || '', worn: x.worn || '' }));
+  const photos = M.photos.map(x => Object.assign(pre(x.k), { key: x.k, alt: x.worn ? `Model wearing the ${String(p.name).replace(/&amp;/g, '&').replace(/^The /, '')} in ${x.worn}, ${x.view}` : modelAlt(p, x.view), size: x.size || M.size || '', worn: x.worn || '' }));
   const mixed = new Set(photos.map(x => x.size + '|' + x.worn)).size > 1 || photos.some(x => x.worn);
   const own = photos.filter(x => !x.worn), one = own.length && new Set(own.map(x => x.size)).size === 1 ? own[0].size : '';   /* the page's own fit only */
   return { size: mixed ? '' : (M.size || ''), msize: one, mixed, photos };
+}
+
+/* 2 Dec 2026 (product page panel; Faheem chose "Merge On the model"). In 28 days 3,187 people viewed a product, 534 swiped the
+   main photos and 33 opened a photo in the separate "On the model" row lower down. The row's photos now join the main photos,
+   in Faheem's approved order, right after the model photos the stage already opens on (and before any studio shot), each with
+   the size worn as its caption. A photo already in the stage is not shown twice. The row itself is gone; s.onModel stays for
+   the size chart's "Model wears" mark. */
+function mergeOnModel(views, M) {
+  if (!M || !M.photos || !M.photos.length) return views;
+  const have = new Set(views.map(v => v.name));
+  const extra = M.photos.filter(x => !have.has(x.key)).map((x, i) => Object.assign({}, x, {
+    k: 'm' + (i + 1), label: 'Model', name: x.key, model: true, mAlt: x.alt,
+    cap: x.worn ? (x.size ? `Model wears ${x.size} \u00b7 ${x.worn} fit` : `${x.worn} fit`) : (x.size ? `Model wears ${x.size}` : '')
+  }));
+  let at = 0; while (at < views.length && (views[at].model || (views[at].k === 'worn' && !views[at].mock))) at++;
+  views.splice(at, 0, ...extra);
+  return views;
 }
 
 /* ---- markup ---------------------------------------------------------------- */
@@ -325,18 +345,21 @@ function stage(s, altBase) {
      The table is the page's own chart, copied in by assets/sahra-specimen.js, so its numbers can never differ from it. */
   const CH = chartOn(s);
   const chTab = CH ? `<button type="button" role="tab" class="ss-tab ss-tab-chart" id="ssT-chart" data-v="chart" aria-selected="false" aria-controls="ssV-chart">Size chart</button>` : '';
-  const tabs = s.views.length > 1 || VF || CH ? `<div class="ss-tabs" role="tablist" aria-label="Photos">${vfTab}${s.views.map(v => `<button type="button" role="tab" class="ss-tab${v.k === on ? ' on' : ''}" id="ssT-${v.k}" data-v="${v.k}" aria-selected="${v.k === on}" aria-controls="ssV-${v.k}">${v.label}</button>`).join('')}${chTab}</div>` : '';
+  const tabs = s.views.length > 1 || VF || CH ? `<div class="ss-tabs" role="tablist" aria-label="Photos">${s.views.map((v, vi) => (vi === 1 ? vfTab : '') + `<button type="button" role="tab" class="ss-tab${v.k === on ? ' on' : ''}" id="ssT-${v.k}" data-v="${v.k}" aria-selected="${v.k === on}" aria-controls="ssV-${v.k}">${v.label}</button>`).join('')}${s.views.length < 2 ? vfTab : ''}${chTab}</div>` : '';
+  /* 2 Dec 2026 (product page panel; Faheem chose "Model photo first for ads"): Meta ad visitors on Al Aqah Reef and Pearl Diver
+     open on the model photo like everyone else; the beach loop is their second view (it was the first since 19 Nov) */
+  const VFIG = VF ? `<figure class="ss-v ss-v-loop" id="ssV-loop" role="tabpanel" aria-labelledby="ssT-loop" data-v="loop" data-cap="" data-full="${s.loop.poster}"><img class="ss-img ss-lp-img" data-src="${s.loop.poster}" width="720" height="900" alt="" decoding="async" style="object-fit:cover"><video class="ss-lp-v" poster="${s.loop.poster}" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback width="720" height="900" data-src="${s.loop.src}" aria-label="${esc(s.loop.label)}"></video><button type="button" class="ss-loop-t" hidden>Pause</button></figure>` : '';
   const pins = notes ? `<div class="ss-pins" aria-label="Numbered notes on the artwork">${s.notes.map((n, i) => n.x == null ? '' : `<button type="button" class="ss-pin" data-i="${i}" style="left:${n.x}%;top:${n.y}%" aria-label="Note ${i + 1}: ${esc(n.t)}">${i + 1}</button>`).join('')}</div>` : '';
-  const figs = s.views.map(v => {
+  const figs = s.views.map((v, vi) => {
     v.alt = v.mAlt || `${altBase}, ${v.k === 'art' ? 'close-up of the artwork' : v.k === 'worn' ? 'worn' : v.k}${v.mock ? ', studio mock-up' : ''}`;
     const boxed = v.k === 'art' && notes;   /* the annotated photo sits between the tabs and the note, whole, so no pin hides under either */
     const blur = (v.tall || boxed) ? `<span class="ss-blur" aria-hidden="true"${v === first ? ` style="background-image:url(${v.src})"` : ` data-bg="${v.src}"`}></span>` : '';
-    return `<figure class="ss-v${v.k === on ? ' on' : ''}${v.tall ? ' tall' : ''}${boxed ? ' boxed' : ''}" id="ssV-${v.k}"${s.views.length > 1 || CH ? ` role="tabpanel" aria-labelledby="ssT-${v.k}"` : ''} data-v="${v.k}" data-cap="${esc(v.cap)}"${v.mock ? ' data-mock="1"' : ''} data-full="${v.full}">${blur}${boxed ? `<div class="ss-artbox">${imgTag(v, v === first)}${pins}</div>` : imgTag(v, v === first)}</figure>`;
-  }).join('');
-  const vfFig = VF ? `<figure class="ss-v ss-v-loop" id="ssV-loop" role="tabpanel" aria-labelledby="ssT-loop" data-v="loop" data-cap="" data-full="${s.loop.poster}"><img class="ss-img ss-lp-img" src="${s.loop.poster}" width="720" height="900" alt="" decoding="async" style="object-fit:cover"><video class="ss-lp-v" poster="${s.loop.poster}" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback width="720" height="900" data-src="${s.loop.src}" aria-label="${esc(s.loop.label)}"></video><button type="button" class="ss-loop-t" hidden>Pause</button></figure>` : '';
-  return `<div class="ss-stage${s.views.some(v => v.tall) ? ' has-tall' : ''}${tabs ? ' has-tabs' : ''}" id="ssStage" tabindex="0" role="group" aria-roledescription="photos" aria-label="${esc(altBase)}: photos. Tap to zoom." data-handle="${s.handle}">
-      ${vfFig}${figs}${CH ? chartFig(s) : ''}
-      ${tabs}
+    return (vi === 1 ? VFIG : '') + `<figure class="ss-v${v.k === on ? ' on' : ''}${v.tall ? ' tall' : ''}${boxed ? ' boxed' : ''}" id="ssV-${v.k}"${s.views.length > 1 || CH ? ` role="tabpanel" aria-labelledby="ssT-${v.k}"` : ''} data-v="${v.k}" data-cap="${esc(v.cap)}"${v.mock ? ' data-mock="1"' : ''} data-full="${v.full}">${blur}${boxed ? `<div class="ss-artbox">${imgTag(v, v === first)}${pins}</div>` : imgTag(v, v === first)}</figure>`;
+  }).join('') + (s.views.length < 2 ? VFIG : '');
+  const many = s.views.length + (CH ? 1 : 0) + (VF ? 1 : 0) > 5;   /* 2 Dec 2026: more than five views show as dots with arrows at every width */
+  return `<div class="ss-stage${s.views.some(v => v.tall) ? ' has-tall' : ''}${tabs ? ' has-tabs' : ''}${many ? ' many' : ''}" id="ssStage" tabindex="0" role="group" aria-roledescription="photos" aria-label="${esc(altBase)}: photos. Tap to zoom." data-handle="${s.handle}">
+      ${figs}${CH ? chartFig(s) : ''}
+      ${tabs}${many ? `<button type="button" class="ss-arw ss-arw-p" data-d="-1" aria-label="Previous photo"><span aria-hidden="true">&lsaquo;</span></button><button type="button" class="ss-arw ss-arw-n" data-d="1" aria-label="Next photo"><span aria-hidden="true">&rsaquo;</span></button>` : ''}
       <span class="ss-mock"${first.mock ? '' : ' hidden'}>Mock-up</span>
       <span class="ss-cap"${first.cap ? '' : ' hidden'}>${esc(first.cap)}</span>
       ${notes ? `<p class="ss-note" id="ssNote" aria-live="polite" hidden></p>` : ''}
@@ -462,7 +485,11 @@ function waLine(s, h1) {
 const TBL = '<img class="sb-tlogo" src="/assets/tabby-badge.svg" alt="Tabby" width="41" height="16" decoding="async">';
 function promise(s) {
   if (PAUSED[s.handle]) return `<p class="ss-stat">Not available to order while this fit is re-cut. Back soon.</p>`;
-  return `<p class="ss-promise1${allOut(s.handle) ? ' is-out' : ''}"><span class="sb-ship-uae"><span class="ss-instock">In stock. </span>Next-working-day delivery to every emirate, Al Ain included, order by 2 pm. Free over AED 100 \u00b7 Free 14-day returns and exchanges${s.gift ? ' \u00b7 Free <a href="/tote/">Sahra Tote</a> with every order (the <a href="/products/trailhead-bag/">Trailhead Bag</a> with Sahra Trail)' : ''}${s.trailBag ? ' \u00b7 Free <a href="/products/trailhead-bag/">Trailhead Bag</a> with Sahra Trail' : ''}</span><span class="sb-ship-gcc"><span class="ss-instock">In stock. </span>GCC delivery in 3\u20135 working days, free over <span class="sb-thr" data-aed="229">AED 229</span> \u00b7 14-day returns</span><span class="sb-ship-intl"><span class="ss-instock">In stock. </span>Worldwide delivery in 7\u201314 working days \u00b7 14-day returns</span></p>`;
+  /* 2 Dec 2026 (product page panel; Faheem chose "Tidy the block under sizes"): the UAE promise was one four-line paragraph,
+     read as a grey block in a 13-second visit. It is now three short lines, each with its tick; the third names the free gift
+     and the gift message the bag already offers. */
+  const free = s.trailBag ? 'Free <a href="/products/trailhead-bag/">Trailhead Bag</a> with Sahra Trail' : s.gift ? 'Free <a href="/tote/">Sahra Tote</a> with every order' : '';
+  return `<p class="ss-promise1 ss-p3${allOut(s.handle) ? ' is-out' : ''}"><span class="sb-ship-uae"><span class="ss-pl"><span class="ss-instock">In stock. </span>Next working day to every emirate, Al Ain included, order by 2 pm</span><span class="ss-pl">Free delivery over AED 100 \u00b7 Free 14-day returns and exchanges</span><span class="ss-pl">${free ? free + ' \u00b7 ' : ''}Gift message and hidden prices in the bag</span></span><span class="sb-ship-gcc"><span class="ss-instock">In stock. </span>GCC delivery in 3\u20135 working days, free over <span class="sb-thr" data-aed="229">AED 229</span> \u00b7 14-day returns</span><span class="sb-ship-intl"><span class="ss-instock">In stock. </span>Worldwide delivery in 7\u201314 working days \u00b7 14-day returns</span></p>`;
 }
 function top(s, o = {}) {
   const altBase = s.name.replace(/&amp;/g, '&') + (s.colour ? ` in ${s.colour}` : '');
@@ -473,7 +500,6 @@ function top(s, o = {}) {
     ${o.crumb || ''}
     ${stage(s, altBase)}${chartSheet(s)}
     ${loopBlock(s)}
-    ${onModel(s)}
     ${artBlock(s)}
   </div>
   <div class="ss-info">
@@ -485,7 +511,7 @@ function top(s, o = {}) {
       <p class="ss-pr"><span class="ss-price">${priceSpan(s)}</span>${s.pair ? `<span class="ss-pair sb-aed-only">Any two AED 199 tees, AED 359; each extra one AED 179.50</span>` : ''}${s.handle === 'sahra-trail-kit' ? `<span class="ss-pair"><span class="sb-amt" data-aed="29" data-diff="sahra-trail-tee,sahra-trail-2-in-1-short|sahra-trail-kit">AED 29</span> less than the tee and short bought apart</span>` : ''}</p>${!PAUSED[s.handle] ? `
       <p class="ss-tbp"><button type="button" class="ssb-tb ss-tb-open sb-ship-uae sb-aed-only" aria-expanded="false" aria-controls="ssTbT-${s.handle}">4 \u00d7 ${quarter(s.price)} with ${TBL} <span class="ss-tb-nf">interest-free</span></button></p>
       <p class="ss-tb-t" id="ssTbT-${s.handle}" hidden>${/* 18 Nov 2026 (persona audit; Faheem chose "Payment line by the price"): what Tabby means, in plain words, one tap away */''}Split ${money(s.price)} into 4 payments of ${money(Number(quarter(s.price)))}: the first today, then one every 2 weeks. No interest, and no fees when you pay on time. Tabby confirms at checkout.</p>` : ''}
-      ${!PAUSED[s.handle] ? `<p class="ss-pay"><span class="sb-ship-uae">Apple Pay \u00b7 Google Pay \u00b7 Card \u00b7 Tabby \u00b7 No cash on delivery</span><span class="sb-ship-gcc">Apple Pay \u00b7 Google Pay \u00b7 Card \u00b7 Tabby \u00b7 No cash on delivery</span><span class="sb-ship-intl">Apple Pay \u00b7 Google Pay \u00b7 Card \u00b7 No cash on delivery</span></p>` : ''}
+      ${!PAUSED[s.handle] ? `<p class="ss-pay">${/* 2 Dec 2026 (panel): Tabby has its own line above, and "No cash on delivery" moved to the delivery details */''}<span class="sb-ship-uae">Apple Pay \u00b7 Google Pay \u00b7 Card</span><span class="sb-ship-gcc">Apple Pay \u00b7 Google Pay \u00b7 Card \u00b7 Tabby</span><span class="sb-ship-intl">Apple Pay \u00b7 Google Pay \u00b7 Card</span></p>` : ''}
       <p class="ss-kind">${kind}</p>
       ${fitSwitch(s, 'ss-fits')}
     </div>
@@ -495,7 +521,7 @@ function top(s, o = {}) {
       ${/* 27 Nov 2026 (Faheem, placement panel: "Move it below the buy card"): the size finder leads; WhatsApp is the fallback */''}${waLine(s, o.h1)}
       ${/* 14 Nov 2026 (Faheem, after the r139 scorecard: "Line under price only"): Tabby shows once, as the line under the price; the widget box is gone */''}
       ${promise(s)}
-      ${o.extra || ''}
+      ${/* 2 Dec 2026 (panel): Tabby's legal line (o.extra) moved below the details; each page places it */''}
     </div>
   </div>
 </section>`;
@@ -532,8 +558,9 @@ const SCRIPT = '<script src="/assets/sahra-specimen.js" defer></script>';
 function preload(s) {
   const v = s.views.find(x => x.k === s.face) || s.views[0]; if (!v) return '';
   /* 19 Nov 2026: a visitor from a Meta ad (fbclid, or utm_source meta / facebook / instagram, kept for the session) opens on the
-     loop on the Al Aqah Reef and Pearl Diver pages; the flag is set before the page paints, and the loop's still is fetched first */
-  const vf = s.loop && s.loop.first ? `<script>(function(){var m=/[?&](fbclid=|utm_source=(meta|facebook|fb|instagram|ig)(&|$))/i.test(location.search);try{if(m)sessionStorage.setItem('sb_meta','1');else m=sessionStorage.getItem('sb_meta')==='1';}catch(e){}try{if(!m||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)||(navigator.connection&&navigator.connection.saveData))return;document.documentElement.classList.add('sb-vf');var l=document.createElement('link');l.rel='preload';l.as='image';l.href='${s.loop.poster}';l.setAttribute('fetchpriority','high');document.head.appendChild(l);}catch(e){}})();</script>` : '';
+     loop on the Al Aqah Reef and Pearl Diver pages; the flag is set before the page paints. Since 2 Dec 2026 the loop is their second
+     view, so its still is no longer fetched first */
+  const vf = s.loop && s.loop.first ? `<script>(function(){var m=/[?&](fbclid=|utm_source=(meta|facebook|fb|instagram|ig)(&|$))/i.test(location.search);try{if(m)sessionStorage.setItem('sb_meta','1');else m=sessionStorage.getItem('sb_meta')==='1';}catch(e){}try{if(!m||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)||(navigator.connection&&navigator.connection.saveData))return;document.documentElement.classList.add('sb-vf');}catch(e){}})();</script>` : '';
   return `${vf}<link rel="preload" as="image" href="${v.src}" imagesrcset="${v.srcset}" imagesizes="(max-width: 899px) 92vw, 560px" fetchpriority="high">`;
 }
 

@@ -540,8 +540,8 @@ function productPage(p, all, SITE, stage) {
     /* 18 Nov 2026 (persona audit): one buyer's words under the stars; a Sahel piece with no reviews of its own quotes another
        piece and says which. Not on Sahra Trail: a cotton-tee review says nothing about running kit. */
     proof: p.line === 'sahel' ? require('./reviews-render.js').proofQuote(designHandlesOf(p), { handle: p.handle }) : '',
-    /* 14 Nov 2026 (review panel): the delivery and returns paragraph repeated the promise line; Tabby's legal line stays */
-    extra: `<p class="po-tabby-fine sb-ship-uae">Pay Later (Short Term Credit) is provided by Tabby LLC. Terms and conditions apply. For more information or to contact us, visit tabby.ai.</p>`
+    /* 14 Nov 2026 (review panel): the delivery and returns paragraph repeated the promise line. 2 Dec 2026 (product page panel):
+       Tabby's legal line moved from under the promise lines to just after the delivery details, below */
   })}
   <div class="po-wrap">
   ${own ? own.section : p.line === 'sahel' ? firstReviews() : ''}
@@ -551,7 +551,7 @@ function productPage(p, all, SITE, stage) {
     <div><h2>Details</h2><ul>${p.details.map(d => `<li>${d}</li>`).join('')}</ul>
       <p class="po-small" style="margin-top:12px">${p.images.length && p.images.every(i => i.mock) ? 'The studio images are mock-ups. We will add photos of the real pieces when they arrive.' : p.images.some(i => i.mock) ? (p.images[0].mock ? 'The images marked Mock-up are studio mock-ups; the close-ups are photographed from the sample.' : 'Photographed from the real piece. The image marked Mock-up is a studio mock-up until that side is photographed.') : p.inHand ? 'Photographed from the real bag, on a studio backdrop.' : p.images.some(i => i.studio) ? '' : p.line === 'sahel' ? 'Photographed from the real piece.' : ''} Designed in the UAE.</p></div>
   </section></details>
-  ${fabricCareHtml(p)}${DELIVERY_HTML}
+  ${fabricCareHtml(p)}${DELIVERY_HTML}${TABBY_FINE}
   ${pausedChart}${(SZ.keyFor(p) || TSZ.keyFor(p) || sf) ? `<details class="pdp-acc po-acc" id="size-chart-g"><summary class="pdp-acc-h"><span>${p.kit ? 'Size charts' : 'Size chart'}</span><i aria-hidden="true">+</i></summary>${sf ? sf + SFD.SCRIPT : ''}${SZ.keyFor(p) ? `<section class="po-size" id="size-chart"><h2>Size chart</h2>${/* r170 (29 Nov 2026, Faheem: the Founding/Sahel difference "Nowhere on product pages"): the table and one line */''}${SZ.block(SZ.keyFor(p), { polo: /polo/i.test(p.kind || ''), lean: true })}</section>` : ''}${TSZ.keyFor(p) ? `<section class="po-size" id="size-chart"><h2>${p.kit ? 'Size charts' : 'Size chart'}</h2>${TSZ.block(TSZ.keyFor(p), { lean: true })}</section>` : ''}</details>` : ''}
   ${others.length ? `<section class="po-more"><h2>${p.line === 'sahel' ? 'More from Sahel' : 'More from Sahra Trail'}</h2><div class="po-cards">${others.map(card).join('')}</div></section>` : ''}
   ${/* 14 Nov 2026 (Faheem: "One row + Next piece"): the other new line and the Founding Edition rows moved to the homepage and shop */''}${require('./capture.js').link('pdp')}
@@ -1182,6 +1182,7 @@ function fabricCareHtml(p) {
     ${/cotton/i.test(f.what) ? '<p class="po-small">More on our cotton in <a href="/fabric/">the fabric guide</a>.</p>' : ''}</section></details>`;
 }
 /* the Founding Edition delivery cards, by market (html[data-market] puts the visitor's own first) */
+const TABBY_FINE = '<p class="po-tabby-fine po-tabby-low sb-ship-uae">Pay Later (Short Term Credit) is provided by Tabby LLC. Terms and conditions apply. For more information or to contact us, visit tabby.ai.</p>';   /* 2 Dec 2026: Tabby's legal line, after the delivery details */
 const DELIVERY_HTML = `<details class="pdp-acc po-acc" id="delivery-g"><summary class="pdp-acc-h"><span>Delivery, returns and exchanges</span><i aria-hidden="true">+</i></summary><section class="po-dl">
   ${require('./delivery-block.js').CARDS}
   <p class="po-small">${require('./delivery-block.js').FOOT} <a href="/policies.html#shipping">Full policy</a></p></section></details>`;

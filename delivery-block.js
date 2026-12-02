@@ -15,5 +15,6 @@ const CARDS = `<div class="shipcards">
       <span>Duties and import taxes are payable on arrival</span></div>
   </div>`;
 /* r170 (29 Nov 2026, text panel): the order-by time and the 14 days are already on the cards above */
-const FOOT = 'Returns must be unworn with tags; outside the UAE you cover return postage. Refunds are issued within 5–7 working days of the return arriving.';
+/* 2 Dec 2026 (product page panel): "No cash on delivery" left the line under the price and is said here, with the ways to pay */
+const FOOT = 'Pay by Apple Pay, Google Pay, card or Tabby; no cash on delivery. Returns must be unworn with tags; outside the UAE you cover return postage. Refunds are issued within 5–7 working days of the return arriving.';
 module.exports = { CARDS, FOOT };

@@ -9,7 +9,7 @@ const GA4_ID = 'G-5NVFDWT29F';
 const CLARITY_ID = '';
 /* 13 Oct 2026: sent with every GA4 event (with ad_session), so a release can be compared with
    the one before it. Bump it with each site release that changes the landing experience. */
-const SITE_BUILD = 'r127';   /* 11 Nov 2026: site_build and ad_session are now really sent (see track and config below) */
+const SITE_BUILD = 'r179';   /* 11 Nov 2026: site_build and ad_session are now really sent (see track and config below) */
 /* Runs in the head of every page, before anything else:
    - sb_ad: this session arrived from a paid ad (click IDs or utm tags on the landing
      URL). Kept for the session so the code bar and Clarity follow the visitor around.
@@ -21,14 +21,19 @@ const SITE_BUILD = 'r127';   /* 11 Nov 2026: site_build and ad_session are now r
    - every event carries ad_session and site_build.
    - Clarity, for ad arrivals only, with every form field masked. */
 const ATTENTION = `(function(){var ad=0;try{ad=/[?&](gclid|gbraid|wbraid|fbclid|ttclid|utm_[a-z]+)=/i.test(location.search);if(ad)sessionStorage.setItem('sb_ad','1');ad=ad||sessionStorage.getItem('sb_ad')==='1';}catch(e){}
-    window.SB_AD=!!ad;if(ad)document.documentElement.classList.add('sb-ad');
+    window.SB_LAST=Date.now();window.SB_AD=!!ad;if(ad)document.documentElement.classList.add('sb-ad');
     gtag('set',{ad_session:ad?1:0,site_build:'${SITE_BUILD}'});
     var done=0,first=0;function fi(e){if(done)return;done=1;first=Math.round(performance.now());['pointerdown','keydown','scroll','touchstart'].forEach(function(k){removeEventListener(k,fi,true);});
       window.track('first_interaction',{ms:first,kind:e.type,ad:ad?1:0});}
     ['pointerdown','keydown','scroll','touchstart'].forEach(function(k){addEventListener(k,fi,{capture:true,passive:true});});
     var maxs=0;addEventListener('scroll',function(){var d=document.documentElement,m=d.scrollHeight-innerHeight;if(m>0)maxs=Math.max(maxs,Math.round(scrollY/m*100));},{passive:true});
-    var sent=0;function ve(){if(sent)return;sent=1;window.track('visit_end',{ms:Math.round(performance.now()),max_scroll:maxs,touched:done?1:0,first_ms:first,ad:ad?1:0,transport_type:'beacon'});}
-    addEventListener('pagehide',ve);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')ve();else sent=0;});addEventListener('pageshow',function(e){if(e.persisted)sent=0;});
+    ${/* 2 Dec 2026: GA4 ends a visit after 30 minutes with nothing sent. A phone tab left open and closed hours later sent
+       visit_end into a new visit that had no page view, which GA4 shows as source "(not set)" (about 1% of visits). Now
+       visit_end is skipped once the visit has timed out, and a tab brought back after 30 minutes first sends a fresh page view
+       (without the old ad tags, so it counts as a return visit, the way GA4 counts one). */''}var IDLE=29*60000;function stale(){return window.SB_LAST&&Date.now()-window.SB_LAST>IDLE;}
+    var sent=0;function ve(){if(sent)return;sent=1;if(stale())return;window.track('visit_end',{ms:Math.round(performance.now()),max_scroll:maxs,touched:done?1:0,first_ms:first,ad:ad?1:0,transport_type:'beacon'});}
+    function back(){if(!stale())return;var u=location.href;try{var x=new URL(u);['gclid','gbraid','wbraid','fbclid','ttclid','utm_source','utm_medium','utm_campaign','utm_content','utm_term','utm_id'].forEach(function(k){x.searchParams.delete(k);});u=x.href;}catch(e){}gtag('event','page_view',{page_location:u,page_title:document.title,page_referrer:'',resumed:1,site_build:'${SITE_BUILD}',ad_session:0,page_type:(window.SB_PAGE?window.SB_PAGE().type:''),site_lang:(window.SB_PAGE?window.SB_PAGE().lang:'')});}
+    addEventListener('pagehide',ve);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')ve();else{sent=0;back();}});addEventListener('pageshow',function(e){if(e.persisted){sent=0;back();}});
     var CID='${CLARITY_ID}';if(ad&&CID){document.addEventListener('DOMContentLoaded',function(){[].forEach.call(document.querySelectorAll('form,input,textarea,select,[contenteditable]'),function(x){x.setAttribute('data-clarity-mask','True');});});(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src='https://www.clarity.ms/tag/'+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,'clarity','script',CID);}
   })();`;
 /* 29 Oct 2026 (site speed handover): the tag libraries (gtag 190 KB, Meta 270 KB, TikTok 150 KB) were fetched
@@ -72,7 +77,12 @@ const CATALOG = (function () {
 const GA4_HEAD = `<!-- Google Analytics 4 -->
 <script>
   ${LATER}
-  window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+  window.dataLayer=window.dataLayer||[];function gtag(){var a=arguments,p=a[2];${/* 2 Dec 2026 (Faheem: "We need to know exactly where all the users
+     are coming from"). GA4 reads an event parameter named source, medium, campaign, term or content as the visit's traffic source,
+     so our own events (source: 'hero-ring', 'sheet', ...) were crediting about 120 sessions in 28 days to "hero-ring" or "sheet"
+     instead of the ad or search that brought them. Every event passes through here: those five names are dropped after
+     their value is kept as placement (source; signup_from on sign-up events, where it names the form) or ev_* (the others). The "Source" custom dimension stops filling from r179;
+     Placement carries the same thing. */''}if(a[0]==='event'&&p&&typeof p==='object'){if(p.source!=null){if(/signup|lead|waitlist/.test(a[1]))p.signup_from=String(p.source);else if(!p.placement)p.placement=(window.SB_PLACE&&window.SB_PLACE[p.source])||String(p.source);delete p.source;}['medium','campaign','term','content'].forEach(function(k){if(p[k]!=null){p['ev_'+k]=p[k];delete p[k];}});window.SB_LAST=Date.now();}dataLayer.push(a);}
   ${/* 3 Nov 2026 (Faheem: "currently it says add to cart but we don't know which item was added"): every e-commerce
      event (view_item, view_item_list, select_item, add_to_cart, remove_from_cart, view_cart, begin_checkout) carries GA4's
      standard items[] with the same complete item details wherever it fires: item_id (Shopify handle), item_name,

@@ -1114,10 +1114,11 @@ ${SP.top(SPS, {
   rating: RV.ratingLine(designHandles(p)),
   proof: RV.proofQuote(designHandles(p), { handle: p.id }),   /* 18 Nov 2026 (persona audit): one buyer's words under the stars */
   help: `<p class="ss-help">${p.garment === 'polo' ? 'The polo is graded to the Regular tee chart. ' : ''}<span class="sb-ship-uae ss-exch">Free size exchanges in the UAE.</span> ${/* 17 Nov 2026 (WhatsApp fit help, Faheem: "Under the sizes"): the free size exchange beside the size choice, UAE visitors only. 12 Nov 2026 (Faheem: "Instead of saying not sure of your size, let's just say something like find your fit with our size finder and this takes the user to the height etc criteria") */''}${/* 14 Nov 2026 (r139 scorecard): the size the model wears is already on the photo, so it is not repeated here */''}</p>${/* r170 (29 Nov 2026, text panel, Faheem chose B): the four example people are gone; the size finder answers it */''}`,
-  extra: `<p class="po-tabby-fine sb-ship-uae">Pay Later (Short Term Credit) is provided by Tabby LLC. Terms and conditions apply. For more information or to contact us, visit tabby.ai.</p>`   /* 14 Nov 2026 (r139 scorecard, Tabby as one line: Tabby's required legal line, as on the Sahel and Trail pages). 14 Nov 2026 (review panel): the pair strip, the Why/Unsure block and the two quotes repeated the reviews, the size help and the cross-sell */
+  /* 2 Dec 2026 (product page panel): Tabby's legal line moved from under the promise lines to after the reviews, below */
 })}
 </div>
 ${/* 14 Nov 2026 (review panel: proof belongs next to the decision): the reviews right after the buy block, before the details */''}<div class="wrap pdp-rv-up">${RV.productSection(p.id, p.name, designHandles(p))}</div>
+<div class="wrap"><p class="po-tabby-fine po-tabby-low sb-ship-uae">Pay Later (Short Term Credit) is provided by Tabby LLC. Terms and conditions apply. For more information or to contact us, visit tabby.ai.</p></div>
 <div class="wrap">
       <section class="sec pdp-answers ss-answers" aria-label="Details">
         ${/* 13 Oct 2026 (retention audit, rank 8): the story is why people clicked the ad, so it starts open */''}<details class="pdp-ans pdp-ans-story" open>

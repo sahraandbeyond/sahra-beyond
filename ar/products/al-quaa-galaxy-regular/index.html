@@ -30,7 +30,7 @@
     ['pointerdown','touchstart','keydown'].forEach(function(k){addEventListener(k,run,{once:true,passive:true,capture:true});});addEventListener('scroll',run,{once:true,passive:true});
     return function(f){if(ran){try{f()}catch(e){}}else q.push(f);};})();
   sbLater(function(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-5NVFDWT29F';document.head.appendChild(s);});
-  window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+  window.dataLayer=window.dataLayer||[];function gtag(){var a=arguments,p=a[2];if(a[0]==='event'&&p&&typeof p==='object'){if(p.source!=null){if(/signup|lead|waitlist/.test(a[1]))p.signup_from=String(p.source);else if(!p.placement)p.placement=(window.SB_PLACE&&window.SB_PLACE[p.source])||String(p.source);delete p.source;}['medium','campaign','term','content'].forEach(function(k){if(p[k]!=null){p['ev_'+k]=p[k];delete p[k];}});window.SB_LAST=Date.now();}dataLayer.push(a);}
   window.SB_CAT={"al-quaa-galaxy-oversized":["Al Quaa Galaxy \u2014 Oversized","T-shirt","Founding Edition","Oversized",199],"al-quaa-galaxy-regular":["Al Quaa Galaxy \u2014 Regular","T-shirt","Founding Edition","Regular",199],"empty-quarter-oversized":["Empty Quarter \u2014 Oversized","T-shirt","Founding Edition","Oversized",199],"empty-quarter-regular":["Empty Quarter \u2014 Regular","T-shirt","Founding Edition","Regular",199],"hajar-mountains-oversized":["Hajar Mountains \u2014 Oversized","T-shirt","Founding Edition","Oversized",199],"hajar-mountains-regular":["Hajar Mountains \u2014 Regular","T-shirt","Founding Edition","Regular",199],"sand-polo":["The Sahra Polo","Polo","Founding Edition","",229],"khor-fakkan-bay-tee-regular":["Khor Fakkan Bay Tee \u2014 Relaxed","T-shirt","Sahel","Regular",199],"khor-fakkan-bay-tee-super-oversized":["Khor Fakkan Bay Tee \u2014 Super Oversized","T-shirt","Sahel","Super Oversized",199],"khor-fakkan-bay-tee-oversized":["Khor Fakkan Bay Tee \u2014 Oversized","T-shirt","Sahel","Oversized",199],"al-hamra-pearl-diver-tee-regular":["Al Hamra Pearl Diver Tee \u2014 Relaxed","T-shirt","Sahel","Regular",199],"al-hamra-pearl-diver-tee-super-oversized":["Al Hamra Pearl Diver Tee \u2014 Super Oversized","T-shirt","Sahel","Super Oversized",199],"al-hamra-pearl-diver-tee-oversized":["Al Hamra Pearl Diver Tee \u2014 Oversized","T-shirt","Sahel","Oversized",199],"al-qudra-lakes-tee-oversized":["Al Qudra Lakes Tee \u2014 Oversized","T-shirt","Sahel","Oversized",199],"al-aqah-reef-tee-regular":["Al Aqah Reef Tee \u2014 Relaxed","T-shirt","Sahel","Regular",199],"al-aqah-reef-tee-super-oversized":["Al Aqah Reef Tee \u2014 Super Oversized","T-shirt","Sahel","Super Oversized",199],"shams-tee-regular":["Shams Tee \u2014 Relaxed","T-shirt","Sahel","Regular",139],"shams-tee-super-oversized":["Shams Tee \u2014 Super Oversized","T-shirt","Sahel","Super Oversized",139],"the-sahel-polo":["The Sahel Polo","Polo","Sahel","",229],"barr-and-bahr-hoodie":["Barr & Bahr Hoodie \u2014 Super Oversized","Hoodie","Sahel","Super Oversized",229],"ras-al-khor-hoodie":["Ras Al Khor Hoodie \u2014 Super Oversized","Hoodie","Sahel","Super Oversized",229],"ras-al-khor-hoodie-oversized":["Ras Al Khor Hoodie \u2014 Oversized","Hoodie","Sahel","Oversized",229],"khor-fakkan-hoodie-oversized":["Khor Fakkan Hoodie \u2014 Oversized","Hoodie","Sahel","Oversized",229],"sahra-trail-tee":["Sahra Trail Tee","T-shirt","Sahra Trail","",139],"sahra-trail-2-in-1-short":["Sahra Trail 2-in-1 Short","Shorts","Sahra Trail","",169],"sahra-trail-kit":["Sahra Trail Kit","Running kit","Sahra Trail","",279],"trailhead-bag":["The Trailhead Bag","Bag","Sahra Trail","",50],"sahra-tote":["The Sahra Tote","Bag","Accessories","",50],"sahra-tote-founding-edition-gift":["The Sahra Tote (free gift)","Bag","Accessories","",0]};
   window.SB_PAGE=function(){var s=location.pathname.split('/').filter(Boolean),ar=s[0]==='ar';if(ar)s.shift();var a=s[0]||'',b=document.body;
     var t=!a?'home':a==='shop'?'shop':a==='products'?'product':((a==='trail'&&s[1]==='hikes')||a==='hiking')?'hikes':(a==='sahel'||a==='trail'||a==='new')?'range':(a==='locations'||a==='places')?'place':a==='journal'?'journal':a==='feed'?'instagram':(b&&(' '+b.className+' ').indexOf(' ls-page ')>=0)?'category':document.getElementById('gbar')?'guide':'other';
@@ -60,21 +60,23 @@
     if(p.size==null&&one&&one.item_variant)p.size=String(one.item_variant);
     var w=p.via||p.source||(p.from&&!C[p.from]?p.from:'');if(w&&!p.placement)p.placement=window.SB_PLACE[w]||String(w);
     p.page_type=pg.type;p.site_lang=pg.lang;
-    p.site_build='r127';p.ad_session=window.SB_AD?1:0;
+    p.site_build='r179';p.ad_session=window.SB_AD?1:0;
     gtag('event',n,p);}catch(e){}};
   (function(){var ad=0;try{ad=/[?&](gclid|gbraid|wbraid|fbclid|ttclid|utm_[a-z]+)=/i.test(location.search);if(ad)sessionStorage.setItem('sb_ad','1');ad=ad||sessionStorage.getItem('sb_ad')==='1';}catch(e){}
-    window.SB_AD=!!ad;if(ad)document.documentElement.classList.add('sb-ad');
-    gtag('set',{ad_session:ad?1:0,site_build:'r127'});
+    window.SB_LAST=Date.now();window.SB_AD=!!ad;if(ad)document.documentElement.classList.add('sb-ad');
+    gtag('set',{ad_session:ad?1:0,site_build:'r179'});
     var done=0,first=0;function fi(e){if(done)return;done=1;first=Math.round(performance.now());['pointerdown','keydown','scroll','touchstart'].forEach(function(k){removeEventListener(k,fi,true);});
       window.track('first_interaction',{ms:first,kind:e.type,ad:ad?1:0});}
     ['pointerdown','keydown','scroll','touchstart'].forEach(function(k){addEventListener(k,fi,{capture:true,passive:true});});
     var maxs=0;addEventListener('scroll',function(){var d=document.documentElement,m=d.scrollHeight-innerHeight;if(m>0)maxs=Math.max(maxs,Math.round(scrollY/m*100));},{passive:true});
-    var sent=0;function ve(){if(sent)return;sent=1;window.track('visit_end',{ms:Math.round(performance.now()),max_scroll:maxs,touched:done?1:0,first_ms:first,ad:ad?1:0,transport_type:'beacon'});}
-    addEventListener('pagehide',ve);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')ve();else sent=0;});addEventListener('pageshow',function(e){if(e.persisted)sent=0;});
+    var IDLE=29*60000;function stale(){return window.SB_LAST&&Date.now()-window.SB_LAST>IDLE;}
+    var sent=0;function ve(){if(sent)return;sent=1;if(stale())return;window.track('visit_end',{ms:Math.round(performance.now()),max_scroll:maxs,touched:done?1:0,first_ms:first,ad:ad?1:0,transport_type:'beacon'});}
+    function back(){if(!stale())return;var u=location.href;try{var x=new URL(u);['gclid','gbraid','wbraid','fbclid','ttclid','utm_source','utm_medium','utm_campaign','utm_content','utm_term','utm_id'].forEach(function(k){x.searchParams.delete(k);});u=x.href;}catch(e){}gtag('event','page_view',{page_location:u,page_title:document.title,page_referrer:'',resumed:1,site_build:'r179',ad_session:0,page_type:(window.SB_PAGE?window.SB_PAGE().type:''),site_lang:(window.SB_PAGE?window.SB_PAGE().lang:'')});}
+    addEventListener('pagehide',ve);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')ve();else{sent=0;back();}});addEventListener('pageshow',function(e){if(e.persisted){sent=0;back();}});
     var CID='';if(ad&&CID){document.addEventListener('DOMContentLoaded',function(){[].forEach.call(document.querySelectorAll('form,input,textarea,select,[contenteditable]'),function(x){x.setAttribute('data-clarity-mask','True');});});(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src='https://www.clarity.ms/tag/'+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,'clarity','script',CID);}
   })();
   document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('[data-track]');if(!a)return;var n=String(a.getAttribute('data-track')||'').replace(/[^a-zA-Z0-9_]/g,'_').slice(0,40);if(/^[a-zA-Z]/.test(n)&&window.track)window.track(n,{link_url:a.getAttribute('href')||'',transport_type:'beacon'});},true);
-  gtag('js',new Date());gtag('config','G-5NVFDWT29F',{site_build:'r127',ad_session:window.SB_AD?1:0});
+  gtag('js',new Date());gtag('config','G-5NVFDWT29F',{site_build:'r179',ad_session:window.SB_AD?1:0});
   var _app=(document.referrer||'').indexOf('android-app://')===0||/[?&]platform=android/i.test(location.search);
   gtag('set','user_properties',{platform:_app?'app':'web'});
 </script>
@@ -975,13 +977,13 @@ h1 .nw{white-space:nowrap}
 <link rel="stylesheet" href="/assets/sahra-sky.css?v=c8e27f84">
 <link rel="stylesheet" href="/assets/sahra-cart.css?v=78f6b45d">
 <link rel="preload" as="image" href="/shirts/card/alquaa-dune-back.webp" imagesrcset="/shirts/card/alquaa-dune-back.webp 800w, /shirts/alquaa-dune-back.webp 1080w" imagesizes="(max-width: 899px) 92vw, 560px" fetchpriority="high">
-<link rel="stylesheet" href="/assets/sahra-specimen.css?v=322a06ee">
+<link rel="stylesheet" href="/assets/sahra-specimen.css?v=99199ea4">
 <script>try{var g=sessionStorage.getItem('sb_geo');if(g&&/^[A-Z]{2}$/.test(g)){document.documentElement.setAttribute('data-market',g==='AE'?'uae':(['SA','QA','OM','BH','KW'].indexOf(g)>-1?'gcc':'intl'));}}catch(e){}</script>
 <link rel="alternate" hreflang="en" href="https://www.sahraandbeyond.ae/products/al-quaa-galaxy-regular/">
 <link rel="alternate" hreflang="ar" href="https://www.sahraandbeyond.ae/ar/products/al-quaa-galaxy-regular/">
 <link rel="alternate" hreflang="x-default" href="https://www.sahraandbeyond.ae/products/al-quaa-galaxy-regular/">
 <link rel="stylesheet" href="/assets/sahra-rtl.css?v=6df856d1">
-<script src="/assets/sahra-ar-ui.js?v=157bfea9" defer></script>
+<script src="/assets/sahra-ar-ui.js?v=151e81df" defer></script>
 <link rel="stylesheet" href="/assets/sahra-welcome.css?v=1f8b212d">
 <script src="/assets/sahra-welcome.js?v=58b95e26" data-sbw defer></script>
 <link rel="stylesheet" href="/assets/sahra-nav.css?v=1fa0edd5">
@@ -1570,7 +1572,6 @@ body.dark-bg a:focus-visible,body.dark-bg button:focus-visible{outline-color:#CF
       <p class="ss-note" id="ssNote" aria-live="polite" hidden></p>
     </div><div class="ss-chs" id="ssChs" role="dialog" aria-modal="true" aria-labelledby="ssChsH" hidden><div class="ss-chs-bg" data-chs-x></div><div class="ss-chs-p" tabindex="-1"><div class="ss-chs-hd"><h2 id="ssChsH"><span class="ss-chv-h">جدول المقاسات</span><span class="ss-chv-fit"></span></h2><button type="button" class="ss-chs-x" data-chs-x aria-label="إغلاق جدول المقاسات"><span aria-hidden="true">&times;</span></button></div><p class="ss-chv-a ss-chs-top"><a class="ss-chv-f" href="#size-finder" data-chf="sheet">اعثر على مقاسك</a><span class="ss-chs-or">أو اقرأ الجدول أدناه</span></p><div class="ss-chs-b" data-chs></div></div></div>
     
-    
     <section class="ss-art" id="art" aria-labelledby="ssArtH"><p class="ss-k">الرسمة مع الشرح</p><h2 id="ssArtH">ما المرسوم عليه</h2>
       <ol class="ss-notes"><li><button type="button" data-i="0"><b>1</b><span>المجرّة مطبوعة بحجم كبير: ذلك الجزء من السماء الذي لا تراه إلا حين تبتعد بما يكفي عن المدينة.</span></button></li><li><button type="button" data-i="1"><b>2</b><span>نقش النقاط الذهبية لدرب التبانة فوق خط الكثبان.</span></button></li></ol>
       <p class="ss-spec">وزن ثقيل<i aria-hidden="true"> · </i>قطن مُمشّط مغزول حلقيًا 100%، مغسول مسبقًا<i aria-hidden="true"> · </i>طباعة DTG على الظهر<i aria-hidden="true"> · </i>شعار مطرّز في الأمام<i aria-hidden="true"> · </i>بطاقة ياقة مطبوعة</p></section>
@@ -1584,7 +1585,7 @@ body.dark-bg a:focus-visible,body.dark-bg button:focus-visible{outline-color:#CF
       <p class="ss-pr"><span class="ss-price"><span class="sb-price" data-handle="al-quaa-galaxy-regular" data-aed="199">199 درهمًا</span></span><span class="ss-pair sb-aed-only">أي تيشيرتين بسعر 199 درهمًا مقابل 359 درهمًا، وكل تيشيرت إضافي بسعر 179.50 درهمًا</span></p>
       <p class="ss-tbp"><button type="button" class="ssb-tb ss-tb-open sb-ship-uae sb-aed-only" aria-expanded="false" aria-controls="ssTbT-al-quaa-galaxy-regular">4 × 49.75 مع <img class="sb-tlogo" src="/assets/tabby-badge.svg" alt="تابي" width="41" height="16" decoding="async"> <span class="ss-tb-nf">بلا فوائد</span></button></p>
       <p class="ss-tb-t" id="ssTbT-al-quaa-galaxy-regular" hidden>قسّم 199 درهمًا على 4 دفعات، كل دفعة 49.75 درهمًا: الأولى اليوم، ثم دفعة كل أسبوعين. بلا فوائد، وبلا رسوم عند السداد في الموعد. تؤكّد تابي ذلك عند الدفع.</p>
-      <p class="ss-pay"><span class="sb-ship-uae">Apple Pay · Google Pay · بطاقة · تابي · الدفع عند الاستلام غير متاح</span><span class="sb-ship-gcc">Apple Pay · Google Pay · بطاقة · تابي · الدفع عند الاستلام غير متاح</span><span class="sb-ship-intl">Apple Pay · Google Pay · بطاقة · الدفع عند الاستلام غير متاح</span></p>
+      <p class="ss-pay"><span class="sb-ship-uae">Apple Pay · Google Pay · بطاقة</span><span class="sb-ship-gcc">Apple Pay · Google Pay · بطاقة · تابي</span><span class="sb-ship-intl">Apple Pay · Google Pay · بطاقة</span></p>
       <p class="ss-kind">تيشيرت · اللون: سالوت · للجنسين</p>
       <div class="ss-fits" role="group" aria-label="القصّة"><a href="/ar/products/al-quaa-galaxy-regular/" class="on" aria-current="page"><b>ريجولر</b><span>تجلس على الكتف</span><small class="ss-fitm">المقاس M بعرض 51 سم (20&Prime;)</small></a><a href="/ar/products/al-quaa-galaxy-oversized/" class=""><b>أوفرسايز</b><span>كتف نازل، جسم أعرض</span><small class="ss-fitm">المقاس M بعرض 60 سم (23.5&Prime;)</small></a></div>
     </div>
@@ -1599,8 +1600,8 @@ body.dark-bg a:focus-visible,body.dark-bg button:focus-visible{outline-color:#CF
       <p class="ss-help"><span class="sb-ship-uae ss-exch">استبدال المقاس مجاني داخل الإمارات.</span> </p>
       <p class="ss-wa"><a class="ss-wa-a" href="https://wa.me/971585449946?text=Hi%2C%20I'm%20looking%20at%20the%20Al%20Quaa%20Galaxy%20T-Shirt%2C%20Regular%20Fit.%20Which%20size%20should%20I%20get%3F%20I'm%20__%20cm%2C%20__%20kg%20and%20usually%20wear%20__." target="_blank" rel="noopener" data-wa="fit_help" data-wa-name="Al Quaa Galaxy T-Shirt, Regular Fit" data-wa-fit="Regular" data-handle="al-quaa-galaxy-regular"><svg class="ss-wa-i" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15s-.77.96-.94 1.16c-.17.2-.35.22-.65.07a8.2 8.2 0 0 1-2.4-1.48 9 9 0 0 1-1.66-2.07c-.17-.3 0-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.38-.02-.53-.08-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.27-.2-.57-.35z"/><path fill="currentColor" d="M12.04 2A9.9 9.9 0 0 0 2.1 11.9c0 1.75.46 3.46 1.33 4.97L2 22l5.28-1.38a9.9 9.9 0 0 0 4.76 1.21h.01A9.9 9.9 0 0 0 22 11.94 9.9 9.9 0 0 0 12.04 2zm0 18.1a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.13.82.84-3.05-.2-.31a8.2 8.2 0 0 1-1.26-4.38 8.24 8.24 0 0 1 14.07-5.83 8.2 8.2 0 0 1 2.42 5.84 8.24 8.24 0 0 1-8.25 8.24z"/></svg><span>لست متأكدًا من القصّة أو المقاس؟ <b>اسألنا على واتساب</b></span></a></p>
       
-      <p class="ss-promise1"><span class="sb-ship-uae"><span class="ss-instock">متوفر. </span>توصيل في يوم العمل التالي إلى كل إمارة، والعين ضمنها، اطلب قبل الساعة 2 ظهرًا. مجاني للطلبات فوق 100 درهم · إرجاع واستبدال مجاني خلال 14 يومًا · <a href="/ar/tote/">حقيبة صحراء القماشية</a> مجانًا مع كل طلب (و<a href="/ar/products/trailhead-bag/">حقيبة ترايلهيد</a> مع صحراء تريل)</span><span class="sb-ship-gcc"><span class="ss-instock">متوفر. </span>التوصيل إلى دول الخليج خلال 3 إلى 5 أيام عمل، مجاني فوق <span class="sb-thr" data-aed="229">229 درهمًا</span> · إرجاع خلال 14 يومًا</span><span class="sb-ship-intl"><span class="ss-instock">متوفر. </span>توصيل عالمي خلال 7 إلى 14 يوم عمل · إرجاع خلال 14 يومًا</span></p>
-      <p class="po-tabby-fine sb-ship-uae">خدمة «ادفع لاحقًا» (ائتمان قصير الأجل) مقدَّمة من Tabby LLC. تنطبق الشروط والأحكام. لمزيد من المعلومات أو للتواصل معنا، زر tabby.ai.</p>
+      <p class="ss-promise1 ss-p3"><span class="sb-ship-uae"><span class="ss-pl"><span class="ss-instock">متوفر. </span>توصيل في يوم العمل التالي إلى كل إمارة، والعين ضمنها، اطلب قبل الساعة 2 ظهرًا</span><span class="ss-pl">توصيل مجاني فوق 100 درهم · إرجاع واستبدال مجاني خلال 14 يومًا</span><span class="ss-pl"><a href="/ar/tote/">حقيبة صحراء القماشية</a> مجانًا مع كل طلب · رسالة إهداء وإخفاء الأسعار من الحقيبة</span></span><span class="sb-ship-gcc"><span class="ss-instock">متوفر. </span>التوصيل إلى دول الخليج خلال 3 إلى 5 أيام عمل، مجاني فوق <span class="sb-thr" data-aed="229">229 درهمًا</span> · إرجاع خلال 14 يومًا</span><span class="sb-ship-intl"><span class="ss-instock">متوفر. </span>توصيل عالمي خلال 7 إلى 14 يوم عمل · إرجاع خلال 14 يومًا</span></p>
+      
     </div>
   </div>
 </section>
@@ -1712,6 +1713,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
         <p class="rv-src">جُمعت وروجعت بشكل مستقل عبر <a href="https://judge.me/authenticity" target="_blank" rel="noopener">Judge.me</a> &middot; <a href="https://checkout.sahraandbeyond.ae/products/al-quaa-galaxy-regular" target="_blank" rel="noopener nofollow">اكتب تقييمًا &#8598;</a></p>
       </div>
     </section></div>
+<div class="wrap"><p class="po-tabby-fine po-tabby-low sb-ship-uae">خدمة «ادفع لاحقًا» (ائتمان قصير الأجل) مقدَّمة من Tabby LLC. تنطبق الشروط والأحكام. لمزيد من المعلومات أو للتواصل معنا، زر tabby.ai.</p></div>
 <div class="wrap">
       <section class="sec pdp-answers ss-answers" aria-label="التفاصيل">
         <details class="pdp-ans pdp-ans-story" open>
@@ -1736,7 +1738,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
     <div class="shipcard shipcard-gcc"><b>دول الخليج <span class="shipsub">السعودية · قطر · عُمان · البحرين · الكويت</span></b> <span>من 3 إلى 5 أيام عمل: <span class="sb-amt" data-aed="50">50 درهمًا</span>، <strong>ومجاني فوق <span class="sb-thr" data-aed="229">229 درهمًا</span></strong></span> <span>تُدفع الرسوم الجمركية، إن وُجدت، عند الوصول</span></div>
     <div class="shipcard shipcard-intl"><b>عالميًا</b> <span>من 7 إلى 14 يوم عمل: <span class="sb-amt" data-aed="80">80 درهمًا</span></span> <span>تُدفع الرسوم الجمركية وضرائب الاستيراد عند الوصول</span></div>
   </div>
-          <p class="pdp-ans-foot">يجب أن تكون القطعة المرتجعة غير ملبوسة وبملصقاتها، وخارج الإمارات تتحمّل أنت تكلفة شحن الإرجاع. نردّ المبلغ خلال 5 إلى 7 أيام عمل من وصول القطعة المرتجعة. <a href="/ar/policies.html#shipping">السياسة كاملة &larr;</a></p>
+          <p class="pdp-ans-foot">ادفع عبر Apple Pay أو Google Pay أو البطاقة أو تابي، ولا يتوفر الدفع عند الاستلام. يجب أن تكون القطعة المرتجعة غير ملبوسة وبملصقاتها، وخارج الإمارات تتحمّل أنت تكلفة شحن الإرجاع. نردّ المبلغ خلال 5 إلى 7 أيام عمل من وصول القطعة المرتجعة. <a href="/ar/policies.html#shipping">السياسة كاملة &larr;</a></p>
         </details>
         <details class="pdp-ans">
           <summary>المقاس باختصار</summary>
@@ -1824,7 +1826,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
     </ul>
   </section>
 
-  <section class="sec reveal" id="delivery"><h2 class="dl-vh">التوصيل والإرجاع والاستبدال</h2><p class="dl-foot">يجب أن تكون القطعة المرتجعة غير ملبوسة وبملصقاتها، وخارج الإمارات تتحمّل أنت تكلفة شحن الإرجاع. نردّ المبلغ خلال 5 إلى 7 أيام عمل من وصول القطعة المرتجعة. <a href="/ar/policies.html#shipping">السياسة كاملة</a></p></section>
+  <section class="sec reveal" id="delivery"><h2 class="dl-vh">التوصيل والإرجاع والاستبدال</h2><p class="dl-foot">ادفع عبر Apple Pay أو Google Pay أو البطاقة أو تابي، ولا يتوفر الدفع عند الاستلام. يجب أن تكون القطعة المرتجعة غير ملبوسة وبملصقاتها، وخارج الإمارات تتحمّل أنت تكلفة شحن الإرجاع. نردّ المبلغ خلال 5 إلى 7 أيام عمل من وصول القطعة المرتجعة. <a href="/ar/policies.html#shipping">السياسة كاملة</a></p></section>
 
   <section class="sec reveal" id="faq">
     <span class="snum">07 — الأسئلة</span>
@@ -2267,8 +2269,8 @@ var TOUCH=matchMedia('(hover: none), (pointer: coarse)').matches;
   if(location.hash){ var t=document.getElementById(location.hash.slice(1)); if(t){ openFor(t); setTimeout(function(){ t.scrollIntoView(); },50); } }
 })();
 </script>
-<script src="/assets/sahra-cart.js?v=5d51e4ee" defer></script>
-<script src="/assets/sahra-specimen.js?v=6a4f6d99" defer></script>
+<script src="/assets/sahra-cart.js?v=bbc74030" defer></script>
+<script src="/assets/sahra-specimen.js?v=bb74b87e" defer></script>
 <script src="/assets/sahra-sizefinder.js?v=81226917" defer></script>
 <script src="/assets/sahra-market.js?v=c24ef9ff" defer></script>
 <script>(function(){

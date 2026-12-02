@@ -610,7 +610,11 @@
     "@Sold out: see the Oversized fit": "نفدت الكمية: شاهد قصّة أوفرسايز",
     "Sold out: see the Super Oversized fit": "نفدت الكمية: شاهد قصّة سوبر أوفرسايز",
     "@Sold out: see the Super Oversized fit": "نفدت الكمية: شاهد قصّة سوبر أوفرسايز",
-    "Read the story": "اقرأ الحكاية"
+    "Read the story": "اقرأ الحكاية",
+    "Model wears Super Oversized": "العارض يرتدي قصّة سوبر أوفرسايز",
+    "Close-up of the sample": "صورة مقرّبة للعيّنة",
+    "The real bag": "الحقيبة الحقيقية",
+    "Worn with the hood down": "بالقبعة منزّلة"
   },
   "patterns": [
     [
@@ -840,6 +844,58 @@
     [
       "^@Stop (\\d+)$",
       "المحطة $1"
+    ],
+    [
+      "^Model wears (S|M|L|XL|XXL)$",
+      "يرتدي العارض مقاس $1"
+    ],
+    [
+      "^Model wears (S|M|L|XL|XXL) · Relaxed fit$",
+      "يرتدي العارض مقاس $1 · قصّة ريلاكسد"
+    ],
+    [
+      "^He wears (S|M|L|XL|XXL) · Relaxed fit$",
+      "يرتدي مقاس $1 · قصّة ريلاكسد"
+    ],
+    [
+      "^She wears (S|M|L|XL|XXL) · Relaxed fit$",
+      "ترتدي مقاس $1 · قصّة ريلاكسد"
+    ],
+    [
+      "^Model wears (S|M|L|XL|XXL) · Regular fit$",
+      "يرتدي العارض مقاس $1 · قصّة ريجولر"
+    ],
+    [
+      "^He wears (S|M|L|XL|XXL) · Regular fit$",
+      "يرتدي مقاس $1 · قصّة ريجولر"
+    ],
+    [
+      "^She wears (S|M|L|XL|XXL) · Regular fit$",
+      "ترتدي مقاس $1 · قصّة ريجولر"
+    ],
+    [
+      "^Model wears (S|M|L|XL|XXL) · Super Oversized fit$",
+      "يرتدي العارض مقاس $1 · قصّة سوبر أوفرسايز"
+    ],
+    [
+      "^He wears (S|M|L|XL|XXL) · Super Oversized fit$",
+      "يرتدي مقاس $1 · قصّة سوبر أوفرسايز"
+    ],
+    [
+      "^She wears (S|M|L|XL|XXL) · Super Oversized fit$",
+      "ترتدي مقاس $1 · قصّة سوبر أوفرسايز"
+    ],
+    [
+      "^Model wears (S|M|L|XL|XXL) · Oversized fit$",
+      "يرتدي العارض مقاس $1 · قصّة أوفرسايز"
+    ],
+    [
+      "^He wears (S|M|L|XL|XXL) · Oversized fit$",
+      "يرتدي مقاس $1 · قصّة أوفرسايز"
+    ],
+    [
+      "^She wears (S|M|L|XL|XXL) · Oversized fit$",
+      "ترتدي مقاس $1 · قصّة أوفرسايز"
     ]
   ]
 }
