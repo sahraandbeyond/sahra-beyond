@@ -1245,7 +1245,9 @@
     /* 24 Nov 2026: Meta gets the variant's numeric Shopify product ID with content_type 'product_group' (the
        catalogue's Group ID). value and currency are unchanged. The TikTok mirror (tiktok-pixel.js) still gets the
        old ids through _tt, which meta-pixel.js never sends to Meta, so TikTok's AddToCart is as before. */
-    try {
+    /* 2 Dec 2026 (conversion audit): sent only once Shopify has accepted the line, so a sold-out size or a
+       failed add is never counted as an add to cart */
+    var metaATC = function () { try {
       if (window.sbMeta) {
         var _p = window.__SB_PRODUCT || {};
         var _id = _p.sku || variantId;
@@ -1265,7 +1267,7 @@
         if (_known) _fire(_known);
         else variantPid(variantId).then(_fire, function () { _fire(''); });
       }
-    } catch (e) {}
+    } catch (e) {} };
     return queue(function () {
       lastError = null;
       /* In-memory id wins over storage. If localStorage is unavailable —
@@ -1358,6 +1360,7 @@
         if (!CART || CART.id !== c.id) attrOk(attrKey(c.id, CREATE_ATTR));
         CART = c; setCid(c.id); pending = {}; draw();
         if (opts && opts.open !== false && !isOpen()) opts._peek = true;
+        metaATC();
         return c;
       }).catch(function (e) {
         /* Shopify's own wording is more useful than ours when it is telling

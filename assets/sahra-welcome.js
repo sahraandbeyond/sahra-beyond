@@ -418,8 +418,9 @@
       if (open) { ev('signup_sheet', { action: 'bag_open', page: location.pathname }); var i = fm.querySelector('input'); if (i) try { i.focus(); } catch (e) {} } });
     return true;
   }
-  /* the bag is built the first time it is needed: watch for it */
-  if (!bagLine() && window.MutationObserver) { var mo = new MutationObserver(function () { if (bagLine()) mo.disconnect(); }); mo.observe(document.body, { childList: true }); }
+  /* 2 Dec 2026 (conversion audit; Faheem chose "Remove the line"): the bag no longer shows the first-order code line.
+     It told a shopper with a full bag that a cheaper price existed elsewhere, and sent them off to fetch it. The
+     welcome sheet still offers the code to new visitors. bagLine() is kept, unused, in case the line comes back. */
 
   /* 14 Nov 2026: the one-line link on product pages opens the sheet (capture.js link) */
   document.addEventListener('click', function (e) {

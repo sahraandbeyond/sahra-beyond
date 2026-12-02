@@ -587,3 +587,9 @@ html body .ssb-sz button.sf-yours:not([aria-pressed="true"]):not(.is-out){box-sh
 /* the chart sheet: the finder first */
 html body .ss-chs-top{margin:4px 0 14px;gap:6px 14px}
 html body .ss-chs-or{font-size:14px;color:#5A6568}
+
+/* ==== 2 Dec 2026, conversion audit (Faheem: "Make all these updates") ====
+   The free size exchange beside the sizes, in the bar's top row (UAE visitors; hidden where the row is too narrow) */
+html body .ssb-r0 .ssb-ex{margin-left:auto;font:500 12.5px/1.2 Archivo,SB Fallback,system-ui,sans-serif;color:#3F6B3A;white-space:nowrap}
+@media(max-width:359px){html body .ssb-r0 .ssb-ex{display:none}}
+@media(min-width:900px){html body .ssb-r0 .ssb-ex{display:none}}
