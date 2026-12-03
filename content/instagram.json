@@ -18,6 +18,78 @@
   },
   "posts": [
     {
+      "id": "Dgb98rLlNz5",
+      "kind": "carousel",
+      "label": "The places we draw, for Eid Al Etihad: seven UAE places behind our pieces, from the Al Quaa dunes to the flamingos of Ras Al Khor",
+      "topic": "places",
+      "wear": [
+        "/places/",
+        "The places"
+      ],
+      "src": "FEED-15-20-Nov-2026/p10_eid-al-etihad_places-we-draw",
+      "srcNote": "Slides are the seven posted image slides, p10_eid-al-etihad_places-we-draw_01 to _07, as WebP. Four photos are by others under CC BY-SA (Kamyana, Khor Fakkan; Karachun, Jazirat Al Hamra; Mohammed Abdul Haris, Ras Al Khor; Nepenthes, Empty Quarter), each credited on its slide as posted; the rest are ours. No prices or offers. No places key: place pages show one card each, and this one would replace each page's own product post."
+    },
+    {
+      "id": "DgaQMbjqmPh",
+      "kind": "reel",
+      "label": "One drive: Al Rams in Ras Al Khaimah, mountains on one side and the sea on the other, in the Khor Fakkan Bay Tee and the Al Aqah Reef Tee",
+      "topic": "places",
+      "wear": [
+        "/products/khor-fakkan-bay-tee-regular/",
+        "The Khor Fakkan Bay Tee"
+      ],
+      "src": "FEED-15-20-Nov-2026/p09_reel_one-drive_al-rams/p09_reel_one-drive_al-rams.mp4",
+      "srcNote": "Site cover is the posted cover, p09_reel_one-drive_al-rams_COVER.jpg, cropped to 4:5 (real footage). The music is generated; the footage is real. Al Rams has no place page, so no places key."
+    },
+    {
+      "id": "DgZLa_9MoR9",
+      "kind": "carousel",
+      "label": "How to collect a Sahra Passport stamp, in five taps: sign in, open the map at the place, step into the circle and collect",
+      "topic": "places",
+      "wear": [
+        "/passport/",
+        "The Sahra Passport"
+      ],
+      "src": "PASSPORT-LAUNCH-30-Nov-2026/how-to-1-Dec",
+      "srcNote": "Slides are the seven posted image slides, passport-how-to_01 to _07, as WebP. The phone screens are the live site with a demo account and a demo check-in at Al Qudra Lakes. Slide 7 lists the credit amounts as posted (AED 15 a stamp, AED 30 golden, AED 5 a city starter stamp, AED 50 for all seven emirates, up to AED 150 a month); if the Passport terms change, this card needs a look."
+    },
+    {
+      "id": "DgX5EwZBpii",
+      "kind": "carousel",
+      "label": "The Sahra Passport is live: visit the places behind our pieces, collect a stamp at each one and earn store credit",
+      "topic": "places",
+      "wear": [
+        "/passport/",
+        "The Sahra Passport"
+      ],
+      "src": "PASSPORT-LAUNCH-30-Nov-2026/carousel",
+      "srcNote": "Slides are the ten posted slides: 01, 07 and 08 are the looping MP4s from carousel/motion/; 03 is the posted version in carousel/posted-30-Nov/ (the carousel/slides/ copy is the earlier wording); the rest are carousel/slides/ as WebP. Cover is slide 1 at 4 s. The stamps are illustrations of our artwork, not garment renders. Slides 1 and 9 show the credit amounts as posted; if the Passport terms change, this card needs a look."
+    },
+    {
+      "id": "DgXrTdVh_nO",
+      "kind": "carousel",
+      "label": "Barr & Bahr: the hoodie on the model by the sea, with the dunes and the wave on the back, the stitched coast line and the cuff up close",
+      "topic": "sahel",
+      "wear": [
+        "/products/barr-and-bahr-hoodie/",
+        "The Barr & Bahr Hoodie"
+      ],
+      "src": "FEED-15-20-Nov-2026/p08_on-the-model_barr-and-bahr",
+      "srcNote": "Slides are the six posted image slides, p08_on-the-model_barr-and-bahr_01 to _06, as WebP; slide 6 shows the full price, AED 229."
+    },
+    {
+      "id": "DgWmq07nr3-",
+      "kind": "reel",
+      "label": "Thank you for coming: our first pop-up at Mirdif Hills, filmed at the stall, with one AI-made flamingo moment",
+      "topic": "community",
+      "wear": [
+        "/t-shirts/",
+        "The tees"
+      ],
+      "src": "POPUP-28-Nov-2026/thank-you-reel/v3-passport-21s/ThankYou_PopUp_E2_upload.mp4",
+      "srcNote": "No posted cover file in the folder (the posted cover is a stall shot without text), so the site cover is the frame at 1.0 s: real footage of the stall under the opening title 'Our first ever pop-up', cropped to 4:5. The flamingo transition is AI-made from the booth screen loop and the music is generated; the post carries the AI label. Visitor faces are blurred, as posted. No products or places keys, so it stays off product and place pages."
+    },
+    {
       "id": "DgVGjUsMipZ",
       "kind": "reel",
       "label": "The Al Quaa Galaxy Tee in the dunes, on him and on her: the Milky Way in gold stipple across the back, a small mark on the chest",

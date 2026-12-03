@@ -1041,6 +1041,25 @@ console.log('\n\x1b[1mhomepage - the scroll journey\x1b[0m');
     const tee = lds(fs.readFileSync(path.join(__dirname, 'products/sahra-trail-tee/index.html'), 'utf8')).find(x => x['@type'] === 'Product');
     check('r160: Trail products name the Sahra Trail brand by its @id', !!tee && tee.brand && tee.brand['@id'] === 'https://www.sahraandbeyond.ae/trail/#brand');
   })();
+  /* r181 (3 Dec 2026, OpenAI Ads pixel): one tag on every page, after the Meta and TikTok tags; production never debugs */
+  (function () {
+    const op = fs.readFileSync(path.join(__dirname, 'assets/openai-pixel.js'), 'utf8');
+    check('r181: the OpenAI pixel has its ID, debug off unless ?oaiq_debug=1, and loads through sbLater', /var PIXEL_ID = 'SoEjAiswpqJM2RTbVAJHTs'/.test(op) && /var DEBUG = false;/.test(op) && /oaiq_debug=1/.test(op) && /w\.sbLater/.test(op) && !/debug:\s*true/.test(op));
+    check('r181: the OpenAI pixel mirrors AddToCart and InitiateCheckout with amounts in fils', /AddToCart: 'items_added', InitiateCheckout: 'checkout_started'/.test(op) && /Math\.round\(n \* 100\)/.test(op));
+    const bad = [];
+    (function walk(d) {
+      for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+        if (['node_modules', '.git', '_backup', '.vercel', 'assets', 'admin'].includes(e.name)) continue;
+        const f = path.join(d, e.name);
+        if (e.isDirectory()) { walk(f); continue; }
+        if (!e.name.endsWith('.html')) continue;
+        const h = fs.readFileSync(f, 'utf8'); if (!/<\/head>/i.test(h)) continue;
+        const n = (h.match(/\/assets\/openai-pixel\.js/g) || []).length, t = h.indexOf('/assets/tiktok-pixel.js'), o = h.indexOf('/assets/openai-pixel.js');
+        if (n !== 1 || (t !== -1 && o < t)) bad.push(path.relative(__dirname, f));
+      }
+    })(__dirname);
+    check('r181: every page (EN and AR) loads the OpenAI pixel once, after the TikTok pixel' + (bad.length ? ' — ' + bad.slice(0, 5).join(', ') : ''), bad.length === 0);
+  })();
   /* r159 (24 Nov 2026, Meta catalogue match): product events name the numeric Shopify product ID (the catalogue's Group ID) */
   (function () {
     const mp = fs.readFileSync(path.join(__dirname, 'assets/meta-pixel.js'), 'utf8');

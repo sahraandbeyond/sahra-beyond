@@ -4490,6 +4490,41 @@ function applyTikTokPixel() {
 }
 applyTikTokPixel();
 
+/* ==========================================================================
+   OpenAI Ads pixel — one script tag, every page (3 Dec 2026)
+   ==========================================================================
+   /assets/openai-pixel.js (Pixel ID SoEjAiswpqJM2RTbVAJHTs; handoff
+   claude/HANDOFF-Website-openai-ads-pixel-3-Dec-2026.md) goes right after the
+   TikTok tag (else the Meta tag, else before </head>) on every built and
+   hand-maintained page, EN and AR. It wraps window.sbMeta after the TikTok
+   pixel does, so it must load after both. Idempotent and deferred; called
+   right after each applyTikTokPixel() pass, before stampAssets gives the tag
+   its ?v= hash. */
+function applyOpenAIPixel() {
+  const TAG = '<script src="/assets/openai-pixel.js" data-oaiq defer></script>';
+  const AFTER = [/<script src="\/assets\/tiktok-pixel\.js(?:\?v=[0-9a-f]*)?"[^>]*><\/script>/i, /<script src="\/assets\/meta-pixel\.js(?:\?v=[0-9a-f]*)?"[^>]*><\/script>/i];
+  const pages = [];
+  (function walk(d) {
+    for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+      if (['node_modules', '.git', '_backup', '.vercel', 'assets', 'admin'].includes(e.name)) continue;
+      const p = path.join(d, e.name);
+      if (e.isDirectory()) walk(p);
+      else if (e.name.endsWith('.html')) pages.push(p);
+    }
+  })(__dirname);
+  let touched = 0, missing = [];
+  for (const f of pages) {
+    const src = fs.readFileSync(f, 'utf8');
+    if (src.indexOf('/assets/openai-pixel.js') !== -1) continue;
+    if (!/<\/head>/i.test(src)) { missing.push(path.relative(__dirname, f)); continue; }
+    const re = AFTER.find(r => r.test(src));
+    const out = re ? src.replace(re, (m) => m + '\n' + TAG) : src.replace(/<\/head>/i, TAG + '\n</head>');
+    if (out !== src) { fs.writeFileSync(f, out); touched++; }
+  }
+  console.log(`  ✓ OpenAI Ads pixel on ${pages.length - missing.length} page(s)` + (touched ? ` (${touched} added)` : '') + (missing.length ? ` - no <head> in: ${missing.join(', ')}` : ''));
+}
+applyOpenAIPixel();
+
 
 /* ==========================================================================
    Shop mega-menu — one script + sheet on every page (18 Sep 2026)
@@ -5493,6 +5528,7 @@ require('./ar-mirror.js').build();
 /* 25 Oct 2026 (retention audit): /sahel/, /trail/, /new/ and the pre-order product pages are written
    after the first pass above, so they had no TikTok pixel. A second pass catches every page. */
 applyTikTokPixel();
+applyOpenAIPixel();   /* 3 Dec 2026: the same second pass for the OpenAI Ads pixel */
 
 
 /* ==========================================================================
