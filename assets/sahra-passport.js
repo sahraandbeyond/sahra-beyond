@@ -122,13 +122,17 @@
       if (!j.ok) { S.msg = j.reason === 'slow_down' ? T.slow : T.signinFail; render(); return; }
       S.session = j.session; S.email = j.email; S.state = j.state; store('sb_pp_s', j.session); store('sb_pp_e', j.email);
       track('passport_signin', { marketing: mkt ? 1 : 0 }); render();
+      match();
     }).catch(function () { S.busy = false; S.msg = T.err; render(); });
   }
   /* one sign-in, one sign-out: My account too. 1 Dec 2026: also ends the Shopify session (as My account does), so the next person
      on a shared phone is asked for their own email code. Deleting the passport signs out here only, to show its message. */
+  /* 7 Dec 2026: Meta advanced matching for a signed-in passport holder (meta-pixel.js hashes it here and keeps only the hash) */
+  function match() { try { if (S.email && window.sbMatch) window.sbMatch({ email: S.email }); } catch (e) { } }
   function signOut(local) {
     var ca = null; try { ca = JSON.parse(read('sb_ca') || 'null'); } catch (e) { }
     S.session = S.email = S.state = null; store('sb_pp_s', null); store('sb_pp_e', null); store('sb_ca', null); S.msg = '';
+    try { if (window.sbMatch) window.sbMatch.clear(); } catch (e) { }
     if (local !== true && ca && ca.i && WWW) { location.href = 'https://shopify.com/authentication/' + SHOP + '/logout?id_token_hint=' + encodeURIComponent(ca.i) + '&post_logout_redirect_uri=' + encodeURIComponent(REDIRECT); return; }
     render();
   }
@@ -501,6 +505,6 @@
 
   if (!finishFromRedirect()) {
     render();
-    if (S.session) api({ action: 'state' }).then(function (j) { if (j.reason === 'signed_out') return signOut(); if (j.ok) { S.state = j.state; if (j.email) S.email = j.email; render(); } }).catch(function () { });
+    if (S.session) api({ action: 'state' }).then(function (j) { if (j.reason === 'signed_out') return signOut(); if (j.ok) { S.state = j.state; if (j.email) S.email = j.email; render(); match(); } }).catch(function () { });
   }
 })();

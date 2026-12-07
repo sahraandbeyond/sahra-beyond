@@ -26,7 +26,7 @@ const QUERY = `query Account {
     firstName lastName displayName
     emailAddress { emailAddress }
     phoneNumber { phoneNumber }
-    defaultAddress { id formatted(withName: true) }
+    defaultAddress { id city countryCode formatted(withName: true) }
     addresses(first: 6) { nodes { id formatted(withName: true) } }
     orders(first: 25, reverse: true) {
       nodes {
@@ -141,7 +141,9 @@ function view(c) {
     credit = { balance: bal.reduce((s, b) => s + b.a, 0), c: (bal[0] && bal[0].c) || 'AED', items };
   }
   return {
-    name: [c.firstName, c.lastName].filter(Boolean).join(' ') || '', first: c.firstName || '',
+    name: [c.firstName, c.lastName].filter(Boolean).join(' ') || '', first: c.firstName || '', last: c.lastName || '',
+    /* 7 Dec 2026: city and country of the default address, for Meta advanced matching (hashed in the browser, meta-pixel.js) */
+    city: (c.defaultAddress && c.defaultAddress.city) || '', cc: (c.defaultAddress && c.defaultAddress.countryCode) || '',
     email: (c.emailAddress && c.emailAddress.emailAddress) || '', phone: (c.phoneNumber && c.phoneNumber.phoneNumber) || '',
     addresses, orders, credit
   };
@@ -184,7 +186,7 @@ function MOCK_DATA(token) {
   return { auth: true, c: {
     firstName: empty ? null : 'Mariam', lastName: empty ? null : 'Al Hammadi', emailAddress: { emailAddress: m[1].toLowerCase() + '@example.com' },
     phoneNumber: empty ? null : { phoneNumber: '+971501234567' },
-    defaultAddress: empty ? null : { id: 'a1', formatted: ['Mariam Al Hammadi', 'Villa 12, Street 4', 'Al Barsha 2', 'Dubai', 'United Arab Emirates'] },
+    defaultAddress: empty ? null : { id: 'a1', city: 'Dubai', countryCode: 'AE', formatted: ['Mariam Al Hammadi', 'Villa 12, Street 4', 'Al Barsha 2', 'Dubai', 'United Arab Emirates'] },
     addresses: { nodes: empty ? [] : [{ id: 'a1', formatted: ['Mariam Al Hammadi', 'Villa 12, Street 4', 'Al Barsha 2', 'Dubai', 'United Arab Emirates'] }, { id: 'a2', formatted: ['Mariam Al Hammadi', 'Office 1804, Tower B', 'Business Bay', 'Dubai', 'United Arab Emirates'] }] },
     orders: { nodes: empty ? [] : [
       { id: 'o3', name: '#1042', processedAt: iso(now - 2 * day), cancelledAt: null, financialStatus: 'PAID', fulfillmentStatus: 'UNFULFILLED', statusPageUrl: 'https://checkout.sahraandbeyond.ae/account/orders/3', totalPrice: { amount: '388.0', currencyCode: 'AED' },

@@ -910,9 +910,15 @@
   }
 
   function metaCheckout() { beginCheckout(); metaInit(); }   /* 25 Oct 2026 (retention audit): GA4 begin_checkout */
+  /* 7 Dec 2026 (handoff claude/HANDOFF-Website-checkout-event-and-advanced-matching-7-Dec-2026.md; Faheem: "Leave it to
+     Shopify"): Meta's InitiateCheckout now comes only from Shopify's Facebook & Instagram channel, when checkout loads. This
+     button used to send its own as well, under a different event ID, so Meta could not merge the two and counted each checkout
+     start about twice (Events Manager, 7 days to 6 Dec: site 5 a day, Shopify 3 a day; 430 copies received in 28 days). The
+     same summary still goes to OpenAI as checkout_started (openai-pixel.js sbOpenAIFrom), and GA4 begin_checkout is
+     beginCheckout(). TikTok's InitiateCheckout already came from its Shopify channel only. */
   function metaInit() {
     try {
-      if (!window.sbMeta || !CART || !CART.cost) return;
+      if (!window.sbOpenAIFrom || !CART || !CART.cost) return;
       var nodes = (CART.lines && CART.lines.edges || []).map(function (e) { return e.node; });
       /* 24 Nov 2026: one entry per product (numeric Shopify product ID, as the Meta catalogue groups them), quantities summed */
       var ids = [], qty = {};
@@ -922,7 +928,7 @@
         if (!qty[n]) { qty[n] = 0; ids.push(n); }
         qty[n] += (l.quantity | 0) || 1;
       });
-      window.sbMeta('InitiateCheckout', { value: Number(CART.cost.subtotalAmount.amount) || 0, currency: CART.cost.subtotalAmount.currencyCode || 'AED',
+      window.sbOpenAIFrom('InitiateCheckout', { value: Number(CART.cost.subtotalAmount.amount) || 0, currency: CART.cost.subtotalAmount.currencyCode || 'AED',
         num_items: CART.totalQuantity || nodes.length, content_type: 'product_group', content_ids: ids.length ? ids : undefined,
         contents: ids.length ? ids.map(function (n) { return { id: n, quantity: qty[n] }; }) : undefined });
     } catch (e) {}

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T08:14:05.594Z",
+ "updated": "2026-12-07T05:17:19.428Z",
  "stock": {
   "al-quaa-galaxy-regular": {
    "S": true,
@@ -11,7 +11,7 @@
    "S": false,
    "M": false,
    "L": false,
-   "XL": false
+   "XL": true
   },
   "empty-quarter-regular": {
    "S": true,
@@ -161,7 +161,7 @@
    "XL": true
   },
   "ras-al-khor-hoodie-oversized": {
-   "S": true,
+   "S": false,
    "M": true,
    "L": true,
    "XL": true

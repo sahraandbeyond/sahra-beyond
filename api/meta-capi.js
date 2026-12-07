@@ -14,6 +14,9 @@
 //
 // Deduplication: event_id arrives from the browser and is passed through
 // unchanged, so Meta collapses the browser and server copy into one event.
+//
+// Advanced matching (7 Dec 2026): user_data may carry em, ph, fn, ln, ct, country
+// as SHA-256 hashes made in the browser; they are passed on beside fbp and fbc.
 
 const crypto = require('crypto');
 
@@ -118,6 +121,15 @@ module.exports = async (req, res) => {
   if (cookies._fbp) userData.fbp = cookies._fbp;
   if (fbc) userData.fbc = fbc;
 
+  // 7 Dec 2026, manual advanced matching: /assets/meta-pixel.js (sbMatch) sends SHA-256 hashes it made in the
+  // shopper's browser, in Meta's field names. Only 64-character lowercase hex passes, so nothing plain can slip
+  // through here; anything else is dropped.
+  ['em', 'ph', 'fn', 'ln', 'ct', 'country'].forEach((k) => {
+    const v = incomingUser[k];
+    if (typeof v === 'string' && /^[a-f0-9]{64}$/.test(v)) userData[k] = [v];
+  });
+
+  // Plain email/phone, if a caller passes them, are hashed here (they win over a stored hash).
   const em = hashEmail(incomingUser.email);
   if (em) userData.em = [em];
   const ph = hashPhone(incomingUser.phone);

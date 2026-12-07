@@ -254,7 +254,10 @@
           /* 25 Oct 2026 (retention audit): the standard lead events, so ads can learn from sign-ups.
              Meta Lead is mirrored to TikTok SubmitForm by assets/tiktok-pixel.js. */
           ev('generate_lead', { lead_source: src, currency: 'AED', value: 0 });
-          try { if (window.sbMeta) window.sbMeta('Lead', { content_name: src }); } catch (e) {}
+          var lead = function () { try { if (window.sbMeta) window.sbMeta('Lead', { content_name: src }); } catch (e) {} };
+          /* 7 Dec 2026: the address they just gave becomes Meta advanced matching (hashed in this browser, meta-pixel.js
+             sbMatch) before the Lead goes, so the Lead's server copy carries it too */
+          try { if (window.sbMatch) window.sbMatch({ email: email }).then(lead, lead); else lead(); } catch (e) { lead(); }
         };
         /* 8 Oct 2026 (Faheem): the success line shows only once Shopify has the address. If saving fails
            we try once more, then say so plainly instead of pretending, so nobody thinks they are on a list

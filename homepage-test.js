@@ -500,7 +500,7 @@ console.log('\n\x1b[1mshop page - the free tote is never listed\x1b[0m');
     check('r167: Founding and Sahel pages carry the same delivery cards and refund line', pdps.every(h => /<span class="sb-amt" data-aed="80">AED 80<\/span>/.test(h) && /Refunds are issued within 5–7 working days of the return arriving/.test(h)) && !/🌍 Worldwide/.test(pdps[0]));   /* r170: the shorter closing line */
     check('r167: the proof quote under the title comes only from the piece\'s own design', /if \(!r && opts\.store === true\)/.test(rp('reviews-render.js')));
     check('r167: Arabic pages tag every English review body, not only the list', /!\/class="rv-title"\/\.test\(el\.open\)/.test(rp('ar-reviews.js')));
-    check('r167: policies: no Pre-orders section, no "from Dubai", updated date, EN and AR', ['policies.html', 'ar/policies.html'].every(f => !/id="preorders"|#preorders/.test(rp(f))) && /We ship from the UAE, worldwide/.test(rp('policies.html')) && /Last updated: 27 November 2026/.test(rp('policies.html')));
+    check('r167: policies: no Pre-orders section, no "from Dubai", updated date, EN and AR', ['policies.html', 'ar/policies.html'].every(f => !/id="preorders"|#preorders/.test(rp(f))) && /We ship from the UAE, worldwide/.test(rp('policies.html')) && /Last updated: (27 November|7 December) 2026/.test(rp('policies.html')));
     check('r167: keyboard: Escape on the bag peek alone returns focus; skip link on product pages', /if \(dd && dd\.classList\.contains\('on'\)\) close\(\)/.test(CT) && /<a class="sb-skip" href="#[^"]+">Skip to content<\/a>/.test(pdps[1]) && /<a class="sb-skip" href="#[^"]+">انتقل إلى المحتوى<\/a>/.test(rp('ar/products/khor-fakkan-bay-tee-regular/index.html')));
     check('r167: shop search knows both languages (data-q)', /data-q="Khor Fakkan Bay Tee تيشيرت خليج خورفكان/.test(bs));
     check('r167: Sahel Polo chart says it is the polo', /<caption>The Sahel Polo &middot; measured flat/.test(rp('products/the-sahel-polo/index.html')));
@@ -1059,6 +1059,22 @@ console.log('\n\x1b[1mhomepage - the scroll journey\x1b[0m');
       }
     })(__dirname);
     check('r181: every page (EN and AR) loads the OpenAI pixel once, after the TikTok pixel' + (bad.length ? ' — ' + bad.slice(0, 5).join(', ') : ''), bad.length === 0);
+  })();
+  /* r182 (7 Dec 2026, handoff checkout-event-and-advanced-matching): Meta InitiateCheckout comes only from Shopify's channel;
+     manual advanced matching keeps SHA-256 hashes only; the privacy policy (EN and AR) says so */
+  (function () {
+    const rd = f => fs.readFileSync(path.join(__dirname, f), 'utf8');
+    const cart = rd('assets/sahra-cart.js'), op = rd('assets/openai-pixel.js'), mp = rd('assets/meta-pixel.js'), capi = rd('api/meta-capi.js');
+    check('r182: the cart no longer sends Meta InitiateCheckout, and still sends OpenAI checkout_started', !/sbMeta\('InitiateCheckout'/.test(cart) && /window\.sbOpenAIFrom\('InitiateCheckout'/.test(cart) && /window\.sbOpenAIFrom = function \(metaName, customData\)/.test(op));
+    check('r182: no other script sends Meta InitiateCheckout', fs.readdirSync(path.join(__dirname, 'assets')).filter(f => /\.js$/.test(f)).every(f => !/sbMeta\(\s*'InitiateCheckout'/.test(rd('assets/' + f))));
+    check('r182: sbMatch hashes in the browser and stores only hashes; the pixel starts with them', /crypto\.subtle\.digest\('SHA-256'/.test(mp) && /fresh\[key\] = hs\[i\]/.test(mp) && /fbq\('init', PIXEL_ID, UM0\)/.test(mp) && /sbMatch\.clear = function/.test(mp));
+    check('r182: the CAPI relay passes on only 64-character hex for em, ph, fn, ln, ct, country', /\['em', 'ph', 'fn', 'ln', 'ct', 'country'\]\.forEach/.test(capi) && /\/\^\[a-f0-9\]\{64\}\$\/\.test\(v\)/.test(capi));
+    check('r182: sign-up forms, My account and the Passport call sbMatch; both sign-outs clear it',
+      /window\.sbMatch\(\{ email: email \}\)/.test(rd('assets/sahra-welcome.js')) && /window\.sbMatch\(\{email:em\}\)/.test(rd('places-page.js')) &&
+      /window\.sbMatch\(\{ email: m\.email, phone: m\.phone/.test(rd('assets/sahra-account.js')) && /window\.sbMatch\.clear\(\)/.test(rd('assets/sahra-account.js')) &&
+      /window\.sbMatch\(\{ email: S\.email \}\)/.test(rd('assets/sahra-passport.js')) && /window\.sbMatch\.clear\(\)/.test(rd('assets/sahra-passport.js')));
+    const en = rd('policies.html'), ar = rd('ar/policies.html');
+    check('r182: the privacy policy names Meta, TikTok, OpenAI and the hashed matching (EN and AR)', /Advertising and matching/.test(en) && /Hashing \(SHA-256\)/.test(en) && !/We do not use cookies for third-party advertising/.test(en) && /الإعلانات والمطابقة/.test(ar) && /SHA-256/.test(ar) && !/لا نستخدم ملفات تعريف الارتباط للإعلانات التابعة لأطراف ثالثة/.test(ar));
   })();
   /* r159 (24 Nov 2026, Meta catalogue match): product events name the numeric Shopify product ID (the catalogue's Group ID) */
   (function () {

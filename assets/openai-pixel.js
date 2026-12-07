@@ -8,9 +8,11 @@
      - loads OpenAI's pixel (oaiq) and sends page_viewed on every page
      - sends contents_viewed on product pages, with the same product Meta's ViewContent names
        (the numeric Shopify product ID, read from window.__SB_PRODUCT that meta-pixel.js sets)
-     - mirrors the cart's Meta events: AddToCart -> items_added, InitiateCheckout ->
-       checkout_started (the conversion Faheem created). Same event_id as the Meta event, so a
-       later server-side copy (OpenAI Conversions API) can be deduplicated.
+     - mirrors the cart's Meta AddToCart as items_added, with the same event_id as the Meta
+       event, so a later server-side copy (OpenAI Conversions API) can be deduplicated.
+     - checkout_started (the conversion Faheem created): since 7 Dec 2026 the cart calls
+       window.sbOpenAIFrom('InitiateCheckout', ...) directly, as Meta's InitiateCheckout now
+       comes from Shopify's channel only.
      - order_created (purchase) is NOT sent here: checkout is on Shopify's domain; a Shopify
        custom pixel handles it (ads chat).
 
@@ -115,4 +117,11 @@
     return true;
   }
   if (!wrapMeta()) document.addEventListener('DOMContentLoaded', wrapMeta);
+
+  /* 7 Dec 2026: the cart's Checkout button no longer sends Meta InitiateCheckout (Shopify's channel does; sahra-cart.js
+     metaInit), so there is no Meta call to mirror. The cart calls this instead, with the summary it used to give Meta, and
+     OpenAI's checkout_started (Faheem's conversion) fires exactly as before. */
+  window.sbOpenAIFrom = function (metaName, customData) {
+    try { if (MIRROR[metaName]) return measure(MIRROR[metaName], toOpenAI(customData, metaName === 'AddToCart')); } catch (e) {}
+  };
 })();

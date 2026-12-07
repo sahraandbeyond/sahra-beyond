@@ -9,6 +9,7 @@
      - fires ViewContent automatically on product pages, read from the
        Product JSON-LD already in the page head (no per-product wiring)
      - exposes window.sbMeta(name, customData, userData) for other scripts
+     - manual advanced matching: window.sbMatch(...) keeps SHA-256 hashes of what a known shopper told us (7 Dec 2026)
      - sends a matching server-side copy of every event to /api/meta-capi
 
    Deduplication: every event carries an event_id sent BOTH browser-side and
@@ -43,7 +44,81 @@
     });
   }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
 
-  fbq('init', PIXEL_ID);
+  /* ---- Manual advanced matching (7 Dec 2026) ----------------------------
+     Handoff claude/HANDOFF-Website-checkout-event-and-advanced-matching-7-Dec-2026.md. Meta's diagnostic: "You have not
+     set up manual advanced matching" (match quality 6.1/10). When a shopper tells us who they are (My account or Passport
+     sign-in, an email sign-up form), window.sbMatch({ email, phone, first, last, city, country }) puts each detail in the
+     form Meta asks for, hashes it with SHA-256 in this browser, and keeps ONLY the hashes (localStorage 'sb_um', 180 days).
+     Nothing plain is stored, and nothing goes in a URL. Faheem, 7 Dec 2026: "Hash in browser, keep hashes only".
+     The hashes go to the browser pixel through fbq('init', PIXEL_ID, hashes) on every later page (Meta takes values that
+     are already hashed as they are), and to /api/meta-capi as user_data on every event (it passes 64-character hashes on,
+     beside fbp and fbc). A different email starts a fresh set (a shared phone). Signing out of My account or the Passport
+     calls sbMatch.clear(). The privacy policy names this (policies.html, r182). */
+  var UM_KEY = 'sb_um', HEX64 = /^[a-f0-9]{64}$/, UM_FIELDS = ['em', 'ph', 'fn', 'ln', 'ct', 'country'];
+  function umRead() {
+    try {
+      var o = JSON.parse(localStorage.getItem(UM_KEY) || 'null');
+      if (!o || typeof o !== 'object') return null;
+      if (o.at && Date.now() - o.at > 180 * 864e5) { localStorage.removeItem(UM_KEY); return null; }
+      return o;
+    } catch (e) { return null; }
+  }
+  function umWrite(o) { try { if (o) localStorage.setItem(UM_KEY, JSON.stringify(o)); else localStorage.removeItem(UM_KEY); } catch (e) {} }
+  /* the stored hashes, in Meta's field names, or null */
+  function umHashes() {
+    var o = umRead(), out = {}, n = 0;
+    if (!o) return null;
+    UM_FIELDS.forEach(function (k) { if (HEX64.test(o[k] || '')) { out[k] = o[k]; n++; } });
+    return n ? out : null;
+  }
+  /* Meta's normalising rules (developers.facebook.com, Customer information parameters) */
+  function nEmail(v) { v = String(v == null ? '' : v).trim().toLowerCase(); return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? v : ''; }
+  /* digits only, country code first, no + or 00. UAE numbers written 05x... or 5x... get 971. */
+  function nPhone(v) {
+    var d = String(v == null ? '' : v).replace(/\D/g, '').replace(/^00/, '');
+    if (/^0\d{8,9}$/.test(d)) d = '971' + d.slice(1);
+    else if (/^5\d{8}$/.test(d)) d = '971' + d;
+    else if (/^9710\d{8,9}$/.test(d)) d = '971' + d.slice(4);   /* +971 050... -> 97150... */
+    return d.length >= 8 && d.length <= 15 ? d : '';
+  }
+  /* names and city: lower case, no spaces or punctuation (Abu Dhabi -> abudhabi); Arabic letters are kept */
+  var STRIP = null;
+  try { STRIP = new RegExp('[\\s\\p{P}\\p{S}]', 'gu'); } catch (e) {}
+  function nText(v) {
+    v = String(v == null ? '' : v);
+    try { v = v.normalize('NFKC'); } catch (e) {}
+    v = v.trim().toLowerCase();
+    return STRIP ? v.replace(STRIP, '') : v.replace(/[\s.,'"`~!@#$%^&*()_+=\[\]{}|\\:;<>?\/-]/g, '');
+  }
+  function nCountry(v) { v = String(v == null ? '' : v).trim().toLowerCase(); return /^[a-z]{2}$/.test(v) ? v : ''; }
+  function sha256(s) {
+    return crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)).then(function (b) {
+      return Array.prototype.map.call(new Uint8Array(b), function (x) { return ('0' + x.toString(16)).slice(-2); }).join('');
+    });
+  }
+  function sbMatch(info) {
+    try {
+      if (!info || !window.crypto || !crypto.subtle || !window.TextEncoder) return Promise.resolve(umHashes());
+      var plain = { em: nEmail(info.email), ph: nPhone(info.phone), fn: nText(info.first), ln: nText(info.last), ct: nText(info.city), country: nCountry(info.country) };
+      var keys = UM_FIELDS.filter(function (k) { return plain[k]; });
+      if (!keys.length) return Promise.resolve(umHashes());
+      return Promise.all(keys.map(function (k) { return sha256(plain[k]); })).then(function (hs) {
+        var fresh = {}, cur = umRead() || {}, next, k;
+        keys.forEach(function (key, i) { fresh[key] = hs[i]; });
+        next = (fresh.em && cur.em && fresh.em !== cur.em) ? {} : cur;   /* someone else's email: start again */
+        for (k in fresh) next[k] = fresh[k];
+        next.at = Date.now();
+        umWrite(next);
+        return umHashes();
+      }).catch(function () { return umHashes(); });
+    } catch (e) { return Promise.resolve(null); }
+  }
+  sbMatch.clear = function () { umWrite(null); };
+  window.sbMatch = sbMatch;
+
+  var UM0 = umHashes();
+  if (UM0) fbq('init', PIXEL_ID, UM0);
+  else fbq('init', PIXEL_ID);
 
   /* ---- Shopify product IDs (24 Nov 2026) -------------------------------
      Meta's catalogue (1599085961950546, synced from Shopify) groups every product
@@ -138,7 +213,11 @@
         event_source_url: location.href,
         custom_data: cd
       };
-      if (userData) payload.user_data = userData;
+      /* the stored advanced-matching hashes (sbMatch), plus anything this call passes (plain email/phone are hashed on the server) */
+      var um = umHashes(), ud = {}, uk;
+      if (um) for (uk in um) ud[uk] = um[uk];
+      if (userData) for (uk in userData) if (Object.prototype.hasOwnProperty.call(userData, uk)) ud[uk] = userData[uk];
+      for (uk in ud) { payload.user_data = ud; break; }
 
       if (window.SB_LIVE === false) return;   /* 13 Nov 2026: no server-side copy from test copies or previews (ga4.js) */
       fetch(CAPI_ENDPOINT, {

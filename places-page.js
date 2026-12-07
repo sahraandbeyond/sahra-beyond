@@ -436,7 +436,9 @@ function clientScript(l, ctx, packItems) {
     var save=function(){try{var w=JSON.parse(localStorage.getItem('sbw.v2')||'{}')||{};w.won=1;w.seen=1;localStorage.setItem('sbw.v2',JSON.stringify(w));}catch(err){}var tz=document.querySelector('.sbw-teaser');if(tz)tz.remove();};
     /* 22 Oct 2026 (Faheem): the first-order code is retired; this form now only joins the list */
     var win=function(){save();cap.classList.add('won');msg.textContent='You are on the list.';tg('guide_signup',{source:'guide-pack',location:${JSON.stringify(l.id)}});
-      try{if(typeof window.sbMeta==='function')window.sbMeta('Lead',{content_name:'guide-pack'});}catch(err){}};
+      var lead=function(){try{if(typeof window.sbMeta==='function')window.sbMeta('Lead',{content_name:'guide-pack'});}catch(err){}};
+      /* 7 Dec 2026: Meta advanced matching (hashed in the browser, meta-pixel.js sbMatch) before the Lead */
+      try{if(window.sbMatch)window.sbMatch({email:em}).then(lead,lead);else lead();}catch(err){lead();}};
     /* the request failed: say plainly that nothing was saved, and let them try again */
     var soft=function(){btn.disabled=false;btn.textContent='Join the list';msg.textContent='We could not add you just now. Please try again, or message us on WhatsApp: +971 58 544 9946.';};
     fetch('/api/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em,source:'guide-pack-'+${JSON.stringify(l.id)}})}).then(function(r){if(r.status===400)throw new Error('email');if(!r.ok)throw new Error('server');return r.json().catch(function(){return {};}).then(function(j){if(j&&j.stored===false)throw new Error('server');return j;});})

@@ -18,6 +18,84 @@
   },
   "posts": [
     {
+      "id": "Dgm9z76q2LE",
+      "kind": "reel",
+      "label": "For the one who runs before work: the Sahra Trail Kit on an early run, the Trail Tee with open mesh at the sides and the 2-in-1 Short with a pocket in the liner",
+      "topic": "trail",
+      "guides": [
+        "/trail/"
+      ],
+      "wear": [
+        "/products/sahra-trail-kit/",
+        "The Sahra Trail Kit"
+      ],
+      "src": "FEED-15-20-Nov-2026/p13_reel_trail_before-work/p13_reel_trail_before-work.mp4",
+      "srcNote": "Site cover is the posted cover, p13_reel_trail_before-work_COVER.jpg, cropped to 4:5 (real footage). The music is generated; the footage is real. No price on screen; the posted caption gives the Kit at AED 308, which is out of date (AED 279 since 18 Nov), so the site label carries no price."
+    },
+    {
+      "id": "DgmZSc2Q_ZC",
+      "kind": "reel",
+      "label": "Find us at Marjan HQ: our stall at the Winter Garden on Al Marjan Island, filmed at night, with the Ras Al Khor Hoodie up close",
+      "topic": "community",
+      "wear": [
+        "/products/ras-al-khor-hoodie/",
+        "The Ras Al Khor Hoodie"
+      ],
+      "src": "MARJAN-STALL-Dec-2026/reel-story-6-Dec/upload/Marjan_Reel_feed_ig.mp4",
+      "srcNote": "Site cover is the posted cover, reel-story-6-Dec/Marjan_Reel_cover.jpg, cropped to 4:5 (real footage of the stall). Cut from Faheem's phone clip of the stall; the night sky above the stall is extended in the edit and the music is generated; the post carries the AI label. The info card reads Fridays to Sundays, 4 to 10 PM, until 20 Dec, with a free bag with every purchase; after 20 Dec this card shows an ended event. No products or places keys, so it stays off product and place pages."
+    },
+    {
+      "id": "DgkjRrzB4ar",
+      "kind": "reel",
+      "label": "Through the Print: the Milky Way over the Al Quaa dunes flies onto the back of the Al Quaa Galaxy Tee, our own drone and night-sky footage joined by CGI transitions",
+      "topic": "brand",
+      "wear": [
+        "/products/al-quaa-galaxy-regular/",
+        "The Al Quaa Galaxy Tee"
+      ],
+      "src": "BLENDER/through-the-print-v2/FINAL/upload/ThroughThePrint_v3_S4_upload.mp4",
+      "srcNote": "Site cover is the posted cover, upload/ThroughThePrint_cover.jpg (the 'Wear a place, not a logo' frame, a real photo of the tee from behind), cropped to 4:5 from y=170 so the whole line shows. The dunes and the Milky Way timelapse are our footage; the transitions are made in Blender (CGI) and the music is generated; the post carries the AI label. No products or places keys, so it stays off product pages (13 Oct rule) and place pages."
+    },
+    {
+      "id": "DgkWtzKBLLm",
+      "kind": "carousel",
+      "label": "Red Island: Al Jazirah Al Hamra on the Ras Al Khaimah coast, a pearl-diving town built from coral and beach rock, and the place behind the Al Hamra Pearl Diver Tee",
+      "topic": "places",
+      "places": [
+        "al-jazirah-al-hamra"
+      ],
+      "wear": [
+        "/products/al-hamra-pearl-diver-tee-regular/",
+        "The Al Hamra Pearl Diver Tee"
+      ],
+      "src": "AL-HAMRA-RED-ISLAND-5-Dec-2026/upload",
+      "srcNote": "Slides are the ten posted motion slides, AlHamra_slide01 to slide10, re-encoded 540 wide without sound (the posted slides carry the generated soundtrack S5). Cover is slide 1 at 4 s (real footage of the coral wall). The history lines follow UNESCO Tentative List entry 6464 and RAK Heritage, as posted. Slide 9 is the doorway photo of Faheem in profile, used as posted on his 5 Dec decision. Slide 10 shows the Al Hamra Pearl Diver Tee at AED 199 and the Passport stamp terms; if the Passport terms change, this card needs a look. On the Al Jazirah Al Hamra place page it takes the place of the 21 Nov Pearl Diver Reel."
+    },
+    {
+      "id": "DghHi6RnemU",
+      "kind": "carousel",
+      "label": "Day or evening: the Khor Fakkan Bay Tee for the warm part of the day or the Ras Al Khor Hoodie for after dark, on the model",
+      "topic": "sahel",
+      "wear": [
+        "/sahel/",
+        "The Sahel collection"
+      ],
+      "src": "FEED-15-20-Nov-2026/p12_which-two_day-or-evening",
+      "srcNote": "Slides are the six posted image slides, p12_which-two_day-or-evening_01 to _06, as WebP; slide 6 shows the full prices, AED 199 and AED 229. No places key, so the Khor Fakkan and Ras Al Khor place pages keep their own posts."
+    },
+    {
+      "id": "DgerEJKBLeI",
+      "kind": "carousel",
+      "label": "Find us on Al Marjan Island: our stall at the Winter Garden, Marjan HQ, for three December weekends, with Spin the Sahra and a Passport stamp",
+      "topic": "community",
+      "wear": [
+        "/passport/",
+        "The Sahra Passport"
+      ],
+      "src": "MARJAN-STALL-Dec-2026",
+      "srcNote": "Slides are the four posted image slides, marjan-stall_slide01 to slide04, as WebP (checked one by one against the post). Slide 3 shows the stall-only Spin the Sahra wheel (up to 60% off one piece bought at the stall that day, or a tote or drawstring bag) and a free bag with every purchase; slide 4 shows the pop-up Passport stamp (AED 15 store credit, 60 days from issue, monthly limit). The stall runs to Sun 20 Dec; after that this card shows an ended event and offer. No products or places keys."
+    },
+    {
       "id": "Dgb98rLlNz5",
       "kind": "carousel",
       "label": "The places we draw, for Eid Al Etihad: seven UAE places behind our pieces, from the Al Quaa dunes to the flamingos of Ras Al Khor",

@@ -89,9 +89,9 @@ try{var g=sessionStorage.getItem('sb_geo');if(g&&/^[A-Z]{2}$/.test(g)){document.
 </script>
 <script defer src="/_vercel/speed-insights/script.js"></script>
 <!-- Meta Pixel + Conversions API -->
-<script src="/assets/meta-pixel.js?v=75c27be1" defer></script>
+<script src="/assets/meta-pixel.js?v=aa99ca7d" defer></script>
 <script src="/assets/tiktok-pixel.js?v=0fe3e185" data-ttq defer></script>
-<script src="/assets/openai-pixel.js?v=6cf30f5c" data-oaiq defer></script>
+<script src="/assets/openai-pixel.js?v=719add72" data-oaiq defer></script>
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1392180882887027&ev=PageView&noscript=1"></noscript>
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":"TouristAttraction","name":"Crescent Moon Lake","description":"A crescent-shaped artificial lake off the beaten track in Dubai's Al Qudra desert, known for oryx sightings at dawn. Reaching it needs a 4x4 — there's no paved road for the final stretch.","url":"https://www.sahraandbeyond.ae/locations/crescent-moon-lake/","address":{"@type":"PostalAddress","addressRegion":"Dubai","addressCountry":"AE"},"geo":{"@type":"GeoCoordinates","latitude":24.787422,"longitude":55.306566},"hasMap":"https://www.google.com/maps/search/?api=1&query=24.787422,55.306566","image":["https://www.sahraandbeyond.ae/uploads/17865510819668242.webp"]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.sahraandbeyond.ae/"},{"@type":"ListItem","position":2,"name":"Places","item":"https://www.sahraandbeyond.ae/places/"},{"@type":"ListItem","position":3,"name":"Crescent Moon Lake","item":"https://www.sahraandbeyond.ae/locations/crescent-moon-lake/"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do I need a 4x4 to reach Crescent Moon Lake?","acceptedAnswer":{"@type":"Answer","text":"Yes, or at least a high-clearance vehicle — the final stretch has no paved road and runs over open sand."}},{"@type":"Question","name":"Can I camp at Crescent Moon Lake?","acceptedAnswer":{"@type":"Answer","text":"Yes, camping is allowed. Pitch well back from the shoreline, keep fires off the shore, take everything home, and check the signage on the day for the current rules on fires and barbecues."}},{"@type":"Question","name":"What wildlife will I see at Crescent Moon Lake?","acceptedAnswer":{"@type":"Answer","text":"Arabian oryx are the most commonly reported sighting, especially at dawn, with gazelle also reported in the area; we found no confirmed source for deer at this specific lake."}},{"@type":"Question","name":"Are there toilets or shade at Crescent Moon Lake?","acceptedAnswer":{"@type":"Answer","text":"No facilities are documented at the lake itself — the nearest are several kilometres back along the Al Qudra lakes road."}},{"@type":"Question","name":"How far is Crescent Moon Lake from Dubai?","acceptedAnswer":{"@type":"Answer","text":"About an hour to an hour and fifteen minutes, including the unpaved final stretch — allow extra time beyond what the straight-line distance suggests."}}]}]</script>
 <style>
@@ -1139,7 +1139,7 @@ html[lang=ar] .rv-text[lang=en]{direction:ltr;text-align:left}
 <link rel="alternate" hreflang="ar" href="https://www.sahraandbeyond.ae/ar/locations/crescent-moon-lake/">
 <link rel="alternate" hreflang="x-default" href="https://www.sahraandbeyond.ae/locations/crescent-moon-lake/">
 <link rel="stylesheet" href="/assets/sahra-welcome.css?v=1f8b212d">
-<script src="/assets/sahra-welcome.js?v=58b95e26" data-sbw defer></script>
+<script src="/assets/sahra-welcome.js?v=ba2c3253" data-sbw defer></script>
 <link rel="stylesheet" href="/assets/sahra-nav.css?v=1fa0edd5">
 <script src="/assets/sahra-nav.js?v=10b84367" data-sbn defer></script>
 <link rel="preload" href="/assets/fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -1876,7 +1876,9 @@ body.dark-bg a:focus-visible,body.dark-bg button:focus-visible{outline-color:#CF
     var save=function(){try{var w=JSON.parse(localStorage.getItem('sbw.v2')||'{}')||{};w.won=1;w.seen=1;localStorage.setItem('sbw.v2',JSON.stringify(w));}catch(err){}var tz=document.querySelector('.sbw-teaser');if(tz)tz.remove();};
     /* 22 Oct 2026 (Faheem): the first-order code is retired; this form now only joins the list */
     var win=function(){save();cap.classList.add('won');msg.textContent='You are on the list.';tg('guide_signup',{source:'guide-pack',location:"crescent-moon-lake"});
-      try{if(typeof window.sbMeta==='function')window.sbMeta('Lead',{content_name:'guide-pack'});}catch(err){}};
+      var lead=function(){try{if(typeof window.sbMeta==='function')window.sbMeta('Lead',{content_name:'guide-pack'});}catch(err){}};
+      /* 7 Dec 2026: Meta advanced matching (hashed in the browser, meta-pixel.js sbMatch) before the Lead */
+      try{if(window.sbMatch)window.sbMatch({email:em}).then(lead,lead);else lead();}catch(err){lead();}};
     /* the request failed: say plainly that nothing was saved, and let them try again */
     var soft=function(){btn.disabled=false;btn.textContent='Join the list';msg.textContent='We could not add you just now. Please try again, or message us on WhatsApp: +971 58 544 9946.';};
     fetch('/api/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em,source:'guide-pack-'+"crescent-moon-lake"})}).then(function(r){if(r.status===400)throw new Error('email');if(!r.ok)throw new Error('server');return r.json().catch(function(){return {};}).then(function(j){if(j&&j.stored===false)throw new Error('server');return j;});})
@@ -2015,7 +2017,7 @@ body.dark-bg a:focus-visible,body.dark-bg button:focus-visible{outline-color:#CF
   addEventListener('keydown',function(e){if(e.key==='Escape')close();});})();</script>
 <script>/* time-limited notes (e.g. this month's dark-sky window) hide themselves once their date passes, even before the next build */(function(){var t=new Date().toISOString().slice(0,10);[].forEach.call(document.querySelectorAll('[data-until]'),function(e){if(t>e.getAttribute('data-until'))e.hidden=true;});})();</script>
 <!-- one cart and one sky for the whole site, so pages cannot drift apart -->
-<script src="/assets/sahra-cart.js?v=bbc74030" defer></script>
+<script src="/assets/sahra-cart.js?v=0118c772" defer></script>
 <script src="/assets/sahra-market.js?v=c24ef9ff" defer></script>
 <script>(function(){
 var cards=[].slice.call(document.querySelectorAll('.ig-card'));if(!cards.length&&!document.querySelector('.ig-foot-card'))return;

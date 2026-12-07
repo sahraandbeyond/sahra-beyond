@@ -125,6 +125,7 @@
   function afterSignin() { freshToken().then(function (tok) { if (!tok) { S.view = 'out'; S.msg = T.signinFail; render(); return; } passportSignin(tok).then(function (st) { S.pp = st; S.ppTried = true; load(); }); }); }
   function signOut() {
     var t = tokens(); clearTokens(); track('account_signout', {});
+    try { if (window.sbMatch) window.sbMatch.clear(); } catch (e) { }   /* 7 Dec 2026: the advanced-matching hashes go with the sign-in */
     if (t && t.i && WWW) { location.href = LOGOUT + '?id_token_hint=' + encodeURIComponent(t.i) + '&post_logout_redirect_uri=' + encodeURIComponent(HOME); return; }
     S = { view: 'out', msg: '' }; render();
   }
@@ -144,6 +145,8 @@
         if (!a.ok && a.reason === 'signed_out') { clearTokens(); S.view = 'out'; render(); return; }
         if (!a.ok) { S.view = 'error'; S.msg = a.reason === 'slow_down' ? T.slow : T.err; render(); return; }
         S.acc = a.account; S.partial = !!a.partial; S.pp = r[1]; S.ppFail = !r[1]; S.view = 'in'; render();
+        /* 7 Dec 2026: Meta advanced matching. meta-pixel.js hashes these in this browser and keeps only the hashes. */
+        try { var m = a.account || {}; if (window.sbMatch) window.sbMatch({ email: m.email, phone: m.phone, first: m.first, last: m.last, city: m.city, country: m.cc }); } catch (e) { }
       });
     });
   }
