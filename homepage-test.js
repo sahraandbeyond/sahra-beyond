@@ -1060,6 +1060,19 @@ console.log('\n\x1b[1mhomepage - the scroll journey\x1b[0m');
     })(__dirname);
     check('r181: every page (EN and AR) loads the OpenAI pixel once, after the TikTok pixel' + (bad.length ? ' — ' + bad.slice(0, 5).join(', ') : ''), bad.length === 0);
   })();
+  /* r183 (7 Dec 2026, Christmas gift search): a Christmas gifts page (EN and AR), /gifts/ leads with Christmas, and one dated line
+     on the home page, /shop/ and product pages until 2 pm UAE on 22 December */
+  (function () {
+    const rd = f => fs.readFileSync(path.join(__dirname, f), 'utf8');
+    const xm = rd('christmas-gifts/index.html'), xa = rd('ar/christmas-gifts/index.html'), gf = rd('gifts/index.html');
+    const txt = h => h.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, '').replace(/<[^>]+>/g, ' ');
+    check('r183: /christmas-gifts/ has its title, FAQPage, gift picks, hero and Arabic twin', /<title>Christmas Gifts in the UAE: For Him &amp; Secret Santa<\/title>/.test(xm) && /"@type":\s*"FAQPage"/.test(xm) && /class="gift-chips"/.test(xm) && /assets\/heroes\/christmas-gifts-1920\.webp/.test(xm) && fs.existsSync(path.join(__dirname, 'assets/heroes/christmas-gifts-960.webp')) && /hreflang="ar" href="https:\/\/www\.sahraandbeyond\.ae\/ar\/christmas-gifts\/"/.test(xm) && /<html[^>]* lang="ar"/.test(xa) && /هدايا الكريسماس في الإمارات/.test(xa));
+    check('r183: the Christmas page states the order-by dates and never an exclamation mark', /2 pm on Tuesday 22 December/.test(xm) && /Monday 14 December/.test(xm) && !/!/.test(txt(xm).replace(/<!--[\s\S]*?-->/g, '').replace(/!important|!==|!=|!\w/g, '')));
+    check('r183: sitemap and footer list the Christmas page; /gifts/ leads with Christmas', /\/christmas-gifts\/<\/loc>/.test(rd('sitemap.xml')) && /href="\/christmas-gifts\/"[^>]*>Christmas gifts/.test(rd('about/index.html')) && /<title>UAE Gifts for Christmas &amp; Souvenirs/.test(gf) && gf.indexOf('For Christmas and New Year') < gf.indexOf('For UAE National Day'));
+    const live = Date.now() < Date.parse('2026-12-22T10:00:00Z');
+    const has = f => /class="[^"]*sb-xmas[^"]*">Christmas gifts: order by 2 pm on 22 December for UAE delivery\. <a href="\/christmas-gifts\/"/.test(rd(f));
+    check('r183: the dated Christmas line is on the home page, /shop/ and product pages until 22 Dec 2 pm UAE (and not after)', ['index.html', 'shop/index.html', 'products/al-hamra-pearl-diver-tee-regular/index.html'].every(f => has(f) === live) && (!live || /sb-ship-uae">Christmas gifts/.test(rd('products/al-quaa-galaxy-regular/index.html')) && /querySelectorAll\('\.sb-xmas'\)/.test(rd('index.html'))));
+  })();
   /* r182 (7 Dec 2026, handoff checkout-event-and-advanced-matching): Meta InitiateCheckout comes only from Shopify's channel;
      manual advanced matching keeps SHA-256 hashes only; the privacy policy (EN and AR) says so */
   (function () {

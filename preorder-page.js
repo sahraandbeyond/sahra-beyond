@@ -943,6 +943,17 @@ function ndLine() {
   if (new Date() > new Date('2026-12-02T20:00:00Z')) return '';
   return `<style>.pn-nd{grid-column:1/-1;margin:0;text-align:center}.pn-nd .pn-tr{font-size:14.5px}</style><p class="pn-nd"><a class="pn-tr" href="/national-day/" data-track="home_national_day">National Day t-shirts for 2 December &rarr;</a></p><script>try{if(new Date()>new Date('2026-12-02T20:00:00Z')){var e=document.querySelector('.pn-nd');e&&e.remove()}}catch(e){}</script>`;
 }
+/* 7 Dec 2026 (Faheem chose "Gift lines across the site", Christmas order-by "earlier to be safe"): one short line linking the
+   Christmas gifts page, on the home page band, /shop/ and (UAE visitors) product pages, until the UAE order-by time, 2 pm on
+   Tuesday 22 December (10:00 UTC). Like ndLine, it leaves the build after that and hides itself in the browser, so a page built
+   earlier never shows it late. cls: the paragraph's class; tag: the click's data-track name; extra: more classes. */
+const XMAS_END = '2026-12-22T10:00:00Z';
+function xmasLine(cls, tag, extra) {
+  if (new Date() > new Date(XMAS_END)) return '';
+  const css = cls === 'pn-nd' ? '<style>.pn-nd{grid-column:1/-1;margin:0;text-align:center;font-size:14.5px}.pn-nd a{color:inherit;text-decoration:underline;text-underline-offset:3px}</style>'
+    : cls === 'ss-xmas' ? '<style>html body .ss .ss-xmas{margin:6px 0 0;padding-inline-start:24px;font-size:14px!important;line-height:21px;color:#444F52}html body .ss .ss-xmas a{color:inherit;text-decoration:underline;text-underline-offset:3px}</style>' : '';
+  return `${css}<p class="${cls} sb-xmas${extra ? ' ' + extra : ''}">Christmas gifts: order by 2 pm on 22 December for UAE delivery. <a href="/christmas-gifts/" data-track="${tag}">Gift ideas</a></p><script>try{if(new Date()>new Date('${XMAS_END}'))[].forEach.call(document.querySelectorAll('.sb-xmas'),function(e){e.remove()})}catch(e){}</script>`;
+}
 function homeNowBand() {
   if (stageNow() !== 2) return '';
   const real = pickNew(p => p.line === 'sahel', true).filter(p => p.images[0] && !p.images[0].mock);
@@ -966,7 +977,7 @@ function homeNowBand() {
   <div class="pn-in">
     <div><p class="pn-k">Sahel &middot; The Coast Edition</p><h2 id="pnH">Sahel is out now</h2><p class="pn-s">Nine designs, from the UAE coast to the Al Qudra lakes. In stock, with free next-day UAE delivery over AED 100.</p></div>
     <div class="pn-g">` + real.map(p => `<a class="pn-c" href="/products/${p.handle}/" aria-label="${p.name}">${imgTag(cardSet(p)[0] || p.images[0], { sizes: '64px', alt: '', bg: '#111A1F' })}</a>`).join('') + `</div>
-    <div class="pn-a"><p><a class="pn-b" href="/sahel/#pieces" data-track="home_sahel_band">Shop Sahel <span aria-hidden="true">&rarr;</span></a></p><p><a class="pn-tr" href="/trail/#pieces" data-track="home_sahel_trail">Sahra Trail running kit is out now too &rarr;</a></p></div>${ndLine()}
+    <div class="pn-a"><p><a class="pn-b" href="/sahel/#pieces" data-track="home_sahel_band">Shop Sahel <span aria-hidden="true">&rarr;</span></a></p><p><a class="pn-tr" href="/trail/#pieces" data-track="home_sahel_trail">Sahra Trail running kit is out now too &rarr;</a></p></div>${ndLine()}${xmasLine('pn-nd', 'home_christmas')}
   </div>
 </section>`;
 }
@@ -1212,6 +1223,7 @@ module.exports = function buildPreorder({ shell, write, SITE }) {
   console.log(`  ✓ pre-order: ${all.length} product pages + /new/ (stage ${stage}${IN_HAND ? ', in hand' : ''})`);
 };
 module.exports.stageNow = stageNow;
+module.exports.xmasLine = xmasLine;
 module.exports.designCardList = designCardList;
 module.exports.stageHead = stageHead;
 module.exports.inc = inc;

@@ -26,6 +26,7 @@ const HERO = {
   'family-friendly-outdoors': ['uploads/places/al-rafisah-dam.jpg', '50% 55%', '40% 55%', 'Guide · Family days out'],
   'fujairah-beaches':         ['uploads/places/dibba.jpg', '50% 55%', '70% 55%', 'Guide · Fujairah coast'],
   'gifts':                    ['shirts/hero-fits.webp', '50% 35%', '62% 35%', 'Shop · Gifts'],
+  'christmas-gifts':          ['journey/plates/alquaa-night.webp', '50% 45%', '35% 45%', 'Christmas · Gifts'],   /* 7 Dec 2026 */
   'hatta-guide':              ['uploads/places/hatta.jpg', '50% 50%', '45% 50%', 'Guide · Hatta'],
   'hiking':                   ['uploads/places/hajar-mountains.jpg', '50% 50%', '45% 50%', 'Guide · Hiking'],
   'hoodies':                  ['uploads/places/ras-al-khor.jpg', '50% 55%', '50% 55%', 'Sahel · Hoodies'],

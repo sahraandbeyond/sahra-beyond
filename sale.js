@@ -121,7 +121,7 @@ S.deco=deco;
    on every product list (EN and /ar/), Discount: All, On sale, 10% off, 50% off, 70% off (only the tiers that the page
    has). Cards are hidden with .sbf-off, never [hidden], so it never fights the /shop/ filters, where it is a row in the
    Filter panel. ?discount=on|10|50|70 opens a page filtered. Gone at END with the sale. */
-var PG=/^\\/(ar\\/)?(shop|t-shirts|t-shirts\\/regular|t-shirts\\/oversized|polos|hoodies|sahel|new|gifts|under-150|men|women|national-day|desert-t-shirts|mountain-t-shirts)\\/?$/,
+var PG=/^\\/(ar\\/)?(shop|t-shirts|t-shirts\\/regular|t-shirts\\/oversized|polos|hoodies|sahel|new|gifts|christmas-gifts|under-150|men|women|national-day|desert-t-shirts|mountain-t-shirts)\\/?$/,
 CARD='.pcard,.nb-c,.po-card,.sp-card,.prow-c,.sh-sc,.prod,.sidx-card',GRID='.prow-g,.pcards,.nb-g,.po-cards,.sp-grid',cur='all',bar=null;
 function hOf(c){var e=c.querySelector('.sb-price[data-handle]');return e?e.getAttribute('data-handle'):'';}
 function cards(){return [].slice.call(document.querySelectorAll(CARD)).filter(function(c){return !c.closest('.sring')&&c.querySelector('.sb-price[data-handle]');});}

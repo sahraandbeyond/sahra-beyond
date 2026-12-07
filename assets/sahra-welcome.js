@@ -95,7 +95,7 @@
   /* 10 Nov 2026 (site scorecard; Faheem: "Quiet it today"): the sale line shows only where there is something to buy
      (home, the shop, the range and category pages, product pages). On every other page (About, the size guide, the place
      guides, the journal, policies) the bar keeps the line it had before the sale. */
-  var SHOPPING = /^\/(ar\/?)?($|(shop|new|sahel|trail|t-shirts(\/(regular|oversized))?|polos|hoodies|activewear|accessories|men|women|gifts|under-150|national-day|desert-t-shirts|mountain-t-shirts)\/?$|products\/)/.test(location.pathname || '/');
+  var SHOPPING = /^\/(ar\/?)?($|(shop|new|sahel|trail|t-shirts(\/(regular|oversized))?|polos|hoodies|activewear|accessories|men|women|gifts|christmas-gifts|under-150|national-day|desert-t-shirts|mountain-t-shirts)\/?$|products\/)/.test(location.pathname || '/');
   function stageAt(now) {
     if (forced !== null) return forced;
     var k = 0;

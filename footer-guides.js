@@ -33,6 +33,7 @@ const SHOP_LINKS = [
   ['/activewear/', 'Activewear'],
   ['/accessories/', 'Accessories'],
   ['/national-day/', 'National Day t-shirts'],
+  ['/christmas-gifts/', 'Christmas gifts'],
   ['/gifts/', 'Gift ideas'],
   ['/under-150/', 'Under AED 150'],
   ['/trail/', 'Sahra Trail'],
