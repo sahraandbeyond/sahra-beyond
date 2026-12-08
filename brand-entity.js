@@ -52,7 +52,7 @@ function org(extra) {
   }, extra || {});
 }
 function website() {
-  return { '@context': 'https://schema.org', '@type': 'WebSite', '@id': SITE + '/#website', name: 'Sahra & Beyond', alternateName: NAMES.slice(0, 3), url: SITE + '/', description: 'Premium tees, polos and hoodies, designed in the UAE for everyone who loves it.', publisher: { '@id': SITE + '/#organization' }, inLanguage: 'en' };
+  return { '@context': 'https://schema.org', '@type': 'WebSite', '@id': SITE + '/#website', name: 'Sahra & Beyond', alternateName: NAMES.slice(0, 3), url: SITE + '/', description: 'Premium tees, polos and hoodies, designed in the UAE for everyone who loves it.', publisher: { '@id': SITE + '/#organization' }, inLanguage: ['en', 'ar'] };   /* 8 Dec 2026 (SEO audit): the site is published in English and Arabic */
 }
 function trailBrand() {
   return { '@context': 'https://schema.org', '@type': 'Brand', name: TRAIL.name, alternateName: 'صحراء تريل', '@id': TRAIL['@id'], url: TRAIL.url, description: TRAIL.description, image: TRAIL.image, sameAs: TRAIL.sameAs, parentOrganization: { '@id': SITE + '/#organization' } };

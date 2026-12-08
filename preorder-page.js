@@ -1148,7 +1148,12 @@ function allSoldOut(h) { try { const st = JSON.parse(require('fs').readFileSync(
 const RETURNS = { '@type': 'MerchantReturnPolicy', applicableCountry: 'AE', returnPolicyCountry: 'AE', returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
   merchantReturnDays: 14, returnMethod: 'https://schema.org/ReturnByMail', returnFees: 'https://schema.org/FreeReturn' };
 /* 5 Nov 2026: UAE delivery is free from AED 100, AED 15 below (Shopify rate); the offer states the rate for its own price */
-const SHIP_UAE = price => ({ '@type': 'OfferShippingDetails', shippingRate: { '@type': 'MonetaryAmount', value: +price < 100 ? '15' : '0', currency: 'AED' }, shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'AE' } });
+/* 8 Dec 2026 (SEO audit): each destination now states its delivery time, as the Founding Edition pages do (build-products.js
+   LD_SHIP): Merchant listings warned "Missing field deliveryTime" on 17 items. UAE next working day; GCC AED 50 (free over
+   AED 229) in 3 to 5 working days. */
+const DT = (a, b) => ({ '@type': 'ShippingDeliveryTime', handlingTime: { '@type': 'QuantitativeValue', minValue: 0, maxValue: 1, unitCode: 'DAY' }, transitTime: { '@type': 'QuantitativeValue', minValue: a, maxValue: b, unitCode: 'DAY' } });
+const SHIP_UAE = price => ({ '@type': 'OfferShippingDetails', shippingRate: { '@type': 'MonetaryAmount', value: +price < 100 ? '15' : '0', currency: 'AED' }, shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'AE' }, deliveryTime: DT(1, 1) });
+const SHIP_GCC = price => ['SA', 'QA', 'OM', 'BH', 'KW'].map(c => ({ '@type': 'OfferShippingDetails', shippingRate: { '@type': 'MonetaryAmount', value: +price > 229 ? '0' : '50', currency: 'AED' }, shippingDestination: { '@type': 'DefinedRegion', addressCountry: c }, deliveryTime: DT(3, 5) }));
 function productLd(p, url, img, desc, stage, SITE) {
   const inWindow = stage === 1 && !p.inHand;
   const more = (p.images || []).slice(1, 3).map(i => `${SITE}/assets/preorder/${i.k}-1200.webp`).filter(u => require('fs').existsSync(require('path').join(__dirname, u.replace(SITE + '/', ''))));
@@ -1156,14 +1161,15 @@ function productLd(p, url, img, desc, stage, SITE) {
     brand: p.line === 'sahel' ? { '@type': 'Brand', name: 'Sahra & Beyond' } : { '@type': 'Brand', name: 'Sahra Trail', '@id': 'https://www.sahraandbeyond.ae/trail/#brand', url: 'https://www.sahraandbeyond.ae/trail/' },   /* 25 Nov 2026: the Sahra Trail brand (brand-entity.js) */ color: p.colour || SEO_COLOUR[p.handle] || undefined, material: SEO_MATERIAL(p),
     offers: { '@type': 'Offer', price: (inWindow ? pre(p.price) : p.price).toFixed(2), priceCurrency: 'AED', url,
       priceValidUntil: inWindow ? '2026-10-29' : `${new Date(now()).getUTCFullYear() + 1}-12-31`, itemCondition: 'https://schema.org/NewCondition',
-      availability: require('./specimen.js').PAUSED[p.handle] || allSoldOut(p.handle) ? 'https://schema.org/OutOfStock' : p.inHand ? (stage === 0 ? 'https://schema.org/PreSale' : 'https://schema.org/InStock') : IN_HAND ? 'https://schema.org/InStock' : 'https://schema.org/PreOrder', shippingDetails: [SHIP_UAE(inWindow ? pre(p.price) : p.price)], hasMerchantReturnPolicy: RETURNS } };
+      availability: require('./specimen.js').PAUSED[p.handle] || allSoldOut(p.handle) ? 'https://schema.org/OutOfStock' : p.inHand ? (stage === 0 ? 'https://schema.org/PreSale' : 'https://schema.org/InStock') : IN_HAND ? 'https://schema.org/InStock' : 'https://schema.org/PreOrder', shippingDetails: [SHIP_UAE(inWindow ? pre(p.price) : p.price)].concat(SHIP_GCC(inWindow ? pre(p.price) : p.price)), hasMerchantReturnPolicy: RETURNS } };
   if (p.fitsList) { prod.inProductGroupWithID = p.key;
     prod.isVariantOf = { '@type': 'ProductGroup', productGroupID: p.key, name: p.name.replace(/&amp;/g, '&'), url: `${SITE}/products/${primaryHandle(p) || p.handle}/`, variesBy: ['https://schema.org/size'] }; }
   const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
     { '@type': 'ListItem', position: 2, name: p.line === 'sahel' ? 'Sahel' : 'Sahra Trail', item: `${SITE}/new/` },
     { '@type': 'ListItem', position: 3, name: p.plain, item: url }] };
-  return [prod, crumbs];
+  /* 8 Dec 2026 (SEO audit): the page's sizes as a ProductGroup with one variant per size (ld-variants.js) */
+  return [require('./ld-variants.js').group(prod, p.handle), crumbs];
 }
 
 /* 27 Nov 2026 (site audit, Faheem: "Make all updates. Hoodies are 100% cotton. Sahel polo is 100% mercerized cotton ...

@@ -54,6 +54,17 @@ function ldGroup(p, SITE) {
   return '"isVariantOf":' + JSON.stringify({ "@type": "ProductGroup", "productGroupID": p.siblingOf, "name": name,
     "url": SITE + '/products/' + p.siblingOf + '-regular/', "brand": { "@type": "Brand", "name": "Sahra & Beyond" } }) + ',"inProductGroupWithID":' + JSON.stringify(p.siblingOf) + ',';
 }
+/* 8 Dec 2026 (SEO audit): the Product JSON-LD below, built as before, then turned into a size group (ld-variants.js):
+   Merchant listings said "Missing field 'size'" on these pages. */
+function ldProduct(p, SITE, J) {
+  const raw = `{"@context":"https://schema.org","@type":"Product","name":${J(p.name)},"sku":${J(p.sku)},"mpn":${J(p.sku)},
+"image":[${[p.imgMain,p.imgFront,p.imgBack,p.imgCompare].filter(Boolean).filter((v,i,a)=>a.indexOf(v)===i).map(v=>J(SITE+v)).join(',')}],
+"description":${J(p.ldDesc)},
+"brand":{"@type":"Brand","name":"Sahra & Beyond"},
+"material":${J(p.garment === 'polo' ? '100% cotton piqué' : '100% combed ring-spun cotton')},
+"color":${J(p.colourName+" (Pantone "+p.colourPantone+")")},${ldRating(p)}${ldReviews(p)}${ldGroup(p, SITE)}"offers":{"@type":"Offer","priceCurrency":"AED","price":${J(String(p.price))},"priceValidUntil":"${new Date().getFullYear() + 1}-12-31","availability":"https://schema.org/${FSOLD(p.id) ? 'OutOfStock' : 'InStock'}","itemCondition":"https://schema.org/NewCondition","url":"${SITE}/products/${p.id}/",${LD_SHIP}}}`;
+  return JSON.stringify(require('./ld-variants.js').group(JSON.parse(raw), p.id));
+}
 const LD_SHIP = '"shippingDetails":['
   + '{"@type":"OfferShippingDetails","shippingRate":{"@type":"MonetaryAmount","value":"0","currency":"AED"},"shippingDestination":{"@type":"DefinedRegion","addressCountry":"AE"},'
   + '"deliveryTime":{"@type":"ShippingDeliveryTime","handlingTime":{"@type":"QuantitativeValue","minValue":0,"maxValue":1,"unitCode":"DAY"},"transitTime":{"@type":"QuantitativeValue","minValue":1,"maxValue":1,"unitCode":"DAY"}}},'
@@ -250,12 +261,7 @@ ${require('./ga4.js').GA4_HEAD}
 <link rel="preconnect" href="https://sahra-beyond.myshopify.com" crossorigin>
 <!-- Product JSON-LD. aggregateRating ONLY from the reviews of this design that the page itself shows (never store-wide, never invented). Shipping and returns match policies.html. -->
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Product","name":${J(p.name)},"sku":${J(p.sku)},"mpn":${J(p.sku)},
-"image":[${[p.imgMain,p.imgFront,p.imgBack,p.imgCompare].filter(Boolean).filter((v,i,a)=>a.indexOf(v)===i).map(v=>J(SITE+v)).join(',')}],
-"description":${J(p.ldDesc)},
-"brand":{"@type":"Brand","name":"Sahra & Beyond"},
-"material":${J(p.garment === 'polo' ? '100% cotton piqué' : '100% combed ring-spun cotton')},
-"color":${J(p.colourName+" (Pantone "+p.colourPantone+")")},${ldRating(p)}${ldReviews(p)}${ldGroup(p, SITE)}"offers":{"@type":"Offer","priceCurrency":"AED","price":${J(String(p.price))},"priceValidUntil":"${new Date().getFullYear() + 1}-12-31","availability":"https://schema.org/${FSOLD(p.id) ? 'OutOfStock' : 'InStock'}","itemCondition":"https://schema.org/NewCondition","url":"${SITE}/products/${p.id}/",${LD_SHIP}}}
+${ldProduct(p, SITE, J)}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[

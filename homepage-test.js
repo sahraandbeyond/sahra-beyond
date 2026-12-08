@@ -1038,7 +1038,7 @@ console.log('\n\x1b[1mhomepage - the scroll journey\x1b[0m');
     check('r160: /trail/ leads its title with Sahra Trail and declares the brand (home page, parent, account)', /<title>Sahra Trail \| /.test(t) && !!b && b['@id'] === 'https://www.sahraandbeyond.ae/trail/#brand' && b.parentOrganization['@id'] === 'https://www.sahraandbeyond.ae/#organization' && (b.sameAs || []).includes('https://www.instagram.com/sahratrail/') && !L.some(x => x.bad));
     const titles = ['sahra-trail-tee', 'sahra-trail-2-in-1-short', 'sahra-trail-kit', 'trailhead-bag'].map(h => (fs.readFileSync(path.join(__dirname, 'products', h, 'index.html'), 'utf8').match(/<title>([^<]*)<\/title>/) || [])[1] || '');
     check('r160: every Trail product title leads with Sahra Trail', titles.every(x => /^Sahra Trail /.test(x)));
-    const tee = lds(fs.readFileSync(path.join(__dirname, 'products/sahra-trail-tee/index.html'), 'utf8')).find(x => x['@type'] === 'Product');
+    const tee = lds(fs.readFileSync(path.join(__dirname, 'products/sahra-trail-tee/index.html'), 'utf8')).find(x => x['@type'] === 'Product' || x['@type'] === 'ProductGroup');   /* r184: a size group */
     check('r160: Trail products name the Sahra Trail brand by its @id', !!tee && tee.brand && tee.brand['@id'] === 'https://www.sahraandbeyond.ae/trail/#brand');
   })();
   /* r181 (3 Dec 2026, OpenAI Ads pixel): one tag on every page, after the Meta and TikTok tags; production never debugs */
@@ -1059,6 +1059,25 @@ console.log('\n\x1b[1mhomepage - the scroll journey\x1b[0m');
       }
     })(__dirname);
     check('r181: every page (EN and AR) loads the OpenAI pixel once, after the TikTok pixel' + (bad.length ? ' — ' + bad.slice(0, 5).join(', ') : ''), bad.length === 0);
+  })();
+  /* r184 (8 Dec 2026, SEO audit quick wins): size groups for Google Shopping, coast pieces on coast guides, redirects, share images */
+  (function () {
+    const rd = f => fs.readFileSync(path.join(__dirname, f), 'utf8');
+    const lds = h => [...h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap(m => { try { const d = JSON.parse(m[1]); return Array.isArray(d) ? d : [d]; } catch (e) { return [{ bad: 1 }]; } });
+    const bad = [];
+    for (const d of fs.readdirSync(path.join(__dirname, 'products'))) {
+      const f = path.join('products', d, 'index.html'); if (!fs.existsSync(path.join(__dirname, f))) continue;
+      const L = lds(rd(f)), g = L.find(x => x['@type'] === 'ProductGroup'), pr = L.find(x => x['@type'] === 'Product');
+      if (L.some(x => x.bad)) { bad.push(d + ' (JSON)'); continue; }
+      if (g) { if (!(g.hasVariant || []).length || !g.hasVariant.every(v => v.size && v.offers && v.offers.validFrom && JSON.stringify(v.offers).includes('deliveryTime'))) bad.push(d); }
+      else if (!pr || !JSON.stringify(pr.offers || {}).includes('validFrom')) bad.push(d + ' (no group)');
+    }
+    check('r184: every product page is a size group (size, validFrom, deliveryTime on each variant) or a one-size Product' + (bad.length ? ' — ' + bad.join(', ') : ''), bad.length === 0);
+    const links = f => [...new Set((rd(f).match(/href="\/products\/[a-z0-9-]+\//g) || []).map(x => x.slice(16, -1)))];
+    check('r184: coast places and the beaches guide show coast pieces, not the desert tees', links('locations/al-rams-beach/index.html').includes('al-hamra-pearl-diver-tee-regular') && links('locations/dibba/index.html').includes('al-aqah-reef-tee-regular') && links('best-beaches/index.html').includes('khor-fakkan-bay-tee-regular') && !links('best-beaches/index.html').includes('hajar-mountains-regular'));
+    const vj = JSON.parse(rd('vercel.json')).redirects, r = s => (vj.find(x => x.source === s) || {}).destination;
+    check('r184: /products/, /locations/ and /shirts/ redirect to real pages', r('/products/') === '/shop/' && r('/locations/') === '/places/' && r('/shirts/') === '/shop/' && r('/policies') === '/policies.html');
+    check('r184: guides share their own photo, not the site icon', !/og:image" content="[^"]*icon-512/.test(rd('wadis/index.html')) && !/og:image" content="[^"]*icon-512/.test(rd('ar/camping/index.html')) && !/og:image" content="[^"]*icon-512/.test(rd('t-shirts/index.html')));
   })();
   /* r183 (7 Dec 2026, Christmas gift search): a Christmas gifts page (EN and AR), /gifts/ leads with Christmas, and one dated line
      on the home page, /shop/ and product pages until 2 pm UAE on 22 December */

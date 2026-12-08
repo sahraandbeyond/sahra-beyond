@@ -1197,7 +1197,10 @@ function shell({ title, desc, canonical, jsonld, bodyHtml, image, activeNav = 'n
   // SERPs truncate around 60 chars; the brand suffix is the first thing to go.
   if (title.length > 60 && / \| Sahra & Beyond$/.test(title)) title = title.replace(/ \| Sahra & Beyond$/, '');
 
-  const ogImg = image || `${SITE}/icon-512.png`;
+  /* 8 Dec 2026 (SEO audit): 84 pages shared the site icon as their link preview. A page without its own image now shares
+     its hero photo (heroes.js), else the brand photo the home page uses. The Arabic mirror copies this tag. */
+  const heroSrc = (() => { const k = String(canonical || '').replace(SITE, '').replace(/^\/|\/$/g, '').replace(/^ar\//, ''); const h = HEROES.HERO && (HEROES.HERO[k] || HEROES.HERO[k.replace(/\//g, '-')]); return h && fs.existsSync(path.join(__dirname, h[0])) ? `${SITE}/${h[0]}` : ''; })();
+  const ogImg = image || heroSrc || `${SITE}/shirts/alquaa-dune-front.jpg`;
   const nav = (href, label, key) => `<a href="${href}"${activeNav === key ? ' class="active"' : ''}>${label}</a>`;
   /* Faheem, 13 Sep: Contact belongs in the menu. 'Home' comes out rather than the bar
      growing to eight items - the logo already links home, and three of eleven audit
@@ -1937,7 +1940,7 @@ const LANDINGS = [
   {
     slug: 'wadis', related: [["/hiking/", "Hiking in the UAE", "Trails, heat and flash-flood safety"], ["/mountain-escapes/", "Mountain escapes", "Cooler air in the Hajar"], ["/locations/wadi-wurayah/", "Wadi Wurayah", "UNESCO site, guided tours only"]],
     h1: 'Wadis in the UAE: Pools, Waterfalls and Where to Go',
-    title: 'Wadis in the UAE: Swimming, Waterfalls & Access | Sahra & Beyond',
+    title: 'Wadis in the UAE: 10 Compared, Swimming & Near Dubai',   /* 8 Dec 2026 (SEO audit): the words searchers use (wadis in uae, wadi near me) */
     desc: 'Ten wadis in the UAE compared: swimming, 4x4, drive from Dubai, permits and best months, plus the UAE’s waterfalls and flash-flood safety.',
     pick: ['wadi-wurayah', 'wadi-naqab', 'wadi-showka', 'wadi-kub', 'al-rafisah-dam'].map(id => locations.find(l => l.id === id)).filter(Boolean),
     intro: "Wadis are the dry valleys that run through the Hajar Mountains, and the UAE's best-known ones sit in Ras Al Khaimah, Fujairah and Sharjah, within about two hours of Dubai. Some hold pools after rain, one has a waterfall that runs all year, and several are better for walking than for swimming.\n\nThis guide compares ten of them side by side, then covers which have water in summer, which are closest to Dubai, the UAE's waterfalls, and the flash-flood and etiquette rules that apply to every wadi. Details are as at 1 October 2026. Access rules change, so check before you go.",
@@ -2131,7 +2134,7 @@ const LANDINGS = [
     },
   {
     slug: 'best-beaches', related: [["/fujairah-beaches/", "Fujairah beaches", "The east coast, beach by beach"], ["/snorkeling/", "Snorkeling in the UAE", "Reefs you can reach from shore"]], h1: 'Best Beaches in the UAE for a Day Out', compare: true,
-    title: 'Best Beaches in the UAE: Quiet & Natural Beaches Compared',
+    title: 'UAE Beaches: The Best Quiet & Natural Beaches, Compared',   /* 8 Dec 2026 (SEO audit): "uae beaches" had 3,026 impressions at #8.8 and 1 click */
     desc: 'Quiet and natural beaches across the UAE compared side by side: which sea, car or 4x4, toilets and the best months, with GPS and a guide for each beach.',
     pick: locations.filter(l => l.category === 'Coast' || l.id === 'al-rams-beach'),
     intro: "With two very different coastlines — the calm Arabian Gulf to the west and the clear, reef-rich Gulf of Oman to the east — the UAE has a beach for every kind of day out. Whether you want gentle water for the family, a snorkel over a living reef or a quiet stretch away from the resorts, the spots below are our favourites.\n\nEach has access notes, the best season and a difficulty rating, so you can pick the right beach for your plans and travel prepared.",
@@ -2302,7 +2305,17 @@ const GUIDE_TEE = {
 /* coast guides: no tee is drawn from the sea yet, so the closer asks instead of forcing a match */
 const GUIDE_ASK = { 'best-beaches': 'the coast', snorkeling: 'Snoopy Island', 'fujairah-beaches': 'the Fujairah coast' };
 /* 23 Oct 2026 (site review): guides whose headline place became a Sahel piece show that piece instead of the general coast block */
-const GUIDE_PIECE = { snorkeling: ['snoopy-island', 'The tee drawn from Al Aqah'], 'fujairah-beaches': ['snoopy-island', 'The tee drawn from Al Aqah'] };
+const GUIDE_PIECE = { snorkeling: ['snoopy-island', 'The tee drawn from Al Aqah'], 'fujairah-beaches': ['snoopy-island', 'The tee drawn from Al Aqah'],
+  /* 8 Dec 2026 (SEO audit): the beaches guide showed desert tees; it now leads with a coast piece */
+  'best-beaches': ['khor-fakkan-beach', 'The tee drawn from Khor Fakkan Bay'] };
+/* 8 Dec 2026 (SEO audit; Faheem chose "Right tees on each guide"): after a coast piece, the rest of the coast line (Sahel,
+   the Coast Edition), not the three desert tees */
+const COAST_KEYS = ['khor-fakkan-bay-tee', 'al-aqah-reef-tee', 'al-hamra-pearl-diver-tee', 'barr-and-bahr', 'khor-fakkan-hoodie'];   /* drawn from the sea or the coastline */
+function coastGrid(placeId) {
+  const PO = require('./preorder-page.js'), lead = PO.pieceFor(placeId);
+  const list = PO.pickNew(p => p.line === 'sahel', true).filter(p => COAST_KEYS.some(k => p.key === k || String(p.handle).indexOf(k) === 0) && !(lead && p.key === lead.key));
+  return list.length ? PO.newBlock({ list, heading: 'More from the coast', kicker: 'Sahel, the Coast Edition', more: '/sahel/', moreText: 'See all of Sahel', fitsLabel: false }) : collectionBlock(null);
+}
 /* the closer's first words, by guide (CRO panel, idea 3) */
 const GUIDE_LEAD = { stargazing: 'Back from the dark?', camping: 'Back from camp?', 'camping-near-dubai': 'Back from camp?', 'secluded-camping': 'Back from camp?', 'desert-camping-beginners': 'Back from the dunes?', 'desert-safari': 'Back from the dunes?', wadis: 'Back from the wadi?', 'mountain-escapes': 'Back from the mountains?', 'hatta-guide': 'Back from Hatta?', hiking: 'After the hike?', 'family-friendly-outdoors': 'Back from the dunes?' };
 LANDINGS.forEach(L => {
@@ -2366,7 +2379,7 @@ LANDINGS.forEach(L => {
     ${Array.isArray(L.related) && L.related.length ? `<section class="guide-sec"><h2>Related guides</h2><nav class="catnav" aria-label="Related guides">${L.related.map(r => `<a href="${r[0]}"><b>${esc(r[1])}</b><span>${esc(r[2] || '')}</span></a>`).join('')}</nav></section>` : ''}
     ${faqHtml}
     ${Array.isArray(L.sources) && L.sources.length ? `<section class="guide-sec guide-src"><h2>Sources</h2><ul>${L.sources.map(r => `<li><a href="${esc(r[1])}" target="_blank" rel="noopener nofollow">${esc(r[0])}</a></li>`).join('')}</ul></section>` : ''}
-    ${GUIDE_TEE[L.slug] ? teeFor(GUIDE_TEE[L.slug], L.h1, GUIDE_LEAD[L.slug]) : GUIDE_PIECE[L.slug] ? require('./preorder-page.js').pieceBlock(GUIDE_PIECE[L.slug][0], GUIDE_PIECE[L.slug][1]) + collectionBlock(null) : (GUIDE_ASK[L.slug] ? askBlock(GUIDE_ASK[L.slug], 'Coast') + collectionBlock(null) : collectionBlock(null))}
+    ${GUIDE_TEE[L.slug] ? teeFor(GUIDE_TEE[L.slug], L.h1, GUIDE_LEAD[L.slug]) : GUIDE_PIECE[L.slug] ? require('./preorder-page.js').pieceBlock(GUIDE_PIECE[L.slug][0], GUIDE_PIECE[L.slug][1]) + coastGrid(GUIDE_PIECE[L.slug][0]) : (GUIDE_ASK[L.slug] ? askBlock(GUIDE_ASK[L.slug], 'Coast') + collectionBlock(null) : collectionBlock(null))}
     ${guideBar(GUIDE_TEE[L.slug] ? PRODUCT_BY_PLACE[GUIDE_TEE[L.slug]] : null)}
     ${newsletterBlock()}
     <p class="back"><a href="/">Back to Sahra &amp; Beyond &rarr;</a></p>
@@ -2507,7 +2520,7 @@ function contactWays() {
       <p class="ab-contact-more">Company and trade-licence details are on the <a href="/contact/">contact page</a>.</p>
     </section>
   </main>`;
-  write('about/index.html', shell({ title, desc, canonical, jsonld, bodyHtml: body, image: SITE + '/icon-512.png', activeNav: 'about' }));
+  write('about/index.html', shell({ title, desc, canonical, jsonld, bodyHtml: body, activeNav: 'about' }));
 })();
 
 // ---- Shop page (generated from shop-preview.html — single source of truth; pre-launch it stays hidden) ----
@@ -2740,7 +2753,7 @@ if (SHOP_FROM_TEMPLATE && (LAUNCHED || REVEALED)) (function () {
 
     <p class="back" style="margin-top:26px"><a href="/shop/">Back to the collection &rarr;</a></p>
   </main>`;
-  write('contact/index.html', shell({ title, desc, canonical, jsonld, bodyHtml: body, image: SITE + '/icon-512.png', activeNav: 'contact' }));
+  write('contact/index.html', shell({ title, desc, canonical, jsonld, bodyHtml: body, activeNav: 'contact' }));
 })();
 
 // ---- The Sahra Passport (29 Nov 2026) ----------------------------------------

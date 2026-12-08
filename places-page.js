@@ -218,6 +218,14 @@ function productPanel(l, ctx) {
         <a class="btn" href="/products/${near.id}/">See the tee &rarr;</a>
       </div></section>`;
   }
+  /* 8 Dec 2026 (SEO audit; Faheem chose "Right tees on each guide"): a coast place with no piece of its own showed the three
+     desert tees. It now shows the Sahel piece from the same sea: the east coast (Gulf of Oman) gets the Al Aqah Reef Tee, the
+     Gulf coast the Al Hamra Pearl Diver Tee, each said plainly to be from another place on that coast. The ask stays below it. */
+  if (coastal) {
+    const east = (+l.lng || 0) > 56.2;
+    const piece = require('./preorder-page.js').pieceBlock(east ? 'snoopy-island' : 'al-jazirah-al-hamra', east ? 'From the same east coast' : 'From the same Gulf coast');
+    if (piece) return piece + (ctx.askBlock ? ctx.askBlock(l.name, l.category).replace('<section class="askcta"', '<section class="askcta lg-rise"') : '');
+  }
   return `${ctx.askBlock ? ctx.askBlock(l.name, l.category).replace('<section class="askcta"', '<section id="tee" data-match="none" class="askcta lg-rise"') : ''}<section class="lg-none lg-rise"><span class="lg-eye">${icon('tee')} The places we have drawn</span>
     <div class="lg-none-g">${cards}</div>
     <a class="btn ghost" href="/t-shirts/">See all t-shirts &rarr;</a></section>`;
