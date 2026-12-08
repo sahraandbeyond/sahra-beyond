@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T13:05:32.723Z",
+ "updated": "2026-12-08T18:30:29.688Z",
  "stock": {
   "al-quaa-galaxy-regular": {
    "S": true,
@@ -177,6 +177,12 @@
    "M": true,
    "L": true,
    "XL": true
+  },
+  "next-order-credit-30": {
+   "Default Title": true
+  },
+  "next-order-credit-50": {
+   "Default Title": true
   }
  }
 }

@@ -231,7 +231,7 @@
      syncGift() is chained OUTSIDE the queued closure: calling queue() from
      inside a queued function and awaiting it would deadlock the chain. */
   function afterMutation(c) {
-    return syncGift().then(syncBag).then(function () { return CART || c; });
+    return syncGift().then(syncBag).then(syncCredit).then(function () { return CART || c; });
   }
   /* opts.gift === false: this item does not earn the free tote (it IS a tote).
      Only affects the empty-cart path, which has to decide before a cart exists;
@@ -303,7 +303,7 @@
   }
   function realQty() {
     var n = 0;
-    cartNodes().forEach(function (l) { if (!isGift(l) && !isFreeBag(l)) n += (l.quantity || 0); });
+    cartNodes().forEach(function (l) { if (!isGift(l) && !isFreeBag(l) && !isCredit(l)) n += (l.quantity || 0); });
     return n;
   }
   /* ---- the Trailhead Bag, free with Sahra Trail (20 Nov 2026, Faheem: "drawstring bag with trail items"; chose one bag per
@@ -351,8 +351,56 @@
     /* 21 Nov 2026 (Faheem: "Sahra tote should not go with trail orders if we're giving away the drawstring bag";
        chose "Bag only" for mixed orders): any Trail piece means the Trailhead Bag replaces the tote. */
     if (trailQty() > 0) return 0;
-    cartNodes().forEach(function (l) { var h = l && l.merchandise && l.merchandise.product && l.merchandise.product.handle; if (!isGift(l) && !isTote(l) && h !== 'trailhead-bag') n += (l.quantity || 0); });
+    cartNodes().forEach(function (l) { var h = l && l.merchandise && l.merchandise.product && l.merchandise.product.handle; if (!isGift(l) && !isTote(l) && !isCredit(l) && h !== 'trailhead-bag') n += (l.quantity || 0); });
     return n;
+  }
+
+  /* ---- r186 (8 Dec 2026, Faheem: "We need to show that we're adding it alongside the order for free"; chose "Bag and
+     checkout" and "AED 30 credit for your next order — FREE"). Every paid order earns store credit for the next one (Flow
+     "Store credit: earn on paid order", 27 Nov): AED 30, AED 50 when the order is AED 359 or more after discounts. Two hidden
+     AED 0 products (Headless channel only, nothing to ship, stock not tracked) carry it as a line, so the bag, Shopify's
+     order summary and the confirmation email all show it. The credit itself still comes from the Flow once the order is paid.
+     Same three rules as the tote: never breaks a real add, goes through the queue, at most one mutation per pass. */
+  var CREDIT_VARIANT = { 30: 'gid://shopify/ProductVariant/71325267067068', 50: 'gid://shopify/ProductVariant/71325267361980' };
+  var CREDIT_AT = 359;   /* AED, the Flow's threshold (order subtotal after discounts) */
+  function isCredit(node) {
+    var id = node && node.merchandise && node.merchandise.id;
+    return !!id && (id === CREDIT_VARIANT[30] || id === CREDIT_VARIANT[50]);
+  }
+  function creditOf(node) { return node && node.merchandise && node.merchandise.id === CREDIT_VARIANT[50] ? 50 : 30; }
+  /* 0 (nothing paid for), 30 or 50. The paid lines are summed after their discounts (the pair price), as the Flow reads the
+     order. Another currency is turned back into AED at the page's own rate; with no rate the bag promises the smaller
+     amount, never more than the Flow will pay. A discount code typed at checkout is not known here. */
+  function creditWanted() {
+    var paid = 0, cur = 'AED';
+    cartNodes().forEach(function (l) {
+      if (isGift(l) || isFreeBag(l) || isCredit(l)) return;
+      var c = l.cost && l.cost.totalAmount; if (!c) return;
+      paid += parseFloat(c.amount) || 0; cur = c.currencyCode || cur;
+    });
+    if (!(paid > 0)) return 0;
+    var aed = paid;
+    if (cur !== 'AED') { var rt = 0; try { rt = window.SBMoney && window.SBMoney.rate && window.SBMoney.rate(); } catch (e) {} aed = rt ? paid / rt : 0; }
+    /* another currency is rounded by Shopify and the page rate is the highest seen, so an AED 359 pair can convert to a
+       little under 359: allow 1.5% there; AED carts are exact */
+    return aed >= (cur === 'AED' ? CREDIT_AT - 0.005 : CREDIT_AT * 0.985) ? 50 : 30;
+  }
+  var CREDIT_SYNCED = false;
+  function syncCredit() {
+    return queue(function () {
+      if (!CART || !CART.id) return CART;
+      var want = creditWanted(), have = cartNodes().filter(isCredit), op = null;
+      if (!want && have.length) op = { m: GIFT_RM, v: { id: CART.id, l: have.map(function (n) { return n.id; }) }, k: 'cartLinesRemove' };
+      else if (want && !have.length) op = { m: GIFT_ADD, v: { id: CART.id, l: [{ merchandiseId: CREDIT_VARIANT[want], quantity: 1 }] }, k: 'cartLinesAdd' };
+      else if (want && have.length > 1) op = { m: GIFT_RM, v: { id: CART.id, l: have.slice(1).map(function (n) { return n.id; }) }, k: 'cartLinesRemove' };
+      else if (want && (creditOf(have[0]) !== want || have[0].quantity !== 1)) op = { m: GIFT_SET, v: { id: CART.id, l: [{ id: have[0].id, merchandiseId: CREDIT_VARIANT[want], quantity: 1 }] }, k: 'cartLinesUpdate' };
+      if (!op) return CART;
+      return sf(op.m, op.v).then(function (d) {
+        var r = d && d[op.k];
+        if (r && r.cart && !(r.userErrors && r.userErrors.length)) { CART = r.cart; draw(); }
+        return CART;
+      }).catch(function () { return CART; });
+    });
   }
 
   function syncGift() {
@@ -378,14 +426,16 @@
          top (newest first). Rebuild the cart instead — gift listed first, so it
          is the oldest line — and only switch to the new cart if it carries every
          real item the customer had; otherwise fall back to the plain add. */
-      var reals = cartNodes().filter(function (n) { return !isGift(n); })
+      /* r186: the next-order credit rides with the tote at the old end, so checkout lists both after the pieces */
+      var cw = creditWanted(), head = (cw ? [{ merchandiseId: CREDIT_VARIANT[cw], quantity: 1 }] : []).concat([{ merchandiseId: GIFT_VARIANT, quantity: 1 }]);
+      var reals = cartNodes().filter(function (n) { return !isGift(n) && !isCredit(n); })
         .map(function (n) { var o = { merchandiseId: n.merchandise.id, quantity: n.quantity }; if (n.attributes && n.attributes.length) o.attributes = n.attributes.map(function (a) { return { key: a.key, value: a.value }; }); return o; });   /* line attributes travel too (the free Trailhead Bag's _free mark) */
       return sf('mutation($l:[CartLineInput!]!,$cc:CountryCode!,$a:[AttributeInput!]){cartCreate(input:{lines:$l,buyerIdentity:{countryCode:$cc},attributes:$a}){cart{' + CFRAG + '}userErrors{message}}}',
-                { l: [{ merchandiseId: GIFT_VARIANT, quantity: 1 }].concat(reals), cc: BUYER_CC, a: (CREATE_ATTR = attrNow()) })
+                { l: head.concat(reals), cc: BUYER_CC, a: (CREATE_ATTR = attrNow()) })
         .then(function (d) {
           var r = d && d.cartCreate, c = r && r.cart;
           var want = reals.reduce(function (n, x) { return n + x.quantity; }, 0);
-          var kept = c ? (c.lines.edges || []).reduce(function (n, e) { return n + (isGift(e.node) ? 0 : e.node.quantity); }, 0) : -1;
+          var kept = c ? (c.lines.edges || []).reduce(function (n, e) { return n + (isGift(e.node) || isCredit(e.node) ? 0 : e.node.quantity); }, 0) : -1;
           if (!c || (r.userErrors && r.userErrors.length) || kept !== want || !giftIn(c)) return run();
           CART = c; setCid(c.id); attrOk(attrKey(c.id, CREATE_ATTR)); draw();
           return CART;
@@ -413,7 +463,7 @@
   var STR = {
     en: {
       bag: 'Bag', yourBag: 'Your bag', close: 'Close bag', empty: 'Your bag is empty.', emptySub: 'Every piece is drawn from a real place in the UAE.', shop: 'Shop all pieces',
-      piece1: '1 piece', pieces: '{n} pieces', plusTote: ' + free tote', plusBag: ' + free bag', freeBagT: 'The Trailhead Bag', freeBagSub: 'Free with Sahra Trail', going: 'Taking you to secure checkout\u2026', size: 'Size {s}', changeSize: 'Change size, now {s}', loadingSizes: 'Loading sizes…', soldOut: 'sold out',
+      piece1: '1 piece', pieces: '{n} pieces', plusTote: ' + free tote', plusBag: ' + free bag', plusCredit: ' + AED {a} credit', creditT: 'AED {a} credit for your next order', creditFree: 'FREE', creditSub: 'Added to your account when you pay', freeBagT: 'The Trailhead Bag', freeBagSub: 'Free with Sahra Trail', going: 'Taking you to secure checkout\u2026', size: 'Size {s}', changeSize: 'Change size, now {s}', loadingSizes: 'Loading sizes…', soldOut: 'sold out',
       teeShort: 'Tee {a} · Short {b}', oneSize: 'One size', remove: 'Remove', removeA: 'Remove {t}', removed: 'Removed {t}', undo: 'Undo',
       dec: 'One fewer', inc: 'One more', qty: 'Quantity', capped: 'No more in this size',
       tote: 'The Sahra Tote', yoursFree: 'yours free', toteSub: 'Free with your order', free: 'Free',
@@ -436,7 +486,7 @@
     },
     ar: {
       bag: 'السلة', yourBag: 'سلّتك', close: 'إغلاق السلة', empty: 'سلّتك فارغة.', emptySub: 'كل قطعة مستوحاة من مكان حقيقي في الإمارات.', shop: 'تسوّق كل القطع',
-      piece1: 'قطعة واحدة', piece2: 'قطعتان', plusTote: ' + حقيبة هدية مجانية', plusBag: ' + حقيبة ترايلهيد مجانية', freeBagT: 'حقيبة ترايلهيد', freeBagSub: 'مجانًا مع صحراء تريل', going: 'جارٍ نقلك إلى صفحة الدفع الآمن\u2026', pieces: '{n} قطع', piecesMany: '{n} قطعة',
+      piece1: 'قطعة واحدة', piece2: 'قطعتان', plusTote: ' + حقيبة هدية مجانية', plusBag: ' + حقيبة ترايلهيد مجانية', plusCredit: ' + رصيد {a} درهمًا', creditT: 'رصيد {a} درهمًا لطلبك القادم', creditFree: 'مجانًا', creditSub: 'يُضاف إلى حسابك عند الدفع', freeBagT: 'حقيبة ترايلهيد', freeBagSub: 'مجانًا مع صحراء تريل', going: 'جارٍ نقلك إلى صفحة الدفع الآمن\u2026', pieces: '{n} قطع', piecesMany: '{n} قطعة',
       size: 'المقاس {s}', changeSize: 'تغيير المقاس، الآن {s}', loadingSizes: 'جارٍ تحميل المقاسات…', soldOut: 'نفد',
       teeShort: 'التيشيرت {a} · الشورت {b}', oneSize: 'مقاس واحد', remove: 'إزالة', removeA: 'إزالة {t}', removed: 'أُزيل: {t}', undo: 'تراجع',
       dec: 'إنقاص الكمية', inc: 'زيادة الكمية', qty: 'الكمية', capped: 'لا مزيد بهذا المقاس',
@@ -624,7 +674,7 @@
       setQty(line, next);
     });
     $('sbUndoB').addEventListener('click', undo);
-    $('sbBagWa').addEventListener('click', function () { try { if (window.track && CART && CART.lines) { var its = CART.lines.edges.map(function (e) { return e.node; }).filter(function (l) { return !isGift(l) && !isFreeBag(l); }).map(function (l) { return gaItem(l); }); track('bag_whatsapp', { items: its, via: 'bag' }); track('whatsapp_click', { placement: 'bag', items: its }); } if (window.sbMeta) window.sbMeta('Contact', { content_type: 'product', contact_reason: 'bag' }); } catch (e) {} });   /* r171: also whatsapp_click (placement bag), as every other WhatsApp link */
+    $('sbBagWa').addEventListener('click', function () { try { if (window.track && CART && CART.lines) { var its = CART.lines.edges.map(function (e) { return e.node; }).filter(function (l) { return !isGift(l) && !isFreeBag(l) && !isCredit(l); }).map(function (l) { return gaItem(l); }); track('bag_whatsapp', { items: its, via: 'bag' }); track('whatsapp_click', { placement: 'bag', items: its }); } if (window.sbMeta) window.sbMeta('Contact', { content_type: 'product', contact_reason: 'bag' }); } catch (e) {} });   /* r171: also whatsapp_click (placement bag), as every other WhatsApp link */
     /* the peek */
     $('sbPkOpen').addEventListener('click', function () { hidePeek(); open(); });
     $('sbPkX').addEventListener('click', hidePeek);
@@ -864,7 +914,7 @@
   /* ---- Remove with Undo: the line goes at once; Undo puts the same variant back ---- */
   function remember(lineId) {
     var l = null; cartNodes().forEach(function (n) { if (n.id === lineId) l = n; });
-    if (!l || isGift(l)) return;
+    if (!l || isGift(l) || isCredit(l)) return;
     var lh = l.merchandise.product && l.merchandise.product.handle;
     undoInfo = { vid: l.merchandise.id, qty: l.quantity || 1, title: nameOf(lh, (l.merchandise.product && l.merchandise.product.title) || '', true) };
     var u = $('sbUndo'), t = $('sbUndoT'); if (!u || !t) return;
@@ -923,6 +973,7 @@
       /* 24 Nov 2026: one entry per product (numeric Shopify product ID, as the Meta catalogue groups them), quantities summed */
       var ids = [], qty = {};
       nodes.forEach(function (l) {
+        if (isCredit(l)) return;   /* r186: the next-order credit is not a catalogue product */
         var m = l && l.merchandise, n = m && m.product ? pidNum(m.product.id) : (m ? sbPid().byVariant[m.id] : '');
         if (!n) return;
         if (!qty[n]) { qty[n] = 0; ids.push(n); }
@@ -956,8 +1007,8 @@
        UAE delivery is free, so an AED 0 order would otherwise look orderable.
        Shopify also refuses it (the UAE rate needs TOTAL_PRICE >= 1), but the
        UI must not offer what the server will reject. */
-    var realLines = lines.filter(function (l) { return !isGift(l) && !isFreeBag(l); });
-    var gifts = lines.filter(isGift).concat(lines.filter(isFreeBag));
+    var realLines = lines.filter(function (l) { return !isGift(l) && !isFreeBag(l) && !isCredit(l); });
+    var gifts = lines.filter(isGift).concat(lines.filter(isFreeBag)).concat(lines.filter(isCredit));   /* r186: the next-order credit last */
     var cnt = $('sbCountT'), gr = $('sbGiftRow'), bu = $('sbBundle');
     if (!realLines.length) {
       body.innerHTML = err + '<div class="sb-empty"><p>' + T('empty') + '</p><small>' + T('emptySub') + '</small><a href="' + (AR ? '/ar/shop/' : '/shop/') + '">' + T('shop') + '</a></div>';
@@ -967,7 +1018,7 @@
       if (bu) { bu.hidden = true; bu.innerHTML = ''; }
       return;
     }
-    if (cnt) cnt.textContent = piecesT(realQty()) + (lines.some(isGift) ? T('plusTote') : '') + (lines.some(isFreeBag) ? T('plusBag') : '');   /* 18 Nov 2026: "1 piece + free tote", as checkout counts 2 */
+    if (cnt) cnt.textContent = piecesT(realQty()) + (lines.some(isGift) ? T('plusTote') : '') + (lines.some(isFreeBag) ? T('plusBag') : '') + (lines.some(isCredit) ? T('plusCredit', { a: creditOf(lines.filter(isCredit)[0]) }) : '');   /* r186: + the credit line, as checkout counts it. 18 Nov 2026: "1 piece + free tote", as checkout counts 2 */
 
     /* the tote is listed last, whatever order Shopify returns */
     body.innerHTML = err + realLines.concat(gifts).map(function (l) {
@@ -981,6 +1032,16 @@
           '<div class="sb-lt">' +
             '<span class="sb-gift-t">' + T('freeBagT') + ' &mdash; ' + T('yoursFree') + '</span>' +
             '<span class="sb-gift-p"><small>' + T('freeBagSub') + '</small></span>' +
+          '</div>' +
+        '</div>';
+      }
+      if (isCredit(l)) {
+        var ca = creditOf(l);
+        return '<div class="sb-line sb-gift sb-gift-credit">' +
+          '<span class="sb-th"><img src="/assets/credit/credit-' + ca + '-128.webp" alt="" width="64" height="64" loading="lazy"></span>' +
+          '<div class="sb-lt">' +
+            '<span class="sb-gift-t">' + T('creditT', { a: ca }) + ' &mdash; ' + T('creditFree') + '</span>' +
+            '<span class="sb-gift-p"><small>' + T('creditSub') + '</small></span>' +
           '</div>' +
         '</div>';
       }
@@ -1344,17 +1405,20 @@
            add) a fast click on Checkout shipped two totes for one payment.
            earnsGift is passed by the caller because a variant id alone cannot be
            resolved to a product handle without another round trip. */
-        if (!earnsGift) return createWith(real).then(function (d) {
+        /* r186: every first add is a paid piece, so the cart starts with the next-order credit as its oldest line (checkout
+           lists it last); syncCredit() sets the amount once the cart exists. If Shopify refuses it, the piece goes in alone. */
+        var cred = [{ merchandiseId: CREDIT_VARIANT[30], quantity: 1 }];
+        var hasReal = function (d) { var r = d && d.cartCreate; return r && r.cart && !(r.userErrors && r.userErrors.length) &&
+          (r.cart.lines.edges || []).some(function (e) { return e.node.merchandise && e.node.merchandise.id === variantId; }); };
+        if (!earnsGift) return createWith(cred.concat(real)).then(function (d) { return hasReal(d) ? d : createWith(real); }, function () { return createWith(real); }).then(function (d) {
           var r = d.cartCreate;
           if (r && r.userErrors && r.userErrors.length) throw new Error(r.userErrors[0].message);
           if (!r || !r.cart) throw new Error('Could not start a cart.');
           return r.cart;
         });
-        return createWith([{ merchandiseId: GIFT_VARIANT, quantity: 1 }].concat(real))
+        return createWith(cred.concat([{ merchandiseId: GIFT_VARIANT, quantity: 1 }]).concat(real))
           .then(function (d) {
-            var r = d && d.cartCreate, ok = r && r.cart && !(r.userErrors && r.userErrors.length) &&
-              (r.cart.lines.edges || []).some(function (e) { return e.node.merchandise && e.node.merchandise.id === variantId; });
-            return ok ? d : createWith(real);
+            return hasReal(d) ? d : createWith(real);
           }, function () { return createWith(real); })
           .then(function (d) {
             var r = d.cartCreate;
@@ -1409,6 +1473,7 @@
         }
         badge(CART ? CART.totalQuantity : 0);
         draw();                      /* bug 1 */
+        if (CART && CART.id && !CREDIT_SYNCED) { CREDIT_SYNCED = true; setTimeout(syncCredit, 0); }   /* r186: a cart made before the credit line gets it on the first visit, once */
         return CART;
       })
       .catch(function () {
@@ -1482,6 +1547,7 @@
         .then(function (d) {
           var r = d.cartBuyerIdentityUpdate;
           if (r && r.cart) { CART = r.cart; draw(); }
+          if (r && r.cart) setTimeout(syncCredit, 0);   /* r186: a new currency can move the credit across AED 359 (outside this queued closure: no deadlock) */
           /* userErrors here mean the market is not enabled for that country —
              the cart simply stays in its current currency. Not an error the
              customer can act on, so nothing is shown. */

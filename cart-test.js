@@ -81,10 +81,14 @@ function freshDom() {
    and subtotal assertion in this file silently drifts once auto-add ships. */
 const GIFT = 'gid://shopify/ProductVariant/47389880615100';
 const CHEAP = 'gid://variant/CHEAP';   /* 5 Nov 2026: a line under the AED 100 UAE free-delivery threshold (68.70, the 11.11 Sahra Polo) */
+/* r186: the next-order credit lines, AED 0 like the tote */
+const CREDIT30 = 'gid://shopify/ProductVariant/71325267067068', CREDIT50 = 'gid://shopify/ProductVariant/71325267361980';
+const isCreditVid = v => v === CREDIT30 || v === CREDIT50;
 const isGiftNode = n => n && n.merchandise && n.merchandise.id === GIFT;
+const isExtraNode = n => isGiftNode(n) || (n && n.merchandise && isCreditVid(n.merchandise.id));
 /* What the customer thinks is in the basket: the gift is not their doing. */
 const realQty = env => (env.api.state()?.lines?.edges || [])
-  .filter(e => !isGiftNode(e.node)).reduce((n, e) => n + e.node.quantity, 0);
+  .filter(e => !isExtraNode(e.node)).reduce((n, e) => n + e.node.quantity, 0);
 
 /* ---- fake Shopify ----------------------------------------------------- */
 function makeServer() {
@@ -105,10 +109,15 @@ function makeServer() {
       buyerIdentity: { countryCode: c.cc || 'AE' },
       totalQuantity: c.lines.reduce((n, l) => n + l.quantity, 0),
       cost: { subtotalAmount: { amount: String(c.lines.reduce((n, l) =>
-        n + (l.vid === GIFT ? 0 : l.quantity * (c.cur === 'KWD' ? 16.55 : l.vid === CHEAP ? 68.7 : 149.5)), 0)), currencyCode: c.cur || 'AED' } },
+        n + (l.vid === GIFT || isCreditVid(l.vid) ? 0 : l.quantity * (c.cur === 'KWD' ? 16.55 : l.vid === CHEAP ? 68.7 : 149.5)), 0)), currencyCode: c.cur || 'AED' } },
       lines: { edges: c.lines.map(l => ({ node: {
         id: l.id, quantity: l.quantity,
-        merchandise: l.vid === GIFT
+        /* r186: line costs, so the next-order credit can be worked out (the pair price is not modelled here) */
+        cost: (function () { const u = l.vid === GIFT || isCreditVid(l.vid) ? 0 : (c.cur === 'KWD' ? 16.55 : l.vid === CHEAP ? 68.7 : 149.5); const a = { amount: String(+(u * l.quantity).toFixed(2)), currencyCode: c.cur || 'AED' }; return { totalAmount: a, subtotalAmount: a }; })(),
+        merchandise: isCreditVid(l.vid)
+          ? { id: l.vid, title: 'Default Title', availableForSale: true, price: { amount: '0.00', currencyCode: 'AED' },
+              product: { title: (l.vid === CREDIT50 ? 'AED 50' : 'AED 30') + ' credit for your next order', handle: l.vid === CREDIT50 ? 'next-order-credit-50' : 'next-order-credit-30', featuredImage: null } }
+          : l.vid === GIFT
           ? { id: GIFT, title: 'One size', availableForSale: true,
               price: { amount: '0.00', currencyCode: 'AED' },
               product: { title: 'Sahra Tote — Founding Edition gift', handle: 'sahra-tote-founding-edition-gift', featuredImage: null } }
@@ -142,7 +151,7 @@ function makeServer() {
       return Promise.resolve({ cartLinesAdd: { cart: shape(c), userErrors: [] } });
     }
     if (op === 'cartLinesUpdate') {
-      vars.l.forEach(u => { const l = c.lines.find(x => x.id === u.id); if (l) l.quantity = u.quantity; });
+      vars.l.forEach(u => { const l = c.lines.find(x => x.id === u.id); if (l) { l.quantity = u.quantity; if (u.merchandiseId) l.vid = u.merchandiseId; } });
       return Promise.resolve({ cartLinesUpdate: { cart: shape(c), userErrors: [] } });
     }
     if (op === 'cartLinesRemove') {
@@ -572,7 +581,8 @@ console.log('\ncart-test — driving the real assets/sahra-cart.js\n');
          customer bought must sit above the free tote in every path ------- */
   {
     const firstIsGift = env => { const e = env.api.state().lines.edges || []; return e.length && isGiftNode(e[0].node); };
-    const lastIsGift = env => { const e = env.api.state().lines.edges || []; return e.length && isGiftNode(e[e.length - 1].node); };
+    /* r186: the free extras (tote, then the next-order credit) close the list; the last line is the credit, the tote just above it */
+    const lastIsGift = env => { const e = (env.api.state().lines.edges || []).filter(x => !(x.node.merchandise && isCreditVid(x.node.merchandise.id))); return e.length && isGiftNode(e[e.length - 1].node) && (env.api.state().lines.edges.slice(-1)[0].node.merchandise.id === CREDIT30 || env.api.state().lines.edges.slice(-1)[0].node.merchandise.id === CREDIT50); };
     const env = boot();
     await env.api.add('gid://variant/1');
     check('first add: the tote is the last line, not the first', !firstIsGift(env) && lastIsGift(env),
@@ -580,7 +590,7 @@ console.log('\ncart-test — driving the real assets/sahra-cart.js\n');
     await env.api.add('gid://variant/2');
     check('second add: the tote is still last', !firstIsGift(env) && lastIsGift(env));
     /* empty the cart (tote leaves with the last item), then buy again */
-    const lines = env.api.state().lines.edges.filter(e => !isGiftNode(e.node));
+    const lines = env.api.state().lines.edges.filter(e => !isExtraNode(e.node));
     for (const l of lines) await env.api.remove(l.node.id);
     check('emptied: no tote left', (env.api.state().lines.edges || []).length === 0);
     await env.api.add('gid://variant/3');
@@ -593,6 +603,28 @@ console.log('\ncart-test — driving the real assets/sahra-cart.js\n');
     await env2.api.add('gid://variant/1');
     check('a refused tote at cart creation still starts the cart with the real item',
       realQty(env2) === 1 && !(env2.api.state().lines.edges || []).some(e => isGiftNode(e.node)), 'real qty=' + realQty(env2));
+  }
+
+  /* r186 — THE NEXT-ORDER CREDIT (Faheem, 8 Dec: "show that we're adding it alongside the order for free"): one AED 0
+         line, AED 30, AED 50 from AED 359, gone with the last paid piece, never counted as a piece --------------- */
+  {
+    const creds = env => (env.api.state().lines.edges || []).filter(e => isCreditVid(e.node.merchandise.id));
+    const env = boot();
+    await env.api.add('gid://variant/1');
+    check('r186: a paid piece brings one AED 30 credit line', creds(env).length === 1 && creds(env)[0].node.merchandise.id === CREDIT30,
+      'lines: ' + JSON.stringify((env.api.state().lines.edges || []).map(e => e.node.merchandise.id)));
+    check('r186: the credit is not counted as a piece (badge)', env.byId.sbCartCount.textContent === '1', 'badge=' + env.byId.sbCartCount.textContent);
+    check('r186: the bag shows "AED 30 credit for your next order — FREE"', /AED 30 credit for your next order &mdash; FREE/.test(env.byId.sbBody ? env.byId.sbBody.innerHTML : JSON.stringify(Object.keys(env.byId).map(k => env.byId[k]._html || '').join(' '))));
+    await env.api.add('gid://variant/2');
+    await env.api.add('gid://variant/4');   /* 3 x 149.50 = 448.50: over AED 359 */
+    check('r186: from AED 359 the line becomes AED 50 (still one line)', creds(env).length === 1 && creds(env)[0].node.merchandise.id === CREDIT50,
+      'lines: ' + JSON.stringify((env.api.state().lines.edges || []).map(e => e.node.merchandise.id)));
+    const paid = env.api.state().lines.edges.filter(e => !isExtraNode(e.node));
+    await env.api.remove(paid[0].node.id);   /* 299: back under */
+    check('r186: under AED 359 again it goes back to AED 30', creds(env).length === 1 && creds(env)[0].node.merchandise.id === CREDIT30);
+    for (const l of env.api.state().lines.edges.filter(e => !isExtraNode(e.node))) await env.api.remove(l.node.id);
+    check('r186: no credit line once the last paid piece goes', creds(env).length === 0 && (env.api.state().lines.edges || []).length === 0,
+      'lines: ' + JSON.stringify((env.api.state().lines.edges || []).map(e => e.node.merchandise.id)));
   }
 
   /* 37 — belt and braces: if the tote CANNOT be removed, the drawer must
