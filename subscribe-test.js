@@ -148,4 +148,52 @@ async function run(name, env, plan, expect, email) {
     console.log((ok?'PASS':'FAIL').padEnd(5), 'numberOfOrders refused: fallback'.padEnd(34), JSON.stringify({ stored: res._j.stored, welcome: res._j.welcome, calls: calls.join(' ') }));
     if (!ok) process.exitCode = 1;
   }
+  /* r187: WhatsApp opt-in */
+  {
+    const WAOK = { ok:true, status:200, body:{ data:{ customerUpdate:{ customer:{id:'gid://x/1'}, userErrors:[] } } } };
+    const WABAD = { ok:true, status:200, body:{ data:{ customerUpdate:{ customer:null, userErrors:[{ field:['phone'], message:'Phone has already been taken' }] } } } };
+    const TAGOK = { ok:true, status:200, body:{ data:{ tagsAdd:{ userErrors:[] } } } };
+    const found = (ph) => ({ ok:true, status:200, body:{ data:{ customers:{ edges:[{ node:{ id:'gid://x/7', tags:[], numberOfOrders:'2', defaultPhoneNumber: ph } }] } } } });
+    const FOUNDB = found(null);
+    const wa = async (name, body, gql, check) => {
+      calls.length = 0; vars.length = 0;
+      Object.assign(process.env, {SHOPIFY_STORE_DOMAIN:'s.myshopify.com', SHOPIFY_ADMIN_TOKEN:'shpat_legacy'});
+      stub({ token:[], gql });
+      const res = mkRes(); await freshHandler()(({ method:'POST', body }), res);
+      const r = check(res, calls.join(' '), vars);
+      console.log((r ? 'PASS' : 'FAIL').padEnd(5), name.padEnd(34), JSON.stringify({ code: res._s, j: res._j, calls: calls.join(' ') }).slice(0, 300));
+      if (!r) process.exitCode = 1;
+    };
+    await wa('wa: sheet + phone, new customer', { email:'w1@example.com', source:'sheet', fields:{ wa_phone:'050 123 4567' } }, [NO_CUST, CREATED, WAOK, TAGOK],
+      (res, c, v) => res._j.stored === true && res._j.wa === true && /GQL:Create GQL:WaUpdate GQL:AddTags/.test(c) && v[2].input.phone === '+971501234567' &&
+        v[2].input.whatsAppMarketingConsent.state === 'SUBSCRIBED' && !v[2].input.tags && !v[1].input.tags.includes('whatsapp-optin') && v[3].tags.includes('whatsapp-optin') && v[3].tags.includes('wa-src-sheet') && v[1].input.emailMarketingConsent);
+    await wa('wa: phone refused keeps email, no wa tag', { email:'w2@example.com', source:'sheet', fields:{ wa_phone:'+971501234567' } }, [NO_CUST, CREATED, WABAD],
+      (res, c) => res._j.stored === true && res._j.wa === false && !/WaUpdate GQL:AddTags/.test(c));
+    await wa('wa page: no email consent, no code', { email:'w3@example.com', source:'whatsapp', fields:{ wa_phone:'+447818795211', from:'order', lang:'ar' } }, [FOUNDB, TAGOK, WAOK, TAGOK],
+      (res, c, v) => res._j.stored === true && res._j.wa === true && res._j.welcome === false && !/Consent/.test(c) &&
+        v[1].tags.includes('wa-signup') && !v[1].tags.includes('site-signup') && !v[1].tags.includes('lang-ar') && !v[1].tags.includes('welcome-code') &&
+        v[3].tags.includes('wa-src-order') && v[3].tags.includes('wa-lang-ar'));
+    await wa('wa page: new person, no email consent', { email:'w4@example.com', source:'whatsapp', fields:{ wa_phone:'0501234567' } }, [NO_CUST, CREATED, WAOK, TAGOK],
+      (res, c, v) => res._j.stored === true && !v[1].input.emailMarketingConsent && !v[1].input.tags.includes('welcome-code') && !v[1].input.tags.includes('site-signup'));
+    await wa('wa page: bad phone is a 400', { email:'w5@example.com', source:'whatsapp', fields:{ wa_phone:'12345' } }, [],
+      (res) => res._s === 400 && res._j.reason === 'phone');
+    await wa('wa page: refused phone not stored', { email:'w6@example.com', source:'whatsapp', fields:{ wa_phone:'+971501234567' } }, [FOUNDB, TAGOK, WABAD],
+      (res) => res._j.stored === false && res._j.reason === 'whatsapp');
+    await wa('wa: never overwrites a different phone', { email:'w7@example.com', source:'whatsapp', fields:{ wa_phone:'+971501234567' } },
+      [found({ phoneNumber:'+971509999999', whatsAppMarketingConsent:{ state:'NOT_SUBSCRIBED' } }), TAGOK],
+      (res, c) => res._j.stored === false && !/WaUpdate/.test(c));
+    await wa('wa: never re-subscribes a STOP', { email:'w8@example.com', source:'whatsapp', fields:{ wa_phone:'+971501234567' } },
+      [found({ phoneNumber:'+971501234567', whatsAppMarketingConsent:{ state:'UNSUBSCRIBED' } }), TAGOK],
+      (res, c) => res._j.stored === false && !/WaUpdate/.test(c));
+    await wa('wa: same phone, consent written', { email:'w9@example.com', source:'sheet', fields:{ wa_phone:'+971 (0)50 123 4567' } },
+      [found({ phoneNumber:'+971501234567', whatsAppMarketingConsent:{ state:'NOT_SUBSCRIBED' } }), { ok:true, status:200, body:{ data:{ customerEmailMarketingConsentUpdate:{ customer:{id:'gid://x/7'}, userErrors:[] } } } }, TAGOK, WAOK, TAGOK],
+      (res, c, v) => res._j.wa === true && v[3].input.phone === '+971501234567');
+    /* phone forms */
+    const src = require('fs').readFileSync(require('path').join(__dirname, 'api/subscribe.js'), 'utf8');
+    const cp = new Function(src.match(/function cleanPhone[\s\S]*?\n}\n/)[0] + ';return cleanPhone')();
+    const cases = [['050 123 4567','+971501234567'],['501234567','+971501234567'],['+971 (0)50 123 4567','+971501234567'],['00971501234567','+971501234567'],['+00971501234567','+971501234567'],['٠٥٠١٢٣٤٥٦٧','+971501234567'],['+44 7818 795211','+447818795211'],['12345',null],['0412345678',null]];
+    const bad = cases.filter(([i, o]) => cp(i) !== o);
+    console.log((bad.length ? 'FAIL' : 'PASS').padEnd(5), 'wa: phone forms'.padEnd(34), JSON.stringify(bad));
+    if (bad.length) process.exitCode = 1;
+  }
 })();

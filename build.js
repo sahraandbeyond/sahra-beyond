@@ -2781,6 +2781,58 @@ if (SHOP_FROM_TEMPLATE && (LAUNCHED || REVEALED)) (function () {
   write('account/index.html', html.replace(/<\/head>/i, '<meta name="sb-mirror" content="1">\n</head>'));
 })();
 
+// ---- WhatsApp sign-up (r187, 8 Dec 2026) ------------------------------------------
+// Faheem asked whether everyone could be opted in to WhatsApp by default; neither Shopify nor Meta allows it, so he chose
+// the legitimate ways ("Do all 4"). This page is where the order and store-credit emails send people ("Tap to join").
+// It records WhatsApp consent only (api/subscribe.js, source 'whatsapp': no email consent, no welcome code). Meta's rule:
+// the opt-in names the business and says it is WhatsApp. Private utility page: noindex, out of the sitemap, mirrored to
+// Arabic through sb-mirror. ?from=order|credit only names which email sent the visitor (tag wa-src-<from>); nothing personal
+// travels in the URL.
+(function () {
+  const canonical = `${SITE}/whatsapp/`;
+  const title = 'Join Sahra & Beyond on WhatsApp';
+  const desc = 'New drops, offers and a reminder before your store credit runs out, from Sahra & Beyond on WhatsApp. Up to two messages a week.';
+  const body = `
+  <section class="loc-hero" style="--hero-grad:${CAT_BG.Coast}">
+    <div class="loc-hero-inner">
+      <nav class="crumbs"><a href="/">Home</a> &rsaquo; <span>WhatsApp</span></nav>
+      <h1>Join us on WhatsApp</h1>
+      <p class="lede">New drops, offers and a reminder before your store credit runs out</p>
+    </div>
+  </section>
+  <main>
+    <div class="content wa-join" data-wa-wrap>
+      <p>Up to two messages a week from Sahra &amp; Beyond, never more. Our messages come from <span dir="ltr">+1 555 838 7582</span>. Reply STOP at any time to leave.</p>
+      <form class="wa-form" novalidate>
+        <label for="waEmail">The email you order with</label>
+        <input id="waEmail" type="email" name="email" autocomplete="email" required placeholder="you@email.com">
+        <label for="waPhone">Your WhatsApp number</label>
+        <input id="waPhone" type="tel" name="phone" inputmode="tel" autocomplete="tel" dir="ltr" required placeholder="050 123 4567">
+        <p class="wa-fine">By joining, you agree to receive marketing messages from Sahra &amp; Beyond on WhatsApp at this number, up to two a week. Reply STOP at any time to leave. Joining is not a condition of any purchase. <a href="/policies.html">Privacy</a></p>
+        <button type="submit">Join on WhatsApp</button>
+        <p class="wa-err" role="alert" hidden></p>
+      </form>
+      <p class="wa-ok" role="status" hidden>You are in. Look out for our next message on WhatsApp, from Sahra &amp; Beyond.</p>
+    </div>
+    <p class="back"><a href="/shop/">All products &rarr;</a></p>
+  </main>
+  <style>.wa-join{max-width:560px}.wa-form{display:grid;gap:8px;margin:18px 0 0}.wa-form label{font-weight:600;margin-top:6px}.wa-form input{height:50px;padding:0 14px;border:1px solid rgba(17,26,31,.28);border-radius:0;background:#FFFFFF;color:#111A1F;font:400 16px/1 Archivo,system-ui,sans-serif;box-sizing:border-box;width:100%}.wa-form input:focus-visible{outline:2px solid #3B2F5C;outline-offset:2px}.wa-fine{margin:6px 0 4px;font-size:13.5px;line-height:1.5;color:#5A6568}.wa-form button{height:52px;border:0;border-radius:0;background:#111A1F;color:#E9ECE6;font:600 15px/1 Archivo,system-ui,sans-serif;letter-spacing:.04em;cursor:pointer}.wa-form button:hover{background:#3B2F5C}.wa-form button:disabled{opacity:.7}.wa-err{margin:6px 0 0;color:#3B2F5C;font-weight:500}.wa-ok{margin:18px 0 0;padding:16px;background:#CFDAD5;color:#111A1F;font-weight:600}</style>
+  <script>(function(){var w=document.querySelector('[data-wa-wrap]');if(!w)return;var f=w.querySelector('form'),e=f.querySelector('[name=email]'),p=f.querySelector('[name=phone]'),b=f.querySelector('button'),er=w.querySelector('.wa-err'),ok=w.querySelector('.wa-ok');
+var AR=/^ar/i.test(document.documentElement.lang||'');function t(a,c){return AR?c:a}
+var from=(function(){try{var m=/[?&]from=([a-z]+)/.exec(location.search);return m?m[1].slice(0,16):'page'}catch(x){return 'page'}})();
+function phoneOk(v) { var raw = String(v || '').trim().replace(/[٠-٩]/g, function (c) { return String(c.charCodeAt(0) - 0x660); }).replace(/[۰-۹]/g, function (c) { return String(c.charCodeAt(0) - 0x6F0); }).replace(/\\(0\\)/g, ''), d = raw.replace(/[^0-9]/g, ''); if (/^(\\+|00)/.test(raw)) { d = d.replace(/^00/, ''); if (/^9710\\d{9}$/.test(d)) d = '971' + d.slice(4); return /^[1-9]\\d{7,14}$/.test(d); } return /^0?5\\d{8}$/.test(d); }
+function say(m){er.textContent=m;er.hidden=false}
+f.addEventListener('submit',function(ev){ev.preventDefault();er.hidden=true;var em=e.value.trim(),ph=p.value.trim();
+if(!/^[^\\s@]+@[^\\s@]+\\.[a-z]{2,}$/i.test(em)){say(t('Please enter a valid email address.','يُرجى إدخال بريد إلكتروني صحيح.'));e.focus();return}
+if(!phoneOk(ph)){say(t('Please enter your WhatsApp number, for example 050 123 4567 or +44 7700 900123.','يُرجى إدخال رقم واتساب، مثل 0501234567 أو \\u200e+44 7700 900123'));p.focus();return}
+var lbl=b.textContent;b.disabled=true;b.textContent=t('Joining…','جارٍ الانضمام…');
+fetch('/api/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em,source:'whatsapp',fields:{wa_phone:ph,from:from,lang:AR?'ar':'en'}})}).then(function(r){return r.json().catch(function(){return{}}).then(function(j){
+if(j&&j.stored&&j.wa){f.hidden=true;ok.hidden=false;try{if(window.gtag)gtag('event','whatsapp_optin',{source:'page-'+from})}catch(x){}return}
+b.disabled=false;b.textContent=lbl;if(r.status===400&&j&&j.reason==='email'){say(t('Please enter a valid email address.','يُرجى إدخال بريد إلكتروني صحيح.'));return}say(j&&j.reason==='phone'?t('Please check the number and try again.','يُرجى التحقق من الرقم والمحاولة مرة أخرى.'):t('That did not save. Please try again, or message us on WhatsApp: +971 58 544 9946.','لم يتم الحفظ. يُرجى المحاولة مرة أخرى، أو راسلنا على واتساب: \\u200e+971 58 544 9946'))})},function(){b.disabled=false;b.textContent=lbl;say(t('That did not save. Please try again.','لم يتم الحفظ. يُرجى المحاولة مرة أخرى.'))})})})();</script>`;
+  const html = shell({ title, desc, canonical, jsonld: [], bodyHtml: body, image: SITE + '/icon-512.png', noindex: true });
+  write('whatsapp/index.html', html.replace(/<\/head>/i, '<meta name="sb-mirror" content="1">\n</head>'));
+})();
+
 // ---- The Sahra Tote (19 Sep 2026) ------------------------------------------
 // Faheem: put the tote on the store at AED 50 AND keep giving it free with every
 // order, so a buyer can see what the gift is worth. The listing is what makes

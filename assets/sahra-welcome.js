@@ -48,7 +48,7 @@
     }).then(function (r) {
       return r.json().catch(function () { return {}; }).then(function (j) {
         if (r.status === 400) throw new Error('email');
-        return { stored: !!(j && j.stored), welcome: j ? j.welcome : undefined };
+        return { stored: !!(j && j.stored), welcome: j ? j.welcome : undefined, wa: j ? j.wa : undefined };
       });
     });
   }
@@ -58,6 +58,8 @@
   var AR = /^ar\b/i.test(document.documentElement.getAttribute('lang') || '') || /^\/ar\//.test(location.pathname || '');
   function t(en, ar) { return AR ? ar : en; }
   var RE = /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i;
+  /* r187: a phone the API can turn into E.164: a UAE mobile without its code (05x / 5x), or any number with + or 00 */
+  function phoneOk(v) { var raw = String(v || '').trim().replace(/[٠-٩]/g, function (c) { return String(c.charCodeAt(0) - 0x660); }).replace(/[۰-۹]/g, function (c) { return String(c.charCodeAt(0) - 0x6F0); }).replace(/\(0\)/g, ''), d = raw.replace(/[^0-9]/g, ''); if (/^(\+|00)/.test(raw)) { d = d.replace(/^00/, ''); if (/^9710\d{9}$/.test(d)) d = '971' + d.slice(4); return /^[1-9]\d{7,14}$/.test(d); } return /^0?5\d{8}$/.test(d); }   /* the same rules as api/subscribe.js cleanPhone() */
   function ev(name, params) { try { if (window.gtag) window.gtag('event', name, params || {}); } catch (e) {} }
 
   /* ------------------------------------------------------ the bar's stages */
@@ -238,6 +240,14 @@
         resetErr();
         var email = ((inp && inp.value) || '').trim();
         if (!RE.test(email)) { wrapEl.classList.add('err'); if (inp) inp.focus(); return; }
+        /* r187: the optional WhatsApp box (welcome sheet): ticked means a phone is needed */
+        var waBox = f.querySelector('input[name=wa]'), waPh = f.querySelector('input[name=wa_phone]');
+        var waOn = !!(waBox && waBox.checked);
+        if (waOn && !phoneOk(waPh && waPh.value)) {
+          var pe = wrapEl.querySelector('[data-err]');
+          if (pe) { pe.textContent = t('Please enter your WhatsApp number, for example 050 123 4567 or +44 7700 900123.', 'يُرجى إدخال رقم واتساب، مثل 0501234567 أو ‎+44 7700 900123'); pe.style.display = 'block'; }
+          wrapEl.classList.add('err'); if (waPh) waPh.focus(); return;
+        }
         wrapEl.classList.remove('err'); wrapEl.classList.add('loading');
         var b = f.querySelector('button'), label = b ? b.textContent : '';
         if (b) { b.disabled = true; b.textContent = t('Adding…', 'جارٍ الإضافة…'); }
@@ -247,6 +257,8 @@
           /* the success line says whether a welcome code is on its way: the API knows if this address has ordered before */
           if (o && o.welcome === false) wrapEl.classList.add('w-no');
           else if (o && o.welcome === 'sent') wrapEl.classList.add('w-sent');
+          if (o && o.wa === false) wrapEl.classList.add('wa-no');   /* r187: email saved, WhatsApp number not */
+          if (o && o.wa === true) ev('whatsapp_optin', { source: src });
           wrapEl.classList.remove('loading', 'err');
           wrapEl.classList.add('done');
           done(true, wrapEl);
@@ -276,6 +288,7 @@
         var fields = null;
         [].forEach.call(f.querySelectorAll('select[name], input[type=hidden][name]'), function (el) { if (el.value) { fields = fields || {}; fields[el.name] = el.value; } });
         if (AR) { fields = fields || {}; fields.lang = 'ar'; }
+        if (waOn) { fields = fields || {}; fields.wa_phone = waPh.value.trim(); }
         var attempt = function (n) {
           post(email, src, fields).then(function (o) {
             if (o.stored) return settle(o);
@@ -324,9 +337,13 @@
     opts = opts || {};
     return '<form class="sbc-form" data-waitlist data-source="' + src + '" novalidate>' +
       '<input type="email" name="email" placeholder="' + OFFER.ph + '" aria-label="' + t('Email address', 'البريد الإلكتروني') + '" autocomplete="email" required' + (opts.id ? ' id="' + opts.id + '"' : '') + '>' +
-      '<button type="submit">' + (opts.btn || OFFER.btn) + '</button></form>' +
+      '<button type="submit">' + (opts.btn || OFFER.btn) + '</button>' +
+      (opts.wa ? '<div class="sbc-wa"><label><input type="checkbox" name="wa" value="1"> <span>' + t('Also send me new drops, offers and credit reminders from Sahra &amp; Beyond on WhatsApp, up to two a week. Reply STOP to leave.', 'أرسلوا لي أيضًا الإصدارات الجديدة والعروض وتذكيرات الرصيد من صحراء وما بعدها على واتساب، حتى رسالتين في الأسبوع. أرسل STOP للمغادرة.') + '</span></label>' +
+        '<input type="tel" name="wa_phone" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="050 123 4567" aria-label="' + t('WhatsApp number', 'رقم واتساب') + '" hidden></div>' : '') +
+      '</form>' +
       '<p class="sbc-err" data-err role="alert">' + OFFER.bad + '</p>' +
-      '<p class="sbc-ok" role="status">' + (opts.yes || OFFER.yes) + '</p><p class="sbc-ok sbc-ok-no" role="status">' + (opts.no || OFFER.no) + '</p><p class="sbc-ok sbc-ok-sent" role="status">' + (opts.sent || OFFER.sent) + '</p>';
+      '<p class="sbc-ok" role="status">' + (opts.yes || OFFER.yes) + '</p><p class="sbc-ok sbc-ok-no" role="status">' + (opts.no || OFFER.no) + '</p><p class="sbc-ok sbc-ok-sent" role="status">' + (opts.sent || OFFER.sent) + '</p>' +
+      (opts.wa ? '<p class="sbc-wa-no" role="status">' + t('Your WhatsApp number did not save. You can join from our WhatsApp page:', 'لم يُحفظ رقم واتساب. يمكنك الانضمام من صفحة واتساب:') + ' <a href="' + (AR ? '/ar' : '') + '/whatsapp/">' + t('Join on WhatsApp', 'انضم على واتساب') + '</a></p>' : '');
   }
 
   /* the sheet: rises once the visitor has read some of the page (40% of it, or 25 seconds once past the first screen),
@@ -343,10 +360,13 @@
     sheet.innerHTML = '<div class="sbc-card" data-waitlist-wrap>' +
       '<button type="button" class="sbc-x" aria-label="' + OFFER.close + '">&#10005;</button>' +
       '<span class="sbc-eye">' + OFFER.eye + '</span><h2 id="sbcH">' + OFFER.h + '</h2><p class="sbc-p">' + OFFER.p + '</p>' +
-      formHtml('sheet', { id: 'sbcEmail' }) +
+      formHtml('sheet', { id: 'sbcEmail', wa: true }) +
       '<p class="sbc-fine">' + OFFER.fine + ' <button type="button" class="sbc-no">' + OFFER.no2 + '</button></p></div>';
     document.body.appendChild(sheet);
     bind(sheet.querySelector('form'));
+    /* r187: the phone field shows once the WhatsApp box is ticked */
+    var wb = sheet.querySelector('input[name=wa]'), wp = sheet.querySelector('input[name=wa_phone]');
+    if (wb && wp) wb.addEventListener('change', function () { wp.hidden = !wb.checked; if (wb.checked) wp.focus(); });
     var shut = function (why) { hideSheet(why); };
     sheet.querySelector('.sbc-x').addEventListener('click', function () { shut('close'); });
     sheet.querySelector('.sbc-no').addEventListener('click', function () { shut('no_thanks'); });

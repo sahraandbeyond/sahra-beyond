@@ -1060,6 +1060,17 @@ console.log('\n\x1b[1mhomepage - the scroll journey\x1b[0m');
     })(__dirname);
     check('r181: every page (EN and AR) loads the OpenAI pixel once, after the TikTok pixel' + (bad.length ? ' — ' + bad.slice(0, 5).join(', ') : ''), bad.length === 0);
   })();
+  /* r187 (8 Dec 2026, Faheem: "Do all 4" ways to more WhatsApp opt-ins): the WhatsApp sign-up page and the welcome-sheet box */
+  (function () {
+    const rd = f => fs.readFileSync(path.join(__dirname, f), 'utf8');
+    const w = rd('whatsapp/index.html'), wa = rd('ar/whatsapp/index.html'), sm = rd('sitemap.xml');
+    check('r187: /whatsapp/ exists in English and Arabic, noindex, out of the sitemap', /noindex/.test(w) && /noindex/.test(wa) && !/\/whatsapp\/<\/loc>/.test(sm));
+    check('r187: the page names the business and WhatsApp in its consent line, and posts as a WhatsApp-only sign-up', /agree to receive marketing messages from Sahra &amp; Beyond on WhatsApp/.test(w) && /source:'whatsapp'/.test(w) && /wa_phone/.test(w));
+    check('r187: the Arabic page is translated', /انضم إلينا على واتساب/.test(wa) && /بانضمامك، توافق/.test(wa));
+    const js = rd('assets/sahra-welcome.js'), api = rd('api/subscribe.js');
+    check('r187: welcome sheet offers an optional WhatsApp box with a phone field (EN and AR)', /formHtml\('sheet', \{ id: 'sbcEmail', wa: true \}\)/.test(js) && /name="wa_phone"/.test(js) && /from Sahra &amp; Beyond on WhatsApp/.test(js) && /على واتساب/.test(js) && /function phoneOk/.test(js));
+    check('r187: the API records WhatsApp consent, and a WhatsApp-only sign-up gets no email consent or welcome code', /whatsAppMarketingConsent/.test(api) && /const waOnly = source === 'whatsapp'/.test(api) && /if \(!waOnly\) \{\s*const up = await shopify\(domain, token, CONSENT/.test(api));
+  })();
   /* r185 (8 Dec 2026, SEO audit: pages for apparel searches, keyword gaps, press page) */
   (function () {
     const rd = f => fs.readFileSync(path.join(__dirname, f), 'utf8');

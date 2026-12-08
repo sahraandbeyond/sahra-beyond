@@ -104,7 +104,8 @@ function shopify(domain, token, query, variables) {
 }
 
 const FIND = `query Find($q: String!) {
-  customers(first: 1, query: $q) { edges { node { id tags numberOfOrders emailMarketingConsent { marketingState } } } }
+  customers(first: 1, query: $q) { edges { node { id tags numberOfOrders emailMarketingConsent { marketingState }
+    defaultPhoneNumber { phoneNumber whatsAppMarketingConsent { state } } } } }
 }`;
 
 /* 13 Nov 2026: the same search without numberOfOrders, if Shopify ever refuses that field. The welcome code then
@@ -126,6 +127,25 @@ const CONSENT = `mutation Consent($input: CustomerEmailMarketingConsentUpdateInp
     customer { id } userErrors { field message }
   }
 }`;
+
+/* r187 (8 Dec 2026, Faheem: "Do all 4" ways to get more WhatsApp opt-ins): the phone and the WhatsApp consent go on the
+   customer in one customerUpdate. No tags in this input: customerUpdate's tags REPLACE. */
+const WA_UPDATE = `mutation WaUpdate($input: CustomerInput!) {
+  customerUpdate(input: $input) { customer { id } userErrors { field message } }
+}`;
+/* E.164 from what a visitor types: "+971 50 123 4567", "00971501234567", "0501234567" and "501234567" (a UAE mobile)
+   all become +971501234567. Anything else must already carry its country code. */
+function cleanPhone(v) {
+  /* Arabic-Indic digits (Arabic keyboards) count as digits; "(0)" after a country code is dropped */
+  let raw = String(v || '').trim().replace(/[٠-٩]/g, c => String(c.charCodeAt(0) - 0x660)).replace(/[۰-۹]/g, c => String(c.charCodeAt(0) - 0x6F0)).replace(/\(0\)/g, '');
+  const intl = /^(\+|00)/.test(raw);
+  let d = raw.replace(/[^0-9]/g, '');
+  if (intl) { d = d.replace(/^00/, ''); if (/^9710\d{9}$/.test(d)) d = '971' + d.slice(4); }
+  else if (/^05\d{8}$/.test(d)) d = '971' + d.slice(1);
+  else if (/^5\d{8}$/.test(d)) d = '971' + d;
+  else return null;
+  return /^[1-9]\d{7,14}$/.test(d) ? '+' + d : null;
+}
 
 const ADD_TAGS = `mutation AddTags($id: ID!, $tags: [String!]!) {
   tagsAdd(id: $id, tags: $tags) { userErrors { field message } }
@@ -151,6 +171,13 @@ module.exports = async (req, res) => {
 
   const email = String(body.email || '').trim().toLowerCase();
   const source = cleanSource(body.source);
+  /* r187: WhatsApp opt-in. The welcome sheet sends it as an extra box (fields.wa_phone); the /whatsapp/ page (source
+     'whatsapp') is a WhatsApp sign-up only: it names the customer by email but records NO email consent and earns no
+     welcome code, because the visitor agreed to WhatsApp messages and nothing else. */
+  const waOnly = source === 'whatsapp';
+  const rawFields = body.fields && typeof body.fields === 'object' ? body.fields : {};
+  const waPhone = rawFields.wa_phone ? cleanPhone(rawFields.wa_phone) : null;
+  if (waOnly && !waPhone) return res.status(400).json({ ok: false, reason: 'phone' });
 
   if (!EMAIL_RE.test(email) || email.length > 254) {
     return res.status(400).json({ ok: false, reason: 'email' });
@@ -170,12 +197,16 @@ module.exports = async (req, res) => {
      'welcome-50' tag (the retired first-order offer) is no longer written. The early-access-* tag names
      stay, because Shopify segments already use them; those lists are now told the evening before a
      release opens, with no head start. */
-  const tags = ['site-signup', 'src-' + source];
+  /* r187: a WhatsApp-only sign-up is not an email sign-up: it gets its own tags, never site-signup or lang-ar, so nothing
+     keyed on those (welcome emails) reaches someone who gave no email consent. The whatsapp-optin tags are written only
+     once Shopify has accepted the consent (addWhatsApp). */
+  const tags = waOnly ? ['wa-signup', 'src-whatsapp'] : ['site-signup', 'src-' + source];
+  const waTags = ['whatsapp-optin', 'wa-src-' + (waOnly ? (String(rawFields.from || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 16) || 'page') : source)];
   if (source === 'trail') tags.push('early-access-trail');
   if (source === 'sahel') tags.push('early-access-sahel');
   /* 4 Oct 2026: optional fields (e.g. tee_size, short_size from /trail/) become tags such as
      f-tee_size-m. Keys and values are whitelisted and capped so nothing odd reaches Shopify. */
-  const fields = body.fields && typeof body.fields === 'object' ? body.fields : {};
+  const fields = rawFields;
   /* 23 Oct 2026: "Tell me when it opens" on the Sahel and Sahra Trail product pages sends the piece's handle, so the
      evening-before email can name the piece each person asked about (tag f-piece-<handle>). */
   const PIECES = ['khor-fakkan-bay-tee-regular', 'khor-fakkan-bay-tee-oversized', 'al-hamra-pearl-diver-tee-regular', 'al-hamra-pearl-diver-tee-oversized',
@@ -201,7 +232,7 @@ module.exports = async (req, res) => {
   const bisPiece = String(fields.piece || '').trim().toLowerCase(), bisSize = String(fields.size || '').trim().toLowerCase();
   if (source === 'bis' && PIECES.includes(bisPiece)) tags.push('bis-' + bisPiece + (SIZES.includes(bisSize) ? '-' + bisSize : ''));
   /* 8 Oct 2026: sign-ups from Arabic pages are tagged so a confirmation email can be sent in Arabic */
-  if (String(fields.lang || '').toLowerCase() === 'ar') tags.push('lang-ar');
+  if (String(fields.lang || '').toLowerCase() === 'ar') (waOnly ? waTags : tags).push(waOnly ? 'wa-lang-ar' : 'lang-ar');
   const consent = {
     marketingState: 'SUBSCRIBED',
     marketingOptInLevel: 'SINGLE_OPT_IN',
@@ -228,6 +259,29 @@ module.exports = async (req, res) => {
   /* One pass over Shopify with a given token. Pulled out of the handler so a 401
      - a token revoked or rotated before its 24h was up - can be retried once with
      a fresh one instead of silently dropping the address. */
+  /* r187: the WhatsApp step. Never throws: the email sign-up has already been saved, so a phone Shopify refuses (taken by
+     another customer, not a real number) only means wa:false in the reply, and the page says so. */
+  async function addWhatsApp(token, id, node) {
+    if (!waPhone || !id) return undefined;
+    /* An existing customer: never overwrite a different phone already on the record, and never re-subscribe a number that
+       replied STOP. The phone is not verified, so a form must not be able to change someone else's contact details or
+       consent. (No phone data from the search, e.g. the fallback query: leave it alone too.) */
+    if (node) {
+      const ph = node.defaultPhoneNumber;
+      if (ph === undefined) return false;
+      if (ph && ph.phoneNumber && ph.phoneNumber !== waPhone) return false;
+      if (ph && ph.whatsAppMarketingConsent && ph.whatsAppMarketingConsent.state === 'UNSUBSCRIBED') return false;
+    }
+    try {
+      const r = await shopify(domain, token, WA_UPDATE, { input: { id, phone: waPhone, whatsAppMarketingConsent: {
+        state: 'SUBSCRIBED', optInLevel: 'SINGLE_OPT_IN', updatedAt: new Date().toISOString() } } });
+      const errs = r && r.customerUpdate && r.customerUpdate.userErrors;
+      if (errs && errs.length) { console.error('[subscribe] whatsapp not stored:', errs[0].field, errs[0].message); return false; }
+      await addTags(token, id, waTags, false);
+      return true;
+    } catch (e) { console.error('[subscribe] whatsapp failed:', e && e.message); return false; }
+  }
+
   async function store(token) {
     const found = await find(domain, token, `email:"${escapeQuery(email)}"`);
     const node = found && found.customers && found.customers.edges[0] && found.customers.edges[0].node;
@@ -236,18 +290,22 @@ module.exports = async (req, res) => {
       /* Already a customer — most likely someone who has bought before. Update
          consent rather than creating a duplicate, and keep their existing tags
          (customerUpdate's `tags` REPLACES, tagsAdd appends). */
-      const up = await shopify(domain, token, CONSENT, {
-        input: { customerId: node.id, emailMarketingConsent: consent }
-      });
-      const errs = up.customerEmailMarketingConsentUpdate.userErrors;
-      if (errs && errs.length) throw new Error('consent: ' + errs[0].message);
-      const welcome = state(node);
+      if (!waOnly) {
+        const up = await shopify(domain, token, CONSENT, {
+          input: { customerId: node.id, emailMarketingConsent: consent }
+        });
+        const errs = up.customerEmailMarketingConsentUpdate.userErrors;
+        if (errs && errs.length) throw new Error('consent: ' + errs[0].message);
+      }
+      const welcome = waOnly ? false : state(node);
       await addTags(token, node.id, welcome === true ? tags.concat(WELCOME) : tags, welcome === true);
-      return res.status(200).json({ ok: true, stored: true, created: false, welcome });
+      const wa = await addWhatsApp(token, node.id, node);
+      if (waOnly && !wa) return res.status(200).json({ ok: true, stored: false, reason: 'whatsapp', wa });
+      return res.status(200).json({ ok: true, stored: true, created: false, welcome, wa });
     }
 
     const made = await shopify(domain, token, CREATE, {
-      input: { email: email, tags: tags.concat(WELCOME), emailMarketingConsent: consent }
+      input: waOnly ? { email: email, tags: tags } : { email: email, tags: tags.concat(WELCOME), emailMarketingConsent: consent }
     });
     const cErrs = made.customerCreate.userErrors;
     if (cErrs && cErrs.length) {
@@ -258,13 +316,17 @@ module.exports = async (req, res) => {
         /* 8 Oct 2026: the address exists but search missed it; still record which list they joined */
         const again = await find(domain, token, `email:"${escapeQuery(email)}"`).catch(() => null);
         const n = again && again.customers && again.customers.edges[0] && again.customers.edges[0].node;
-        const w = n ? state(n) : false;
+        const w = n && !waOnly ? state(n) : false;
         if (n) await addTags(token, n.id, w === true ? tags.concat(WELCOME) : tags, w === true);
-        return res.status(200).json({ ok: true, stored: !!n, created: false, welcome: w });
+        const wa = n ? await addWhatsApp(token, n.id, n) : undefined;
+        if (waOnly && !wa) return res.status(200).json({ ok: true, stored: false, reason: 'whatsapp', wa });
+        return res.status(200).json({ ok: true, stored: !!n, created: false, welcome: w, wa });
       }
       throw new Error('create: ' + msg);
     }
-    return res.status(200).json({ ok: true, stored: true, created: true, welcome: true });
+    const wa = await addWhatsApp(token, made.customerCreate.customer && made.customerCreate.customer.id);
+    if (waOnly && !wa) return res.status(200).json({ ok: true, stored: false, reason: 'whatsapp', wa });
+    return res.status(200).json({ ok: true, stored: true, created: true, welcome: !waOnly, wa });
   }
 
   try {
