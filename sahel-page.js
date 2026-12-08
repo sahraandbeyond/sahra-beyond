@@ -50,7 +50,7 @@ for (const p of PIECES) {
 const DIM = { tee: [715, 720], polo: [587, 720], hoodie: [547, 720] };
 
 const T = {
-  title: 'Sahel: The Coast Edition | Sahra & Beyond',
+  title: 'Beach & Coast T-Shirts in the UAE: Sahel, the Coast Edition',   /* r185 (8 Dec 2026, SEO: Faheem chose "Beach and coast tees"): nobody searches "Sahel" */
   desc: 'Sahel (ساحل) is the Coast Edition from Sahra & Beyond, designed in the UAE and drawn from Fujairah\'s east coast. Pre-order opens Wed 28 Oct.',
   eyebrow: '<span>The Coast Edition</span><i aria-hidden="true"> &middot; </i><span>by Sahra &amp; Beyond</span>',
   h1: 'Beyond the desert, there is a coast',
@@ -349,11 +349,11 @@ html[data-sale="1"] body.sahel-page .sh-shop-in:not(:has(.sbf)) .pcards{margin-t
 <script src="/assets/sahra-sahel.js" defer></script>`;
 
   const canonical = `${SITE}/sahel/`;
-  const DESC = ST.stageNow() >= 1 ? 'Sahel (ساحل) is the Coast Edition from Sahra & Beyond: nine pieces designed in the UAE, drawn from the coast and the Al Qudra lakes. ' + (ST.stageNow() === 1 ? 'Pre-order open.' : 'Out now.') : T.desc;
+  const DESC = ST.stageNow() >= 1 ? 'Beach and coast t-shirts and hoodies from Sahel, the Coast Edition: nine pieces designed in the UAE, drawn from Khor Fakkan, Al Aqah, Al Hamra and Al Qudra. ' + (ST.stageNow() === 1 ? 'Pre-order open.' : 'Out now.') : T.desc;
   write('sahel/index.html', shell({
     title: T.title, desc: DESC, canonical, bodyClass: 'sahel-page', activeNav: 'sahel',
     image: `${SITE}/assets/sahel/sahel-og.jpg`,
-    jsonld: { '@context': 'https://schema.org', '@type': 'WebPage', name: 'Sahel: The Coast Edition', description: DESC, url: canonical,
+    jsonld: { '@context': 'https://schema.org', '@type': 'CollectionPage' /* r185: a page of products */, name: 'Sahel: The Coast Edition', description: DESC, url: canonical,
       isPartOf: { '@type': 'WebSite', name: 'Sahra & Beyond', url: SITE + '/' } },
     bodyHtml: body
   }));

@@ -1060,6 +1060,31 @@ console.log('\n\x1b[1mhomepage - the scroll journey\x1b[0m');
     })(__dirname);
     check('r181: every page (EN and AR) loads the OpenAI pixel once, after the TikTok pixel' + (bad.length ? ' — ' + bad.slice(0, 5).join(', ') : ''), bad.length === 0);
   })();
+  /* r185 (8 Dec 2026, SEO audit: pages for apparel searches, keyword gaps, press page) */
+  (function () {
+    const rd = f => fs.readFileSync(path.join(__dirname, f), 'utf8');
+    const ex = f => fs.existsSync(path.join(__dirname, f));
+    const title = f => (rd(f).match(/<title>([^<]*)/) || [])[1] || '';
+    const lds = h => [...h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap(m => { try { const d = JSON.parse(m[1]); return Array.isArray(d) ? d : [d]; } catch (e) { return [{ bad: 1 }]; } });
+    const NEW = ['hiking-t-shirts', 'embroidered-t-shirts', 'matching-t-shirts', 'press'];
+    check('r185: the four new pages exist in English and Arabic', NEW.every(s => ex(s + '/index.html') && ex('ar/' + s + '/index.html')));
+    const sm = rd('sitemap.xml');
+    check('r185: the four new pages are in the sitemap, English and Arabic', NEW.every(s => sm.includes('/' + s + '/</loc>') && sm.includes('/ar/' + s + '/</loc>')));
+    const cards = f => [...new Set((((rd(f).match(/<article class="pcard[\s\S]*?<\/article>/g) || []).join(' ')).match(/href="\/products\/[a-z0-9-]+\//g) || []).map(x => x.slice(16, -1)))];   /* product cards only, not reviews or menus */
+    const hk = cards('hiking-t-shirts/index.html'), em = cards('embroidered-t-shirts/index.html'), mt = cards('matching-t-shirts/index.html');
+    check('r185: hiking t-shirts shows the Trail tee and Hajar Mountains, not the desert tees', hk.includes('sahra-trail-tee') && hk.some(h => /^hajar-mountains/.test(h)) && !hk.some(h => /^(al-quaa|empty-quarter)/.test(h)));
+    check('r185: embroidered t-shirts shows only embroidered pieces', em.some(h => /^empty-quarter/.test(h)) && em.includes('shams-tee-regular') && em.includes('the-sahel-polo') && !em.some(h => /^(al-quaa|hajar|khor-fakkan-bay-tee|al-aqah)/.test(h)));
+    check('r185: matching t-shirts shows only AED 199 tees (no Shams or Trail tee)', mt.length >= 8 && !mt.some(h => /^(shams-tee|sahra-trail)/.test(h)));
+    check('r185: new category pages are CollectionPages with FAQs', ['hiking-t-shirts', 'embroidered-t-shirts', 'matching-t-shirts'].every(s => { const L = lds(rd(s + '/index.html')); return L.some(x => x['@type'] === 'CollectionPage') && L.some(x => x['@type'] === 'FAQPage') && !L.some(x => x.bad); }));
+    check('r185: /t-shirts/ is a CollectionPage and links the new pages', lds(rd('t-shirts/index.html')).some(x => x['@type'] === 'CollectionPage') && ['/matching-t-shirts/', '/embroidered-t-shirts/', '/hiking-t-shirts/'].every(u => rd('t-shirts/index.html').includes('href="' + u + '"')));
+    check('r185: search titles: oversized says baggy, activewear says running, Sahel says beach', /Baggy/.test(title('t-shirts/oversized/index.html')) && /Running Tops &amp; Shorts/.test(title('activewear/index.html')) && /^Beach &amp; Coast T-Shirts/.test(title('sahel/index.html')));
+    check('r185: the guides and footer link the new pages', ['hiking', 'wadis', 'mountain-escapes'].every(s => rd(s + '/index.html').includes('href="/hiking-t-shirts/"')) && /href="\/press\/"/.test(rd('index.html')) && /href="\/ar\/matching-t-shirts\/"/.test(rd('ar/index.html')));
+    const pr = rd('press/index.html');
+    check('r185: press page: AboutPage, the press email, made in Pakistan, no founder name, no exclamation marks', lds(pr).some(x => x['@type'] === 'AboutPage') && pr.includes('mailto:hello@sahraandbeyond.ae') && /Designed in the UAE\. Made in Pakistan\./.test(pr) && !/Faheem/.test(pr.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<!--[\s\S]*?-->/g, '')) && !/!\s/.test(pr.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<!--[\s\S]*?-->/g, '').replace(/<[^>]+>/g, ' ')));
+    const arP = ['ar/press/index.html', 'ar/hiking-t-shirts/index.html', 'ar/matching-t-shirts/index.html', 'ar/embroidered-t-shirts/index.html'];
+    check('r185: Arabic pages are translated (Arabic h1, no English h1 left)', arP.every(f => /<h1[^>]*>[^<]*[؀-ۿ]/.test(rd(f).replace(/<h1([^>]*)>\s*<span[^>]*>/, '<h1$1>'))));
+    check('r185: no struck prices and no GSM on the new pages', NEW.every(s => !/<(s|del|strike)\b/.test(rd(s + '/index.html')) && !/\bGSM\b/i.test(rd(s + '/index.html').replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<[^>]+>/g, ' '))));
+  })();
   /* r184 (8 Dec 2026, SEO audit quick wins): size groups for Google Shopping, coast pieces on coast guides, redirects, share images */
   (function () {
     const rd = f => fs.readFileSync(path.join(__dirname, f), 'utf8');
@@ -1233,7 +1258,7 @@ console.log('\n\x1b[1mhomepage - the scroll journey\x1b[0m');
       check('r157 activewear SEO: /activewear/ targets "UAE activewear brand" with Brand data and brand questions, /trail/ targets trail running clothing, the trail running guide exists in EN and AR and is in the sitemap, and hike and mountain pages link the Trail pieces', (function () {
         var a = rd('activewear/index.html'), t = rd('trail/index.html'), g = rd('trail/running-in-the-uae/index.html'), ga = rd('ar/trail/running-in-the-uae/index.html'), sm = rd('sitemap.xml'), hk = rd('trail/hikes/al-rabi/index.html'), jj = rd('locations/jebel-jais/index.html'), kf = rd('locations/khor-fakkan-beach/index.html');
         var lds = [a, g].every(function (x) { return (x.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g) || []).every(function (b) { try { JSON.parse(b.replace(/^<script[^>]*>|<\/script>$/g, '')); return true; } catch (e) { return false; } }); });
-        return /<title>UAE Activewear Brand: Running and Trail Wear \| Sahra Trail<\/title>/.test(a) && /"@type":\s*"Brand",\s*"name":\s*"Sahra Trail"/.test(a) && /Is Sahra Trail a UAE brand\?/.test(a)
+        return /<title>UAE Activewear Brand: Running Tops &amp; Shorts \| Sahra Trail<\/title>/.test(a)   /* r185: + running tops and shorts */ && /"@type":\s*"Brand",\s*"name":\s*"Sahra Trail"/.test(a) && /Is Sahra Trail a UAE brand\?/.test(a)
           && /<title>Sahra Trail \| Trail Running Clothing Designed in the UAE<\/title>/.test(t) && /href="\/trail\/running-in-the-uae\/"/.test(t)
           && /<h1>Trail running in the UAE<\/h1>/.test(g) && /Six rules for the mountains/.test(g) && !/\b(is|are) (perfectly |completely |very )?safe\b/i.test(g) && ga.length > 1000 && /trail\/running-in-the-uae\//.test(sm) && lds
           && /What to wear<\/h2>[\s\S]*?products\/sahra-trail-tee\//.test(hk) && /What to wear on the trail/.test(jj) && !/What to wear on the trail/.test(kf);
