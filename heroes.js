@@ -153,6 +153,15 @@ html body .ho .ho-c a:hover{text-decoration:underline}
 }
 </style>`;
 const escA = s => String(s).replace(/&(?![a-z]+;|#\d+;)/gi, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+/* r190 (9 Dec 2026, Faheem: "shouldn't we have something on our site saying tote and store credit come free to keep people
+   from being surprised"; chose the listing pages among others): one slim line under every listing opener. Sahra Trail
+   listings name the Trailhead Bag, which replaces the tote on Trail orders (21 Nov 2026). */
+const FREE_CSS = '<style>.ho-free{margin:0;padding:11px 16px;text-align:center;font:400 14px/1.45 Archivo,SB Fallback,system-ui,sans-serif;color:#111A1F;background:#CFDAD5;border-bottom:1px solid rgba(17,26,31,.08)}.ho-free a{color:inherit;text-decoration:underline;text-underline-offset:3px}</style>';
+function freeStrip(slug) {
+  const trail = slug === 'trail' || slug === 'activewear';
+  const gift = trail ? 'a free <a href="/products/trailhead-bag/">Trailhead Bag</a>' : 'a free <a href="/tote/">Sahra Tote</a>';
+  return `${FREE_CSS}<p class="ho-free">Every ${trail ? 'Sahra Trail ' : ''}order comes with ${gift} and AED 30 credit for your next order (AED 50 when you spend AED 359 or more).</p>`;
+}
 /* the opener for one page: h1 is HTML, line and crumbs are optional HTML */
 /* kickerHtml: a kicker with markup of its own (the Two Ridges range mark beside "Sahra Trail") */
 function house(slug, { h1, line = '', crumbs = '', id = 'hoH', kickerHtml = '' }) {
@@ -162,7 +171,8 @@ function house(slug, { h1, line = '', crumbs = '', id = 'hoH', kickerHtml = '' }
   <section class="ho${o.words === 'top' ? ' ho-top' : ''}" aria-labelledby="${id}" data-ho="${slug}" style="--ho-m:${o.mpos || '50% 30%'};--ho-d:${o.dpos || '50% 40%'}">
     <picture><source media="(max-width:599px)" srcset="/assets/open/${k}-m-780.webp" width="780" height="936"><img src="/assets/open/${k}-720.webp" srcset="/assets/open/${k}-720.webp 720w, /assets/open/${k}-1076.webp 1076w" sizes="(min-width:600px) 62vw, 100vw" width="1076" height="1345" alt="${escA(o.alt)}" fetchpriority="high" decoding="async"></picture>
     <div class="ho-t">${crumbs ? `<nav class="ho-c" aria-label="Breadcrumb">${crumbs}</nav>` : ''}<p class="ho-k">${kickerHtml || escA(o.kicker)}</p><h1 id="${id}">${h1}</h1>${line ? `<p class="ho-d">${line}</p>` : ''}</div>
-  </section>`;
+  </section>
+  ${freeStrip(slug)}`;
 }
 /* a listing page built with the old .loc-hero block: lift its breadcrumb, title and line into the house opener */
 function applyHouse(slug, bodyHtml) {

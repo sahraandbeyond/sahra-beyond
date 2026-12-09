@@ -628,3 +628,5 @@ html body .ss p.ss-promise1.ss-p3{padding:0}
 html[data-market="gcc"] .ss-promise1.ss-p3 .sb-ship-gcc,html[data-market="intl"] .ss-promise1.ss-p3 .sb-ship-intl{display:block;position:relative;padding-inline-start:24px}
 .ss-promise1.ss-p3 :is(.sb-ship-gcc,.sb-ship-intl)::before{content:"";position:absolute;inset-inline-start:4px;top:6px;width:10px;height:5px;border-left:1.6px solid #3F6B3A;border-bottom:1.6px solid #3F6B3A;transform:rotate(-45deg)}
 html body p.po-tabby-fine.po-tabby-low{margin:18px 0 6px!important}
+/* r190 (9 Dec 2026): the free tote (or Trailhead Bag) and next-order credit, the promise's last ticked line in every market */
+html[data-market="gcc"] .ss-promise1.ss-p3 .ss-free,html[data-market="intl"] .ss-promise1.ss-p3 .ss-free{margin-top:4px}

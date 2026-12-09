@@ -474,9 +474,9 @@
       dUae: 'Free, next working day', dUae15: 'AED 15, next working day', dGcc: 'AED 50, free over AED 229', dGccFree: 'Free', dGccX: '<span class="sb-amt" data-aed="50">AED 50</span>, free over <span class="sb-thr" data-aed="229">AED 229</span>, 3–5 working days', dIntl: '<span class="sb-amt" data-aed="80">AED 80</span>, 7–14 working days',
       away: 'AED {n} away from free delivery', unlocked: 'Free delivery unlocked',
       rUae: 'Free for 14 days', rX: 'Within 14 days', rX14: '14-day returns', dUaeLine: 'Free delivery, next working day \u00b7 free 14-day returns', appliedN: 'Pair price applied: {n} AED 199 tees at AED 179.50 each', tabbyRow: '4 payments of {p}, no interest',
-      checkout: 'Checkout', payUae: 'Apple Pay, Google Pay, Shop Pay, card or <img class="sb-tlogo" src="/assets/tabby-badge.svg" alt="Tabby" width="41" height="16" decoding="async"> at checkout', payX: 'Apple Pay, Google Pay, Shop Pay or card at checkout',
+      checkout: 'Checkout', payUae: 'Apple Pay, Google Pay, Shop Pay, card or <img class="sb-tlogo" src="/assets/tabby-badge.svg" alt="Tabby" width="41" height="16" decoding="async"> at checkout', payTabby: 'Apple Pay, Google Pay, card, or 4 interest-free payments of <span class="sb-nw">{p}</span> with <img class="sb-tlogo" src="/assets/tabby-badge.svg" alt="Tabby" width="41" height="16" decoding="async">', payX: 'Apple Pay, Google Pay, Shop Pay or card at checkout',
       gift: 'This is a gift', giftMsg: 'Gift message (optional)', giftPh: 'Happy birthday, from all of us', giftHide: 'Hide prices on the packing slip', giftNote: 'We’ll include your message with the order.',
-      added: 'Added to your bag', viewBag: 'View bag', closePeek: 'Close',
+      added: 'Added to your bag', viewBag: 'View bag', closePeek: 'Close', pkFreeTote: 'Your free Sahra Tote and AED {a} credit for your next order are added to your bag too.', pkFreeBag: 'Your free Trailhead Bag and AED {a} credit for your next order are added to your bag too.', pkFreeCredit: 'AED {a} credit for your next order is added to your bag too, free.',
       second: 'Add a second: the pair is AED 359', secondIn: '{n} in {s}, {f}', addBtn: 'Add', adding: 'Adding…', other: 'Other sizes', regular: 'regular', oversized: 'oversized',
       bagT: 'Add the Trailhead Bag, AED 50', bagSub: 'Canvas drawstring bag, one size', sahelMore: 'Six more Sahel designs: tees, hoodies and a polo.', seeAll: 'See them all', secondX: 'Add a second tee for the two-tee price, applied automatically.', shopTees: 'Shop tees',
       errUpdate: 'We could not update your bag. ', errAdd: 'We could not add that to your bag. Please try again, or message us on WhatsApp.', errSwap: 'We could not change the size. Your bag is unchanged.',
@@ -498,9 +498,9 @@
       dUae: 'مجاني، في يوم العمل التالي', dUae15: '15 درهمًا، في يوم العمل التالي', dGcc: '50 درهمًا، ومجاني فوق 229 درهمًا', dGccFree: 'مجاني', dGccX: '<span class="sb-amt" data-aed="50">50 درهمًا</span>، ومجاني فوق <span class="sb-thr" data-aed="229">229 درهمًا</span>، من 3 إلى 5 أيام عمل', dIntl: '<span class="sb-amt" data-aed="80">80 درهمًا</span>، من 7 إلى 14 يوم عمل',
       away: 'يبقى {n} درهمًا للتوصيل المجاني', unlocked: 'التوصيل مجاني لهذا الطلب',
       rUae: 'مجانًا خلال 14 يومًا', rX: 'خلال 14 يومًا', rX14: 'إرجاع خلال 14 يومًا', dUaeLine: 'توصيل مجاني في يوم العمل التالي · إرجاع مجاني خلال 14 يومًا', appliedN: 'طُبّق سعر القطعتين: {n} تيشيرتات بسعر 199 درهمًا، كلٌّ منها بـ 179.50 درهمًا', tabbyRow: '4 دفعات بدون فوائد، كل دفعة {p}',
-      checkout: 'إتمام الشراء', payUae: 'الدفع عند إتمام الشراء: Apple Pay، Google Pay، Shop Pay، البطاقة أو <img class="sb-tlogo" src="/assets/tabby-badge.svg" alt="تابي" width="41" height="16" decoding="async">', payX: 'الدفع عند إتمام الشراء: Apple Pay، Google Pay، Shop Pay أو البطاقة',
+      checkout: 'إتمام الشراء', payUae: 'الدفع عند إتمام الشراء: Apple Pay، Google Pay، Shop Pay، البطاقة أو <img class="sb-tlogo" src="/assets/tabby-badge.svg" alt="تابي" width="41" height="16" decoding="async">', payTabby: 'Apple Pay، Google Pay، البطاقة، أو 4 دفعات بلا فوائد، كلٌّ منها <span class="sb-nw">{p}</span>، مع <img class="sb-tlogo" src="/assets/tabby-badge.svg" alt="تابي" width="41" height="16" decoding="async">', payX: 'الدفع عند إتمام الشراء: Apple Pay، Google Pay، Shop Pay أو البطاقة',
       gift: 'هذا الطلب هدية', giftMsg: 'رسالة الهدية (اختياري)', giftPh: 'كل عام وأنتم بخير', giftHide: 'إخفاء الأسعار في قسيمة التغليف', giftNote: 'سنرفق رسالتك مع الطلب.',
-      added: 'أُضيفت إلى سلّتك', viewBag: 'عرض السلة', closePeek: 'إغلاق',
+      added: 'أُضيفت إلى سلّتك', viewBag: 'عرض السلة', closePeek: 'إغلاق', pkFreeTote: 'نضيف إلى سلّتك أيضًا حقيبة صحراء ورصيد {a} درهمًا لطلبك القادم، مجانًا.', pkFreeBag: 'نضيف إلى سلّتك أيضًا حقيبة ترايلهيد ورصيد {a} درهمًا لطلبك القادم، مجانًا.', pkFreeCredit: 'نضيف إلى سلّتك أيضًا رصيد {a} درهمًا لطلبك القادم، مجانًا.',
       second: 'أضف تيشيرتًا ثانيًا: القطعتان بـ 359 درهمًا', secondIn: '{n}، المقاس {s}، {f}', addBtn: 'أضف', adding: 'جارٍ الإضافة…', other: 'مقاسات أخرى', regular: 'ريجولر', oversized: 'أوفرسايز',
       bagT: 'أضف حقيبة ترايلهيد، 50 درهمًا', bagSub: 'حقيبة قماشية برباط، مقاس واحد', sahelMore: 'ستة تصاميم أخرى من ساحل: تيشيرتات وهودي وبولو.', seeAll: 'شاهدها كلها', secondX: 'أضف تيشيرتًا ثانيًا بسعر القطعتين، يُطبّق تلقائيًا.', shopTees: 'تسوّق التيشيرتات',
       errUpdate: 'تعذّر تحديث سلّتك. ', errAdd: 'تعذّرت الإضافة إلى سلّتك. حاول مرة أخرى أو راسلنا على واتساب.', errSwap: 'تعذّر تغيير المقاس. سلّتك كما هي.',
@@ -629,6 +629,9 @@
           '<span class="sb-pk-t"><small>\u2713 ' + T('added') + '</small><b id="sbPkName" dir="auto"></b><span id="sbPkMeta"></span></span>' +
           '<span class="sb-pk-view">' + T('viewBag') + '</span></button>' +
         '<button type="button" class="sb-pk-x" id="sbPkX" aria-label="' + T('closePeek') + '">&#10005;</button>' +
+        /* r190 (9 Dec 2026, Faheem: "shouldn't we have something on our site saying tote and store credit come free"): the peek
+           says the free tote (or Trailhead Bag) and the next-order credit went in with the piece, so the extra lines are no surprise */
+        '<p class="sb-pk-free" id="sbPkFree" hidden></p>' +
         '<div class="sb-pk-f"><span class="sb-pk-tot"><small>' + T('total') + '</small><b id="sbPkTot"></b></span><a class="sb-pk-go" id="sbPkGo" href="#">' + T('checkout') + '</a></div>' +
       '</div>';
     while (wrap.firstChild) document.body.appendChild(wrap.firstChild);
@@ -875,6 +878,10 @@
       if (pki) { if (MOCKS[h] && !mt) { mt = document.createElement('i'); mt.textContent = 'Mock-up'; pki.appendChild(mt); } else if (!MOCKS[h] && mt) mt.parentNode.removeChild(mt); }
       $('sbPkMeta').innerHTML = sizeText(m);
       $('sbPkTot').textContent = money(CART.cost.subtotalAmount.amount, CART.cost.subtotalAmount.currencyCode);
+      try {
+        var pf = $('sbPkFree'), ca = creditWanted(), k = trailQty() > 0 ? 'pkFreeBag' : giftEarningQty() > 0 ? 'pkFreeTote' : 'pkFreeCredit';
+        if (pf) { pf.textContent = ca ? T(k).replace('{a}', ca) : ''; pf.hidden = !ca; }
+      } catch (e) {}
       $('sbPkGo').href = coUrl(CART.checkoutUrl);
       pk.hidden = false; pk.classList.remove('on');
       raf(function () { raf(function () { pk.classList.add('on'); }); });
@@ -882,7 +889,7 @@
       /* 27 Nov 2026 (site audit, keyboard and screen-reader shopper): the add is announced, and a keyboard shopper's focus
          moves to Checkout in the peek (it was lost to the page body, with Checkout the 38th Tab stop); the peek stays
          while focus is inside it */
-      announce(T('added') + ': ' + $('sbPkName').textContent + ', ' + ($('sbPkMeta').textContent || ''));
+      announce(T('added') + ': ' + $('sbPkName').textContent + ', ' + ($('sbPkMeta').textContent || '') + (($('sbPkFree') && !$('sbPkFree').hidden) ? '. ' + $('sbPkFree').textContent : ''));
       if (KEYED) { peekFrom = (document.activeElement && document.activeElement !== document.body) ? document.activeElement : lastReal; setTimeout(function () { try { $('sbPkGo').focus({ preventScroll: true }); } catch (e) {} }, 60); }
       clearTimeout(peekT); peekT = setTimeout(function wait() { if (pk.contains(document.activeElement)) { peekT = setTimeout(wait, 2000); return; } hidePeek(); }, 6000);
     } catch (e) {}
@@ -1094,6 +1101,13 @@
     var cur = CART.cost.subtotalAmount.currencyCode, amt = parseFloat(CART.cost.subtotalAmount.amount) || 0;
     $('sbSub').textContent = money(CART.cost.subtotalAmount.amount, cur);
     $('sbGo').href = coUrl(CART.checkoutUrl);
+    /* r190 (9 Dec 2026, checkout review panel): Tabby has had no orders since 15 Oct and the bag only showed its logo. The UAE
+       payment line now names the instalment, worked out from the bag total (Tabby splits it into 4, no interest). From AED 100 only: below that the AED 15 delivery joins the
+       amount Tabby splits, so the bag would understate the instalment. */
+    try {
+      var pu = document.querySelector('#sbFoot .sb-pay-uae') || document.querySelector('.sb-pay-uae');
+      if (pu) pu.innerHTML = (cur === 'AED' && amt >= 100) ? T('payTabby', { p: money((Math.round(amt * 25) / 100).toFixed(2), 'AED') }) : T('payUae');
+    } catch (e) {}
     /* r171: the WhatsApp message lists what is in the bag (not the free tote or bag) and the total */
     try {
       var wa = $('sbBagWa');

@@ -1286,7 +1286,7 @@ console.log('\n\x1b[1mhomepage - the scroll journey\x1b[0m');
         var cj = fs.readFileSync(path.join(__dirname, 'assets', 'sahra-cart.js'), 'utf8');
         var rule = /function giftEarningQty\(\) \{[\s\S]{0,600}if \(trailQty\(\) > 0\) return 0;/.test(cj);
         var tp = fs.readFileSync(path.join(__dirname, 'products', 'sahra-trail-tee', 'index.html'), 'utf8');
-        var noSeed = /data-gift="0"/.test(tp) && !/Free <a href="\/tote\/">Sahra Tote<\/a>/.test(tp) && /Free <a href="\/products\/trailhead-bag\/">Trailhead Bag<\/a> with Sahra Trail/.test(tp);
+        var noSeed = /data-gift="0"/.test(tp) && !/Free <a href="\/tote\/">Sahra Tote<\/a>/.test(tp) && /a free <a href="\/products\/trailhead-bag\/">Trailhead Bag<\/a> and AED 30 credit for your next order/.test(tp);
         var aw = fs.readFileSync(path.join(__dirname, 'activewear', 'index.html'), 'utf8');
         return rule && noSeed && !/and the Sahra Tote too/.test(aw) && /in place of the Sahra Tote/.test(aw);
       })());
@@ -1409,6 +1409,16 @@ console.log('\n\x1b[1mStage 3 - the house look on every listing page\x1b[0m');
     const menA = fs.readFileSync(path.join(__dirname, 'men', 'index.html'), 'utf8');
     check('analytics: the card fit switch sends the product, not a fixed line', !/line:'sahel'/.test(menA) && /track\('fit_switch',on&&on\.getAttribute\('data-handle'\)/.test(menA));
     check('analytics: the release and the ad-session flag are written onto every event and onto the page view', add.site_build === 'r179' && add.ad_session === 0 && sz.site_build === 'r179' && /gtag\('config','G-[A-Z0-9]+',\{site_build:'r179',ad_session:window\.SB_AD\?1:0\}\)/.test(A.src));
+  }
+  /* r190 (9 Dec 2026): the free tote (or Trailhead Bag) and next-order credit are said before the bag, so its FREE lines are no surprise */
+  {
+    const r = f => fs.readFileSync(path.join(__dirname, f), 'utf8');
+    const pq = r('products/al-quaa-galaxy-regular/index.html'), pa = r('ar/products/al-quaa-galaxy-regular/index.html'), pt = r('products/sahra-trail-tee/index.html'), pb = r('products/trailhead-bag/index.html');
+    check('r190 product page: every market sees the free Sahra Tote and AED 30 / AED 50 next-order credit, in English and Arabic', /<span class="ss-pl ss-free">Every order comes with a free <a href="\/tote\/">Sahra Tote<\/a> and AED 30 credit for your next order \(AED 50 when you spend AED 359 or more\)\. Both show in your bag as FREE\.<\/span>/.test(pq) && /<span class="ss-pl ss-free">كل طلب يأتيك مع <a href="\/ar\/tote\/">حقيبة صحراء<\/a> مجانًا ورصيد 30 درهمًا/.test(pa) && /7\u201314 working days \u00b7 14-day returns<\/span><span class="ss-pl ss-free">/.test(pq));
+    check('r190 product page: Trail names the Trailhead Bag, never the tote; the bag on its own names only the credit', /<span class="ss-pl ss-free">Every order comes with a free <a href="\/products\/trailhead-bag\/">Trailhead Bag<\/a>/.test(pt) && !/ss-free">[^<]*<a href="\/tote\/"/.test(pt) && /<span class="ss-pl ss-free">Every order comes with AED 30 credit for your next order/.test(pb));
+    check('r190 listing pages: a line under the opener names the tote and credit (Trail listings the Trailhead Bag)', ['t-shirts', 'shop', 'hoodies', 'ar/t-shirts'].every(f => /<p class="ho-free">/.test(r(f + '/index.html'))) && /<p class="ho-free">Every Sahra Trail order comes with a free <a href="\/products\/trailhead-bag\/">Trailhead Bag<\/a>/.test(r('activewear/index.html')));
+    const cj = r('assets/sahra-cart.js');
+    check('r190 bag: the peek says the free tote or bag and the credit are added too; the UAE payment line names the Tabby instalment from AED 100', /id="sbPkFree"/.test(cj) && cj.includes("pkFreeTote: 'Your free Sahra Tote and AED {a} credit for your next order are added to your bag too.'") && /pkFreeBag:/.test(cj) && /T\('payTabby', \{ p: money\(/.test(cj) && cj.includes('4 interest-free payments of <span class="sb-nw">{p}</span> with') && cj.includes("cur === 'AED' && amt >= 100"));
   }
   /* 12 Nov 2026: one brand palette (Faheem: "B"). */
   {

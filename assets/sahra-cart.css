@@ -342,6 +342,10 @@ html[data-market="gcc"] .sb-pay-x,html[data-market="intl"] .sb-pay-x{display:inl
 .sb-pk-t span{font-size:13px;line-height:1.2;color:#5A6568}
 .sb-pk-view{flex:none;font-size:13px;color:#3B2F5C;text-decoration:underline;text-underline-offset:3px}
 .sb-pk-x{width:36px;height:36px;padding:0;border:0;border-radius:50%;background:#E9ECE6;color:#444F52;font-size:12px;cursor:pointer;align-self:start}
+/* r190: the free tote and next-order credit, said in the peek */
+.sb-pk-free{grid-column:1/-1;margin:0;font-size:13px;line-height:1.4;color:#3F6B3A}
+.sb-pk-free[hidden]{display:none}
+.sb-nw{white-space:nowrap}
 .sb-pk-f{grid-column:1/-1;display:flex;align-items:center;gap:12px;padding-top:8px;border-top:1px solid rgba(17,26,31,.08)}
 .sb-pk-tot{flex:1;display:flex;align-items:baseline;gap:8px}
 .sb-pk-tot small{font-size:13px;color:#5A6568}
