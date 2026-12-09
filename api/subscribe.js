@@ -133,6 +133,12 @@ const CONSENT = `mutation Consent($input: CustomerEmailMarketingConsentUpdateInp
 const WA_UPDATE = `mutation WaUpdate($input: CustomerInput!) {
   customerUpdate(input: $input) { customer { id } userErrors { field message } }
 }`;
+/* r189 (9 Dec 2026, live test): Shopify refuses whatsAppMarketingConsent inside customerUpdate ("please use the
+   customerWhatsAppMarketingConsentUpdate Mutation instead"), so the phone goes on with customerUpdate and the consent with
+   its own mutation. */
+const WA_CONSENT = `mutation WaConsent($input: CustomerWhatsAppMarketingConsentUpdateInput!) {
+  customerWhatsAppMarketingConsentUpdate(input: $input) { customerPhoneNumber { phoneNumber } userErrors { field message } }
+}`;
 /* E.164 from what a visitor types: "+971 50 123 4567", "00971501234567", "0501234567" and "501234567" (a UAE mobile)
    all become +971501234567. Anything else must already carry its country code. */
 function cleanPhone(v) {
@@ -278,10 +284,16 @@ module.exports = async (req, res) => {
       if (ph && ph.whatsAppMarketingConsent && ph.whatsAppMarketingConsent.state === 'UNSUBSCRIBED') return false;
     }
     try {
-      const r = await shopify(domain, token, WA_UPDATE, { input: { id, phone: waPhone, whatsAppMarketingConsent: {
+      const has = node && node.defaultPhoneNumber && node.defaultPhoneNumber.phoneNumber === waPhone;
+      if (!has) {
+        const r = await shopify(domain, token, WA_UPDATE, { input: { id, phone: waPhone } });
+        const errs = r && r.customerUpdate && r.customerUpdate.userErrors;
+        if (errs && errs.length) { console.error('[subscribe] whatsapp phone not stored:', errs[0].field, errs[0].message); return false; }
+      }
+      const c = await shopify(domain, token, WA_CONSENT, { input: { customerId: id, whatsAppMarketingConsent: {
         state: 'SUBSCRIBED', optInLevel: 'SINGLE_OPT_IN', updatedAt: new Date().toISOString() } } });
-      const errs = r && r.customerUpdate && r.customerUpdate.userErrors;
-      if (errs && errs.length) { console.error('[subscribe] whatsapp not stored:', errs[0].field, errs[0].message); return false; }
+      const cErrs = c && c.customerWhatsAppMarketingConsentUpdate && c.customerWhatsAppMarketingConsentUpdate.userErrors;
+      if (cErrs && cErrs.length) { console.error('[subscribe] whatsapp consent not stored:', cErrs[0].field, cErrs[0].message); return false; }
       await addTags(token, id, waTags, false);
       return true;
     } catch (e) { console.error('[subscribe] whatsapp failed:', e && e.message); return false; }

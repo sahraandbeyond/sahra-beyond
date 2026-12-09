@@ -150,7 +150,9 @@ async function run(name, env, plan, expect, email) {
   }
   /* r187: WhatsApp opt-in */
   {
-    const WAOK = { ok:true, status:200, body:{ data:{ customerUpdate:{ customer:{id:'gid://x/1'}, userErrors:[] } } } };
+    const WAPHONE = { ok:true, status:200, body:{ data:{ customerUpdate:{ customer:{id:'gid://x/1'}, userErrors:[] } } } };
+    const WACONS = { ok:true, status:200, body:{ data:{ customerWhatsAppMarketingConsentUpdate:{ customerPhoneNumber:{ phoneNumber:'+971501234567' }, userErrors:[] } } } };
+    const WACONSBAD = { ok:true, status:200, body:{ data:{ customerWhatsAppMarketingConsentUpdate:{ customerPhoneNumber:null, userErrors:[{ field:['whatsAppMarketingConsent'], message:'nope' }] } } } };
     const WABAD = { ok:true, status:200, body:{ data:{ customerUpdate:{ customer:null, userErrors:[{ field:['phone'], message:'Phone has already been taken' }] } } } };
     const TAGOK = { ok:true, status:200, body:{ data:{ tagsAdd:{ userErrors:[] } } } };
     const found = (ph) => ({ ok:true, status:200, body:{ data:{ customers:{ edges:[{ node:{ id:'gid://x/7', tags:[], numberOfOrders:'2', defaultPhoneNumber: ph } }] } } } });
@@ -160,21 +162,24 @@ async function run(name, env, plan, expect, email) {
       Object.assign(process.env, {SHOPIFY_STORE_DOMAIN:'s.myshopify.com', SHOPIFY_ADMIN_TOKEN:'shpat_legacy'});
       stub({ token:[], gql });
       const res = mkRes(); await freshHandler()(({ method:'POST', body }), res);
-      const r = check(res, calls.join(' '), vars);
+      /* r189: the calls looked up by name, so a new step does not shift every index */
+      const at = (op, last) => { const ix = calls.map((x, i) => x === 'GQL:' + op ? i : -1).filter(i => i >= 0); const i = last ? ix[ix.length - 1] : ix[0]; return i === undefined ? {} : vars[i]; };
+      const V = { create: at('Create'), tags1: at('AddTags'), phone: at('WaUpdate'), cons: at('WaConsent'), tagsLast: at('AddTags', true) };
+      const r = check(res, calls.join(' '), V);
       console.log((r ? 'PASS' : 'FAIL').padEnd(5), name.padEnd(34), JSON.stringify({ code: res._s, j: res._j, calls: calls.join(' ') }).slice(0, 300));
       if (!r) process.exitCode = 1;
     };
-    await wa('wa: sheet + phone, new customer', { email:'w1@example.com', source:'sheet', fields:{ wa_phone:'050 123 4567' } }, [NO_CUST, CREATED, WAOK, TAGOK],
-      (res, c, v) => res._j.stored === true && res._j.wa === true && /GQL:Create GQL:WaUpdate GQL:AddTags/.test(c) && v[2].input.phone === '+971501234567' &&
-        v[2].input.whatsAppMarketingConsent.state === 'SUBSCRIBED' && !v[2].input.tags && !v[1].input.tags.includes('whatsapp-optin') && v[3].tags.includes('whatsapp-optin') && v[3].tags.includes('wa-src-sheet') && v[1].input.emailMarketingConsent);
+    await wa('wa: sheet + phone, new customer', { email:'w1@example.com', source:'sheet', fields:{ wa_phone:'050 123 4567' } }, [NO_CUST, CREATED, WAPHONE, WACONS, TAGOK],
+      (res, c, v) => res._j.stored === true && res._j.wa === true && /GQL:Create GQL:WaUpdate GQL:WaConsent GQL:AddTags/.test(c) && v.phone.input.phone === '+971501234567' && !v.phone.input.whatsAppMarketingConsent &&
+        v.cons.input.whatsAppMarketingConsent.state === 'SUBSCRIBED' && v.cons.input.whatsAppMarketingConsent.optInLevel === 'SINGLE_OPT_IN' && !v.phone.input.tags && !v.create.input.tags.includes('whatsapp-optin') && v.tagsLast.tags.includes('whatsapp-optin') && v.tagsLast.tags.includes('wa-src-sheet') && v.create.input.emailMarketingConsent);
     await wa('wa: phone refused keeps email, no wa tag', { email:'w2@example.com', source:'sheet', fields:{ wa_phone:'+971501234567' } }, [NO_CUST, CREATED, WABAD],
       (res, c) => res._j.stored === true && res._j.wa === false && !/WaUpdate GQL:AddTags/.test(c));
-    await wa('wa page: no email consent, no code', { email:'w3@example.com', source:'whatsapp', fields:{ wa_phone:'+447818795211', from:'order', lang:'ar' } }, [FOUNDB, TAGOK, WAOK, TAGOK],
-      (res, c, v) => res._j.stored === true && res._j.wa === true && res._j.welcome === false && !/Consent/.test(c) &&
-        v[1].tags.includes('wa-signup') && !v[1].tags.includes('site-signup') && !v[1].tags.includes('lang-ar') && !v[1].tags.includes('welcome-code') &&
-        v[3].tags.includes('wa-src-order') && v[3].tags.includes('wa-lang-ar'));
-    await wa('wa page: new person, no email consent', { email:'w4@example.com', source:'whatsapp', fields:{ wa_phone:'0501234567' } }, [NO_CUST, CREATED, WAOK, TAGOK],
-      (res, c, v) => res._j.stored === true && !v[1].input.emailMarketingConsent && !v[1].input.tags.includes('welcome-code') && !v[1].input.tags.includes('site-signup'));
+    await wa('wa page: no email consent, no code', { email:'w3@example.com', source:'whatsapp', fields:{ wa_phone:'+447818795211', from:'order', lang:'ar' } }, [FOUNDB, TAGOK, WAPHONE, WACONS, TAGOK],
+      (res, c, v) => res._j.stored === true && res._j.wa === true && res._j.welcome === false && !/GQL:Consent\b/.test(c) &&
+        v.tags1.tags.includes('wa-signup') && !v.tags1.tags.includes('site-signup') && !v.tags1.tags.includes('lang-ar') && !v.tags1.tags.includes('welcome-code') &&
+        v.tagsLast.tags.includes('wa-src-order') && v.tagsLast.tags.includes('wa-lang-ar'));
+    await wa('wa page: new person, no email consent', { email:'w4@example.com', source:'whatsapp', fields:{ wa_phone:'0501234567' } }, [NO_CUST, CREATED, WAPHONE, WACONS, TAGOK],
+      (res, c, v) => res._j.stored === true && !v.create.input.emailMarketingConsent && !v.create.input.tags.includes('welcome-code') && !v.create.input.tags.includes('site-signup'));
     await wa('wa page: bad phone is a 400', { email:'w5@example.com', source:'whatsapp', fields:{ wa_phone:'12345' } }, [],
       (res) => res._s === 400 && res._j.reason === 'phone');
     await wa('wa page: refused phone not stored', { email:'w6@example.com', source:'whatsapp', fields:{ wa_phone:'+971501234567' } }, [FOUNDB, TAGOK, WABAD],
@@ -186,12 +191,14 @@ async function run(name, env, plan, expect, email) {
       [found({ phoneNumber:'+971501234567', whatsAppMarketingConsent:{ state:'UNSUBSCRIBED' } }), TAGOK],
       (res, c) => res._j.stored === false && !/WaUpdate/.test(c));
     await wa('wa: same phone, consent written', { email:'w9@example.com', source:'sheet', fields:{ wa_phone:'+971 (0)50 123 4567' } },
-      [found({ phoneNumber:'+971501234567', whatsAppMarketingConsent:{ state:'NOT_SUBSCRIBED' } }), { ok:true, status:200, body:{ data:{ customerEmailMarketingConsentUpdate:{ customer:{id:'gid://x/7'}, userErrors:[] } } } }, TAGOK, WAOK, TAGOK],
-      (res, c, v) => res._j.wa === true && v[3].input.phone === '+971501234567');
+      [found({ phoneNumber:'+971501234567', whatsAppMarketingConsent:{ state:'NOT_SUBSCRIBED' } }), { ok:true, status:200, body:{ data:{ customerEmailMarketingConsentUpdate:{ customer:{id:'gid://x/7'}, userErrors:[] } } } }, TAGOK, WACONS, TAGOK],
+      (res, c, v) => res._j.wa === true && !/WaUpdate/.test(c) && v.cons.input.customerId === 'gid://x/7');   /* the phone is already on the record: consent only */
+    await wa('wa: consent refused, no tag', { email:'c@example.com', source:'whatsapp', fields:{ wa_phone:'0501234567' } }, [NO_CUST, CREATED, WAPHONE, WACONSBAD],
+      (res, c) => res._j.stored === false && res._j.reason === 'whatsapp' && !/WaConsent GQL:AddTags/.test(c));
     /* r188: the sources the /whatsapp/ page accepts */
     for (const [from, tag] of [['stall','wa-src-stall'],['email','wa-src-email'],['credit','wa-src-credit'],['order','wa-src-order'],['STALL','wa-src-stall'],['qr-hack','wa-src-page'],[undefined,'wa-src-page']]) {
-      await wa('wa page: from=' + from, { email:'s@example.com', source:'whatsapp', fields: Object.assign({ wa_phone:'0501234567' }, from === undefined ? {} : { from }) }, [NO_CUST, CREATED, WAOK, TAGOK],
-        (res, c, v) => res._j.stored === true && res._j.wa === true && v[3].tags.includes(tag) && v[3].tags.filter(x => /^wa-src-/.test(x)).length === 1 && !v[1].input.tags.some(x => /^wa-src-/.test(x)));
+      await wa('wa page: from=' + from, { email:'s@example.com', source:'whatsapp', fields: Object.assign({ wa_phone:'0501234567' }, from === undefined ? {} : { from }) }, [NO_CUST, CREATED, WAPHONE, WACONS, TAGOK],
+        (res, c, v) => res._j.stored === true && res._j.wa === true && v.tagsLast.tags.includes(tag) && v.tagsLast.tags.filter(x => /^wa-src-/.test(x)).length === 1 && !v.create.input.tags.some(x => /^wa-src-/.test(x)));
     }
     /* a refused consent writes no source tag, stall included */
     await wa('wa page: stall, refused, no tag', { email:'s2@example.com', source:'whatsapp', fields:{ wa_phone:'0501234567', from:'stall' } }, [NO_CUST, CREATED, WABAD],
