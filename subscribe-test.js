@@ -188,6 +188,14 @@ async function run(name, env, plan, expect, email) {
     await wa('wa: same phone, consent written', { email:'w9@example.com', source:'sheet', fields:{ wa_phone:'+971 (0)50 123 4567' } },
       [found({ phoneNumber:'+971501234567', whatsAppMarketingConsent:{ state:'NOT_SUBSCRIBED' } }), { ok:true, status:200, body:{ data:{ customerEmailMarketingConsentUpdate:{ customer:{id:'gid://x/7'}, userErrors:[] } } } }, TAGOK, WAOK, TAGOK],
       (res, c, v) => res._j.wa === true && v[3].input.phone === '+971501234567');
+    /* r188: the sources the /whatsapp/ page accepts */
+    for (const [from, tag] of [['stall','wa-src-stall'],['email','wa-src-email'],['credit','wa-src-credit'],['order','wa-src-order'],['STALL','wa-src-stall'],['qr-hack','wa-src-page'],[undefined,'wa-src-page']]) {
+      await wa('wa page: from=' + from, { email:'s@example.com', source:'whatsapp', fields: Object.assign({ wa_phone:'0501234567' }, from === undefined ? {} : { from }) }, [NO_CUST, CREATED, WAOK, TAGOK],
+        (res, c, v) => res._j.stored === true && res._j.wa === true && v[3].tags.includes(tag) && v[3].tags.filter(x => /^wa-src-/.test(x)).length === 1 && !v[1].input.tags.some(x => /^wa-src-/.test(x)));
+    }
+    /* a refused consent writes no source tag, stall included */
+    await wa('wa page: stall, refused, no tag', { email:'s2@example.com', source:'whatsapp', fields:{ wa_phone:'0501234567', from:'stall' } }, [NO_CUST, CREATED, WABAD],
+      (res, c) => res._j.stored === false && !/WaUpdate GQL:AddTags/.test(c));
     /* phone forms */
     const src = require('fs').readFileSync(require('path').join(__dirname, 'api/subscribe.js'), 'utf8');
     const cp = new Function(src.match(/function cleanPhone[\s\S]*?\n}\n/)[0] + ';return cleanPhone')();

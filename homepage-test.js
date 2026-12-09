@@ -1060,6 +1060,14 @@ console.log('\n\x1b[1mhomepage - the scroll journey\x1b[0m');
     })(__dirname);
     check('r181: every page (EN and AR) loads the OpenAI pixel once, after the TikTok pixel' + (bad.length ? ' — ' + bad.slice(0, 5).join(', ') : ''), bad.length === 0);
   })();
+  /* r188 (9 Dec 2026): the stall QR and the invite email land on /whatsapp/ */
+  (function () {
+    const rd = f => fs.readFileSync(path.join(__dirname, f), 'utf8');
+    const w = rd('whatsapp/index.html'), api = rd('api/subscribe.js'), js = rd('assets/sahra-welcome.js');
+    check('r188: /whatsapp/ reads ?from= in any case and the API accepts order, credit, stall and email', /\[\?&\]from=\(\[a-z\]\+\)\/i/.test(w) && /const WA_FROM = \['order', 'credit', 'stall', 'email'\]/.test(api));
+    check('r188: the welcome sheet never opens over /whatsapp/', /SKIP_SHEET = \/\^\\\/\(ar\\\/\)\?\(admin\|h\|whatsapp\)/.test(js));
+    check('r188: phone-friendly form: tel keypad, 50px fields, a plain "Your email" label (EN and AR)', /type="tel" name="phone" inputmode="tel"/.test(w) && /\.wa-form input\{height:50px/.test(w) && /<label for="waEmail">Your email<\/label>/.test(w) && /بريدك الإلكتروني/.test(rd('ar/whatsapp/index.html')));
+  })();
   /* r187 (8 Dec 2026, Faheem: "Do all 4" ways to more WhatsApp opt-ins): the WhatsApp sign-up page and the welcome-sheet box */
   (function () {
     const rd = f => fs.readFileSync(path.join(__dirname, f), 'utf8');

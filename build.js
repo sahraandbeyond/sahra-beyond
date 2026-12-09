@@ -2793,7 +2793,7 @@ if (SHOP_FROM_TEMPLATE && (LAUNCHED || REVEALED)) (function () {
   const title = 'Join Sahra & Beyond on WhatsApp';
   const desc = 'New drops, offers and a reminder before your store credit runs out, from Sahra & Beyond on WhatsApp. Up to two messages a week.';
   const body = `
-  <section class="loc-hero" style="--hero-grad:${CAT_BG.Coast}">
+  <section class="loc-hero wa-hero" style="--hero-grad:${CAT_BG.Coast}">
     <div class="loc-hero-inner">
       <nav class="crumbs"><a href="/">Home</a> &rsaquo; <span>WhatsApp</span></nav>
       <h1>Join us on WhatsApp</h1>
@@ -2804,7 +2804,7 @@ if (SHOP_FROM_TEMPLATE && (LAUNCHED || REVEALED)) (function () {
     <div class="content wa-join" data-wa-wrap>
       <p>Up to two messages a week from Sahra &amp; Beyond, never more. Our messages come from <span dir="ltr">+1 555 838 7582</span>. Reply STOP at any time to leave.</p>
       <form class="wa-form" novalidate>
-        <label for="waEmail">The email you order with</label>
+        <label for="waEmail">Your email</label>
         <input id="waEmail" type="email" name="email" autocomplete="email" required placeholder="you@email.com">
         <label for="waPhone">Your WhatsApp number</label>
         <input id="waPhone" type="tel" name="phone" inputmode="tel" autocomplete="tel" dir="ltr" required placeholder="050 123 4567">
@@ -2816,10 +2816,10 @@ if (SHOP_FROM_TEMPLATE && (LAUNCHED || REVEALED)) (function () {
     </div>
     <p class="back"><a href="/shop/">All products &rarr;</a></p>
   </main>
-  <style>.wa-join{max-width:560px}.wa-form{display:grid;gap:8px;margin:18px 0 0}.wa-form label{font-weight:600;margin-top:6px}.wa-form input{height:50px;padding:0 14px;border:1px solid rgba(17,26,31,.28);border-radius:0;background:#FFFFFF;color:#111A1F;font:400 16px/1 Archivo,system-ui,sans-serif;box-sizing:border-box;width:100%}.wa-form input:focus-visible{outline:2px solid #3B2F5C;outline-offset:2px}.wa-fine{margin:6px 0 4px;font-size:13.5px;line-height:1.5;color:#5A6568}.wa-form button{height:52px;border:0;border-radius:0;background:#111A1F;color:#E9ECE6;font:600 15px/1 Archivo,system-ui,sans-serif;letter-spacing:.04em;cursor:pointer}.wa-form button:hover{background:#3B2F5C}.wa-form button:disabled{opacity:.7}.wa-err{margin:6px 0 0;color:#3B2F5C;font-weight:500}.wa-ok{margin:18px 0 0;padding:16px;background:#CFDAD5;color:#111A1F;font-weight:600}</style>
+  <style>/* r188: a short hero, so the form starts on the first screen of a phone held at the stall */html body .loc-hero.wa-hero{min-height:0!important;padding-top:22px!important;padding-bottom:18px!important}html body .loc-hero.wa-hero h1{font-size:clamp(30px,8.4vw,44px)!important;margin-bottom:6px}html body .loc-hero.wa-hero .lede{font-size:16px!important;margin:0!important}.wa-join{max-width:560px}.wa-form{display:grid;gap:8px;margin:18px 0 0}.wa-form label{font-weight:600;margin-top:6px}.wa-form input{height:50px;padding:0 14px;border:1px solid rgba(17,26,31,.28);border-radius:0;background:#FFFFFF;color:#111A1F;font:400 16px/1 Archivo,system-ui,sans-serif;box-sizing:border-box;width:100%}.wa-form input:focus-visible{outline:2px solid #3B2F5C;outline-offset:2px}.wa-fine{margin:6px 0 4px;font-size:13.5px;line-height:1.5;color:#5A6568}.wa-form button{height:52px;border:0;border-radius:0;background:#111A1F;color:#E9ECE6;font:600 15px/1 Archivo,system-ui,sans-serif;letter-spacing:.04em;cursor:pointer}.wa-form button:hover{background:#3B2F5C}.wa-form button:disabled{opacity:.7}.wa-err{margin:6px 0 0;color:#3B2F5C;font-weight:500}.wa-ok{margin:18px 0 0;padding:16px;background:#CFDAD5;color:#111A1F;font-weight:600}</style>
   <script>(function(){var w=document.querySelector('[data-wa-wrap]');if(!w)return;var f=w.querySelector('form'),e=f.querySelector('[name=email]'),p=f.querySelector('[name=phone]'),b=f.querySelector('button'),er=w.querySelector('.wa-err'),ok=w.querySelector('.wa-ok');
 var AR=/^ar/i.test(document.documentElement.lang||'');function t(a,c){return AR?c:a}
-var from=(function(){try{var m=/[?&]from=([a-z]+)/.exec(location.search);return m?m[1].slice(0,16):'page'}catch(x){return 'page'}})();
+var from=(function(){try{var m=/[?&]from=([a-z]+)/i.exec(location.search);return m?m[1].toLowerCase().slice(0,16):'page'}catch(x){return 'page'}})();
 function phoneOk(v) { var raw = String(v || '').trim().replace(/[٠-٩]/g, function (c) { return String(c.charCodeAt(0) - 0x660); }).replace(/[۰-۹]/g, function (c) { return String(c.charCodeAt(0) - 0x6F0); }).replace(/\\(0\\)/g, ''), d = raw.replace(/[^0-9]/g, ''); if (/^(\\+|00)/.test(raw)) { d = d.replace(/^00/, ''); if (/^9710\\d{9}$/.test(d)) d = '971' + d.slice(4); return /^[1-9]\\d{7,14}$/.test(d); } return /^0?5\\d{8}$/.test(d); }
 function say(m){er.textContent=m;er.hidden=false}
 f.addEventListener('submit',function(ev){ev.preventDefault();er.hidden=true;var em=e.value.trim(),ph=p.value.trim();

@@ -201,7 +201,12 @@ module.exports = async (req, res) => {
      keyed on those (welcome emails) reaches someone who gave no email consent. The whatsapp-optin tags are written only
      once Shopify has accepted the consent (addWhatsApp). */
   const tags = waOnly ? ['wa-signup', 'src-whatsapp'] : ['site-signup', 'src-' + source];
-  const waTags = ['whatsapp-optin', 'wa-src-' + (waOnly ? (String(rawFields.from || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 16) || 'page') : source)];
+  /* r188 (9 Dec 2026, handoff "WhatsApp stall and email sources"): where a /whatsapp/ sign-up came from is a fixed list,
+     so segments can rely on the tag names: the order and store-credit emails, the Marjan stall QR, the invite email.
+     Anything else is counted as 'page'. */
+  const WA_FROM = ['order', 'credit', 'stall', 'email'];
+  const waFrom = String(rawFields.from || '').toLowerCase().trim();
+  const waTags = ['whatsapp-optin', 'wa-src-' + (waOnly ? (WA_FROM.includes(waFrom) ? waFrom : 'page') : source)];
   if (source === 'trail') tags.push('early-access-trail');
   if (source === 'sahel') tags.push('early-access-sahel');
   /* 4 Oct 2026: optional fields (e.g. tee_size, short_size from /trail/) become tags such as
