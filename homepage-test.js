@@ -509,7 +509,7 @@ console.log('\n\x1b[1mshop page - the free tote is never listed\x1b[0m');
     const rp = f => { try { return fs.readFileSync(path.join(__dirname, f), 'utf8'); } catch (e) { return ''; } };
     const WL = rp('assets/sahra-welcome.js'), eq = rp('products/empty-quarter-regular/index.html');
     check('r168: the offer rewriter only touches whole amounts ("150 درهمًا" stays) and uses the site-wide rate', /\(\^\|\[\^\\d\.,\]\)50 درهمًا/.test(WL) && /window\.SBMoney\.rate\(\)/.test(WL));
-    check('r168: Founding pages use the shared delivery closing line with the refund timing', /<section class="sec reveal" id="delivery"><h2 class="dl-vh">Delivery, returns and exchanges<\/h2><p class="dl-foot">Pay by Apple Pay, Google Pay, card or Tabby; no cash on delivery\. Returns must be unworn with tags[^<]*Refunds are issued within 5–7 working days/.test(eq) && !/Next-day UAE delivery and free/.test(eq));
+    check('r168: Founding pages use the shared delivery closing line with the refund timing', /<section class="sec reveal" id="delivery"><h2 class="dl-vh">Delivery, returns and exchanges<\/h2><p class="dl-foot">Pay by Apple Pay, Google Pay, card or Tabby; no cash on delivery\. Returns must be unworn with tags[^<]*Refunds are issued within 5–7 working days/.test(eq) && !/Next-working-day UAE delivery and free/.test(eq));
     check('r168: the top banner grows with large text instead of clipping', /\.sbw-wrap\{min-height:var\(--sbw-h\);overflow:hidden\}/.test(rp('assets/sahra-welcome.css')));
     check('r168: the size finder close button sits in the header corner at every text size', /\.sf3-hd \.sfx-x\{position:absolute;top:4px;inset-inline-end:4px\}/.test(rp('assets/sahra-sizefinder.js')));
     check('r168: the Sahel Polo chart slide names the polo', /<span class="ss-chv-fit">, Sahel Polo<\/span>/.test(rp('products/the-sahel-polo/index.html')));
@@ -1317,9 +1317,11 @@ console.log('\n\x1b[1mhomepage - the scroll journey\x1b[0m');
       /* 12 Nov 2026: once a piece has reviews of its own (the Judge.me sync brings them in with nobody watching), its page shows those instead, so this check follows the review files */
       var RVt = require('./reviews-render.js'), ownOf = function (hs) { return !!RVt.merge(hs); };
       var kOwn = ownOf(['khor-fakkan-bay-tee-regular', 'khor-fakkan-bay-tee-super-oversized', 'khor-fakkan-bay-tee-oversized']);
-      var kOk = kOwn ? (/<section class="po-rv po-rv-own reviews" id="reviews"/.test(kfb) && !/id="first-reviews"/.test(kfb) && /<a class="po-rate" href="#reviews">/.test(kfb))
+      var kOk = kOwn ? (/<section class="po-rv po-rv-own reviews" id="reviews"/.test(kfb) && !/id="first-reviews"/.test(kfb) && /<a class="po-rate sb-store-rv" href="#reviews">/.test(kfb))
         : (/id="first-reviews"/.test(kfb) && /no reviews of its own yet/.test(kfb) && (kfb.match(/<li><b class="po-rv-s"/g) || []).length === 2);
-      var tOk = function (h, hs) { return ownOf(hs) ? /<a class="po-rate" href="#reviews">/.test(h) && /id="reviews"/.test(h) : !/<a class="po-rate"/.test(h); };
+      /* r193 (13 Dec 2026, Faheem chose "Store-wide review count"): every piece shows the store's verified count under its title,
+         a link to its reviews when it has its own, plain text when it has none */
+      var tOk = function (h, hs) { return ownOf(hs) ? /<a class="po-rate sb-store-rv" href="#reviews">/.test(h) && /id="reviews"/.test(h) : !/<a class="po-rate/.test(h) && /<span class="po-rate sb-store-rv">/.test(h); };
       return kOk && /class="ss-help">(<a class="ssb-sf" href="#size-finder" data-sf-entry="card">\. )?The model wears S\. /.test(kfb) && !/id="first-reviews"/.test(tee) && tOk(tee, ['sahra-trail-tee']) && tOk(kit, ['sahra-trail-kit']);
     })());
     /* 10 Nov 2026 (r119, site scorecard; Faheem: "Phone category row", "Lighter pages") */
@@ -1437,6 +1439,26 @@ console.log('\n\x1b[1mStage 3 - the house look on every listing page\x1b[0m');
     const old = pages.filter(f => /14-day returns|14-day exchanges|within 14 days|for 14 days, unworn|same 14 days|خلال 14 يومًا من التوصيل|إرجاع خلال 14 يومًا|استبدال مجاني خلال 14 يومًا/.test(fs.readFileSync(f, 'utf8')));
     check('r192 returns: 30 days everywhere, one phrase ("returns and size exchanges"); no page still says 14 days for returns', !old.length && /within 30 days of receiving it/.test(fs.readFileSync(path.join(__dirname, 'policies.html'), 'utf8')) && /Free 30-day returns and size exchanges/.test(fs.readFileSync(path.join(__dirname, 'products', 'al-quaa-galaxy-regular', 'index.html'), 'utf8')), old.join(' '));
   }
+  /* r193 (13 Dec 2026, outside audit "Website fix list for Shopify"; Faheem chose all four offer and proof fixes, Marjan 18-20 Dec
+     cancelled, "'Next working day' everywhere") */
+  {
+    const rf = f => { const p = path.join(__dirname, f); return fs.existsSync(p) ? fs.readFileSync(p, 'utf8') : ''; };
+    const RVx = require('./reviews-render.js'), st = RVx.storeStats();
+    const home = rf('index.html'), arHome = rf('ar/index.html'), wj = rf('assets/sahra-welcome.js');
+    const polo = rf('products/sand-polo/index.html'), tee = rf('products/al-quaa-galaxy-regular/index.html'), sahel = rf('products/al-aqah-reef-tee-regular/index.html'), trailP = rf('products/sahra-trail-tee/index.html'), tote = rf('products/sahra-tote/index.html');
+    check('r193 code on screen: the success lines name WELCOME50 with a Copy button, in English and Arabic, and say "AED 199 or more"', /var CODE = 'WELCOME50'/.test(wj) && /yes: t\('Your code is ' \+ CODE_HTML/.test(wj) && /data-sbc-copy/.test(wj) && /COPY_HTML/.test(wj) && /'رمزك هو ' \+ CODE_HTML/.test(wj) && /Your code is <b class="sbc-code" dir="ltr">WELCOME50<\/b>/.test(rf('desert-t-shirts/index.html')) && /رمزك هو <b class="sbc-code" dir="ltr">WELCOME50<\/b>/.test(rf('ar/desert-t-shirts/index.html')) && !/over AED 199/.test(wj.replace(/\/\*[\s\S]*?\*\//g, '')));
+    check('r193 price line: AED 50 off shown beside the price on pieces of AED 199 or more only (the code minimum)', /<span class="sb-amt" data-aed="149">AED 149<\/span> with your first-order code/.test(tee) && /<span class="sb-amt" data-aed="179">AED 179<\/span> with your first-order code/.test(polo) && /179 درهمًا<\/span> مع رمز الطلب الأول/.test(rf('ar/products/sand-polo/index.html')) && (!tote || !/with your first-order code/.test(tote)));
+    check('r193 store-wide reviews: every product title carries the store\'s verified count, read from content/reviews', st && st.n >= 1 && [tee, polo, sahel, trailP].every(h => new RegExp(st.avg.replace('.', '\\.') + ' &middot; ' + st.n + ' verified reviews across Sahra &amp; Beyond').test(h)) && /تقييم[^<]*موثّق[^<]*على كل قطع صحراء وما بعدها/.test(rf('ar/products/sand-polo/index.html')));
+    check('r193 hero: the line under the heading carries the offer and the store score from the review files', new RegExp('Tees drawn from real UAE places\\. <a class="sbc-hero" href="#welcome-code" data-sbc-open="hero">AED 50 off your first order\\.</a> <span class="hx-rv"><b aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</b> <span data-ar-rule="rv-hero\\|' + st.avg.replace('.', '\\.') + '\\|' + st.n + '">').test(home) && new RegExp(st.avg.replace('.', '\\.') + ' من ' + st.n).test(arHome) && !/data-hero-rv/.test(home));
+    check('r193 homepage: no October pre-order question and no "on pre-order, 20% off" tile label', !/How does the pre-order for Sahel/.test(home) && !/on pre-order, 20% off/.test(home) && !/بطلب مسبق، بخصم 20%/.test(arHome));
+    check('r193 Christmas: the top bar carries the UAE order-by line from 13 Dec until 2 pm UAE on 22 Dec', /from: Date\.UTC\(2026, 11, 12, 20, 0, 0\), href: '\/christmas-gifts\/',\s*en: 'Christmas in the UAE: order by 2 pm on Tue 22 Dec\.'/.test(wj) && /from: Date\.UTC\(2026, 11, 22, 10, 0, 0\), href: '\/shop\/'/.test(wj));
+    const D = require('./api/_passport-data.js');
+    check('r193 Marjan cancelled: no stall stamp in the Passport and no stall line on its page', !D.CHECKPOINTS.some(c => c.kind === 'stall') && !/Marjan Winter Garden|at our stall/.test(rf('passport/index.html')) && !/حديقة الشتاء/.test(rf('ar/passport/index.html')));
+    const nd = ['index.html', 'shop/index.html', 't-shirts/index.html', 'products/al-quaa-galaxy-regular/index.html', 'products/al-aqah-reef-tee-regular/index.html', 'gifts/index.html', 'national-day/index.html'].filter(f => /next-day|Next-day/.test(rf(f).replace(/<!--[\s\S]*?-->/g, '').replace(/\/\*[\s\S]*?\*\//g, '')));
+    const ndAr = ['ar/index.html', 'ar/products/al-quaa-galaxy-regular/index.html', 'ar/shop/index.html'].filter(f => /توصيل[^<]{0,20}في اليوم التالي/.test(rf(f)));
+    check('r193 next working day: no page promises "next-day" delivery; the Arabic says يوم العمل التالي', !nd.length && !ndAr.length && /Free next-working-day UAE delivery over AED 100/.test(wj), nd.concat(ndAr).join(' '));
+    check('r193 returns schema: 30 days in the product and homepage return policy markup', /"merchantReturnDays":30/.test(tee) && /"merchantReturnDays":30/.test(home) && !/"merchantReturnDays":14/.test(tee + home + sahel));
+  }
   /* 12 Nov 2026: one brand palette (Faheem: "B"). */
   {
     const PG = require('./palette-guard.js'); const sc = PG.scan();
@@ -1515,7 +1537,7 @@ console.log('\n\x1b[1mStage 3 - the house look on every listing page\x1b[0m');
      appearing?" -> "Numbers on the model photo") */
   {
     const wjs = fs.readFileSync(path.join(__dirname, 'assets', 'sahra-welcome.js'), 'utf8');
-    check('top bar (18 Nov, Faheem: "UAE banner for UAE"): UAE visitors read the UAE delivery and exchange line; GCC and worldwide visitors read "We ship worldwide"', /var SHIP = AR \? 'نشحن إلى جميع أنحاء العالم' : 'We ship worldwide';/.test(wjs) && /'Free next-day UAE delivery over AED 100<span class="sbw-x"> · free 30-day returns and size exchanges<\/span>'/.test(wjs) && /'<span class="sb-ship-uae">' \+ SHIP_UAE/.test(wjs) && /sbw-msg-ship/.test(wjs) && !/Sahel and Sahra Trail are out/.test(wjs) && /html\[data-market="gcc"\] \.sbw-msg-ship \.sb-ship-uae/.test(fs.readFileSync(path.join(__dirname, 'assets', 'sahra-welcome.css'), 'utf8')));
+    check('top bar (18 Nov, Faheem: "UAE banner for UAE"): UAE visitors read the UAE delivery and exchange line; GCC and worldwide visitors read "We ship worldwide"', /var SHIP = AR \? 'نشحن إلى جميع أنحاء العالم' : 'We ship worldwide';/.test(wjs) && /'Free next-working-day UAE delivery over AED 100<span class="sbw-x"> · free 30-day returns and size exchanges<\/span>'/.test(wjs) && /'<span class="sb-ship-uae">' \+ SHIP_UAE/.test(wjs) && /sbw-msg-ship/.test(wjs) && !/Sahel and Sahra Trail are out/.test(wjs) && /html\[data-market="gcc"\] \.sbw-msg-ship \.sb-ship-uae/.test(fs.readFileSync(path.join(__dirname, 'assets', 'sahra-welcome.css'), 'utf8')));
     const pins = h => (fs.readFileSync(path.join(__dirname, 'products', h, 'index.html'), 'utf8').match(/<button type="button" class="ss-pin" data-i="\d"/g) || []).length;
     const want = { 'khor-fakkan-bay-tee-regular': 3, 'khor-fakkan-bay-tee-super-oversized': 2, 'al-hamra-pearl-diver-tee-regular': 3, 'al-hamra-pearl-diver-tee-super-oversized': 3, 'al-aqah-reef-tee-regular': 2, 'al-aqah-reef-tee-super-oversized': 2, 'shams-tee-regular': 2, 'shams-tee-super-oversized': 2, 'al-quaa-galaxy-regular': 2, 'barr-and-bahr-hoodie': 3 };
     check('art notes: the numbers are on the Art photo of every Sahel tee page (model photos) and the Founding pages', Object.keys(want).every(h => pins(h) === want[h]), Object.keys(want).map(h => h + ':' + pins(h)).join(' '));
@@ -1636,7 +1658,7 @@ console.log('\n\x1b[1memail capture\x1b[0m');
   const g = shop.slice(shop.indexOf('id="shopGrid"'), shop.indexOf('id="shopNone"'));
   check('/shop/: the welcome code row sits inside the grid after the first six pieces', /class="sbc-blk sbc-tile"/.test(g) && (g.slice(0, g.indexOf('sbc-tile')).match(/<div class="sg-i"/g) || []).length === 6 && !/<section class="news"/.test(shop));
   const cat = rd('t-shirts/index.html');
-  check('category pages: the newsletter block carries the offer', /AED 50 off your first order/.test(cat) && /Email me my code/.test(cat) && !/Hear about the next drop/.test(cat));
+  check('category pages: the newsletter block carries the offer', /AED 50 off your first order/.test(cat) && /Get my code/.test(cat) && !/Hear about the next drop/.test(cat));
   const w = rd('assets/sahra-welcome.js');
   check('the sheet: 40% of the page or 25 s past the first screen, once every 14 days, never after signing up',
     /y \/ H < 0\.4 && Date\.now\(\) - t0 < 25000/.test(w) && /innerHeight \* 0\.9/.test(w) && /DAYS14 = 14 \* 864e5/.test(w) && /if \(isDone\(\)/.test(w));

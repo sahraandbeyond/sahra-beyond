@@ -251,6 +251,21 @@ function ratingLine(designHandles) {
   const short = pr.scope === 'design' ? `${d.average.toFixed(1)} (${n})` : `${d.average.toFixed(1)} · ${n} across the range`;
   return `<a class="pdp-rating" href="#reviews">${stars(d.average)}<span class="pdp-rating-n" data-ar-rule="rv-line|${pr.scope}|${d.average.toFixed(1)}|${n}"><span class="rl-f">${label} &rarr;</span><span class="rl-s" aria-label="${d.average.toFixed(1)} out of 5, ${n} review${n === 1 ? '' : 's'}${pr.scope === 'design' ? '' : ' across the store'}">${short}</span></span></a>`;
 }
+/* r193 (13 Dec 2026, outside audit; Faheem chose "Store-wide review count"): under every product title, the store's whole
+   count of verified reviews, worded as the store's ("across Sahra & Beyond"), never as this piece's own rating. The count
+   is read from content/reviews at build time, so the twice-daily Judge.me sync keeps it current. This piece's own reviews
+   stay in its reviews section below. Returns { avg, n } too, for the homepage hero. */
+function storeStats() {
+  const d = merge(allHandles()); if (!d) return null;
+  const v = d.reviews.filter(r => r.verified); if (!v.length) return null;
+  const avg = v.reduce((t, r) => t + (Number(r.rating) || 0), 0) / v.length;   /* the score of the same verified reviews the count names */
+  return { avg: (Math.floor(avg * 10 + 1e-9) / 10).toFixed(1), n: v.length, d: Object.assign({}, d, { average: avg }) };
+}
+function storeLine(href, cls) {
+  const st = storeStats(); if (!st || !st.n) return '';
+  const tag = href ? 'a' : 'span';
+  return `<${tag} class="${cls || 'pdp-rating'} sb-store-rv"${href ? ` href="${href}"` : ''}>${stars(st.d.average)}<span class="pdp-rating-n" data-ar-rule="rv-line|verified|${st.avg}|${st.n}"><span class="rl-f">${st.avg} &middot; ${st.n} verified review${st.n === 1 ? '' : 's'} across Sahra &amp; Beyond${href ? ' &rarr;' : ''}</span><span class="rl-s" aria-label="${st.avg} out of 5, ${st.n} verified review${st.n === 1 ? '' : 's'} across the store">${st.avg} &middot; ${st.n} verified store reviews</span></span></${tag}>`;
+}
 /** Up to n short quotes for the buy box: first sentence, 25-140 characters. */
 function quotes(designHandles, n) {
   /* this design's own words only: a store-wide quote under another product's
@@ -521,4 +536,4 @@ html[lang=ar] .rv-text[lang=en]{direction:ltr;text-align:left}
 .pdp-quotes span{display:block;font-family:SB Label,SB Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.16em;font-size:10.5px;letter-spacing:.6px;color:#5A6568;margin-top:4px;text-transform:uppercase}
 `;
 
-module.exports = { quality, proofQuote, productName, load, loadAll, stars, starCount, arg, cardRating, productSection, homepageBand, CSS, HOMEPAGE_MIN, merge, pooled, ratingLine, quotes, fitVerdict, FIT_MIN };
+module.exports = { quality, proofQuote, productName, load, loadAll, stars, starCount, arg, cardRating, productSection, homepageBand, CSS, HOMEPAGE_MIN, merge, pooled, ratingLine, storeStats, storeLine, quotes, fitVerdict, FIT_MIN };

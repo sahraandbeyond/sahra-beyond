@@ -48,7 +48,7 @@ const at = (id, dLat = 0) => ({ lat: cp(id).lat + dLat, lng: cp(id).lng, acc: 20
   r = await call({ action: 'stamp', id: 'al-qudra', fix: at('al-qudra', 0.01) }, S, T);
   ok(r.reason === 'far' && /km|m/.test(r.away), 'outside radius refused: ' + r.away);
   r = await call({ action: 'stamp', id: 'stall', fix: { lat: 25.67, lng: 55.74, acc: 10 } }, S, T);
-  ok(r.reason === 'not_live', 'stall off until its pin is set');
+  ok(r.reason === 'not_live', 'stall stamp removed (r193): an unknown stamp is refused');
   r = await call({ action: 'stamp', id: 'al-qudra', fix: at('al-qudra', 0.002) }, S, T);
   ok(r.ok && r.credit === 15 && !r.golden, 'valid stamp, AED 15');
   const tagsA = () => H._test.MOCKSHOP.rec('gid://shopify/Customer/A').tags;

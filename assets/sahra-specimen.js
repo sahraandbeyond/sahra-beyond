@@ -578,7 +578,7 @@
         out.map(function (z) { return '<button type="button" data-z="' + z + '" aria-pressed="' + (z === chosen ? 'true' : 'false') + '">' + z + '</button>'; }).join('') + '</div>' : '') +
       window.SBCapture.form('bis', {
         btn: T('Tell me', 'أخبروني'),
-        yes: T('Done. We email you when it is back. Your AED 50 welcome code is on its way too.', 'تم. نراسلك عند عودته، ورمز ترحيب بخصم 50 درهمًا في طريقه إليك أيضًا.'),
+        yes: T('Done. We email you when it is back. Your AED 50 welcome code is <b class="sbc-code" dir="ltr">WELCOME50</b>, and it is already in your bag.', 'تم. نراسلك عند عودته. رمز الترحيب بخصم 50 درهمًا هو <b class="sbc-code" dir="ltr">WELCOME50</b>، وقد أضفناه إلى حقيبتك.'),   /* r193: the code on screen */
         no: T('Done. We email you when it is back.', 'تم. نراسلك عند عودته.'),
         sent: T('Done. We email you when it is back.', 'تم. نراسلك عند عودته.')
       }) + '</div>';

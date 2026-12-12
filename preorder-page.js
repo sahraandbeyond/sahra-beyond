@@ -422,6 +422,9 @@ ${FC_CSS_TXT}
 .po-rate{display:inline-flex;align-items:center;gap:8px;font:14px/1.4 Archivo,SB Fallback,system-ui,sans-serif;color:#111A1F;text-decoration:none;margin:2px 0 10px}
 .po-rate b{color:#3B2F5C;letter-spacing:1px;font-weight:400}
 .po-rate span{text-decoration:underline;text-decoration-color:rgba(59,47,92,.4);text-underline-offset:3px}
+/* r193: the store's verified count (reviews-render.js storeLine) */
+.po-rate .rv-stars{color:#3B2F5C;letter-spacing:1px;text-decoration:none}.po-rate .pdp-rating-n span{text-decoration:none}.po-rate:not([href]) span{text-decoration:none}.po-rate .rl-s{display:none}
+@media(max-width:700px){.po-rate .rl-f{display:none}.po-rate .rl-s{display:inline}}
 .po-assure{list-style:none;margin:6px 0 12px;padding:12px 14px;border-radius:0;background:#CFDAD5;font:14.5px/1.5 Archivo,SB Fallback,system-ui,sans-serif;color:#111A1F}
 .po-assure li{position:relative;padding-left:22px;margin:3px 0}
 .po-assure li::before{content:"";position:absolute;left:2px;top:.45em;width:11px;height:6px;border-left:2px solid #3F6B3A;border-bottom:2px solid #3F6B3A;transform:rotate(-45deg)}
@@ -535,7 +538,9 @@ function productPage(p, all, SITE, stage) {
     /* 14 Nov 2026 (Faheem): Tabby as one line under the price; the widget box is gone (it was on every product page from 13 Nov) */
     /* 22 Nov 2026 (Faheem, fit panel): a Sahel piece with no reviews of its own no longer shows the Founding Edition rating, a
        different, smaller cut; the quoted buyer below still says which piece they bought */
-    rating: own ? own.line : false && RATING && p.line === 'sahel' ? `<a class="po-rate" href="${firstReviews() ? '#first-reviews' : '/#s-reviews'}"><b aria-hidden="true">${'&#9733;'.repeat(Math.floor(+RATING_D.avg))}${'&#9734;'.repeat(5 - Math.floor(+RATING_D.avg))}</b><span data-ar-rule="rv-founding|${RATING_D.avg}|${RATING_D.n}">${RATING}</span></a>` : '',   /* 10 Nov 2026: not on Sahra Trail, whose running wear has no reviews of its own (Trail merge handoff, step 8) */
+    /* r193 (13 Dec 2026, Faheem chose "Store-wide review count"): every piece, Sahel and Sahra Trail included, shows the store's
+       verified count under its title, worded as the store's; a piece's own reviews stay in its reviews section */
+    rating: require('./reviews-render.js').storeLine(own ? '#reviews' : '', 'po-rate') || (own ? own.line : false && RATING && p.line === 'sahel' ? `<a class="po-rate" href="${firstReviews() ? '#first-reviews' : '/#s-reviews'}"><b aria-hidden="true">${'&#9733;'.repeat(Math.floor(+RATING_D.avg))}${'&#9734;'.repeat(5 - Math.floor(+RATING_D.avg))}</b><span data-ar-rule="rv-founding|${RATING_D.avg}|${RATING_D.n}">${RATING}</span></a>` : ''),   /* 10 Nov 2026: not on Sahra Trail, whose running wear has no reviews of its own (Trail merge handoff, step 8) */
     help,
     /* 18 Nov 2026 (persona audit): one buyer's words under the stars; a Sahel piece with no reviews of its own quotes another
        piece and says which. Not on Sahra Trail: a cotton-tee review says nothing about running kit. */
@@ -900,7 +905,7 @@ ${CYCLE_CSS}
     <div class="ph-t">
       <p class="ph-k">Sahel &middot; The Coast Edition</p>
       <h2 id="phH2">Sahel is out now</h2>
-      <p class="ph-s">Nine designs, from the UAE coast to the Al Qudra lakes: five tees, three hoodies and a polo. Designed in the UAE. In stock, with free next-day delivery across the UAE on orders over AED 100.</p>
+      <p class="ph-s">Nine designs, from the UAE coast to the Al Qudra lakes: five tees, three hoodies and a polo. Designed in the UAE. In stock, with free next-working-day delivery across the UAE on orders over AED 100.</p>
       <a class="ph-a" href="/sahel/#pieces" data-track="home_sahel_hero">Shop Sahel <span aria-hidden="true">&rarr;</span></a>
       <p class="ph-tr"><a href="/trail/#pieces" data-track="home_sahel_trail">Sahra Trail running kit is out now too &rarr;</a></p>
     </div>
@@ -975,7 +980,7 @@ function homeNowBand() {
 @media(max-width:860px){.pn{padding:14px 16px 16px}.pn-in{grid-template-columns:minmax(0,1fr) auto;gap:12px}.pn-in>div:first-child{grid-column:1;grid-row:1}.pn-a{grid-column:2;grid-row:1}.pn-g{grid-column:1/-1;grid-row:2;justify-content:space-between}.pn-c{width:calc((100% - 40px) / 6);max-width:64px}.pn-s,.pn-a p+p{display:none}.pn-k{display:none}.pn h2{font-size:27px;margin:0}.pn-b{min-height:44px;padding:0 18px;font-size:14.5px}}
 </style><section class="pn st2" id="s-sahel-now" aria-labelledby="pnH">
   <div class="pn-in">
-    <div><p class="pn-k">Sahel &middot; The Coast Edition</p><h2 id="pnH">Sahel is out now</h2><p class="pn-s">Nine designs, from the UAE coast to the Al Qudra lakes. In stock, with free next-day UAE delivery over AED 100.</p></div>
+    <div><p class="pn-k">Sahel &middot; The Coast Edition</p><h2 id="pnH">Sahel is out now</h2><p class="pn-s">Nine designs, from the UAE coast to the Al Qudra lakes. In stock, with free next-working-day UAE delivery over AED 100.</p></div>
     <div class="pn-g">` + real.map(p => `<a class="pn-c" href="/products/${p.handle}/" aria-label="${p.name}">${imgTag(cardSet(p)[0] || p.images[0], { sizes: '64px', alt: '', bg: '#111A1F' })}</a>`).join('') + `</div>
     <div class="pn-a"><p><a class="pn-b" href="/sahel/#pieces" data-track="home_sahel_band">Shop Sahel <span aria-hidden="true">&rarr;</span></a></p><p><a class="pn-tr" href="/trail/#pieces" data-track="home_sahel_trail">Sahra Trail running kit is out now too &rarr;</a></p></div>${ndLine()}${xmasLine('pn-nd', 'home_christmas')}
   </div>
@@ -1146,7 +1151,7 @@ const SEO_MATERIAL = p => TRAIL_MATERIAL[p.handle] ? TRAIL_MATERIAL[p.handle] : 
 const SEO_COLOUR = { 'sahra-trail-tee': 'Powder Blue', 'sahra-trail-2-in-1-short': 'Charcoal', 'sahra-trail-kit': 'Powder Blue / Charcoal' };
 function allSoldOut(h) { try { const st = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, 'content', 'stock.json'), 'utf8')).stock[h]; return !!st && Object.keys(st).length > 0 && Object.keys(st).every(k => !st[k]); } catch (e) { return false; } }
 const RETURNS = { '@type': 'MerchantReturnPolicy', applicableCountry: 'AE', returnPolicyCountry: 'AE', returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
-  merchantReturnDays: 14, returnMethod: 'https://schema.org/ReturnByMail', returnFees: 'https://schema.org/FreeReturn' };
+  merchantReturnDays: 30, returnMethod: 'https://schema.org/ReturnByMail', returnFees: 'https://schema.org/FreeReturn' };
 /* 5 Nov 2026: UAE delivery is free from AED 100, AED 15 below (Shopify rate); the offer states the rate for its own price */
 /* 8 Dec 2026 (SEO audit): each destination now states its delivery time, as the Founding Edition pages do (build-products.js
    LD_SHIP): Merchant listings warned "Missing field deliveryTime" on 17 items. UAE next working day; GCC AED 50 (free over

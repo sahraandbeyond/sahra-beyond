@@ -2,7 +2,7 @@
    capture.js — the welcome code offer as page markup (13 Nov 2026)
    ==========================================================================
    Faheem, 13 Nov 2026: "we need to maximize email capture". He chose a welcome code: AED 50 off a first order over
-   AED 199, valid for 14 days, said on the site and sent only by email (Shopify Flow, from the welcome-code tag that
+   AED 199, valid for 14 days, said on the site and sent only by email (r193, 13 Dec 2026: now shown on screen too) (Shopify Flow, from the welcome-code tag that
    api/subscribe.js writes). He also chose where it shows:
    - a block under the reviews on every product page            block('pdp')
    - the homepage and /shop/ forms moved up                     block('home') / tile() in the /shop/ grid
@@ -20,12 +20,13 @@
 const T = {
   eye: 'Welcome',
   h: 'AED 50 off your first order',
-  p: 'On orders over AED 199. Leave your email and we send you a code, valid for 14 days. You also hear about each new release first.',
-  btn: 'Email me my code',
+  p: 'On a first order of AED 199 or more. Leave your email and your code shows here straight away, valid for 14 days. We email it too, and you hear about each new release first.',
+  btn: 'Get my code',
   bad: 'Please enter a valid email address.',
-  yes: 'Check your inbox. Your code is on its way, and it lasts 14 days.',
+  /* r193 (13 Dec 2026, Faheem chose "Show code on screen"): the code shows once the address is saved (same words as assets/sahra-welcome.js) */
+  yes: 'Your code is <b class="sbc-code" dir="ltr">WELCOME50</b>. It is already in your bag and comes off at checkout on a first order of AED 199 or more. We have emailed it too. It lasts 14 days. <button type="button" class="sbc-copy" data-sbc-copy="WELCOME50">Copy code</button>',
   no: 'You are on the list. The welcome code is for a first order, and this email has ordered with us before.',
-  sent: 'You are on the list. We have already sent a welcome code to this email.',
+  sent: 'You are on the list. Your welcome code is <b class="sbc-code" dir="ltr">WELCOME50</b>, and it is already in your bag. <button type="button" class="sbc-copy" data-sbc-copy="WELCOME50">Copy code</button>',
   fine: 'One code per person. Unsubscribe any time.'
 };
 

@@ -9,7 +9,7 @@
    Al Quaa uses the pin Faheem sent (23.557989, 54.743762: a flat area beside Razeen Road, safe for all cars); Wadi Naqab moves to the dam's public area.
    Stamp art (29 Nov 2026): the launch carousel's stamp set (claude/HANDOFF-Website-passport-stamps-29-Nov-2026.md), web size,
    with a gold file for golden stamps; the not-yet-collected look is a CSS filter on the same file.
-   The stall pin waits for the exact pin from Faheem: until `lat` is set, the stall stamp is off.
+   r193 (13 Dec 2026): the Marjan stall stamp is removed (the 18 to 20 Dec weekend is cancelled; its pin was never set).
 
    kind: 'true' = the piece is drawn from this place; 'assigned' = the piece is hunted here only
    (copy must never say it was drawn from or inspired by an assigned place); 'city' = starter stamp. */
@@ -83,11 +83,8 @@ const CHECKPOINTS = [
   { id: 'city-dubai', name: 'Al Seef, Dubai Creek', ar: 'السيف، خور دبي', emirate: 'Dubai', lat: 25.26074, lng: 55.30911, r: 300, kind: 'city', art: '/assets/passport/stamps/v2/city-dubai-440.webp' },
   { id: 'city-abudhabi', name: 'Abu Dhabi Corniche', ar: 'كورنيش أبوظبي', emirate: 'Abu Dhabi', lat: 24.47419, lng: 54.34019, r: 400, kind: 'city', art: '/assets/passport/stamps/v2/city-abudhabi-440.webp' },
   { id: 'city-sharjah', name: 'Al Majaz Waterfront', ar: 'واجهة المجاز المائية', emirate: 'Sharjah', lat: 25.32743, lng: 55.38740, r: 300, kind: 'city', art: '/assets/passport/stamps/v2/city-sharjah-440.webp' },
-  /* our stall: live only during stall hours. lat stays null until Faheem sends the exact pin. */
-  { id: 'stall', name: 'Our stall, Marjan Winter Garden', ar: 'جناحنا، حديقة الشتاء في المرجان', emirate: 'Ras Al Khaimah', lat: null, lng: null, r: 150, kind: 'stall', art: '/assets/passport/stamps/v2/stall-440.webp',
-    windows: [{ dates: ['2026-12-04', '2026-12-05', '2026-12-06', '2026-12-11', '2026-12-12', '2026-12-13', '2026-12-18', '2026-12-19', '2026-12-20'], from: '16:00', to: '22:00' }],
-    hours: { en: 'Only at our stall, Fridays to Sundays 4 to 10 PM on 4 to 6, 11 to 13 and 18 to 20 December.',
-             ar: 'في جناحنا فقط، من الجمعة إلى الأحد من 4 إلى 10 مساءً في 4 إلى 6 و11 إلى 13 و18 إلى 20 ديسمبر.' } }
+  /* r193 (13 Dec 2026, Faheem: the Marjan Winter Garden weekend of 18 to 20 Dec is cancelled): the stall stamp is gone.
+     It never went live (its pin was never set). CREDIT.stall and the 'stall' kind stay in the code for a future stall. */
 ];
 
 const EMIRATES = ['Abu Dhabi', 'Dubai', 'Sharjah', 'Ajman', 'Umm Al Quwain', 'Ras Al Khaimah', 'Fujairah'];

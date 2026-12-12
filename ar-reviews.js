@@ -91,6 +91,8 @@ const RULES = {
   'rv-card'(a, el) {
     return { inner: el.inner.replace(/(<span class="pcard-rv-n">)[^<]*(<\/span>)/, `$1${a[0]} · ${reviews(a[1])}$2`) };
   },
+  /* r193: "5.0 from 24 reviews." in the homepage hero's line */
+  'rv-hero'(a) { return { inner: `${a[0]} من ${reviews(a[1], true)}.` }; },
   /* "from 20 reviews · 18 verified buyers" */
   'rv-from'(a) {
     return { inner: `من ${reviews(a[0], true)}${+a[1] ? ` &middot; ${buyers(a[1])}` : ''}` };
@@ -123,8 +125,14 @@ const RULES = {
   /* "5.0 from 20 customer reviews of our Founding Edition" */
   'rv-founding'(a) { return { inner: `${a[0]} من ${reviews(a[1], true)} من عملاء الإصدار التأسيسي` }; },
   /* the line beside the price: full label, short label and its spoken label */
-  'rv-line'(a) {
+  'rv-line'(a, el) {
     const [scope, avg, n] = a;
+    /* r193: 'verified', the store's whole count of verified reviews under every product title */
+    if (scope === 'verified') {
+      const vn = counted(n, { one: 'تقييم موثّق واحد', two: 'تقييمان موثّقان', twoGen: 'تقييمين موثّقين', few: 'تقييمات موثّقة', many: 'تقييمًا موثّقًا', hundred: 'تقييم موثّق' });
+      const arrow = /&rarr;|\u2192/.test((el && el.inner) || '') ? ' &larr;' : '';
+      return { inner: `<span class="rl-f">${avg} &middot; ${vn} على كل قطع صحراء وما بعدها${arrow}</span><span class="rl-s" aria-label="${avg} من 5، ${vn} على كل قطع المتجر">${avg} &middot; ${vn} في المتجر</span>` };
+    }
     const full = scope === 'design' ? `${avg} &middot; ${reviews(n)} لهذا التصميم &larr;` : `${avg} &middot; ${reviews(n)} على كل قطع صحراء وما بعدها &larr;`;
     const short = scope === 'design' ? `${avg} (${n})` : `${avg} · ${n} على كل القطع`;
     const aria = `${avg} من 5، ${reviews(n)}${scope === 'design' ? '' : ' على كل القطع'}`;

@@ -70,7 +70,7 @@ const LD_SHIP = '"shippingDetails":['
   + '"deliveryTime":{"@type":"ShippingDeliveryTime","handlingTime":{"@type":"QuantitativeValue","minValue":0,"maxValue":1,"unitCode":"DAY"},"transitTime":{"@type":"QuantitativeValue","minValue":1,"maxValue":1,"unitCode":"DAY"}}},'
   + ['SA','QA','OM','BH','KW'].map(c => '{"@type":"OfferShippingDetails","shippingRate":{"@type":"MonetaryAmount","value":"50","currency":"AED"},"shippingDestination":{"@type":"DefinedRegion","addressCountry":"' + c + '"},'
   + '"deliveryTime":{"@type":"ShippingDeliveryTime","handlingTime":{"@type":"QuantitativeValue","minValue":0,"maxValue":1,"unitCode":"DAY"},"transitTime":{"@type":"QuantitativeValue","minValue":3,"maxValue":5,"unitCode":"DAY"}}}').join(',')
-  + '],"hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","applicableCountry":"AE","returnPolicyCountry":"AE","returnPolicyCategory":"https://schema.org/MerchantReturnFiniteReturnWindow","merchantReturnDays":14,"returnMethod":"https://schema.org/ReturnByMail","returnFees":"https://schema.org/FreeReturn"}';
+  + '],"hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","applicableCountry":"AE","returnPolicyCountry":"AE","returnPolicyCategory":"https://schema.org/MerchantReturnFiniteReturnWindow","merchantReturnDays":30,"returnMethod":"https://schema.org/ReturnByMail","returnFees":"https://schema.org/FreeReturn"}';
 const path = require('path');
 
 /* ---- fabric facts shown on every product page (10 Sep 2026) ----------------
@@ -384,6 +384,9 @@ body.dark-bg .buy h1 em{color:var(--gold)}
 .pdp-rating:hover .pdp-rating-n{text-decoration:underline}
 .pdp-rating .rl-s{display:none}
 @media(max-width:700px){.buy-head .pdp-rating .rl-f{display:none}.buy-head .pdp-rating .rl-s{display:inline}}
+/* r193: the store's verified count reads short on a phone */
+@media(max-width:700px){.pdp-rating.sb-store-rv .rl-f{display:none}.pdp-rating.sb-store-rv .rl-s{display:inline}}
+html body .pdp-rating.sb-store-rv .rl-s{text-transform:none;letter-spacing:0;font-family:Archivo,SB Fallback,system-ui,sans-serif}
 .pdp-reassure{margin:12px 0 0;font-size:14px;line-height:1.5;color:var(--txt-soft)}
 .pdp-reassure a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .pdp-add-p{font-weight:600}
@@ -1101,7 +1104,7 @@ ${SP.HEAD}
 <div id="grain"></div>
 <div id="progress"><i></i></div>
 
-<div class="note" data-sb-rotate><span class="sb-rot on"><span class="sb-ship-uae">↺ Next-day delivery across the UAE<span class="note-x"> &nbsp;·&nbsp; order by 2 pm &nbsp;·&nbsp; free over AED 100</span></span><span class="sb-ship-gcc">✈ GCC delivery 3&ndash;5 working days &nbsp;·&nbsp; Free over AED 229</span><span class="sb-ship-intl">✈ Worldwide delivery 7&ndash;14 working days</span></span><span class="sb-rot">✦ Founding Edition &nbsp;·&nbsp; ✦ Designed in the UAE</span><span class="sb-rot">↺ 30-day returns &nbsp;·&nbsp; free within the UAE</span></div>
+<div class="note" data-sb-rotate><span class="sb-rot on"><span class="sb-ship-uae">↺ Next-working-day delivery across the UAE<span class="note-x"> &nbsp;·&nbsp; order by 2 pm &nbsp;·&nbsp; free over AED 100</span></span><span class="sb-ship-gcc">✈ GCC delivery 3&ndash;5 working days &nbsp;·&nbsp; Free over AED 229</span><span class="sb-ship-intl">✈ Worldwide delivery 7&ndash;14 working days</span></span><span class="sb-rot">✦ Founding Edition &nbsp;·&nbsp; ✦ Designed in the UAE</span><span class="sb-rot">↺ 30-day returns &nbsp;·&nbsp; free within the UAE</span></div>
 <nav class="sb-top">
   <a class="logo" href="/"><img class="logo-img" src="/logo/mark-full-dark.png" alt="" width="375" height="160"><div><div class="logo-a">Sahra</div><div class="logo-b">&amp; Beyond</div><div class="logo-a sb-house">Designed in the UAE for everyone who loves it.</div></div></a>
   <!-- Faheem, 13 Sep: Contact belongs in the menu. "Home" comes out rather than the bar growing to eight - the logo already links home. --><div class="nav-links"><a href="/#collection">Collection</a><a href="${SHOP_URL}" class="shoplink">Shop</a><a href="/places/">Places</a><a href="/t-shirts/">T-Shirts</a><a href="/polos/">Polo</a><a href="/about/">About</a><a href="/contact/">Contact</a></div><button class="mnav" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -1117,7 +1120,7 @@ ${SP.HEAD}
 ${SP.top(SPS, {
   crumb: `<nav class="ss-crumb" aria-label="Breadcrumb">${crumbTrail(p).map(c => c[1] ? `<a href="${c[1]}">${esc(c[0])}</a>` : `<span aria-current="page">${esc(c[0])}</span>`).join('<i aria-hidden="true">/</i>')}</nav>`,
   h1: esc(productH1(p)).replace('T-Shirt', '<span class="nw">T-Shirt</span>'),
-  rating: RV.ratingLine(designHandles(p)),
+  rating: RV.storeLine('#reviews') || RV.ratingLine(designHandles(p)),   /* r193 (13 Dec 2026): the store's verified count under the title */
   proof: RV.proofQuote(designHandles(p), { handle: p.id }),   /* 18 Nov 2026 (persona audit): one buyer's words under the stars */
   help: `<p class="ss-help">${p.garment === 'polo' ? 'The polo is graded to the Regular tee chart. ' : ''}<span class="sb-ship-uae ss-exch">Free size exchanges in the UAE.</span> ${/* 17 Nov 2026 (WhatsApp fit help, Faheem: "Under the sizes"): the free size exchange beside the size choice, UAE visitors only. 12 Nov 2026 (Faheem: "Instead of saying not sure of your size, let's just say something like find your fit with our size finder and this takes the user to the height etc criteria") */''}${/* 14 Nov 2026 (r139 scorecard): the size the model wears is already on the photo, so it is not repeated here */''}</p>${/* r170 (29 Nov 2026, text panel, Faheem chose B): the four example people are gone; the size finder answers it */''}`,
   /* 2 Dec 2026 (product page panel): Tabby's legal line moved from under the promise lines to after the reviews, below */
@@ -1144,7 +1147,7 @@ ${/* 14 Nov 2026 (review panel: proof belongs next to the decision): the reviews
           </div>` : ''}
         </details>
         <details class="pdp-ans">
-          <summary>Delivery &amp; returns <span class="pdp-ans-hint"><span class="sb-ship-uae">next-day &middot; free over AED 100</span><span class="sb-ship-gcc">GCC 3–5 days · free over <span class="sb-thr" data-aed="229">AED 229</span></span><span class="sb-ship-intl">worldwide 7–14 days</span></span></summary>
+          <summary>Delivery &amp; returns <span class="pdp-ans-hint"><span class="sb-ship-uae">next working day &middot; free over AED 100</span><span class="sb-ship-gcc">GCC 3–5 days · free over <span class="sb-thr" data-aed="229">AED 229</span></span><span class="sb-ship-intl">worldwide 7–14 days</span></span></summary>
           ${/* r167 (audit round 2): the same delivery block as every other product page (delivery-block.js) */ require('./delivery-block.js').CARDS}
           <p class="pdp-ans-foot">${require('./delivery-block.js').FOOT} <a href="/policies.html#shipping">Full policy &rarr;</a></p>
         </details>

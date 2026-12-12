@@ -43,7 +43,7 @@ function org(extra) {
   return Object.assign({
     '@context': 'https://schema.org', '@type': 'Organization', '@id': SITE + '/#organization',
     name: 'Sahra & Beyond', alternateName: NAMES, legalName: 'SAHRA AND BEYOND FZE LLC',
-    description: 'A UAE clothing brand: graphic tees, polos and hoodies drawn from real UAE places, and Sahra Trail running and trail wear. Next-day delivery in Dubai and across the UAE.',
+    description: 'A UAE clothing brand: graphic tees, polos and hoodies drawn from real UAE places, and Sahra Trail running and trail wear. Next-working-day delivery in Dubai and across the UAE.',
     url: SITE + '/', logo: SITE + '/icon-512.png', slogan: 'Designed in the UAE for everyone who loves it.',
     email: 'hello@sahraandbeyond.ae', telephone: '+971585449946',
     address: ADDRESS, areaServed: AREAS,

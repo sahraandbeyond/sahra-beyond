@@ -124,7 +124,7 @@ function body() {
         <li>One account per email, and one stamp per checkpoint per player.</li>
         <li>Location inside the Instagram, TikTok and Facebook apps does not work. Open this page in your phone&rsquo;s own browser.</li>
         <li>We may remove a stamp that was not collected at the place, together with its credit.</li>
-        <li>Opening hours apply at Ras Al Khor and at our stall.</li>
+        <li>Opening hours apply at Ras Al Khor.</li>
         <li>We may change or end the passport. Credit already added stays valid until it expires.</li>
       </ul>
     </div></section>

@@ -81,6 +81,8 @@ html body .ss .ss-h1{font-family:SB Display,SB Display Fallback,system-ui,sans-s
 .ss-pr{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:0 0 2px}
 html body .ss .ss-price .sb-price{font:600 24px/1.2 Archivo,SB Fallback,system-ui,sans-serif!important;letter-spacing:0!important;color:var(--ss-ink)}
 .ss-pair{font-size:14px;color:var(--ss-ink2)}
+/* r193: the price with the first-order code, beside the price */
+.ss-wc{font-size:14px;color:#3B2F5C;text-decoration:underline;text-decoration-color:rgba(59,47,92,.4);text-underline-offset:3px}.ss-wc:hover{text-decoration-color:#3B2F5C}
 .ss-kind{margin:0;font-size:14.5px;color:var(--ss-ink3)}
 
 /* ---- the annotated artwork ---- */

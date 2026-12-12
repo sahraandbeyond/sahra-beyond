@@ -89,9 +89,18 @@
     { from: Date.UTC(2026, 10, 15, 20, 0, 0), href: '/shop/',
       /* 12 Nov 2026 (Faheem: "Remove Sahel and trail are out now") */
       en: 'Designed in the UAE for everyone who loves it.',
+      ar: 'صُمّمت في الإمارات لكل من يحبّها.' },
+    /* r193 (13 Dec 2026, outside audit): the Christmas order-by line, from the push until 2 pm UAE on Tue 22 Dec
+       (the r183 cut-off: orders placed by 2 pm on a working day arrive the next working day). Worded for the UAE, since
+       the GCC cut-off (Mon 14 Dec) has passed. */
+    { from: Date.UTC(2026, 11, 12, 20, 0, 0), href: '/christmas-gifts/',
+      en: 'Christmas in the UAE: order by 2 pm on Tue 22 Dec.',
+      ar: 'لعيد الميلاد داخل الإمارات: اطلب قبل الساعة 2 ظهرًا يوم الثلاثاء 22 ديسمبر.' },
+    { from: Date.UTC(2026, 11, 22, 10, 0, 0), href: '/shop/',
+      en: 'Designed in the UAE for everyone who loves it.',
       ar: 'صُمّمت في الإمارات لكل من يحبّها.' }
   ];
-  /* ?sbstage=0|1|2|3|4 previews a stage (for checking before the date; nothing is stored) */
+  /* ?sbstage=0|1|2|3|4|5|6 previews (0 to 6: seven stages) a stage (for checking before the date; nothing is stored) */
   var forced = null;
   try { var fm = /[?&]sbstage=(\d)/.exec(location.search || ''); if (fm && STAGES[+fm[1]]) forced = +fm[1]; } catch (e) {}
   /* 10 Nov 2026 (site scorecard; Faheem: "Quiet it today"): the sale line shows only where there is something to buy
@@ -112,7 +121,8 @@
   /* 18 Nov 2026 (ad-visitor persona audit; Faheem chose "UAE banner for UAE", changing the 12 Nov "Worldwide only"): a
      visitor in the UAE reads the UAE promise; GCC and worldwide visitors keep "We ship worldwide". The market classes
      (html[data-market], assets/sahra-market.js) pick which one shows; before the market is known the UAE line shows. */
-  var SHIP_UAE = AR ? 'توصيل مجاني في اليوم التالي داخل الإمارات للطلبات فوق 100 درهم<span class="sbw-x"> · إرجاع واستبدال مقاسات مجاني خلال 30 يومًا</span>' : 'Free next-day UAE delivery over AED 100<span class="sbw-x"> · free 30-day returns and size exchanges</span>';   /* the exchange half steps aside on a narrow phone */
+  /* r193 (13 Dec 2026, Faheem: "'Next working day' everywhere") */
+  var SHIP_UAE = AR ? 'توصيل مجاني داخل الإمارات في يوم العمل التالي للطلبات فوق 100 درهم<span class="sbw-x"> · إرجاع واستبدال مقاسات مجاني خلال 30 يومًا</span>' : 'Free next-working-day UAE delivery over AED 100<span class="sbw-x"> · free 30-day returns and size exchanges</span>';   /* the exchange half steps aside on a narrow phone */
   /* 27 Nov 2026 (audit round 2): GCC and worldwide visitors read their own delivery line, with the cost or the free-delivery
      threshold in their own currency (assets/sahra-market.js window.SBMoney), instead of the bare "We ship worldwide" */
   var SHIP_GCC = AR ? 'التوصيل إلى دول الخليج خلال 3 إلى 5 أيام عمل، مجاني فوق <span class="sb-thr" data-aed="229">229 درهمًا</span>' : 'GCC delivery in 3–5 working days, free over <span class="sb-thr" data-aed="229">AED 229</span>';
@@ -310,15 +320,22 @@
   /* ------------------------------------------------ the welcome code offer */
   /* 13 Nov 2026 (Faheem: "we need to maximize email capture"). He chose a welcome code (AED 50 off a first order over
      AED 199, valid for 14 days, emailed by Shopify Flow, never shown on the site), said on the forms and in a gentle sheet. */
+  var CODE = 'WELCOME50';
+  var CODE_HTML = '<b class="sbc-code" dir="ltr">' + CODE + '</b>';
+  var COPY_HTML = ' <button type="button" class="sbc-copy" data-sbc-copy="' + CODE + '">' + t('Copy code', 'انسخ الرمز') + '</button>';
   var OFFER = {
     eye: t('Welcome', 'أهلًا بك'),
     h: t('AED 50 off your first order', 'خصم 50 درهمًا على طلبك الأول'),
-    p: t('On orders over AED 199. Leave your email and we send you a code, valid for 14 days. You also hear about each new release first.',
-         'على الطلبات التي تزيد على 199 درهمًا. اترك بريدك الإلكتروني ونرسل إليك رمزًا صالحًا لمدة 14 يومًا، وتكون أول من يعرف بكل إصدار جديد.'),
-    btn: t('Email me my code', 'أرسلوا لي الرمز'),
-    yes: t('Check your inbox. Your code is on its way, and it lasts 14 days.', 'تفقّد بريدك الإلكتروني. الرمز في طريقه إليك، وهو صالح لمدة 14 يومًا.'),
+    p: t('On a first order of AED 199 or more. Leave your email and your code shows here straight away, valid for 14 days. We email it too, and you hear about each new release first.',
+         'على الطلب الأول بقيمة 199 درهمًا أو أكثر. اترك بريدك الإلكتروني ويظهر رمزك هنا فورًا، صالحًا لمدة 14 يومًا. نرسله إليك بالبريد أيضًا، وتكون أول من يعرف بكل إصدار جديد.'),
+    btn: t('Get my code', 'أريد الرمز'),
+    /* r193 (13 Dec 2026, outside audit; Faheem chose "Show code on screen", changing the 13 Nov "sent only by email"): the code
+       shows the moment the address is saved. It only works for a signed-up address with no order yet (the Shopify segment),
+       so showing it gives nothing away. */
+    yes: t('Your code is ' + CODE_HTML + '. It is already in your bag and comes off at checkout on a first order of AED 199 or more. We have emailed it too. It lasts 14 days.' + COPY_HTML,
+           'رمزك هو ' + CODE_HTML + '. أضفناه إلى حقيبتك، ويُخصم عند الدفع على الطلب الأول بقيمة 199 درهمًا أو أكثر. أرسلناه إليك بالبريد أيضًا، وهو صالح لمدة 14 يومًا.' + COPY_HTML),
     no: t('You are on the list. The welcome code is for a first order, and this email has ordered with us before.', 'أنت الآن على القائمة. رمز الترحيب للطلب الأول فقط، وقد سبق الطلب بهذا البريد الإلكتروني.'),
-    sent: t('You are on the list. We have already sent a welcome code to this email.', 'أنت الآن على القائمة. سبق أن أرسلنا رمز ترحيب إلى هذا البريد الإلكتروني.'),
+    sent: t('You are on the list. Your welcome code is ' + CODE_HTML + ', and it is already in your bag.' + COPY_HTML, 'أنت الآن على القائمة. رمز الترحيب هو ' + CODE_HTML + '، وقد أضفناه إلى حقيبتك.' + COPY_HTML),
     bad: t('Please enter a valid email address.', 'يُرجى إدخال بريد إلكتروني صحيح.'),
     fine: t('One code per person. Unsubscribe any time.', 'رمز واحد لكل شخص. يمكنك إلغاء الاشتراك في أي وقت.'),
     no2: t('No thanks', 'لا، شكرًا'),
@@ -433,9 +450,9 @@
     var foot = document.getElementById('sbFoot'); if (!foot || document.getElementById('sbWc')) return !!foot;
     var box = document.createElement('div');
     box.className = 'sbc-bag'; box.id = 'sbWc'; box.setAttribute('data-waitlist-wrap', '');
-    box.innerHTML = '<button type="button" class="sbc-bag-t" aria-expanded="false">' + t('First order? AED 50 off over AED 199.', 'طلبك الأول؟ خصم 50 درهمًا فوق 199 درهمًا.') +
+    box.innerHTML = '<button type="button" class="sbc-bag-t" aria-expanded="false">' + t('First order? AED 50 off from AED 199.', 'طلبك الأول؟ خصم 50 درهمًا من 199 درهمًا.') +
       ' <u>' + t('Get code', 'الرمز') + '</u></button><div class="sbc-bag-f" hidden>' +
-      formHtml('bag', { btn: t('Send', 'أرسل'), yes: t('Check your inbox. Your code is on its way: paste it at checkout.', 'تفقّد بريدك الإلكتروني. الرمز في طريقه إليك: الصقه عند الدفع.') }) + '</div>';
+      formHtml('bag', { btn: t('Send', 'أرسل'), yes: OFFER.yes }) + '</div>';
     foot.insertBefore(box, foot.firstChild);
     bind(box.querySelector('form'));
     var tg = box.querySelector('.sbc-bag-t'), fm = box.querySelector('.sbc-bag-f');
@@ -447,6 +464,14 @@
      It told a shopper with a full bag that a cheaper price existed elsewhere, and sent them off to fetch it. The
      welcome sheet still offers the code to new visitors. bagLine() is kept, unused, in case the line comes back. */
 
+  /* r193: "Copy" beside the code */
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-sbc-copy]'); if (!b) return;
+    e.preventDefault();
+    var code = b.getAttribute('data-sbc-copy'), ok = function () { b.textContent = t('Copied', 'تم النسخ'); ev('welcome_code_copy', { page: location.pathname }); };
+    var old = function () { try { var ta = document.createElement('textarea'); ta.value = code; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0'; document.body.appendChild(ta); ta.select(); var r = document.execCommand('copy'); document.body.removeChild(ta); if (r) ok(); } catch (x) {} };
+    try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code).then(ok, old); else old(); } catch (x) { old(); }
+  });
   /* 14 Nov 2026: the one-line link on product pages opens the sheet (capture.js link) */
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('[data-sbc-open]'); if (!a) return;
