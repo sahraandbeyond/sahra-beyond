@@ -63,7 +63,7 @@
   var S = { domain: 'sahra-beyond.myshopify.com', token: 'cc42ba8e74eb27c4f3c062d93f893fa0', v: '2024-10' };
 
   /* quantity is part of this fragment and MUST stay rendered - see bug 2 */
-  var CFRAG = 'id checkoutUrl totalQuantity buyerIdentity{countryCode} cost{subtotalAmount{amount currencyCode}}' +
+  var CFRAG = 'id checkoutUrl totalQuantity buyerIdentity{countryCode} discountCodes{code applicable} cost{subtotalAmount{amount currencyCode}}' +
     'lines(first:100){edges{node{id quantity attributes{key value} cost{totalAmount{amount currencyCode} subtotalAmount{amount currencyCode}} ' +
     'discountAllocations{discountedAmount{amount currencyCode} ... on CartAutomaticDiscountAllocation{title}} ' +
     'merchandise{... on ProductVariant{id title availableForSale quantityAvailable ' +
@@ -231,7 +231,7 @@
      syncGift() is chained OUTSIDE the queued closure: calling queue() from
      inside a queued function and awaiting it would deadlock the chain. */
   function afterMutation(c) {
-    return syncGift().then(syncBag).then(syncCredit).then(function () { return CART || c; });
+    return syncGift().then(syncBag).then(syncCredit).then(syncWelcome).then(function () { return CART || c; });
   }
   /* opts.gift === false: this item does not earn the free tote (it IS a tote).
      Only affects the empty-cart path, which has to decide before a cart exists;
@@ -403,6 +403,47 @@
     });
   }
 
+  /* ---- r192 (12 Dec 2026, outside checkout audit: "the code needs email capture ... People leave checkout to hunt for the
+     code"; Faheem chose "Auto-apply AED 50 code"). When someone signs up for the welcome code on this device, the bag puts
+     WELCOME50 on the cart and gives the cart their email, so checkout opens with the email filled and the code in, with
+     nothing to copy from their inbox. The code stays restricted in Shopify to the segment "signed up, no order yet", so it
+     only works for that email; for anyone else checkout simply drops it. A flag (no email) keeps applying it to later
+     carts on this device for the code's 14 days. The email itself is never stored here (7 Dec: hashes only). */
+  var WC_CODE = 'WELCOME50', WC_KEY = 'sb_wc', WC_DAYS = 14, WC_EMAIL = '', WC_SET = '';   /* WC_SET: the email already on this cart, kept in memory so a currency switch keeps it */
+  function wcOn() { try { var t = +localStorage.getItem(WC_KEY) || 0; return t && Date.now() - t < WC_DAYS * 864e5; } catch (e) { return false; } }
+  function wcCodes() { return ((CART && CART.discountCodes) || []).map(function (d) { return String(d.code || '').toUpperCase(); }); }
+  function hasWelcome() { return wcCodes().indexOf(WC_CODE) > -1; }
+  var WC_CODES = 'mutation($id:ID!,$c:[String!]!){cartDiscountCodesUpdate(cartId:$id,discountCodes:$c){cart{' + CFRAG + '}userErrors{message}}}';
+  var WC_BUYER = 'mutation($id:ID!,$b:CartBuyerIdentityInput!){cartBuyerIdentityUpdate(cartId:$id,buyerIdentity:$b){cart{' + CFRAG + '}userErrors{message}}}';
+  function syncWelcome() {
+    return queue(function () {
+      if (!CART || !CART.id || !wcOn() || !realQty()) return CART;
+      var step = Promise.resolve(CART);
+      if (WC_EMAIL) {
+        var em = WC_EMAIL;
+        step = sf(WC_BUYER, { id: CART.id, b: { email: em, countryCode: BUYER_CC } }).then(function (d) {
+          var r = d && d.cartBuyerIdentityUpdate;
+          if (r && r.cart && !(r.userErrors && r.userErrors.length)) { CART = r.cart; WC_EMAIL = ''; WC_SET = em; draw(); }
+          return CART;
+        }).catch(function () { return CART; });
+      }
+      return step.then(function () {
+        if (hasWelcome()) return CART;
+        return sf(WC_CODES, { id: CART.id, c: wcCodes().concat([WC_CODE]) }).then(function (d) {
+          var r = d && d.cartDiscountCodesUpdate;
+          if (r && r.cart && !(r.userErrors && r.userErrors.length)) { CART = r.cart; draw(); }
+          return CART;
+        }).catch(function () { return CART; });
+      });
+    });
+  }
+  /* called by sahra-welcome.js once the sign-up is saved and the code is on its way */
+  function applyWelcome(email) {
+    try { localStorage.setItem(WC_KEY, String(Date.now())); } catch (e) {}
+    if (email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(email).trim())) WC_EMAIL = String(email).trim().toLowerCase();
+    return syncWelcome();
+  }
+
   function syncGift() {
     return queue(function () {
       if (!CART || !CART.id) return CART;
@@ -457,6 +498,18 @@
      DOM contract kept for cart-test.js: #sbBody (lines, .sb-qn, .sb-gift last),
      #sbFoot (hidden when empty), #sbSub (total), #sbFree (delivery), #sbGo.
      ========================================================================== */
+  /* r192 (12 Dec 2026, outside checkout audit: "Apple Pay shows in the cart but not in checkout express options"; Faheem chose
+     "Honest Apple Pay"). Most visits come from Instagram ads and open in its own browser, which offers no Apple Pay (nor
+     Google Pay). Apple Pay and Google Pay are named only where they can work: html.sb-ap when this browser can pay with
+     Apple Pay, html.sb-inapp inside Instagram or Facebook (CSS in sahra-cart.css hides .sb-apw and .sb-gpw). */
+  var IN_APP = false, IN_APP_IOS = false;
+  try {
+    var deAP = document.documentElement, uaAP = navigator.userAgent || '';
+    try { if (window.ApplePaySession && ApplePaySession.canMakePayments && ApplePaySession.canMakePayments()) deAP.classList.add('sb-ap'); } catch (e) {}
+    IN_APP = /Instagram|FBAN|FBAV|FB_IAB|FBIOS/i.test(uaAP);
+    IN_APP_IOS = IN_APP && /iPhone|iPad|iPod/i.test(uaAP) && !deAP.classList.contains('sb-ap');
+    if (IN_APP) deAP.classList.add('sb-inapp');
+  } catch (e) {}
   var AR = (function () { try { var d = document.documentElement; return !!(d && d.getAttribute && /^ar/i.test(d.getAttribute('lang') || '')); } catch (e) { return false; } })();
   /* "go on" arrows point the way the page reads (RTL QA S6) */
   var ARR = AR ? '&larr;' : '&rarr;';
@@ -473,9 +526,11 @@
       total: 'Total', delivery: 'Delivery', returns: 'Returns', tabby: 'Tabby',
       dUae: 'Free, next working day', dUae15: 'AED 15, next working day', dGcc: 'AED 50, free over AED 229', dGccFree: 'Free', dGccX: '<span class="sb-amt" data-aed="50">AED 50</span>, free over <span class="sb-thr" data-aed="229">AED 229</span>, 3–5 working days', dIntl: '<span class="sb-amt" data-aed="80">AED 80</span>, 7–14 working days',
       away: 'AED {n} away from free delivery', unlocked: 'Free delivery unlocked',
-      rUae: 'Free for 14 days', rX: 'Within 14 days', rX14: '14-day returns', dUaeLine: 'Free delivery, next working day \u00b7 free 14-day returns', appliedN: 'Pair price applied: {n} AED 199 tees at AED 179.50 each', tabbyRow: '4 payments of {p}, no interest',
-      checkout: 'Checkout', payUae: 'Apple Pay, Google Pay, Shop Pay, card or <img class="sb-tlogo" src="/assets/tabby-badge.svg" alt="Tabby" width="41" height="16" decoding="async"> at checkout', payTabby: 'Apple Pay, Google Pay, card, or 4 interest-free payments of <span class="sb-nw">{p}</span> with <img class="sb-tlogo" src="/assets/tabby-badge.svg" alt="Tabby" width="41" height="16" decoding="async">', payX: 'Apple Pay, Google Pay, Shop Pay or card at checkout',
+      rUae: 'Free for 30 days', rX: 'Within 30 days', rX14: '30-day returns', dUaeLine: 'Free delivery, next working day \u00b7 free 30-day returns and size exchanges', appliedN: 'Pair price applied: {n} AED 199 tees at AED 179.50 each', tabbyRow: '4 payments of {p}, no interest',
+      checkout: 'Checkout', payUae: '<span class="sb-apw">Apple Pay, </span><span class="sb-gpw">Google Pay, </span>Shop Pay, card or <img class="sb-tlogo" src="/assets/tabby-badge.svg" alt="Tabby" width="41" height="16" decoding="async"> at checkout', payTabby: 'Card<span class="sb-apw">, Apple Pay</span><span class="sb-gpw">, Google Pay</span>, or 4 interest-free payments of <span class="sb-nw">{p}</span> with <img class="sb-tlogo" src="/assets/tabby-badge.svg" alt="Tabby" width="41" height="16" decoding="async">', payX: '<span class="sb-apw">Apple Pay, </span><span class="sb-gpw">Google Pay, </span>Shop Pay or card at checkout',
       gift: 'This is a gift', giftMsg: 'Gift message (optional)', giftPh: 'Happy birthday, from all of us', giftHide: 'Hide prices on the packing slip', giftNote: 'We’ll include your message with the order.',
+      inapp: 'Apple Pay is not offered inside Instagram or Facebook. <a id="sbInappGo" href="#">Open checkout in Safari</a> to use it.',
+      wcLine: '\u2713 Your AED 50 welcome code is in. It comes off at checkout on a first order over AED 199.',
       added: 'Added to your bag', viewBag: 'View bag', closePeek: 'Close', pkFreeTote: 'Your free Sahra Tote and AED {a} credit for your next order are added to your bag too.', pkFreeBag: 'Your free Trailhead Bag and AED {a} credit for your next order are added to your bag too.', pkFreeCredit: 'AED {a} credit for your next order is added to your bag too, free.',
       second: 'Add a second: the pair is AED 359', secondIn: '{n} in {s}, {f}', addBtn: 'Add', adding: 'Adding…', other: 'Other sizes', regular: 'regular', oversized: 'oversized',
       bagT: 'Add the Trailhead Bag, AED 50', bagSub: 'Canvas drawstring bag, one size', sahelMore: 'Six more Sahel designs: tees, hoodies and a polo.', seeAll: 'See them all', secondX: 'Add a second tee for the two-tee price, applied automatically.', shopTees: 'Shop tees',
@@ -497,9 +552,11 @@
       total: 'المجموع', delivery: 'التوصيل', returns: 'الإرجاع', tabby: 'تابي',
       dUae: 'مجاني، في يوم العمل التالي', dUae15: '15 درهمًا، في يوم العمل التالي', dGcc: '50 درهمًا، ومجاني فوق 229 درهمًا', dGccFree: 'مجاني', dGccX: '<span class="sb-amt" data-aed="50">50 درهمًا</span>، ومجاني فوق <span class="sb-thr" data-aed="229">229 درهمًا</span>، من 3 إلى 5 أيام عمل', dIntl: '<span class="sb-amt" data-aed="80">80 درهمًا</span>، من 7 إلى 14 يوم عمل',
       away: 'يبقى {n} درهمًا للتوصيل المجاني', unlocked: 'التوصيل مجاني لهذا الطلب',
-      rUae: 'مجانًا خلال 14 يومًا', rX: 'خلال 14 يومًا', rX14: 'إرجاع خلال 14 يومًا', dUaeLine: 'توصيل مجاني في يوم العمل التالي · إرجاع مجاني خلال 14 يومًا', appliedN: 'طُبّق سعر القطعتين: {n} تيشيرتات بسعر 199 درهمًا، كلٌّ منها بـ 179.50 درهمًا', tabbyRow: '4 دفعات بدون فوائد، كل دفعة {p}',
-      checkout: 'إتمام الشراء', payUae: 'الدفع عند إتمام الشراء: Apple Pay، Google Pay، Shop Pay، البطاقة أو <img class="sb-tlogo" src="/assets/tabby-badge.svg" alt="تابي" width="41" height="16" decoding="async">', payTabby: 'Apple Pay، Google Pay، البطاقة، أو 4 دفعات بلا فوائد، كلٌّ منها <span class="sb-nw">{p}</span>، مع <img class="sb-tlogo" src="/assets/tabby-badge.svg" alt="تابي" width="41" height="16" decoding="async">', payX: 'الدفع عند إتمام الشراء: Apple Pay، Google Pay، Shop Pay أو البطاقة',
+      rUae: 'مجانًا خلال 30 يومًا', rX: 'خلال 30 يومًا', rX14: 'إرجاع خلال 30 يومًا', dUaeLine: 'توصيل مجاني في يوم العمل التالي · إرجاع واستبدال مقاسات مجاني خلال 30 يومًا', appliedN: 'طُبّق سعر القطعتين: {n} تيشيرتات بسعر 199 درهمًا، كلٌّ منها بـ 179.50 درهمًا', tabbyRow: '4 دفعات بدون فوائد، كل دفعة {p}',
+      checkout: 'إتمام الشراء', payUae: 'الدفع عند إتمام الشراء: <span class="sb-apw">Apple Pay، </span><span class="sb-gpw">Google Pay، </span>Shop Pay، البطاقة أو <img class="sb-tlogo" src="/assets/tabby-badge.svg" alt="تابي" width="41" height="16" decoding="async">', payTabby: 'البطاقة<span class="sb-apw">، Apple Pay</span><span class="sb-gpw">، Google Pay</span>، أو 4 دفعات بلا فوائد، كلٌّ منها <span class="sb-nw">{p}</span>، مع <img class="sb-tlogo" src="/assets/tabby-badge.svg" alt="تابي" width="41" height="16" decoding="async">', payX: 'الدفع عند إتمام الشراء: <span class="sb-apw">Apple Pay، </span><span class="sb-gpw">Google Pay، </span>Shop Pay أو البطاقة',
       gift: 'هذا الطلب هدية', giftMsg: 'رسالة الهدية (اختياري)', giftPh: 'كل عام وأنتم بخير', giftHide: 'إخفاء الأسعار في قسيمة التغليف', giftNote: 'سنرفق رسالتك مع الطلب.',
+      inapp: 'لا يتوفر Apple Pay داخل إنستغرام أو فيسبوك. <a id="sbInappGo" href="#">افتح صفحة الدفع في Safari</a> لاستخدامه.',
+      wcLine: '\u2713 أضفنا رمز الترحيب بخصم 50 درهمًا، ويُخصم عند إتمام الشراء على طلبك الأول فوق 199 درهمًا.',
       added: 'أُضيفت إلى سلّتك', viewBag: 'عرض السلة', closePeek: 'إغلاق', pkFreeTote: 'نضيف إلى سلّتك أيضًا حقيبة صحراء ورصيد {a} درهمًا لطلبك القادم، مجانًا.', pkFreeBag: 'نضيف إلى سلّتك أيضًا حقيبة ترايلهيد ورصيد {a} درهمًا لطلبك القادم، مجانًا.', pkFreeCredit: 'نضيف إلى سلّتك أيضًا رصيد {a} درهمًا لطلبك القادم، مجانًا.',
       second: 'أضف تيشيرتًا ثانيًا: القطعتان بـ 359 درهمًا', secondIn: '{n}، المقاس {s}، {f}', addBtn: 'أضف', adding: 'جارٍ الإضافة…', other: 'مقاسات أخرى', regular: 'ريجولر', oversized: 'أوفرسايز',
       bagT: 'أضف حقيبة ترايلهيد، 50 درهمًا', bagSub: 'حقيبة قماشية برباط، مقاس واحد', sahelMore: 'ستة تصاميم أخرى من ساحل: تيشيرتات وهودي وبولو.', seeAll: 'شاهدها كلها', secondX: 'أضف تيشيرتًا ثانيًا بسعر القطعتين، يُطبّق تلقائيًا.', shopTees: 'تسوّق التيشيرتات',
@@ -615,6 +672,8 @@
             '<div class="sb-free" id="sbFree"></div>' +
           '</div>' +
           '<a class="sb-go" id="sbGo" href="#">' + T('checkout') + '</a>' +
+          '<p class="sb-wc" id="sbWc" hidden>' + T('wcLine') + '</p>' +
+          '<p class="sb-iabl" id="sbInapp" hidden>' + T('inapp') + '</p>' +
           '<p class="sb-pay"><span class="sb-pay-uae">' + T('payUae') + '</span><span class="sb-pay-x">' + T('payX') + '</span></p>' +
           /* r171 (29 Nov 2026, Faheem chose "Send my bag on WhatsApp"): shoppers leave in the bag before Shopify has any contact
              details, so the bag offers a WhatsApp message with the pieces, sizes and total already written. The shopper sends it. */
@@ -1101,6 +1160,9 @@
     var cur = CART.cost.subtotalAmount.currencyCode, amt = parseFloat(CART.cost.subtotalAmount.amount) || 0;
     $('sbSub').textContent = money(CART.cost.subtotalAmount.amount, cur);
     $('sbGo').href = coUrl(CART.checkoutUrl);
+    try { var wcEl = $('sbWc'); if (wcEl) wcEl.hidden = !hasWelcome(); } catch (e) {}
+    /* r192: inside Instagram or Facebook on an iPhone there is no Apple Pay; Safari opens the same checkout (x-safari-, iOS 17+) */
+    try { var ia = $('sbInapp'), iaGo = $('sbInappGo'); if (ia) { ia.hidden = !IN_APP_IOS; if (IN_APP_IOS && iaGo) iaGo.href = 'x-safari-' + coUrl(CART.checkoutUrl); } } catch (e) {}
     /* r190 (9 Dec 2026, checkout review panel): Tabby has had no orders since 15 Oct and the bag only showed its logo. The UAE
        payment line now names the instalment, worked out from the bag total (Tabby splits it into 4, no interest). From AED 100 only: below that the AED 15 delivery joins the
        amount Tabby splits, so the bag would understate the instalment. */
@@ -1557,7 +1619,7 @@
       var id = (CART && CART.id) || cid();
       if (!id) return null; // no cart yet — cartCreate will carry the country
       return sf('mutation($id:ID!,$b:CartBuyerIdentityInput!){cartBuyerIdentityUpdate(cartId:$id,buyerIdentity:$b){cart{' + CFRAG + '}userErrors{message}}}',
-                { id: id, b: { countryCode: cc } })
+                { id: id, b: WC_SET ? { countryCode: cc, email: WC_SET } : { countryCode: cc } })
         .then(function (d) {
           var r = d.cartBuyerIdentityUpdate;
           if (r && r.cart) { CART = r.cart; draw(); }
@@ -1673,7 +1735,7 @@
     add: add, open: open, close: close, variants: variants, productId: productId, goCheckout: goCheckout, swap: swap, peek: showPeek,
     refresh: function () { return refresh().then(afterMutation); },
     setQty: setQty, remove: function (l) { return setQty(l, 0); },
-    setCountry: setCountry,
+    setCountry: setCountry, applyWelcome: applyWelcome,
     state: function () { return CART; }
   };
 

@@ -18,6 +18,42 @@
   },
   "posts": [
     {
+      "id": "DguNUUawWbo",
+      "kind": "reel",
+      "label": "Look closer: the embroidered marks on the Sahra Polo, the Empty Quarter Tee and the Shams Tee up close, with one AI-made glide over the dunes",
+      "topic": "brand",
+      "wear": [
+        "/embroidered-t-shirts/",
+        "Embroidered tees and polos"
+      ],
+      "src": "AI-CONCEPT-REELS/2026-12-09-look-closer/LookCloser_C_upload.mp4",
+      "srcNote": "Site cover is the posted cover, LookCloser_C_cover.jpg, cropped to 4:5 from y=285 (real close-up of the Sahra Polo's embroidered mark). One shot, the glide over the dunes, is AI-made from a real drone frame; every garment and close-up is real footage, the music is generated, and the post carries the AI label. The posted version is the root files (the 29 Nov re-render); the older cut sits in _old-look-v1. No products or places keys, so it stays off product pages (13 Oct rule) and place pages."
+    },
+    {
+      "id": "DgsRrzHhAv9",
+      "kind": "reel",
+      "label": "One drive: Wadi Esfini, a gravel track into the mountains and the view at the end of it, filmed from the air at last light, with the Hajar Mountains Tee",
+      "topic": "places",
+      "wear": [
+        "/products/hajar-mountains-regular/",
+        "The Hajar Mountains Tee"
+      ],
+      "src": "FEED-15-20-Nov-2026/p15_reel_one-drive_wadi-esfini/p15_reel_one-drive_wadi-esfini.mp4",
+      "srcNote": "Site cover is the posted cover, p15_reel_one-drive_wadi-esfini_COVER.jpg, cropped to 4:5 (real drone footage). The music is generated; the footage is real. Wadi Esfini has no place page, so no places key; the place is named on its own, not tied to a range or emirate (9 Sep rule)."
+    },
+    {
+      "id": "Dgps26vHzUM",
+      "kind": "carousel",
+      "label": "The Hajar Mountains Tee on the model, Regular or Oversized: the small ridge on the chest up close, then worn loose at sunset and in the hills",
+      "topic": "product",
+      "wear": [
+        "/products/hajar-mountains-regular/",
+        "The Hajar Mountains Tee"
+      ],
+      "src": "FEED-15-20-Nov-2026/p14_on-the-model_hajar-mountains",
+      "srcNote": "Slides are the five posted image slides, p14_on-the-model_hajar-mountains_01 to _05, as WebP (slide 1 checked against the post); slide 5 shows the full price, AED 199."
+    },
+    {
       "id": "Dgm9z76q2LE",
       "kind": "reel",
       "label": "For the one who runs before work: the Sahra Trail Kit on an early run, the Trail Tee with open mesh at the sides and the 2-in-1 Short with a pocket in the liner",

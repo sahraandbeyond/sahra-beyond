@@ -112,7 +112,7 @@
   /* 18 Nov 2026 (ad-visitor persona audit; Faheem chose "UAE banner for UAE", changing the 12 Nov "Worldwide only"): a
      visitor in the UAE reads the UAE promise; GCC and worldwide visitors keep "We ship worldwide". The market classes
      (html[data-market], assets/sahra-market.js) pick which one shows; before the market is known the UAE line shows. */
-  var SHIP_UAE = AR ? 'توصيل مجاني في اليوم التالي داخل الإمارات للطلبات فوق 100 درهم<span class="sbw-x"> · استبدال مجاني خلال 14 يومًا</span>' : 'Free next-day UAE delivery over AED 100<span class="sbw-x"> · free 14-day exchanges</span>';   /* the exchange half steps aside on a narrow phone */
+  var SHIP_UAE = AR ? 'توصيل مجاني في اليوم التالي داخل الإمارات للطلبات فوق 100 درهم<span class="sbw-x"> · إرجاع واستبدال مقاسات مجاني خلال 30 يومًا</span>' : 'Free next-day UAE delivery over AED 100<span class="sbw-x"> · free 30-day returns and size exchanges</span>';   /* the exchange half steps aside on a narrow phone */
   /* 27 Nov 2026 (audit round 2): GCC and worldwide visitors read their own delivery line, with the cost or the free-delivery
      threshold in their own currency (assets/sahra-market.js window.SBMoney), instead of the bare "We ship worldwide" */
   var SHIP_GCC = AR ? 'التوصيل إلى دول الخليج خلال 3 إلى 5 أيام عمل، مجاني فوق <span class="sb-thr" data-aed="229">229 درهمًا</span>' : 'GCC delivery in 3–5 working days, free over <span class="sb-thr" data-aed="229">AED 229</span>';
@@ -258,6 +258,8 @@
           if (o && o.welcome === false) wrapEl.classList.add('w-no');
           else if (o && o.welcome === 'sent') wrapEl.classList.add('w-sent');
           if (o && o.wa === false) wrapEl.classList.add('wa-no');   /* r187: email saved, WhatsApp number not */
+          /* r192 (12 Dec 2026): the code is on its way (or went before), so the bag applies it and checkout gets their email */
+          if (o && (o.welcome === true || o.welcome === 'sent')) { try { if (window.SahraCart && window.SahraCart.applyWelcome) window.SahraCart.applyWelcome(email); } catch (e) {} }
           if (o && o.wa === true) ev('whatsapp_optin', { source: src });
           wrapEl.classList.remove('loading', 'err');
           wrapEl.classList.add('done');

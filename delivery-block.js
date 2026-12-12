@@ -6,7 +6,7 @@ const FLAG = '<svg class="shipflag" viewBox="0 0 30 20" aria-hidden="true"><rect
 const CARDS = `<div class="shipcards">
     <div class="shipcard shipcard-uae"><b>${FLAG} United Arab Emirates</b>
       <span>Next working day to every emirate, Al Ain included: order by 2 pm. <strong>Free on orders over AED 100</strong>, AED 15 below that</span>
-      <span>Free returns and size or fit exchanges within 14 days</span></div>
+      <span>Free returns and size exchanges within 30 days</span></div>
     <div class="shipcard shipcard-gcc"><b>GCC <span class="shipsub">Saudi Arabia · Qatar · Oman · Bahrain · Kuwait</span></b>
       <span>3–5 working days: <span class="sb-amt" data-aed="50">AED 50</span>, <strong>free over <span class="sb-thr" data-aed="229">AED 229</span></strong></span>
       <span>Duties, if any, are payable on arrival</span></div>
@@ -14,7 +14,7 @@ const CARDS = `<div class="shipcards">
       <span>7–14 working days: <span class="sb-amt" data-aed="80">AED 80</span></span>
       <span>Duties and import taxes are payable on arrival</span></div>
   </div>`;
-/* r170 (29 Nov 2026, text panel): the order-by time and the 14 days are already on the cards above */
+/* r170 (29 Nov 2026, text panel): the order-by time and the 30 days are already on the cards above */
 /* 2 Dec 2026 (product page panel): "No cash on delivery" left the line under the price and is said here, with the ways to pay */
 const FOOT = 'Pay by Apple Pay, Google Pay, card or Tabby; no cash on delivery. Returns must be unworn with tags; outside the UAE you cover return postage. Refunds are issued within 5–7 working days of the return arriving.';
 module.exports = { CARDS, FOOT };

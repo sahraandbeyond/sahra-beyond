@@ -116,9 +116,54 @@
   sbMatch.clear = function () { umWrite(null); };
   window.sbMatch = sbMatch;
 
-  var UM0 = umHashes();
-  if (UM0) fbq('init', PIXEL_ID, UM0);
-  else fbq('init', PIXEL_ID);
+  /* ---- Browser IDs for matching (11 Dec 2026, Faheem: "send IP, user agent, fbp/fbc, external_id and the matching
+     event_id on every server event") ------------------------------------------------------------------------------
+     The library loads only after the page has (sbLater), so on a shopper's first page Meta had not yet written _fbp,
+     and _fbc only once it ran: the server copies of the first PageView and ViewContent went without either. Meta's own
+     formats are written here first (fb.1.<ms>.<random> and fb.1.<ms>.<fbclid>, which the pixel adopts as they are), on
+     .sahraandbeyond.ae so the Shopify checkout subdomain reads the same ones. external_id is a random visitor ID
+     (cookie sb_vid, no personal data), sent SHA-256 hashed to both the pixel and the server copy, so Meta can join a
+     visitor's events across pages and days. The privacy policy already names "a cookie ID". */
+  var LIVE_HOST = /(^|\.)sahraandbeyond\.ae$/i.test(location.hostname);
+  function ck(n) { try { var m = document.cookie.match(new RegExp('(?:^|; )' + n + '=([^;]*)')); return m ? decodeURIComponent(m[1]) : ''; } catch (e) { return ''; } }
+  function setCk(n, v, days) {
+    try { document.cookie = n + '=' + encodeURIComponent(v) + '; Max-Age=' + Math.round(days * 86400) + '; Path=/; SameSite=Lax' + (LIVE_HOST ? '; Domain=.sahraandbeyond.ae' : '') + (location.protocol === 'https:' ? '; Secure' : ''); } catch (e) {}
+  }
+  var FBP_RE = /^fb\.\d\.\d{10,13}\.[A-Za-z0-9_-]+$/;
+  (function () {
+    try {
+      if (!FBP_RE.test(ck('_fbp'))) setCk('_fbp', 'fb.1.' + Date.now() + '.' + Math.floor(1e9 + Math.random() * 9e9), 90);
+      var clid = new URLSearchParams(location.search).get('fbclid');
+      if (clid && /^[A-Za-z0-9_-]{8,500}$/.test(clid)) {
+        var cur = ck('_fbc');
+        if (cur.split('.').slice(3).join('.') !== clid) setCk('_fbc', 'fb.1.' + Date.now() + '.' + clid, 90);
+      }
+      if (!/^[a-f0-9-]{16,40}$/.test(ck('sb_vid'))) setCk('sb_vid', (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : (Date.now().toString(16) + Math.random().toString(16).slice(2, 14)), 400);
+    } catch (e) {}
+  })();
+  /* Events Manager > Test events: open any page with ?fbtest=TEST12345 (the code Meta shows) and the server copies
+     from this tab carry it, so they show in Test events without the env var that would turn every real event into a test */
+  var TEST_CODE = '';
+  try {
+    var tq = new URLSearchParams(location.search).get('fbtest');
+    if (tq && /^TEST[A-Z0-9]{2,16}$/.test(tq)) sessionStorage.setItem('sb_fbtest', tq);
+    TEST_CODE = sessionStorage.getItem('sb_fbtest') || '';
+  } catch (e) {}
+  /* the hashed visitor ID, once: init and every event wait for it (a few milliseconds; at most 400 ms) */
+  var XID = '';
+  var READY = new Promise(function (done) {
+    var vid = ck('sb_vid');
+    if (!vid || !window.crypto || !crypto.subtle || !window.TextEncoder) return done('');
+    var t = setTimeout(function () { done(''); }, 400);
+    sha256(vid).then(function (h) { clearTimeout(t); XID = h; done(h); }, function () { clearTimeout(t); done(''); });
+  });
+
+  READY.then(function (xid) {
+    var ud = umHashes() || {};
+    if (xid) ud.external_id = xid;
+    for (var k in ud) { fbq('init', PIXEL_ID, ud); return; }
+    fbq('init', PIXEL_ID);
+  });
 
   /* ---- Shopify product IDs (24 Nov 2026) -------------------------------
      Meta's catalogue (1599085961950546, synced from Shopify) groups every product
@@ -201,6 +246,11 @@
     /* keys starting with _ are for other scripts (the TikTok mirror reads _tt), never sent to Meta */
     for (var _k in cd) if (_k.charAt(0) === '_') delete cd[_k];
 
+    /* after init (READY): the browser event and its server copy share this event_id, so Meta keeps one */
+    READY.then(function () { send(name, id, cd, userData); });
+    return id;
+  }
+  function send(name, id, cd, userData) {
     try {
       if (STANDARD[name]) fbq('track', name, cd, { eventID: id });
       else fbq('trackCustom', name, cd, { eventID: id });
@@ -213,6 +263,12 @@
         event_source_url: location.href,
         custom_data: cd
       };
+      /* the browser IDs as well as the cookies the request carries, in case a cookie is refused on the way */
+      var fbp = ck('_fbp'), fbc = ck('_fbc');
+      if (FBP_RE.test(fbp)) payload.fbp = fbp;
+      if (FBP_RE.test(fbc)) payload.fbc = fbc;
+      if (XID) payload.external_id = XID;
+      if (TEST_CODE) payload.test_event_code = TEST_CODE;
       /* the stored advanced-matching hashes (sbMatch), plus anything this call passes (plain email/phone are hashed on the server) */
       var um = umHashes(), ud = {}, uk;
       if (um) for (uk in um) ud[uk] = um[uk];
@@ -228,8 +284,6 @@
         credentials: 'same-origin'
       }).catch(function () {});
     } catch (e) {}
-
-    return id;
   }
 
   window.sbMeta = sbMeta;
@@ -264,6 +318,14 @@
         var list = Array.isArray(data) ? data : [data];
         for (var j = 0; j < list.length; j++) {
           var d = list[j];
+          /* 11 Dec 2026: product pages describe the design as a ProductGroup (Regular/Oversized, r150 SEO) with each
+             size a Product under hasVariant, so a top-level Product was never found and ViewContent stopped firing on
+             every page but the tote and the Trailhead Bag. The group's first size gives the price; the ID is still the
+             numeric Shopify product ID from the table below. */
+          if (d && d['@type'] === 'ProductGroup' && d.hasVariant && d.hasVariant.length) {
+            var v0 = d.hasVariant[0] || {};
+            d = { '@type': 'Product', name: v0.name || d.name, offers: v0.offers, sku: d.productGroupID || v0.sku, url: d.url };
+          }
           if (!d || d['@type'] !== 'Product') continue;
 
           var offer = d.offers || {};

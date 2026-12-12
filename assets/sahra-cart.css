@@ -346,6 +346,9 @@ html[data-market="gcc"] .sb-pay-x,html[data-market="intl"] .sb-pay-x{display:inl
 .sb-pk-free{grid-column:1/-1;margin:0;font-size:13px;line-height:1.4;color:#3F6B3A}
 .sb-pk-free[hidden]{display:none}
 .sb-nw{white-space:nowrap}
+/* r192: the welcome code line in the bag */
+.sb-wc{margin:8px 0 0;font-size:13px;line-height:1.4;color:#3F6B3A;text-align:center}
+.sb-wc[hidden]{display:none}
 .sb-pk-f{grid-column:1/-1;display:flex;align-items:center;gap:12px;padding-top:8px;border-top:1px solid rgba(17,26,31,.08)}
 .sb-pk-tot{flex:1;display:flex;align-items:baseline;gap:8px}
 .sb-pk-tot small{font-size:13px;color:#5A6568}
@@ -404,3 +407,10 @@ html body .sb-drawer .sb-fitn a,html body .sb-drawer .sb-bundle a,html body .sb-
 .sb-drawer .sb-bwa{display:flex;align-items:center;justify-content:center;gap:8px;min-height:40px;margin:2px 0 0;color:#111A1F;font:500 14.5px/1.3 Archivo,SB Fallback,system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px;text-align:center}
 .sb-drawer .sb-bwa svg{flex:none;color:#3F6B3A}
 @media(max-height:640px){.sb-drawer .sb-bwa{min-height:36px;margin:0;font-size:13.5px}}
+/* r192 (12 Dec 2026): Apple Pay and Google Pay are named only where they work (sahra-cart.js sets html.sb-ap and html.sb-inapp) */
+.sb-apw{display:none}
+html.sb-ap .sb-apw{display:inline}
+html.sb-inapp .sb-gpw{display:none}
+.sb-iabl{margin:8px 0 0;font-size:12.5px;line-height:1.4;color:#444F52;text-align:center}
+.sb-iabl[hidden]{display:none}
+.sb-iabl a{color:#3B2F5C;text-decoration:underline;text-underline-offset:3px}

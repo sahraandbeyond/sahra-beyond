@@ -11,7 +11,7 @@
      written only from the piece's own story text; a short spec line from real
      data; and one sticky buy sheet with the sizes, Add to bag, the price
      (.sb-price, converted by sahra-market.js), the Tabby line (UAE and AED
-     only), free delivery and 14-day returns, and the fit switch.
+     only), free delivery and 30-day returns, and the fit switch.
 
    Rules kept here: mock-ups always carry a visible "Mock-up" label; no photo is
    captioned with a place; a model's height or size appears only where the site
@@ -449,7 +449,7 @@ function sheet(s) {
       <div class="ssb-r0"><a class="ssb-sfp" href="#size-finder" data-sf-entry="bar"><span class="ssb-sf-i" aria-hidden="true">${SF_GLYPH}</span><span class="ssb-sfp-t">Find your size</span></a><button type="button" class="ssb-chl" data-chart-open="link" aria-haspopup="dialog" aria-controls="ssChs"><i aria-hidden="true"></i>Size chart</button><span class="ssb-ex sb-ship-uae">Free size exchange</span></div>` : ''}
       <div class="ssb-r1">${sizes}<button type="button" class="ssb-add" id="ssAdd"${PAUSED[s.handle] ? ' disabled' : ''}>${PAUSED[s.handle] ? 'Back soon' : 'Add to bag'}</button></div>${PAUSED[s.handle] ? `
       <p class="ssb-paused">${pausedNote(s)}</p>` : ''}
-      <div class="ssb-r2"><p class="ssb-meta"><span class="ssb-l1"><span class="ssb-p">${priceSpan(s)}</span><span class="ssb-tb sb-ship-uae sb-aed-only"> · 4 × ${quarter(s.price)} with <img class="sb-tlogo" src="/assets/tabby-badge.svg" alt="Tabby" width="41" height="16" decoding="async"></span></span><span class="ssb-dl"><span class="sb-ship-uae">Free delivery over AED 100</span><span class="sb-ship-gcc">GCC delivery 3–5 days</span><span class="sb-ship-intl">Worldwide delivery</span> · 14-day returns</span></p>${fitSwitch(s, 'ssb-fit')}</div>
+      <div class="ssb-r2"><p class="ssb-meta"><span class="ssb-l1"><span class="ssb-p">${priceSpan(s)}</span><span class="ssb-tb sb-ship-uae sb-aed-only"> · 4 × ${quarter(s.price)} with <img class="sb-tlogo" src="/assets/tabby-badge.svg" alt="Tabby" width="41" height="16" decoding="async"></span></span><span class="ssb-dl"><span class="sb-ship-uae">Free delivery over AED 100</span><span class="sb-ship-gcc">GCC delivery 3–5 days</span><span class="sb-ship-intl">Worldwide delivery</span> · 30-day returns</span></p>${fitSwitch(s, 'ssb-fit')}</div>
       <p class="ssb-msg" id="ssMsg" role="status" aria-live="polite"></p>
     </div>`;
 }
@@ -494,7 +494,7 @@ function promise(s) {
      Sahra Trail) and the next-order credit the bag and checkout add as FREE lines. The UAE third line keeps the gift message. */
   const gift = s.trailBag ? 'a free <a href="/products/trailhead-bag/">Trailhead Bag</a> and ' : s.gift ? 'a free <a href="/tote/">Sahra Tote</a> and ' : '';
   const freeLine = `<span class="ss-pl ss-free">Every order comes with ${gift}AED 30 credit for your next order (AED 50 when you spend AED 359 or more). ${gift ? 'Both show' : 'It shows'} in your bag as FREE.</span>`;
-  return `<p class="ss-promise1 ss-p3${allOut(s.handle) ? ' is-out' : ''}"><span class="sb-ship-uae"><span class="ss-pl"><span class="ss-instock">In stock. </span>Next working day to every emirate, Al Ain included, order by 2 pm</span><span class="ss-pl">Free delivery over AED 100 \u00b7 Free 14-day returns and exchanges</span><span class="ss-pl">Gift message and hidden prices in the bag</span></span><span class="sb-ship-gcc"><span class="ss-instock">In stock. </span>GCC delivery in 3\u20135 working days, free over <span class="sb-thr" data-aed="229">AED 229</span> \u00b7 14-day returns</span><span class="sb-ship-intl"><span class="ss-instock">In stock. </span>Worldwide delivery in 7\u201314 working days \u00b7 14-day returns</span>${allOut(s.handle) ? '' : freeLine}</p>${allOut(s.handle) ? '' : require('./preorder-page.js').xmasLine('ss-xmas', 'pdp_christmas', 'sb-ship-uae')}`;
+  return `<p class="ss-promise1 ss-p3${allOut(s.handle) ? ' is-out' : ''}"><span class="sb-ship-uae"><span class="ss-pl"><span class="ss-instock">In stock. </span>Next working day to every emirate, Al Ain included, order by 2 pm</span><span class="ss-pl">Free delivery over AED 100 \u00b7 Free 30-day returns and size exchanges</span><span class="ss-pl">Gift message and hidden prices in the bag</span></span><span class="sb-ship-gcc"><span class="ss-instock">In stock. </span>GCC delivery in 3\u20135 working days, free over <span class="sb-thr" data-aed="229">AED 229</span> \u00b7 30-day returns</span><span class="sb-ship-intl"><span class="ss-instock">In stock. </span>Worldwide delivery in 7\u201314 working days \u00b7 30-day returns</span>${allOut(s.handle) ? '' : freeLine}</p>${allOut(s.handle) ? '' : require('./preorder-page.js').xmasLine('ss-xmas', 'pdp_christmas', 'sb-ship-uae')}`;
 }
 function top(s, o = {}) {
   const altBase = s.name.replace(/&amp;/g, '&') + (s.colour ? ` in ${s.colour}` : '');
@@ -516,7 +516,7 @@ function top(s, o = {}) {
       <p class="ss-pr"><span class="ss-price">${priceSpan(s)}</span>${s.pair ? `<span class="ss-pair sb-aed-only">Any two AED 199 tees, AED 359; each extra one AED 179.50</span>` : ''}${s.handle === 'sahra-trail-kit' ? `<span class="ss-pair"><span class="sb-amt" data-aed="29" data-diff="sahra-trail-tee,sahra-trail-2-in-1-short|sahra-trail-kit">AED 29</span> less than the tee and short bought apart</span>` : ''}</p>${!PAUSED[s.handle] ? `
       <p class="ss-tbp"><button type="button" class="ssb-tb ss-tb-open sb-ship-uae sb-aed-only" aria-expanded="false" aria-controls="ssTbT-${s.handle}">4 \u00d7 ${quarter(s.price)} with ${TBL} <span class="ss-tb-nf">interest-free</span></button></p>
       <p class="ss-tb-t" id="ssTbT-${s.handle}" hidden>${/* 18 Nov 2026 (persona audit; Faheem chose "Payment line by the price"): what Tabby means, in plain words, one tap away */''}Split ${money(s.price)} into 4 payments of ${money(Number(quarter(s.price)))}: the first today, then one every 2 weeks. No interest, and no fees when you pay on time. Tabby confirms at checkout.</p>` : ''}
-      ${!PAUSED[s.handle] ? `<p class="ss-pay">${/* 2 Dec 2026 (panel): Tabby has its own line above, and "No cash on delivery" moved to the delivery details */''}<span class="sb-ship-uae">Apple Pay \u00b7 Google Pay \u00b7 Card</span><span class="sb-ship-gcc">Apple Pay \u00b7 Google Pay \u00b7 Card \u00b7 Tabby</span><span class="sb-ship-intl">Apple Pay \u00b7 Google Pay \u00b7 Card</span></p>` : ''}
+      ${!PAUSED[s.handle] ? `<p class="ss-pay">${/* 2 Dec 2026 (panel): Tabby has its own line above, and "No cash on delivery" moved to the delivery details */''}<span class="sb-ship-uae"><span class="sb-apw">Apple Pay \u00b7 </span><span class="sb-gpw">Google Pay \u00b7 </span>Card</span><span class="sb-ship-gcc"><span class="sb-apw">Apple Pay \u00b7 </span><span class="sb-gpw">Google Pay \u00b7 </span>Card \u00b7 Tabby</span><span class="sb-ship-intl"><span class="sb-apw">Apple Pay \u00b7 </span><span class="sb-gpw">Google Pay \u00b7 </span>Card</span></p>` : ''}
       <p class="ss-kind">${kind}</p>
       ${fitSwitch(s, 'ss-fits')}
     </div>
