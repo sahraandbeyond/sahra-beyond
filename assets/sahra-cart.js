@@ -54,7 +54,7 @@
     'khor-fakkan-bay-tee-super-oversized': 'pm-khor-fakkan-bay-tee-super-oversized-02-back', 'al-hamra-pearl-diver-tee-super-oversized': 'pm-al-hamra-pearl-diver-tee-super-oversized-02-back', 'al-aqah-reef-tee-super-oversized': 'pm-al-aqah-reef-tee-super-oversized-02-back', 'shams-tee-super-oversized': 'pm-shams-tee-super-oversized-01-front',
     'barr-and-bahr-hoodie-oversized': 'ph-barr-04-front', 'ras-al-khor-hoodie-oversized': 'ph-rakh-06-front',
     /* 14 Nov 2026: the two new Oversized-only pieces (studio mock-ups) */
-    'al-qudra-lakes-tee-oversized': 'qudra-back', 'khor-fakkan-hoodie-oversized': 'kfhd-back',
+    'al-qudra-lakes-tee-oversized': 'qudra-back', 'khor-fakkan-hoodie-oversized': 'kfhd-back', 'liwa-falcon-hoodie-oversized': 'ph-lfal-01-back',
     'barr-and-bahr-hoodie': 'ph-barr-04-front', 'ras-al-khor-hoodie': 'ph-rakh-06-front', 'sahra-trail-tee': 'pm2-sahra-trail-kit-01-lunge', 'sahra-trail-2-in-1-short': 'pm2-sahra-trail-short-04-side', 'sahra-trail-kit': 'pm2-sahra-trail-kit-01-lunge' };
   /* 8 Nov 2026 (Faheem: "Everywhere should be models first"): the bag shows the model photo that opens each product page (paused fits keep the flat-lay) */
   var PRE_IN_HAND = true;   /* 30 Oct 2026 (Faheem: "In stock, ships next day"). Was:  set true (with IN_HAND in preorder-page.js) once Faheem confirms the pieces are in hand */
@@ -531,6 +531,7 @@
       gift: 'This is a gift', giftMsg: 'Gift message (optional)', giftPh: 'Happy birthday, from all of us', giftHide: 'Hide prices on the packing slip', giftNote: 'We’ll include your message with the order.',
       inapp: 'Apple Pay is not offered inside Instagram or Facebook. <a id="sbInappGo" href="#">Open checkout in Safari</a> to use it.',
       wcLine: '\u2713 Your AED 50 welcome code is in. It comes off at checkout on a first order of AED 199 or more.',
+      wcAdd: 'Add {x} more to use your AED 50 code.', wcMin: 'Your AED 50 welcome code applies to a first order of AED 199 or more.',
       added: 'Added to your bag', viewBag: 'View bag', closePeek: 'Close', pkFreeTote: 'Your free Sahra Tote and AED {a} credit for your next order are added to your bag too.', pkFreeBag: 'Your free Trailhead Bag and AED {a} credit for your next order are added to your bag too.', pkFreeCredit: 'AED {a} credit for your next order is added to your bag too, free.',
       second: 'Add a second: the pair is AED 359', secondIn: '{n} in {s}, {f}', addBtn: 'Add', adding: 'Adding…', other: 'Other sizes', regular: 'regular', oversized: 'oversized',
       bagT: 'Add the Trailhead Bag, AED 50', bagSub: 'Canvas drawstring bag, one size', sahelMore: 'Six more Sahel designs: tees, hoodies and a polo.', seeAll: 'See them all', secondX: 'Add a second tee for the two-tee price, applied automatically.', shopTees: 'Shop tees',
@@ -557,6 +558,7 @@
       gift: 'هذا الطلب هدية', giftMsg: 'رسالة الهدية (اختياري)', giftPh: 'كل عام وأنتم بخير', giftHide: 'إخفاء الأسعار في قسيمة التغليف', giftNote: 'سنرفق رسالتك مع الطلب.',
       inapp: 'لا يتوفر Apple Pay داخل إنستغرام أو فيسبوك. <a id="sbInappGo" href="#">افتح صفحة الدفع في Safari</a> لاستخدامه.',
       wcLine: '\u2713 أضفنا رمز الترحيب بخصم 50 درهمًا، ويُخصم عند إتمام الشراء على طلبك الأول بقيمة 199 درهمًا أو أكثر.',
+      wcAdd: 'أضف {x} لاستخدام رمز خصم 50 درهمًا.', wcMin: 'رمز الترحيب بخصم 50 درهمًا يُطبَّق على الطلب الأول بقيمة 199 درهمًا أو أكثر.',
       added: 'أُضيفت إلى سلّتك', viewBag: 'عرض السلة', closePeek: 'إغلاق', pkFreeTote: 'نضيف إلى سلّتك أيضًا حقيبة صحراء ورصيد {a} درهمًا لطلبك القادم، مجانًا.', pkFreeBag: 'نضيف إلى سلّتك أيضًا حقيبة ترايلهيد ورصيد {a} درهمًا لطلبك القادم، مجانًا.', pkFreeCredit: 'نضيف إلى سلّتك أيضًا رصيد {a} درهمًا لطلبك القادم، مجانًا.',
       second: 'أضف تيشيرتًا ثانيًا: القطعتان بـ 359 درهمًا', secondIn: '{n}، المقاس {s}، {f}', addBtn: 'أضف', adding: 'جارٍ الإضافة…', other: 'مقاسات أخرى', regular: 'ريجولر', oversized: 'أوفرسايز',
       bagT: 'أضف حقيبة ترايلهيد، 50 درهمًا', bagSub: 'حقيبة قماشية برباط، مقاس واحد', sahelMore: 'ستة تصاميم أخرى من ساحل: تيشيرتات وهودي وبولو.', seeAll: 'شاهدها كلها', secondX: 'أضف تيشيرتًا ثانيًا بسعر القطعتين، يُطبّق تلقائيًا.', shopTees: 'تسوّق التيشيرتات',
@@ -576,7 +578,7 @@
     'khor-fakkan-bay-tee-super-oversized': 'تيشيرت خليج خورفكان — سوبر أوفرسايز', 'al-aqah-reef-tee-super-oversized': 'تيشيرت شعاب العقة — سوبر أوفرسايز',
     'al-hamra-pearl-diver-tee-super-oversized': 'تيشيرت غوّاص اللؤلؤ في الحمرا — سوبر أوفرسايز', 'shams-tee-super-oversized': 'تيشيرت شمس — سوبر أوفرسايز',
     'barr-and-bahr-hoodie-oversized': 'هودي برّ وبحر — أوفرسايز', 'ras-al-khor-hoodie-oversized': 'هودي رأس الخور — أوفرسايز',
-    'al-qudra-lakes-tee-oversized': 'تيشيرت بحيرات القدرة — أوفرسايز', 'khor-fakkan-hoodie-oversized': 'هودي خورفكان — أوفرسايز',
+    'al-qudra-lakes-tee-oversized': 'تيشيرت بحيرات القدرة — أوفرسايز', 'khor-fakkan-hoodie-oversized': 'هودي خورفكان — أوفرسايز', 'liwa-falcon-hoodie-oversized': 'هودي صقر ليوا، أوفرسايز',
     'sahra-trail-2-in-1-short': 'شورت صحراء تريل 2 في 1', 'sahra-trail-kit': 'طقم صحراء تريل', 'trailhead-bag': 'حقيبة ترايلهيد', 'sahra-tote': 'حقيبة صحراء القماشية' };
   /* the name a shopper reads: Arabic on Arabic pages, else Shopify's title; short drops the fit */
   var SAHEL_REL = /^(khor-fakkan-bay|al-hamra-pearl-diver|al-aqah-reef|shams)-tee-regular$/;   /* 22 Nov 2026 (Faheem, fit panel): Sahel Regular is printed as Relaxed */
@@ -605,7 +607,7 @@
     'hajar-mountains-regular': '/shirts/card/hajar-dune-back.webp', 'hajar-mountains-oversized': '/shirts/card/hajar-model-back.webp', 'sand-polo': '/shirts/card/polo-dune-front.webp',
     'barr-and-bahr-hoodie': 'ph-barr-01-back', 'ras-al-khor-hoodie': 'ph-rakh-01-back', 'the-sahel-polo': 'pm-the-sahel-polo-01-front', 'trailhead-bag': 'trail-bag-front',
     'barr-and-bahr-hoodie-oversized': 'ph-barr-01-back', 'ras-al-khor-hoodie-oversized': 'ph-rakh-01-back',
-    'al-qudra-lakes-tee-oversized': 'qudra-back', 'khor-fakkan-hoodie-oversized': 'kfhd-back' };
+    'al-qudra-lakes-tee-oversized': 'qudra-back', 'khor-fakkan-hoodie-oversized': 'kfhd-back', 'liwa-falcon-hoodie-oversized': 'ph-lfal-01-back' };
   var MOCKS = {};   /* 8 Nov 2026 (Faheem): no Mock-up label on the Trail and Sahel Polo images */
   function thumbOf(h, m) {
     var t = THUMB[h] || PRE[h];
@@ -1160,7 +1162,15 @@
     var cur = CART.cost.subtotalAmount.currencyCode, amt = parseFloat(CART.cost.subtotalAmount.amount) || 0;
     $('sbSub').textContent = money(CART.cost.subtotalAmount.amount, cur);
     $('sbGo').href = coUrl(CART.checkoutUrl);
-    try { var wcEl = $('sbWc'); if (wcEl) wcEl.hidden = !hasWelcome(); } catch (e) {}
+    try { var wcEl = $('sbWc'); if (wcEl) { var wcIn = hasWelcome(); wcEl.hidden = !wcIn;
+      /* r194 (16 Dec 2026, homepage audit; Faheem: "'Add AED X' in the bag"): under the code's AED 199 minimum the line says how
+         much more is needed (Shopify marks the code not applicable); checkout itself cannot carry this on the Basic plan */
+      if (wcIn) { var wcD = ((CART && CART.discountCodes) || []).filter(function (d) { return String(d.code || '').toUpperCase() === WC_CODE; })[0];
+        var wcShort = wcD && wcD.applicable === false && amt > 0;
+        if (!wcShort) wcEl.textContent = T('wcLine');
+        else if (cur !== 'AED') wcEl.textContent = T('wcMin');
+        else if (amt < 199) wcEl.textContent = T('wcAdd').replace('{x}', money(Math.ceil((199 - amt) * 100) / 100, 'AED'));
+        else wcEl.hidden = true;   /* at AED 199 or more and still not applicable: not this code's minimum, so say nothing */ } } } catch (e) {}
     /* r192: inside Instagram or Facebook on an iPhone there is no Apple Pay; Safari opens the same checkout (x-safari-, iOS 17+) */
     try { var ia = $('sbInapp'), iaGo = $('sbInappGo'); if (ia) { ia.hidden = !IN_APP_IOS; if (IN_APP_IOS && iaGo) iaGo.href = 'x-safari-' + coUrl(CART.checkoutUrl); } } catch (e) {}
     /* r190 (9 Dec 2026, checkout review panel): Tabby has had no orders since 15 Oct and the bag only showed its logo. The UAE

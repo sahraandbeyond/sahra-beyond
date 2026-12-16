@@ -204,7 +204,8 @@
     'al-hamra-pearl-diver-tee-oversized': '15229661184188',
     'ras-al-khor-hoodie-oversized': '15229661216956',
     'al-qudra-lakes-tee-oversized': '15229661249724',
-    'khor-fakkan-hoodie-oversized': '15229661282492'
+    'khor-fakkan-hoodie-oversized': '15229661282492',
+    'liwa-falcon-hoodie-oversized': '15276473516220'   /* 16 Dec 2026 */
   };
   /* numeric id from a Product GID ('gid://shopify/Product/123' -> '123'); numbers pass through */
   function pidNum(g) { var m = /(\d+)\s*$/.exec(String(g || '')); return m ? m[1] : ''; }

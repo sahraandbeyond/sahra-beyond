@@ -67,7 +67,7 @@ const CATALOG = (function () {
   } catch (e) {}
   try {
     require('./preorder-page.js').products().forEach(p => {
-      out[p.handle] = [String(p.plain || p.name).replace(/&amp;/g, '&'), KIND(p.kind), p.line === 'sahel' ? 'Sahel' : 'Sahra Trail', p.fit || '', Number(p.price)];
+      out[p.handle] = [String(p.plain || p.name).replace(/&amp;/g, '&'), KIND(p.kind), p.own ? String(p.name).replace(/&amp;/g, '&') : p.line === 'sahel' ? 'Sahel' : 'Sahra Trail', p.fit || '', Number(p.price)];
     });
   } catch (e) {}
   out['sahra-tote'] = ['The Sahra Tote', 'Bag', 'Accessories', '', 50];

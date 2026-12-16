@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T21:12:51.253Z",
+ "updated": "2026-12-16T18:48:05.077Z",
  "stock": {
   "al-quaa-galaxy-regular": {
    "S": true,
@@ -10,7 +10,7 @@
   "al-quaa-galaxy-oversized": {
    "S": false,
    "M": false,
-   "L": true,
+   "L": false,
    "XL": true
   },
   "empty-quarter-regular": {
@@ -183,6 +183,12 @@
   },
   "next-order-credit-50": {
    "Default Title": true
+  },
+  "liwa-falcon-hoodie-oversized": {
+   "S": true,
+   "M": true,
+   "L": true,
+   "XL": true
   }
  }
 }

@@ -102,7 +102,7 @@ module.exports = function buildSahel({ shell, write, SITE }) {
   </section>`).join('');
 
   const ST = require('./preorder-page.js');
-  const SHOP = ST.products().filter(p => p.line === 'sahel' && ST.onSale(p));   /* paused pieces left out (30 Oct 2026): the Oversized fit, being re-cut (31 Oct 2026) */
+  const SHOP = ST.products().filter(p => p.line === 'sahel' && !p.own && ST.onSale(p));   /* paused pieces left out (30 Oct 2026): the Oversized fit, being re-cut (31 Oct 2026) */
   /* every product, each fit on its own card (Faheem, 25 Oct 2026) */
   const pieces = PIECES.map((p, i) => {
     const n = String(i + 1).padStart(2, '0'), d = DIM[p.k];

@@ -115,7 +115,12 @@ const PRE = {
   'ras-al-khor-hoodie': { face: 'back', back: 'ph-rakh-01-back', front: 'ph-rakh-06-front', art: 'ph-rakh-04-detail-flamingos', worn: 'ph-rakh-05-front-model' },
   /* 14 Nov 2026 (Faheem): two new Sahel pieces, Oversized only, on studio images until they are photographed; (16 Nov) no Mock-up label */
   'al-qudra-lakes-tee': { face: 'back', back: 'qudra-back', front: 'qudra-front' },
-  'khor-fakkan-hoodie': { face: 'back', back: 'kfhd-back', front: 'kfhd-front' },   /* 25 Nov 2026 (Faheem): the studio images darkened to Salute, almost black; new names so no browser keeps the grey ones */
+  'khor-fakkan-hoodie': { face: 'back', back: 'kfhd-back', front: 'kfhd-front' },
+  /* 16 Dec 2026: the Liwa Falcon Hoodie, its seven photos in the order of the handoff, each with its Shopify alt text */
+  'liwa-falcon-hoodie': { face: 'back', back: 'ph-lfal-01-back', front: 'ph-lfal-02-front', art: 'ph-lfal-03-back-print',
+    more: [['ph-lfal-04-detail-falcon', 'Falcon'], ['ph-lfal-05-detail-night-wing', 'Night wing'], ['ph-lfal-06-detail-moreeb-palms', 'Moreeb'], ['ph-lfal-08-detail-chest-mark', 'Chest']],
+    alts: { 'ph-lfal-01-back': 'Liwa Falcon Hoodie in Jet Set, back', 'ph-lfal-02-front': 'Liwa Falcon Hoodie in Jet Set, front with the embroidered Sahra mark', 'ph-lfal-03-back-print': 'Liwa Falcon Hoodie back print: a saker falcon carrying Liwa on its wings',
+      'ph-lfal-04-detail-falcon': 'Detail: the falcon, the camel line, the falconer and his saluki', 'ph-lfal-05-detail-night-wing': 'Detail: the night wing, with Suhail over the dunes and a campfire', 'ph-lfal-06-detail-moreeb-palms': 'Detail: Moreeb Dune over the Liwa palms, with a houbara', 'ph-lfal-08-detail-chest-mark': 'Detail: the embroidered Sahra mark on the chest' } },   /* 25 Nov 2026 (Faheem): the studio images darkened to Salute, almost black; new names so no browser keeps the grey ones */
   /* 8 Nov 2026 (Faheem: "real photos first"): the polo and Trail pages open on a male model photo (the Worn view, shown first), then the studio images */
   'the-sahel-polo': { face: 'worn', back: 'polo-back', front: 'polo-front', worn: 'pm-the-sahel-polo-01-front' },   /* 8 Nov 2026: no Mock-up label (Faheem) */
   'sahra-trail-tee': { face: 'worn', back: 'trail-tee-back', front: 'trail-tee-front', art: 'trail-chest', artCap: 'Close-up of the sample', worn: 'pm2-sahra-trail-kit-01-lunge' },   /* 9 Nov 2026: the daylight model leads */
@@ -133,7 +138,7 @@ const FITTED = new Set(['al-quaa-galaxy', 'empty-quarter', 'hajar-mountains', 'k
 const NAMES = { 'al-quaa-galaxy': 'Al Quaa Galaxy Tee', 'empty-quarter': 'Empty Quarter Tee', 'hajar-mountains': 'Hajar Mountains Tee', 'sand-polo': 'The Sahra Polo',
   'khor-fakkan-bay-tee': 'Khor Fakkan Bay Tee', 'al-aqah-reef-tee': 'Al Aqah Reef Tee', 'al-hamra-pearl-diver-tee': 'Al Hamra Pearl Diver Tee', 'shams-tee': 'Shams Tee',
   'barr-and-bahr-hoodie': 'Barr &amp; Bahr Hoodie', 'ras-al-khor-hoodie': 'Ras Al Khor Hoodie', 'the-sahel-polo': 'The Sahel Polo',
-  'al-qudra-lakes-tee': 'Al Qudra Lakes Tee', 'khor-fakkan-hoodie': 'Khor Fakkan Hoodie',
+  'al-qudra-lakes-tee': 'Al Qudra Lakes Tee', 'khor-fakkan-hoodie': 'Khor Fakkan Hoodie', 'liwa-falcon-hoodie': 'Liwa Falcon Hoodie',
   'sahra-trail-tee': 'Sahra Trail Tee', 'sahra-trail-2-in-1-short': 'Sahra Trail 2-in-1 Short', 'sahra-trail-kit': 'Sahra Trail Kit', 'trailhead-bag': 'The Trailhead Bag' };
 const LINES = { founding: 'Founding Edition', sahel: 'Sahel, the Coast Edition', trail: 'Sahra Trail' };
 /* 22 Nov 2026 (Faheem, fit panel): each fit says how it really fits, and the chest of a size M under it, so the fits can be
@@ -156,9 +161,9 @@ const CHEST_M = (function () {
 /* 31 Oct 2026 (Faheem: Super Oversized with drop shoulder, a third fit): the handle suffix of each fit, per design.
    Sahel tees: Regular, Oversized (paused, being re-cut) and Super Oversized (the current stock). Sahel hoodies:
    Oversized (paused) and Super Oversized, which keeps the hoodie's original handle so its links keep working. */
-const HOODIES = new Set(['barr-and-bahr-hoodie', 'ras-al-khor-hoodie', 'khor-fakkan-hoodie']);
+const HOODIES = new Set(['barr-and-bahr-hoodie', 'ras-al-khor-hoodie', 'khor-fakkan-hoodie', 'liwa-falcon-hoodie']);
 /* 14 Nov 2026: pieces made in one fit only, Oversized (handle <key>-oversized) */
-const ONLY_OVERSIZED = new Set(['al-qudra-lakes-tee', 'khor-fakkan-hoodie']);
+const ONLY_OVERSIZED = new Set(['al-qudra-lakes-tee', 'khor-fakkan-hoodie', 'liwa-falcon-hoodie']);
 const FIT_ORDER = ['Regular', 'Oversized', 'Super Oversized'];
 /* 13 Nov 2026 (Faheem): the Oversized fit of these two is not coming back (preorder-page.js RETIRED) */
 const NO_OVERSIZED = new Set(['al-aqah-reef-tee', 'barr-and-bahr-hoodie', 'shams-tee']);   /* 22 Nov 2026: and the Shams Tee */
@@ -231,7 +236,10 @@ function fromPreorder(p) {
   const ST = (p.onModel && p.onModel.stage) || (BM && BM.stage);
   const views = ST ? ['back', 'front', 'art'].filter(k => ST[k]).map(k => Object.assign(pre(ST[k].k), { k, label: k[0].toUpperCase() + k.slice(1), cap: BM ? `Model wears ${BM.worn}` : '', name: ST[k].k, model: true, mAlt: BM ? `Model wearing the ${String(p.name).replace(/&amp;/g, '&')} in ${BM.worn}, ${ST[k].view}` : modelAlt(p, ST[k].view) }))
     : [mk('back', 'Back', D.back), mk('front', 'Front', D.front, D.frontCap), mk('art', 'Art', D.art, D.artCap), mk('worn', 'Worn', D.worn, D.wornCap)].filter(Boolean);
-  if (D.face === 'worn' && views.some(v => v.k === 'worn')) views.unshift(views.splice(views.findIndex(v => v.k === 'worn'), 1)[0]);   /* the model photo is the first tab too */
+  if (D.face === 'worn' && views.some(v => v.k === 'worn')) views.unshift(views.splice(views.findIndex(v => v.k === 'worn'), 1)[0]);
+  /* 16 Dec 2026 (Liwa Falcon Hoodie): extra photos after the three tabs, and each photo's own alt text */
+  if (!ST && D.more) D.more.forEach(([file, label], i) => views.push(Object.assign(pre(file), { k: 'd' + (i + 1), label, cap: '', name: file })));
+  if (D.alts) views.forEach(v => { if (D.alts[v.name]) v.mAlt = D.alts[v.name]; });   /* the model photo is the first tab too */
   const OM = onModelSet(p);
   if (ST && !BM && OM && (OM.size || OM.msize)) views.forEach(v => { if (v.model && !v.cap) v.cap = `Model wears ${OM.size || OM.msize}`; });
   mergeOnModel(views, OM);
@@ -240,7 +248,7 @@ function fromPreorder(p) {
   const spec = (p.details || []).filter(d => !/ fit$/.test(d)).map(d => String(d).replace(/^(\d{3})gsm/i, '$1 GSM').replace(/^Our mark/, 'Mark'));
   if (spec[0] === 'Drop shoulder' && spec.length > 1) spec.splice(0, 2, spec[1], spec[0]);   /* the cloth first, then the cut (31 Oct 2026) */
   return {
-    handle: p.handle, key: p.key, line: p.line, price: Number(p.price), name: p.name, h1: p.title,
+    handle: p.handle, key: p.key, line: p.line, own: p.own || '', lede: p.lede || '', price: Number(p.price), name: p.name, h1: p.title,
     fit: fitted ? p.fit : null,
     fits: fitted ? p.fitsList.slice().sort((a, b) => FIT_ORDER.indexOf(a.fit) - FIT_ORDER.indexOf(b.fit)).map(f => ({ fit: f.fit, href: `/products/${f.handle}/`, onSale: !PAUSED[f.handle] })) : null,
     kind: p.kind, cut: p.oneSize ? 'One size' : (p.line === 'trail' || /polo/i.test(p.kind || '') ? 'Men’s cut' : 'Unisex'), colour: p.colour || '',
@@ -498,7 +506,7 @@ function promise(s) {
 }
 function top(s, o = {}) {
   const altBase = s.name.replace(/&amp;/g, '&') + (s.colour ? ` in ${s.colour}` : '');
-  const eyebrow = `<p class="ss-eb"><span>${LINES[s.line]}</span>${s.place ? ` \u00b7 <a href="${s.place[2]}">${esc(s.place[0])}${s.place[1] ? ', ' + esc(s.place[1]) : ''}</a>` : ''}</p>`;
+  const eyebrow = `<p class="ss-eb"><span>${s.own || LINES[s.line]}</span>${s.place ? ` \u00b7 <a href="${s.place[2]}">${esc(s.place[0])}${s.place[1] ? ', ' + esc(s.place[1]) : ''}</a>` : ''}</p>`;
   const kind = [s.kind, s.colour ? `Colour: ${esc(s.colour)}` : '', s.cut].filter(Boolean).join(' \u00b7 ');
   return `<section class="ss ss-${s.line}" data-ss style="--ss-top:${s.line === 'founding' ? 151 : 135}px">
   <div class="ss-media">
@@ -510,7 +518,7 @@ function top(s, o = {}) {
   <div class="ss-info">
     <div class="ss-head">
       ${eyebrow}
-      <h1 class="ss-h1">${o.h1 || esc(s.name)}</h1>
+      <h1 class="ss-h1">${o.h1 || esc(s.name)}</h1>${s.lede ? `<p class="ss-lede">${s.lede}</p>` : ''}
       ${/* 14 Nov 2026 (site scorecard r139: the sticky size bar hid the stars on a phone's first screen): the stars sit under the title */''}${o.rating || ''}
       ${o.proof || ''}
       <p class="ss-pr"><span class="ss-price">${priceSpan(s)}</span>${/* r193 (13 Dec 2026, Faheem chose "Price line with code"): the price with the AED 50 first-order code, on pieces of AED 199 or more (the code's minimum); opens the sign-up sheet */''}${!PAUSED[s.handle] && Number(s.price) >= 199 ? `<a class="ss-wc sb-aed-only" href="#welcome-code" data-sbc-open="price"><span class="sb-amt" data-aed="${Number(s.price) - 50}">${money(Number(s.price) - 50)}</span> with your first-order code</a>` : ''}${s.pair ? `<span class="ss-pair sb-aed-only">Any two AED 199 tees, AED 359; each extra one AED 179.50</span>` : ''}${s.handle === 'sahra-trail-kit' ? `<span class="ss-pair"><span class="sb-amt" data-aed="29" data-diff="sahra-trail-tee,sahra-trail-2-in-1-short|sahra-trail-kit">AED 29</span> less than the tee and short bought apart</span>` : ''}</p>${!PAUSED[s.handle] ? `

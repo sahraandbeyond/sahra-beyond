@@ -417,6 +417,71 @@
     "lw": 1200,
     "lh": 1500
    }
+  ],
+  "liwa-falcon-hoodie": [
+   {
+    "k": "ph-lfal-01-back",
+    "alt": "Liwa Falcon Hoodie in Jet Set, back",
+    "mock": false,
+    "w": 720,
+    "h": 900,
+    "lw": 1200,
+    "lh": 1500
+   },
+   {
+    "k": "ph-lfal-02-front",
+    "alt": "Liwa Falcon Hoodie in Jet Set, front with the embroidered Sahra mark",
+    "mock": false,
+    "w": 720,
+    "h": 900,
+    "lw": 1200,
+    "lh": 1500
+   },
+   {
+    "k": "ph-lfal-03-back-print",
+    "alt": "Liwa Falcon Hoodie back print: a saker falcon carrying Liwa on its wings",
+    "mock": false,
+    "w": 720,
+    "h": 900,
+    "lw": 1200,
+    "lh": 1500
+   },
+   {
+    "k": "ph-lfal-04-detail-falcon",
+    "alt": "Detail: the falcon, the camel line, the falconer and his saluki",
+    "mock": false,
+    "w": 720,
+    "h": 900,
+    "lw": 1200,
+    "lh": 1500
+   },
+   {
+    "k": "ph-lfal-05-detail-night-wing",
+    "alt": "Detail: the night wing, with Suhail over the dunes and a campfire",
+    "mock": false,
+    "w": 720,
+    "h": 900,
+    "lw": 1200,
+    "lh": 1500
+   },
+   {
+    "k": "ph-lfal-06-detail-moreeb-palms",
+    "alt": "Detail: Moreeb Dune over the Liwa palms, with a houbara",
+    "mock": false,
+    "w": 720,
+    "h": 900,
+    "lw": 1200,
+    "lh": 1500
+   },
+   {
+    "k": "ph-lfal-08-detail-chest-mark",
+    "alt": "Detail: the embroidered Sahra mark on the chest",
+    "mock": false,
+    "w": 720,
+    "h": 900,
+    "lw": 1200,
+    "lh": 1500
+   }
   ]
  },
  "onModel": {

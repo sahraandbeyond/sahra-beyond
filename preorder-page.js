@@ -241,7 +241,15 @@ const SAHEL = [
   /* 25 Nov 2026 (Faheem: "the hoodie mockup shows as grey. It needs to be much darker, almost black"): kfhd-* are the studio images darkened to Salute */
   { key: 'khor-fakkan-hoodie', name: 'Khor Fakkan Hoodie', seo: 'Khor Fakkan Hoodie, Khor Fakkan Bay and the UAE Coast', kind: 'Hoodie', md: 'Khor Fakkan Bay low on the back and the UAE coastline in sand thread, in Salute', colour: 'Salute', price: 229, fits: 'oversizedOnly', img: 'kfhd', studio: true, place: ['Khor Fakkan', 'khor-fakkan-beach'],
     story: "On Sharjah's east coast the Hajar Mountains come straight down to the Gulf of Oman, around one sweep of pale sand. The lower back carries Khor Fakkan Bay as we drew it for the tee: bare ridges, the beach and a dhow on still water. Above it, one line of sand thread traces the whole UAE coast, with Sahel written beneath it in Arabic and English.",
-    details: ['Our mark embroidered on the chest', 'The UAE coastline embroidered in sand thread across the back', 'Lower-back artwork DTG printed', 'Printed neck label'] }
+    details: ['Our mark embroidered on the chest', 'The UAE coastline embroidered in sand thread across the back', 'Lower-back artwork DTG printed', 'Printed neck label'] },
+  /* 16 Dec 2026 (Faheem: "New product live tonight: the Liwa Falcon Hoodie"; handoff claude/HANDOFF-Website-Liwa-Falcon-product-page-16-Dec-2026.md).
+     Oversized only, AED 229, real photos of the finished hoodie on a rail (no model shots yet). Faheem chose "Its own piece": it
+     is built through the Sahel machinery (charts, buy sheet, schema) but is NOT part of Sahel, the Coast Edition: `own` gives it
+     its own label ("New"), keeps it out of every Sahel row and count (pickNew), and lists it with the hoodies and on Liwa. */
+  { key: 'liwa-falcon-hoodie', own: 'New', name: 'Liwa Falcon Hoodie', seo: 'Liwa Falcon Hoodie, a Saker Falcon over Liwa', kind: 'Hoodie', md: 'a saker falcon carrying Liwa across the back, in Jet Set', colour: 'Jet Set', price: 229, fits: 'oversizedOnly', place: ['Liwa', 'liwa'],
+    lede: 'A saker falcon carrying Liwa on its wings.',
+    story: 'Liwa sits on the northern edge of the Empty Quarter: a crescent of date-palm oases under dunes that rise to around 300 metres at Moreeb. Across the back, a saker falcon carries the place on its wings. A camel line crosses the sand while a falconer swings his lure and his saluki runs ahead. Moreeb Dune stands over the palms with a houbara at its foot. The lower wing turns to night: Suhail, the star that tells the desert its summer is ending, over the dunes and a campfire. Designed in the UAE. Wear a place, not a logo.',
+    details: ['Heavyweight brushed-back cotton fleece, garment-dyed', 'The falcon DTG printed across the back', 'The Sahra mark embroidered on the chest', 'Printed neck label'] }
 ];
 /* Trail features: the /trail/ page's own list (build.js, 8 Oct). No performance claims; "reflective", never "glows". */
 const TRAIL = [
@@ -297,8 +305,8 @@ function products() {
       const fl = FITS[p.fits].map(([f, F]) => ({ fit: F, handle: f ? `${p.key}-${f}` : p.key })).filter(x => !RETIRED.has(x.handle));
       fl.forEach(x => { x.onSale = !SP.PAUSED[x.handle]; });
       fl.forEach(x => { x.label = FIT_LABEL(x.fit); });
-      fl.forEach(({ fit: F, handle }) => out.push({ line: 'sahel', handle, title: `${p.name} &mdash; ${FIT_LABEL(F)}`, plain: `${plain} — ${FIT_LABEL(F)}`, name: p.name, fit: F, fitLabel: FIT_LABEL(F), fitsList: fl,
-        colour: p.colour, price: p.price, story: p.story, details: FIT_DETAILS[F].concat(p.details), images: modelFirst(handle, `${p.name.replace(/^The /, '')} in ${FIT_LABEL(F)}`, images), place: p.place, key: p.key, seo: p.seo, kind: p.kind, md: p.md,
+      fl.forEach(({ fit: F, handle }) => out.push({ line: 'sahel', handle, title: p.own ? p.name : `${p.name} &mdash; ${FIT_LABEL(F)}`, plain: p.own ? `${plain}, ${FIT_LABEL(F)}` : `${plain} — ${FIT_LABEL(F)}`,   /* 16 Dec 2026: no em dash in a new piece's name (Faheem's copy rules) */ name: p.name, fit: F, fitLabel: FIT_LABEL(F), fitsList: fl,
+        colour: p.colour, price: p.price, story: p.story, own: p.own || '', lede: p.lede || '', details: FIT_DETAILS[F].concat(p.details), images: modelFirst(handle, `${p.name.replace(/^The /, '')} in ${FIT_LABEL(F)}`, images), place: p.place, key: p.key, seo: p.seo, kind: p.kind, md: p.md,
         onModel: withMale(handle, p.key, !SP.PAUSED[handle] && ON_MODEL[handle] && ON_MODEL[handle].photos ? ON_MODEL[handle] : null,
           (!SP.PAUSED[handle] && ON_MODEL[handle] && ON_MODEL[handle].stage) || (!ON_MODEL[handle] && !SP.PAUSED[handle] && ON_MODEL[`${p.key}-super-oversized`] && ON_MODEL[`${p.key}-super-oversized`].stage) || null),
         borrowedModel: !ON_MODEL[handle] && !SP.PAUSED[handle] && ON_MODEL[`${p.key}-super-oversized`] && ON_MODEL[`${p.key}-super-oversized`].stage ? { stage: ON_MODEL[`${p.key}-super-oversized`].stage, worn: 'Super Oversized' } : null }));
@@ -499,7 +507,7 @@ function ownReviews(p) {
 
 function productPage(p, all, SITE, stage) {
   const own = ownReviews(p);
-  const others = all.filter(o => o.line === p.line && o.handle !== p.handle && !(o.name === p.name) && onSale(o)).filter((o, i, a) => a.findIndex(x => x.name === o.name) === i).slice(0, 4);   /* 14 Nov 2026: one row of four (review panel) */
+  const others = all.filter(o => (p.own ? /hoodie/i.test(o.kind || '') : o.line === p.line && !o.own) && o.handle !== p.handle && !(o.name === p.name) && onSale(o)).filter((o, i, a) => a.findIndex(x => x.name === o.name) === i).slice(0, 4);   /* 14 Nov 2026: one row of four (review panel) */
   const card = o => `<a class="po-card" href="/products/${o.handle}/">${o.images.length ? `<div class="po-fig" data-cycle>${cycleImgs(o, { sizes: '(max-width: 900px) 50vw, 220px' })}${o.images[0].mock ? '<figcaption class="po-mock">Mock-up</figcaption>' : ''}</div>` : `<div class="po-ph"><div><span>Photo to follow</span></div></div>`}<b>${cardName(o)}</b>${cardPrice(o.price, 'span', o.inHand, o.handle)}</a>`;
   const placeLink = p.place ? `<p class="po-small">The place: <a href="/locations/${p.place[1]}/">${p.place[0]} &rarr;</a></p>` : '';
   /* 30 Oct 2026 (Faheem approved): the Specimen Sheet, the same top and buy sheet as the Founding Edition pages (specimen.js) */
@@ -533,7 +541,7 @@ function productPage(p, all, SITE, stage) {
   return `${stageHead()}${SP.preload(S)}${SP.HEAD}<style>${CSS}</style>
 <main class="po-main">
   ${SP.top(S, {
-    crumb: `<nav class="ss-crumb" aria-label="Breadcrumb"><a href="/">Home</a><i aria-hidden="true">/</i><a href="/new/#${p.line}">${p.line === 'sahel' ? 'Sahel' : 'Sahra Trail'}</a><i aria-hidden="true">/</i><span aria-current="page">${p.title}</span></nav>`,
+    crumb: `<nav class="ss-crumb" aria-label="Breadcrumb"><a href="/">Home</a><i aria-hidden="true">/</i>${p.own ? '<a href="/hoodies/">Hoodies</a>' : `<a href="/new/#${p.line}">${p.line === 'sahel' ? 'Sahel' : 'Sahra Trail'}</a>`}<i aria-hidden="true">/</i><span aria-current="page">${p.title}</span></nav>`,
     h1: p.title,
     /* 14 Nov 2026 (Faheem): Tabby as one line under the price; the widget box is gone (it was on every product page from 13 Nov) */
     /* 22 Nov 2026 (Faheem, fit panel): a Sahel piece with no reviews of its own no longer shows the Founding Edition rating, a
@@ -558,7 +566,7 @@ function productPage(p, all, SITE, stage) {
   </section></details>
   ${fabricCareHtml(p)}${DELIVERY_HTML}${TABBY_FINE}
   ${pausedChart}${(SZ.keyFor(p) || TSZ.keyFor(p) || sf) ? `<details class="pdp-acc po-acc" id="size-chart-g"><summary class="pdp-acc-h"><span>${p.kit ? 'Size charts' : 'Size chart'}</span><i aria-hidden="true">+</i></summary>${sf ? sf + SFD.SCRIPT : ''}${SZ.keyFor(p) ? `<section class="po-size" id="size-chart"><h2>Size chart</h2>${/* r170 (29 Nov 2026, Faheem: the Founding/Sahel difference "Nowhere on product pages"): the table and one line */''}${SZ.block(SZ.keyFor(p), { polo: /polo/i.test(p.kind || ''), lean: true })}</section>` : ''}${TSZ.keyFor(p) ? `<section class="po-size" id="size-chart"><h2>${p.kit ? 'Size charts' : 'Size chart'}</h2>${TSZ.block(TSZ.keyFor(p), { lean: true })}</section>` : ''}</details>` : ''}
-  ${others.length ? `<section class="po-more"><h2>${p.line === 'sahel' ? 'More from Sahel' : 'More from Sahra Trail'}</h2><div class="po-cards">${others.map(card).join('')}</div></section>` : ''}
+  ${others.length ? `<section class="po-more"><h2>${p.own ? 'More hoodies' : p.line === 'sahel' ? 'More from Sahel' : 'More from Sahra Trail'}</h2><div class="po-cards">${others.map(card).join('')}</div></section>` : ''}
   ${/* 14 Nov 2026 (Faheem: "One row + Next piece"): the other new line and the Founding Edition rows moved to the homepage and shop */''}${require('./capture.js').link('pdp')}
   </div>
   ${SP.nextPiece(S)}
@@ -633,8 +641,9 @@ const PRIMARY_ORDER = ['Regular', 'Super Oversized', 'Oversized'];
 const primaryHandle = p => { if (!p.fitsList) return p.handle; const f = PRIMARY_ORDER.map(F => p.fitsList.find(x => x.fit === F && x.onSale)).find(Boolean); return f ? f.handle : null; };
 const primary = p => onSale(p) && primaryHandle(p) === p.handle;
 const isTee = p => /T-shirt/.test(p.kind || '') && p.line === 'sahel';
-function pickNew(test, perDesign, keepPaused) {
-  const list = products().filter(p => test(p) && (keepPaused || onSale(p)));
+function pickNew(test, perDesign, keepPaused, withOwn) {
+  /* 16 Dec 2026: pieces with their own label (the Liwa Falcon Hoodie) stay out of every line list unless the caller asks (withOwn) */
+  const list = products().filter(p => (withOwn || !p.own) && test(p) && (keepPaused || onSale(p)));
   return perDesign ? list.filter((p, i, a) => a.findIndex(x => x.name === p.name) === i) : list;
 }
 const NB_CSS = `<style>
@@ -719,7 +728,7 @@ const cardName = p => p.fitsList && p.fitsList.length === 1 && p.title ? p.title
 function bigCard(p, i) {
   const im = p.images[0], href = `/products/${p.handle}/`;
   const zoom = `<button type="button" class="pcard-zoom" data-zoom="/assets/preorder/${im ? (cardSet(p)[0] || im).k : ''}-1200.webp" aria-label="Zoom ${esc(p.plain || p.name)}"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.2 15.2 20 20M10.5 7.8v5.4M7.8 10.5h5.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>`;
-  const img = im ? `<span class="pcard-img" style="background:#CFDAD5"><a class="pcard-imglink" href="${href}" tabindex="-1" data-cycle>${cycleImgs(p, { sizes: '(max-width: 560px) 50vw, 300px' })}</a>${mockTag(im)}<em class="cut-b">${cut(p).replace('\u2019', '&rsquo;')}</em>${zoom}</span>` : '';
+  const img = im ? `<span class="pcard-img" style="background:#CFDAD5"><a class="pcard-imglink" href="${href}" tabindex="-1" data-cycle>${cycleImgs(p, { sizes: '(max-width: 560px) 50vw, 300px' })}</a>${mockTag(im)}<em class="cut-b">${cut(p).replace('\u2019', '&rsquo;')}</em>${p.own === 'New' ? '<em class="new-b">New</em>' : ''}${zoom}</span>` : '';
   const place = p.place ? `Inspired by ${p.place[0]}` : p.line === 'trail' ? 'Sahra Trail' : 'Sahel &middot; the Coast Edition';
   const hex = SWATCH[p.colour];
   const colour = p.colour ? `<span class="pcard-col">${hex ? `<span class="pcard-sw" style="background:${hex}"></span>` : ''}${p.colour}</span>` : '';
@@ -811,9 +820,9 @@ function pieceBlock(placeId, lead) {
   const p = pieceFor(placeId); if (!p) return '';
   const im = p.images[0], first = String(p.story).split(/(?<=\.)\s/)[0];
   const tee = isTee(p), noun = tee ? 'tee' : /hoodie/i.test(p.kind) ? 'hoodie' : 'piece';
-  return stageHead() + PB_CSS + `<section class="spb" id="tee" data-match="sahel" aria-label="${esc(p.name.replace(/&amp;/g, '&'))}">
+  return stageHead() + PB_CSS + `<section class="spb"${p.own ? ' id="piece-new" data-match="own"' : ' id="tee" data-match="sahel"'} aria-label="${esc(p.name.replace(/&amp;/g, '&'))}">
   ${im ? `<a class="spb-f" href="/products/${p.handle}/" tabindex="-1" aria-hidden="true" data-cycle>${cycleImgs(p, { alt: '', sizes: '240px', bg: '#111A1F' })}${mockTag(im)}</a>` : ''}
-  <div><p class="spb-k">${lead || `The ${noun} drawn from this place`} &middot; Sahel</p><h2>${p.name}</h2><p>${first}</p>
+  <div><p class="spb-k">${lead || `The ${noun} drawn from this place`} &middot; ${p.own || 'Sahel'}</p><h2>${p.name}</h2><p>${first}</p>
   <p class="spb-p">${cardPrice(p.price, 'span', false, p.handle)}${p.fitsList ? ' &middot; ' + bothFits(p) : ''}</p>
   <p>${inc('st0', '<span class="st0">On pre-order from Wed 28 Oct at 8 AM, UAE time. </span>')}${IN_HAND ? '' : 'Pre-orders ship from Fri 30 Oct. '}${im && im.mock ? 'The image is a studio mock-up.' : im && im.studio ? '' : 'Photographed from the real piece.'}</p>
   <a class="spb-a" href="/products/${p.handle}/">See the ${noun} &rarr;</a></div>
@@ -1115,7 +1124,7 @@ const LINE = { sahel: 'Sahel, the Coast Edition', trail: 'Sahra Trail' };
 /* 20 Nov 2026 (SEO check, Faheem: "Go ahead"): Google shows about 60 characters of a title and about 155 of a description,
    so the brand is added only when it fits, the longest hoodie names are shorter, and each piece has one short line in plain
    words (what it is, the fit, the colour, what is on it). Facts only from the product data and the approved ad copy. */
-const SEO_NAME = { 'barr-and-bahr': 'Barr & Bahr Embroidered Hoodie', 'ras-al-khor-hoodie': 'Ras Al Khor Flamingo Hoodie', 'khor-fakkan-hoodie': 'Khor Fakkan Graphic Hoodie' };
+const SEO_NAME = { 'liwa-falcon-hoodie': 'Liwa Falcon Hoodie', 'barr-and-bahr': 'Barr & Bahr Embroidered Hoodie', 'ras-al-khor-hoodie': 'Ras Al Khor Flamingo Hoodie', 'khor-fakkan-hoodie': 'Khor Fakkan Graphic Hoodie' };
 const SEO_HOOK = {
   'khor-fakkan-bay': 'black cotton, Khor Fakkan Bay printed on the back',
   'al-hamra-pearl-diver': 'navy cotton, a pearl diver and dhow printed on the back',
@@ -1171,7 +1180,7 @@ function productLd(p, url, img, desc, stage, SITE) {
     prod.isVariantOf = { '@type': 'ProductGroup', productGroupID: p.key, name: p.name.replace(/&amp;/g, '&'), url: `${SITE}/products/${primaryHandle(p) || p.handle}/`, variesBy: ['https://schema.org/size'] }; }
   const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
-    { '@type': 'ListItem', position: 2, name: p.line === 'sahel' ? 'Sahel' : 'Sahra Trail', item: `${SITE}/new/` },
+    p.own ? { '@type': 'ListItem', position: 2, name: 'Hoodies', item: `${SITE}/hoodies/` } : { '@type': 'ListItem', position: 2, name: p.line === 'sahel' ? 'Sahel' : 'Sahra Trail', item: `${SITE}/new/` },
     { '@type': 'ListItem', position: 3, name: p.plain, item: url }] };
   /* 8 Dec 2026 (SEO audit): the page's sizes as a ProductGroup with one variant per size (ld-variants.js) */
   return [require('./ld-variants.js').group(prod, p.handle), crumbs];

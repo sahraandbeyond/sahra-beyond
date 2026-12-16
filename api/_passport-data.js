@@ -34,7 +34,7 @@ const CHECKPOINTS = [
     piece: 'Al Quaa Galaxy Tee', art: '/assets/passport/stamps/v2/al-quaa-440.webp', gold: '/assets/passport/stamps/v2/al-quaa-gold-440.webp', handles: ['al-quaa-galaxy-regular', 'al-quaa-galaxy-oversized'],
     place: '/locations/al-quaa-desert/', night: true, sets: ['desert'] },
   { id: 'liwa', name: 'Liwa, Moreeb Dune', ar: 'ليوا، تل مرعب', emirate: 'Abu Dhabi', lat: 22.977143, lng: 53.787515, r: 300, kind: 'true',
-    piece: 'Empty Quarter Tee', art: '/assets/passport/stamps/v2/liwa-440.webp', gold: '/assets/passport/stamps/v2/liwa-gold-440.webp', handles: ['empty-quarter-regular', 'empty-quarter-oversized'],
+    piece: 'Empty Quarter Tee', art: '/assets/passport/stamps/v2/liwa-440.webp', gold: '/assets/passport/stamps/v2/liwa-gold-440.webp', handles: ['empty-quarter-regular', 'empty-quarter-oversized', 'liwa-falcon-hoodie-oversized'],   /* 16 Dec 2026: the Liwa Falcon Hoodie is drawn from Liwa and Moreeb too, so its page carries this stamp's line */
     place: '/locations/liwa/', sets: ['desert'] },
   { id: 'wadi-naqab', name: 'Wadi Naqab', ar: 'وادي نقب', emirate: 'Ras Al Khaimah', lat: 25.69287, lng: 56.04144, r: 200, kind: 'true',
     piece: 'Hajar Mountains Tee', art: '/assets/passport/stamps/v2/wadi-naqab-440.webp', gold: '/assets/passport/stamps/v2/wadi-naqab-gold-440.webp', handles: ['hajar-mountains-regular', 'hajar-mountains-oversized'],

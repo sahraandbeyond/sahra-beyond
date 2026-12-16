@@ -293,7 +293,7 @@ for (const f of ['index.html', 'shop-preview.html']) {
      time so the Judge.me sync keeps it current. It replaces "Premium tees, polos, hoodies and running wear." */
   if (f === 'index.html') n = n.replace(/<!--HXPROOF:START-->[\s\S]*?<!--HXPROOF:END-->/, () => {
     const st = require('./reviews-render.js').storeStats();
-    return '<!--HXPROOF:START-->Tees drawn from real UAE places. <a class="sbc-hero" href="#welcome-code" data-sbc-open="hero">AED 50 off your first order.</a>' +
+    return '<!--HXPROOF:START-->Tees drawn from real UAE places. <a class="sbc-hero" href="#welcome-code" data-sbc-open="hero">AED 50 off your first order of AED 199 or more. Get your code, valid 14 days.</a>' +
       (st && st.n ? ` <span class="hx-rv"><b aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</b> <span data-ar-rule="rv-hero|${st.avg}|${st.n}">${st.avg} from ${st.n} review${st.n === 1 ? '' : 's'}.</span></span>` : '') + '<!--HXPROOF:END-->';
   });
   if (f === 'index.html') n = n.replace(/<!--CAPTURE:HOME-->[\s\S]*?<!--CAPTURE:END-->/, () => '<!--CAPTURE:HOME-->' + require('./capture.js').link('home') + '<!--CAPTURE:END-->');
@@ -3127,7 +3127,7 @@ body.tote-page main{max-width:1180px}
     ${notOperator('guide')}
     <div class="content"><p>This is the map behind the brand: every desert, dune field, wadi, mountain trail and beach we have explored across the UAE. Each place has its own guide: how to get there, when to go, what it costs, the real risks, and a packing list matched to the trip, with the sources for every fact.</p></div>
     ${PLACES.hubExplorer(locations, { tees: Object.assign(Object.fromEntries(Object.entries(PRODUCT_BY_PLACE).filter(([, p]) => p.fit === 'regular').map(([k, p]) => [k, { name: String(p.name || '').replace(/\s+[—-]\s+Regular$/, ''), url: '/products/' + p.id + '/' }])),
-      Object.fromEntries(require('./preorder-page.js').products().filter(p => p.place && require('./preorder-page.js').primary(p)).map(p => [p.place[1], { name: p.name.replace(/&amp;/g, '&'), url: '/products/' + p.handle + '/' }]))), hikes: fs.readdirSync(path.join(ROOT, 'content/hikes')).filter(f => f.endsWith('.json')).map(f => JSON.parse(fs.readFileSync(path.join(ROOT, 'content/hikes', f), 'utf8'))).map(h => ({ slug: h.slug, name: h.name, grade: h.grade, lat: h.trailhead.lat, lng: h.trailhead.lng })) })}
+      Object.fromEntries(require('./preorder-page.js').products().filter(p => p.place && !p.own && require('./preorder-page.js').primary(p)).map(p => [p.place[1], { name: p.name.replace(/&amp;/g, '&'), url: '/products/' + p.handle + '/' }]))), hikes: fs.readdirSync(path.join(ROOT, 'content/hikes')).filter(f => f.endsWith('.json')).map(f => JSON.parse(fs.readFileSync(path.join(ROOT, 'content/hikes', f), 'utf8'))).map(h => ({ slug: h.slug, name: h.name, grade: h.grade, lat: h.trailhead.lat, lng: h.trailhead.lng })) })}
     ${secs}
     ${restHtml}
     <section class="guide-sec" id="guides"><h2>Guides that pull these places together</h2><nav class="catnav" aria-label="Guides">${FG.GUIDES.filter(g => g[0] !== '/places/').map(g => `<a href="${g[0]}"><b>${esc(g[1])}</b><span>${esc((LANDINGS.find(L => '/' + L.slug + '/' === g[0]) || {}).desc ? (LANDINGS.find(L => '/' + L.slug + '/' === g[0]).pick || []).length + ' places' : '')}</span></a>`).join('')}</nav></section>
@@ -3805,12 +3805,12 @@ COMMERCE.forEach(P => {
 (function buildHoodies() {
   const PO = require('./preorder-page.js');
   /* 31 Oct 2026: the two Super Oversized hoodies, on sale again; the Oversized hoodie fit is being re-cut (specimen.js PAUSED) */
-  const list = PO.pickNew(p => /hoodie/.test(p.handle));
+  const list = PO.pickNew(p => /hoodie/.test(p.handle), false, false, true).sort((a, b) => (b.own ? 1 : 0) - (a.own ? 1 : 0));   /* 16 Dec 2026: the Liwa Falcon Hoodie first */
   const HPAUSED = !list.length;
   const canonical = `${SITE}/hoodies/`;
   const H = { h1: 'Hoodies in Dubai & the UAE',
     title: 'Hoodies in Dubai & UAE: Embroidered Coastline | Sahra & Beyond',
-    desc: 'The Barr & Bahr, Ras Al Khor and Khor Fakkan hoodies: the UAE coast on the back, in cotton fleece, Oversized or Super Oversized. AED 229, designed in the UAE.' };
+    desc: 'The new Liwa Falcon Hoodie and the Barr & Bahr, Ras Al Khor and Khor Fakkan hoodies, in cotton fleece, Oversized or Super Oversized. AED 229, designed in the UAE.' };
   const faqs = [
     ['How much are the hoodies?', 'Each is AED 229, in sizes S to XL. Delivery is free across the UAE.'],
     HPAUSED ? ['Can I order one now?', 'Not just now. We are adjusting the fit of both hoodies, and they will be back soon. Message us on WhatsApp if you would like to hear when they return.'] : ['When do they ship?', 'The hoodies are in stock and ship the next working day, with free delivery across the UAE.'],
@@ -3829,11 +3829,12 @@ COMMERCE.forEach(P => {
     <div class="loc-hero-inner">
       <nav class="crumbs"><a href="/">Home</a> &rsaquo; <span>${esc(H.h1)}</span></nav>
       <h1>${esc(H.h1)}</h1>
-      <p class="lede">The Barr &amp; Bahr, Ras Al Khor and Khor Fakkan hoodies: the UAE coastline, embroidered</p>
+      <p class="lede">New: the Liwa Falcon Hoodie. And the Barr &amp; Bahr, Ras Al Khor and Khor Fakkan hoodies, with the UAE coastline embroidered</p>
     </div>
   </section>
   <main>
     ${houseGrid({ news: list, fits: false, label: H.h1, note: HPAUSED ? 'We are adjusting the fit of both hoodies, so they are not on sale just now. They will be back soon.' : PO.newLede() })}
+    <div class="content"><p><strong>New: the <a href="/products/liwa-falcon-hoodie-oversized/">Liwa Falcon Hoodie</a>.</strong> A saker falcon carries Liwa across the back, with Moreeb Dune, the palms and Suhail over the dunes, and the Sahra mark is embroidered on the chest. Jet Set, AED 229, Oversized in sizes S to XL.</p></div>
     <div class="content"><p>The first hoodies from Sahra &amp; Beyond are part of Sahel, the Coast Edition, designed in the UAE. There are three: the Barr &amp; Bahr Hoodie and the Khor Fakkan Hoodie in Salute, and the Ras Al Khor Hoodie in Estate Blue, each AED 229 in sizes S to XL. All three carry the UAE coastline embroidered across the back in sand thread, and each has its own scene printed on the lower back.</p></div>
     <section class="guide-sec"><h2>The cut</h2><div class="content"><p>Two fits. Super Oversized: a roomy pullover with a dropped shoulder and a long, loose body; most people take one size down from their usual size. Oversized: our original hoodie cut, relaxed but closer; take your usual size. The Ras Al Khor Hoodie comes in both, the Barr &amp; Bahr in Super Oversized and the Khor Fakkan in Oversized. There is no drawcord and no hardware anywhere on it, so nothing crosses the mark embroidered at the centre of the chest. The neck label is printed rather than sewn in, so there is no tag to scratch.</p><p>Super Oversized runs from 24.5&Prime; across the chest (S) to 28&Prime; (XL), measured flat, and Oversized from 23&Prime; to 26.5&Prime;. <a href="/size-guide/#sahel">See the Sahel size chart</a>. If you are still unsure of your size, <a href="https://wa.me/971585449946?text=${encodeURIComponent('Hi, a size question about the Sahel hoodies before I order.')}" target="_blank" rel="noopener">message us before you order</a>.</p></div></section>
     <section class="guide-sec"><h2>The coastline on the back</h2><div class="content"><p>Across the upper back runs the whole UAE coastline in a single line of sand thread, with Sahel written beneath it in Arabic and English. On the lower back, each hoodie carries its own printed scene. The <a href="/products/barr-and-bahr-hoodie/">Barr &amp; Bahr Hoodie</a> carries the crossing between land and sea: contour-line dunes running down into a stream and a wave (in the Gulf, barr is the open land and bahr is the sea). The <a href="/products/ras-al-khor-hoodie/">Ras Al Khor Hoodie</a> has greater flamingos at dusk at <a href="/locations/ras-al-khor/">Ras Al Khor</a>, the wetland where Dubai Creek ends. The <a href="/products/khor-fakkan-hoodie-oversized/">Khor Fakkan Hoodie</a> carries <a href="/locations/khor-fakkan-beach/">Khor Fakkan</a> Bay, the mountains coming down to one sweep of sand, as on our Khor Fakkan Bay Tee.</p></div></section>
@@ -4012,15 +4013,16 @@ COMMERCE.forEach(P => {
   const fItems = list => list.map(p => [p.name, `/products/${p.id}/`]);
   const nItems = list => list.map(p => [p.plain || p.name, `/products/${p.handle}/`]);
   const sahelAll = PO.pickNew(p => p.line === 'sahel', true);
+  const ownAll = PO.pickNew(p => !!p.own, true, false, true);   /* 16 Dec 2026: the Liwa Falcon Hoodie (unisex) on /men/ and /women/ too */
   const trailWear = PO.pickNew(p => p.line === 'trail' && !p.oneSize);
   const accBlock = PO.newBlock({ list: bag, pre: toteCard, heading: 'Canvas bags', kicker: 'Accessories &middot; one size', more: '/accessories/', moreText: 'Accessories' });
   page({ slug: 'men', h1: 'Men\u2019s T-Shirts, Polos, Hoodies & Activewear', grad: 'Dunes',
     title: 'Men\u2019s T-Shirts, Polos & Activewear in the UAE | Sahra & Beyond',
     desc: 'Every Sahra & Beyond piece for men: unisex tees, the Sahra Polo and the Sahel Polo, three hoodies and Sahra Trail running wear. Designed in the UAE, free delivery across the UAE on orders over AED 100.',
     lede: 'Every piece we make: the tees and hoodies, the polos and Sahra Trail',
-    block: houseGrid({ founding, news: sahelAll.concat(trailWear), post: toteCard + bag.map(p => PO.designCards(p, false)).join(''), label: 'Men', note: PO.newLede() }),
+    block: houseGrid({ founding, news: ownAll.concat(sahelAll, trailWear), post: toteCard + bag.map(p => PO.designCards(p, false)).join(''), label: 'Men', note: PO.newLede() }),
     body: '<div class="content"><p><strong>About the fit.</strong> Our tees and hoodies are cut unisex, worn by everyone. The polos and Sahra Trail are cut for men. Everything comes in sizes S to XL, so go by the chest measurement rather than the letter. <a href="/size-guide/">Find your size &rarr;</a></p></div>',
-    items: fItems(founding).concat(nItems(sahelAll), nItems(trailWear), [['The Sahra Tote', '/tote/']], nItems(bag)) });
+    items: fItems(founding).concat(nItems(ownAll), nItems(sahelAll), nItems(trailWear), [['The Sahra Tote', '/tote/']], nItems(bag)) });
   /* the Women page leads each card with a photo of a woman wearing the tee where the shoot has one */
   const herFirst = p => { const ms = p.modelShots || [], h = ms.find(m => /front-her/.test(m.src)) || ms.find(m => /-her\./.test(m.src));
     return h ? Object.assign({}, p, { imgMain: h.src, altMain: h.alt || p.altMain }) : p; };
@@ -4030,9 +4032,9 @@ COMMERCE.forEach(P => {
     title: 'Women\u2019s T-Shirts & Hoodies in the UAE | Sahra & Beyond',
     desc: 'Sahra & Beyond tees and hoodies for women: cotton tees drawn from real UAE places, cut unisex in Regular and Oversized fits, two Sahel hoodies and canvas bags. Designed in the UAE.',
     lede: 'Our tees and hoodies are cut unisex. Go by the chest measurement in the size guide.',
-    block: houseGrid({ founding: wFounding, news: wSahel, post: toteCard + bag.map(p => PO.designCards(p, false)).join(''), label: 'Women', note: PO.newLede() }),
+    block: houseGrid({ founding: wFounding, news: ownAll.concat(wSahel), post: toteCard + bag.map(p => PO.designCards(p, false)).join(''), label: 'Women', note: PO.newLede() }),
     body: sizeNote,
-    items: fItems(wFounding).concat(nItems(wSahel), [['The Sahra Tote', '/tote/']], nItems(bag)) });
+    items: fItems(wFounding).concat(nItems(ownAll), nItems(wSahel), [['The Sahra Tote', '/tote/']], nItems(bag)) });
   const under = PO.pickNew(p => p.price < 150, true);
   /* 20 Nov 2026 (Faheem: "In main menu, there needs to be the 3 fit options which lead users to products with regular oversized
      or super oversized fits"; chose "Every piece in that fit" and a "Shop by fit" menu group): one page per fit, every
@@ -4091,7 +4093,7 @@ COMMERCE.forEach(P => {
     const KIND_W = { tee: 't-shirt tee تيشيرت', hoodie: 'hoodie هودي', polo: 'polo بولو', short: 'shorts short شورت', kit: 'kit طقم', bag: 'bag حقيبة' };
     const qOf = (kind, html) => { const t = ((html.match(/class="pcard-t"[^>]*>([^<]*)</) || [])[1] || '').split(/\s*&mdash;\s*|\s+—\s+/)[0].trim();
       const ar = ARD[t] || ARD[t.replace(/^The /, '')] || ARD['The ' + t] || ''; return `${t} ${ar} ${KIND_W[kind] || ''}`.replace(/&amp;/g, '&').replace(/"/g, '').replace(/\s+/g, ' ').trim(); };
-    const LINE_W = { sahel: 'sahel ساحل', founding: 'founding edition الإصدار التأسيسي', trail: 'sahra trail activewear صحراء تريل ملابس رياضية', extra: '' };
+    const LINE_W = { sahel: 'sahel ساحل', founding: 'founding edition الإصدار التأسيسي', trail: 'sahra trail activewear صحراء تريل ملابس رياضية', own: 'new liwa falcon جديد ليوا صقر', extra: '' };
     const wrap = (line, kind, html) => { const m = html.match(/class="[^"]*\bsb-price" data-handle="[^"]+" data-aed="([\d.]+)"/); return `<div class="sg-i" data-line="${line}" data-kind="${kind}"${m ? ` data-aed="${m[1]}"` : ''} data-q="${qOf(kind, html)} ${LINE_W[line] || ''}">${html}</div>`; };
     /* Founding Edition: one card per design, Regular and Oversized on the card's own switch (the Sahel pattern) */
     const designs = [];
@@ -4104,10 +4106,12 @@ COMMERCE.forEach(P => {
     const sahelCards = sahelAll.map(p => PO.designCardList(p).map(c => wrap('sahel', kindOf(p), c)).join('')).join('');
     const trailAll = PO.pickNew(p => p.line === 'trail');
     const trailCards = trailAll.map(p => wrap('trail', kindOf(p), PO.designCards(p, false))).join('');
+    /* 16 Dec 2026 (Faheem: the Liwa Falcon Hoodie "to the hoodies row on /shop/ with a New tag"): pieces with their own label lead the grid, under All and Hoodies */
+    const ownCards = PO.pickNew(p => !!p.own, true, false, true).map(p => PO.designCardList(p).map(c => wrap('own', kindOf(p), c)).join('')).join('');
     /* the paid Sahra Tote closes the grid (16 pieces: no empty slot at two or four across); it shows under All only.
        The free gift tote is a different Shopify product and is never listed. */
     const extraCards = wrap('extra', 'bag', toteCard);
-    const total = ((sahelCards + foundingCards + trailCards + extraCards).match(/<div class="sg-i" /g) || []).length;
+    const total = ((ownCards + sahelCards + foundingCards + trailCards + extraCards).match(/<div class="sg-i" /g) || []).length;
     /* r166 (site audit #12): what a piece is first (T-shirts, Hoodies, Polos, Activewear, Under AED 150), then the two ranges */
     const CHIPS = [['all', 'All'], ['tee', 'T-shirts'], ['hoodie', 'Hoodies'], ['polo', 'Polos'], ['trail', 'Activewear'], ['under-150', 'Under AED 150'], ['sahel', 'Sahel'], ['founding', 'Founding Edition']];
     const prod = p => ({ '@type': 'Product', name: p.name, image: SITE + (p.imgMain || p.imgFront || '/shirts/alquaa-dune-back.jpg'), description: p.shareDesc || p.ldDesc || p.seoDesc || '', sku: p.sku || undefined,
@@ -4230,7 +4234,7 @@ document.addEventListener('click',function(e){if(e.target.closest&&e.target.clos
     ${PO.stageHead()}${PO.NB_CSS()}${PO.BIG_CSS()}
     <div class="sx-tools" role="search"><label class="sx-q"><span class="sx-vh">Search the shop</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" id="shopQ" placeholder="Search tees, hoodies, places" autocomplete="off" enterkeyhint="search" data-track="shop_search"></label><label class="sx-sort"><span class="sx-vh">Sort</span><select id="shopSort" data-track="shop_sort"><option value="">Featured</option><option value="price-asc">Price, low to high</option><option value="price-desc">Price, high to low</option></select></label><a class="sx-sf" href="/size-guide/#finder" data-track="shop_size_finder"><svg viewBox="0 0 16 22" width="12" height="17" aria-hidden="true" focusable="false"><circle cx="8" cy="3.2" r="2.6" fill="currentColor"/><path d="M4.2 7.4h7.6l1.3 6.3-1.6.4-1.1-4.3v11.6H8.9l-.9-6.6-.9 6.6H5.6V9.8l-1.1 4.3-1.6-.4z" fill="currentColor"/></svg>Find your size</a></div>
     <div class="nb"><div class="pcards nb-pc" id="shopGrid">${(all => { /* 13 Nov 2026 (Faheem: "Move homepage/shop forms up"): the welcome code row after the first six pieces */
-      const at = all.split('<div class="sg-i"', 7).slice(0, 7).join('<div class="sg-i"').length; return at < all.length ? all.slice(0, at) + require('./capture.js').tile() + all.slice(at) : all + require('./capture.js').tile(); })(sahelCards + foundingCards + trailCards + extraCards)}</div><p class="sx-none" id="shopNone" hidden>Nothing in this range at that discount.</p></div>
+      const at = all.split('<div class="sg-i"', 7).slice(0, 7).join('<div class="sg-i"').length; return at < all.length ? all.slice(0, at) + require('./capture.js').tile() + all.slice(at) : all + require('./capture.js').tile(); })(ownCards + sahelCards + foundingCards + trailCards + extraCards)}</div><p class="sx-none" id="shopNone" hidden>Nothing in this range at that discount.</p></div>
     <p class="sx-note">${PO.newLede()} The <a href="/tote/">Sahra Tote</a> comes free with every order, or the Trailhead Bag when it includes Sahra Trail.</p>
     ${require('./preorder-page.js').xmasLine('sx-note', 'shop_christmas')}
  </div>

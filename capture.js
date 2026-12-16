@@ -27,7 +27,10 @@ const T = {
   yes: 'Your code is <b class="sbc-code" dir="ltr">WELCOME50</b>. It is already in your bag and comes off at checkout on a first order of AED 199 or more. We have emailed it too. It lasts 14 days. <button type="button" class="sbc-copy" data-sbc-copy="WELCOME50">Copy code</button>',
   no: 'You are on the list. The welcome code is for a first order, and this email has ordered with us before.',
   sent: 'You are on the list. Your welcome code is <b class="sbc-code" dir="ltr">WELCOME50</b>, and it is already in your bag. <button type="button" class="sbc-copy" data-sbc-copy="WELCOME50">Copy code</button>',
-  fine: 'One code per person. Unsubscribe any time.'
+  /* r194 (16 Dec 2026, Faheem: "Combining line in the sheet"): WELCOME50 is an order discount that does not combine with the
+     Any 2 tees automatic price (checked on a cart: two tees with the code AED 348); the free tote is its own AED 0 piece in the bag, so the code leaves it alone. Passport store credit with the code was not tested
+     end to end (no test account), so the line does not mention it */
+  fine: 'One code per person. It does not combine with Any 2 tees for AED 359; the free tote still comes with your order. Unsubscribe any time.'
 };
 
 function form(src) {
@@ -53,6 +56,6 @@ const tile = () => block('shop', { cls: 'sbc-tile', id: 'welcome-code' });
 
 /* 14 Nov 2026 (Faheem: "Text link only" on product pages): one quiet line that opens the welcome sheet
    (assets/sahra-welcome.js); hidden once this browser has signed up (html.sb-cap-done) */
-const link = src => `<p class="sbc-link"><a href="#welcome-code" data-sbc-open="${src}">AED 50 off your first order. <span>Get your code</span></a></p>`;
+const link = src => `<p class="sbc-link"><a href="#welcome-code" data-sbc-open="${src}">AED 50 off your first order of AED 199 or more. <span>Get your code, valid 14 days.</span></a></p>`;   /* r194 (16 Dec 2026, homepage audit; Faheem: "Minimum in every offer line") */
 
 module.exports = { T, block, tile, form, link };

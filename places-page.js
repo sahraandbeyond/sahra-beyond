@@ -181,7 +181,10 @@ function barProduct(l, ctx) {
 /* ---------- product panel: exact place, honest kin link, or none yet ---------- */
 function productPanel(l, ctx) {
   const exact = ctx.PRODUCT_BY_PLACE[l.id];
-  if (exact) return ctx.teeBlock(l).replace('<section class="teecta"', '<section id="tee" data-match="exact" class="teecta"');
+  /* 16 Dec 2026 (Faheem: the Liwa Falcon Hoodie "to the Liwa location page"): a new piece with its own label drawn from the place
+     follows the place's own tee */
+  const own = require('./preorder-page.js').pieceFor(l.id);
+  if (exact) return ctx.teeBlock(l).replace('<section class="teecta"', '<section id="tee" data-match="exact" class="teecta"') + (own && own.own ? require('./preorder-page.js').pieceBlock(l.id, 'Also drawn from ' + l.name) : '');
   /* 23 Oct 2026 (site review): the four Sahel places show their own piece */
   const sahel = require('./preorder-page.js').pieceBlock(l.id);
   if (sahel) return sahel;

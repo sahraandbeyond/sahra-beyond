@@ -337,7 +337,7 @@
     no: t('You are on the list. The welcome code is for a first order, and this email has ordered with us before.', 'أنت الآن على القائمة. رمز الترحيب للطلب الأول فقط، وقد سبق الطلب بهذا البريد الإلكتروني.'),
     sent: t('You are on the list. Your welcome code is ' + CODE_HTML + ', and it is already in your bag.' + COPY_HTML, 'أنت الآن على القائمة. رمز الترحيب هو ' + CODE_HTML + '، وقد أضفناه إلى حقيبتك.' + COPY_HTML),
     bad: t('Please enter a valid email address.', 'يُرجى إدخال بريد إلكتروني صحيح.'),
-    fine: t('One code per person. Unsubscribe any time.', 'رمز واحد لكل شخص. يمكنك إلغاء الاشتراك في أي وقت.'),
+    fine: t('One code per person. It does not combine with Any 2 tees for AED 359; the free tote still comes with your order. Unsubscribe any time.', 'رمز واحد لكل شخص. لا يُجمع مع عرض أي تيشيرتين بسعر 359 درهمًا، وتبقى الحقيبة القماشية المجانية مع طلبك. يمكنك إلغاء الاشتراك في أي وقت.'),   /* r194 (16 Dec 2026): checked on a cart, see capture.js */
     no2: t('No thanks', 'لا، شكرًا'),
     close: t('Close', 'إغلاق'),
     ph: t('you@email.com', 'you@email.com')
