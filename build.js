@@ -275,8 +275,8 @@ for (const f of ['index.html', 'shop-preview.html']) {
   /* 3 Nov 2026 (Faheem: "Let's put the hero slides back on top of homepage. Sahel out now can have a narrow band below it"):
      the band sits under the hero's trust strip (preorder-page.js homeNowBand); the markers are added once if missing */
   if (f === 'index.html') {
-    if (n.indexOf('<!--NOWBAND:START-->') < 0) n = n.replace('<!-- 23 Oct 2026: Sahel + Sahra Trail launch band', '<!--NOWBAND:START--><!--NOWBAND:END-->\n\n<!-- 23 Oct 2026: Sahel + Sahra Trail launch band');
-    n = n.replace(/<!--NOWBAND:START-->[\s\S]*?<!--NOWBAND:END-->/, () => '<!--NOWBAND:START-->' + require('./preorder-page.js').homeNowBand() + '<!--NOWBAND:END-->');
+    /* r195 (16 Dec 2026, Faheem: "remove Sahel is out section. It's old news"): the band is no longer built or re-inserted */
+    n = n.replace(/<!--NOWBAND:START-->[\s\S]*?<!--NOWBAND:END-->\n*/, '');
   }
   /* 27 Oct 2026: Sahel in the collection ring, and every line under the Founding Edition grid (preorder-page.js) */
   if (f === 'index.html') n = n.replace(/<!--RINGNEW:START-->[\s\S]*?<!--RINGNEW:END-->/, () => '<!--RINGNEW:START-->' + require('./preorder-page.js').homeRing() + '<!--RINGNEW:END-->')
@@ -3628,6 +3628,17 @@ function catCards(list) {
 /* 11 Nov 2026 (Stage 3 on the homepage): the homepage's Sahel and Sahra Trail blocks now draw the site's product card.
    index.html is hand-kept and has no product-card rules of its own, so they are filled in here, where the site
    stylesheet exists (the HOMELINES splice near the top of this file runs before it does). */
+/* r195 (16 Dec 2026): the homepage shop grid (preorder-page.js homeShop), with the Founding Edition cards drawn here */
+(function homeShopGrid() {
+  const fp = path.join(ROOT, 'index.html'); if (!fs.existsSync(fp)) return;
+  const h = fs.readFileSync(fp, 'utf8'); if (h.indexOf('<!--HOMESHOP:START-->') < 0) return;
+  const PO = require('./preorder-page.js');
+  const extra = {}; ['hajar-mountains-regular', 'empty-quarter-regular'].forEach(id => { const p = PRODUCTS_ALL.find(x => x.id === id); if (p) extra[id] = productCard(p); });
+  /* the /shop/ count: every new-line fit on sale, every Founding Edition fit, and the paid tote (the shop page is built later) */
+  const total = PO.products().filter(PO.onSale).length + PRODUCTS_ALL.length + 1;
+  const n = h.replace(/<!--HOMESHOP:START-->[\s\S]*?<!--HOMESHOP:END-->/, () => '<!--HOMESHOP:START-->' + PO.homeShop(extra, total) + '<!--HOMESHOP:END-->');
+  if (n !== h) fs.writeFileSync(fp, n);
+})();
 (function homeCardCss() {
   const fp = path.join(ROOT, 'index.html'); if (!fs.existsSync(fp)) return;
   const h = fs.readFileSync(fp, 'utf8');

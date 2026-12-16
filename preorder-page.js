@@ -1049,6 +1049,38 @@ html body .collection .card .qa-s{display:flex;flex-wrap:nowrap!important;gap:4p
 html body .collection .card .qa-b{flex:1 1 0;min-width:0!important;height:40px!important;min-height:40px!important;padding:0!important;border-radius:0;font:600 13px/1 Archivo,SB Fallback,system-ui,sans-serif!important;letter-spacing:.02em!important}
 @media(min-width:700px){html body .collection .card .card-body{gap:7px;padding:14px 16px 16px!important}html body .collection .card .card-place{display:block}}
 </style>`;
+/* r195 (16 Dec 2026, Faheem: "Homepage should be simple and lead to products quickly"; chose "New + bestsellers" and removing
+   "The collection" slider, "Sahel is out now", the Founding Edition ring and the Sahel and Sahra Trail rows from the homepage).
+   One grid of eight pieces right after the opener: the new Liwa Falcon Hoodie, then the best sellers since 15 Oct (Al Quaa
+   Galaxy left out: 6 left). The opener's category strip sits just above, so the section has no second one. `extra` carries the Founding Edition cards, drawn by build.js productCard. */
+const HOME_SHOP = ['liwa-falcon-hoodie', 'ras-al-khor-hoodie', 'sahra-trail-kit', 'khor-fakkan-bay-tee', 'barr-and-bahr-hoodie', 'F:hajar-mountains-regular', 'F:empty-quarter-regular', 'al-aqah-reef-tee'];
+function homeShop(extra, total) {
+  const all = products();
+  const cards = HOME_SHOP.map(k => {
+    if (k.indexOf('F:') === 0) return (extra || {})[k.slice(2)] || '';
+    const p = all.find(x => (x.key === k || x.handle === k) && primary(x)) || all.find(x => x.handle === k && onSale(x));
+    return p ? bigCard(p) : '';
+  }).filter(Boolean);
+  const css = `<style>
+.hs{position:relative;z-index:2;display:block;background:#E9ECE6;padding:44px 0 40px}
+.hs-in{max-width:1180px;margin:0 auto;padding:0 16px}
+.hs-top{margin:0 0 18px}
+.hs h2{margin:0;scroll-margin-top:96px;font:500 clamp(28px,3.4vw,42px)/1.05 SB Display,SB Display Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.04em;font-size-adjust:.44;color:#111A1F}
+.hs-all:focus-visible{outline:2px solid #3B2F5C;outline-offset:2px}
+html body .hs .hs-g{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.hs-all{display:inline-flex;align-items:center;justify-content:center;min-height:48px;margin:22px 0 0;padding:0 26px;background:#111A1F;color:#E9ECE6;text-decoration:none;font:600 13px/1 Archivo,SB Fallback,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.hs-foot{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px}
+.hs .sbc-link{margin:22px 0 0}
+@media(max-width:860px){html body .hs .hs-g{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.hs{padding:32px 0 32px}.hs-all{width:100%}}
+</style>`;
+  return stageHead() + NB_CSS + '<!--HOMECARD:START--><!--HOMECARD:END-->' + BIG_CSS + require('./house.js').scoped('body .hl') + css + HOME_HOUSE_CSS + `<section class="hl hs" id="s-shopnow" aria-labelledby="collection">
+  <div class="hs-in">
+  <div class="hs-top"><h2 id="collection">Shop</h2></div>
+  <div class="pcards nb-pc hs-g">${cards.join('')}</div>
+  <div class="hs-foot"><a class="hs-all" href="/shop/" data-track="home_shop_all"><span data-ar-rule="shop-all|${total}">Shop all ${total} pieces &rarr;</span></a>${require('./capture.js').link('home')}</div>
+  </div>
+</section>`;
+}
 function homeLines() {
   const sahel = pickNew(p => p.line === 'sahel', true);
   const trail = products().filter(p => p.line === 'trail');
@@ -1253,6 +1285,7 @@ module.exports.homeNowBand = homeNowBand;
 module.exports.homeRing = homeRing;
 module.exports.foundingCross = foundingCross;
 module.exports.homeLines = homeLines;
+module.exports.homeShop = homeShop;
 module.exports.urls = urls;
 module.exports.handles = () => products().map(p => p.handle);
 module.exports.products = products;
