@@ -243,7 +243,7 @@ const SAHEL = [
     story: "On Sharjah's east coast the Hajar Mountains come straight down to the Gulf of Oman, around one sweep of pale sand. The lower back carries Khor Fakkan Bay as we drew it for the tee: bare ridges, the beach and a dhow on still water. Above it, one line of sand thread traces the whole UAE coast, with Sahel written beneath it in Arabic and English.",
     details: ['Our mark embroidered on the chest', 'The UAE coastline embroidered in sand thread across the back', 'Lower-back artwork DTG printed', 'Printed neck label'] },
   /* 16 Dec 2026 (Faheem: "New product live tonight: the Liwa Falcon Hoodie"; handoff claude/HANDOFF-Website-Liwa-Falcon-product-page-16-Dec-2026.md).
-     Oversized only, AED 229, real photos of the finished hoodie on a rail (no model shots yet). Faheem chose "Its own piece": it
+     Oversized only, AED 229 (no model shots yet; 17 Dec: flat lays 01 and 02, close-ups 03 to 06). Faheem chose "Its own piece": it
      is built through the Sahel machinery (charts, buy sheet, schema) but is NOT part of Sahel, the Coast Edition: `own` gives it
      its own label ("New"), keeps it out of every Sahel row and count (pickNew), and lists it with the hoodies and on Liwa. */
   { key: 'liwa-falcon-hoodie', own: 'New', name: 'Liwa Falcon Hoodie', seo: 'Liwa Falcon Hoodie, a Saker Falcon over Liwa', kind: 'Hoodie', md: 'a saker falcon carrying Liwa across the back, in Jet Set', colour: 'Jet Set', price: 229, fits: 'oversizedOnly', place: ['Liwa', 'liwa'],

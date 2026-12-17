@@ -116,11 +116,12 @@ const PRE = {
   /* 14 Nov 2026 (Faheem): two new Sahel pieces, Oversized only, on studio images until they are photographed; (16 Nov) no Mock-up label */
   'al-qudra-lakes-tee': { face: 'back', back: 'qudra-back', front: 'qudra-front' },
   'khor-fakkan-hoodie': { face: 'back', back: 'kfhd-back', front: 'kfhd-front' },
-  /* 16 Dec 2026: the Liwa Falcon Hoodie, its seven photos in the order of the handoff, each with its Shopify alt text */
-  'liwa-falcon-hoodie': { face: 'back', back: 'ph-lfal-01-back', front: 'ph-lfal-02-front', art: 'ph-lfal-03-back-print',
-    more: [['ph-lfal-04-detail-falcon', 'Falcon'], ['ph-lfal-05-detail-night-wing', 'Night wing'], ['ph-lfal-06-detail-moreeb-palms', 'Moreeb'], ['ph-lfal-08-detail-chest-mark', 'Chest']],
-    alts: { 'ph-lfal-01-back': 'Liwa Falcon Hoodie in Jet Set, back', 'ph-lfal-02-front': 'Liwa Falcon Hoodie in Jet Set, front with the embroidered Sahra mark', 'ph-lfal-03-back-print': 'Liwa Falcon Hoodie back print: a saker falcon carrying Liwa on its wings',
-      'ph-lfal-04-detail-falcon': 'Detail: the falcon, the camel line, the falconer and his saluki', 'ph-lfal-05-detail-night-wing': 'Detail: the night wing, with Suhail over the dunes and a campfire', 'ph-lfal-06-detail-moreeb-palms': 'Detail: Moreeb Dune over the Liwa palms, with a houbara', 'ph-lfal-08-detail-chest-mark': 'Detail: the embroidered Sahra mark on the chest' } },   /* 25 Nov 2026 (Faheem): the studio images darkened to Salute, almost black; new names so no browser keeps the grey ones */
+  /* 16 Dec 2026: the Liwa Falcon Hoodie, each photo with its Shopify alt text. 17 Dec 2026 (handoff Liwa-Falcon-flatlays): 01 and 02 are
+     the approved flat lays under new names (-flat) so no browser keeps the rail photos; the chest-mark detail (08) is gone: six photos */
+  'liwa-falcon-hoodie': { face: 'back', back: 'ph-lfal-01-back-flat', front: 'ph-lfal-02-front-flat', art: 'ph-lfal-03-back-print',
+    more: [['ph-lfal-04-detail-falcon', 'Falcon'], ['ph-lfal-05-detail-night-wing', 'Night wing'], ['ph-lfal-06-detail-moreeb-palms', 'Moreeb']],
+    alts: { 'ph-lfal-01-back-flat': 'Liwa Falcon Hoodie in Jet Set, back, laid flat, with the falcon print', 'ph-lfal-02-front-flat': 'Liwa Falcon Hoodie in Jet Set, front, laid flat, with the embroidered Sahra mark', 'ph-lfal-03-back-print': 'Liwa Falcon Hoodie back print: a saker falcon carrying Liwa on its wings',
+      'ph-lfal-04-detail-falcon': 'Detail: the falcon, the camel line, the falconer and his saluki', 'ph-lfal-05-detail-night-wing': 'Detail: the night wing, with Suhail over the dunes and a campfire', 'ph-lfal-06-detail-moreeb-palms': 'Detail: Moreeb Dune over the Liwa palms, with a houbara' } },   /* 25 Nov 2026 (Faheem): the studio images darkened to Salute, almost black; new names so no browser keeps the grey ones */
   /* 8 Nov 2026 (Faheem: "real photos first"): the polo and Trail pages open on a male model photo (the Worn view, shown first), then the studio images */
   'the-sahel-polo': { face: 'worn', back: 'polo-back', front: 'polo-front', worn: 'pm-the-sahel-polo-01-front' },   /* 8 Nov 2026: no Mock-up label (Faheem) */
   'sahra-trail-tee': { face: 'worn', back: 'trail-tee-back', front: 'trail-tee-front', art: 'trail-chest', artCap: 'Close-up of the sample', worn: 'pm2-sahra-trail-kit-01-lunge' },   /* 9 Nov 2026: the daylight model leads */
