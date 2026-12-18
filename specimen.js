@@ -447,6 +447,13 @@ function snapOut(handle, g, z) {
 function allOut(handle) { const st = STOCK[handle]; return !!st && Object.keys(st).length > 0 && Object.keys(st).every(k => !st[k]); }
 /* a small standing figure, the size finder's mark (27 Nov 2026) */
 const SF_GLYPH = '<svg viewBox="0 0 16 22" width="14" height="19" focusable="false"><circle cx="8" cy="3.2" r="2.6" fill="currentColor"/><path d="M4.2 7.4h7.6l1.3 6.3-1.6.4-1.1-4.3v11.6H8.9l-.9-6.6-.9 6.6H5.6V9.8l-1.1 4.3-1.6-.4z" fill="currentColor"/></svg>';
+/* r198 (18 Dec 2026, claude/HANDOFF-Website-gift-card-18-Dec-2026.md): one quiet line under Add to bag for UAE visitors, until
+   midnight UAE on 31 Dec (data-sb-until, removed by assets/sahra-cart.js). Only orders marked as a gift get a card. */
+const CARD_UNTIL = '2026-12-31T20:00:00Z';
+function giftCardLine(s) {
+  if (PAUSED[s.handle] || allOut(s.handle) || Date.now() >= Date.parse(CARD_UNTIL)) return '';
+  return `<p class="ss-gcard sb-ship-uae" data-sb-until="${CARD_UNTIL}">Gift? Tick \u201cThis is a gift\u201d in your bag and we add a card with your message.</p>`;
+}
 function sheet(s) {
   const btn = (z, g) => snapOut(s.handle, g, z) ? `<button type="button" data-size="${z}" aria-pressed="false" class="is-out" aria-disabled="true" aria-label="${z}, sold out">${z}</button>` : `<button type="button" data-size="${z}" aria-pressed="false">${z}</button>`;
   const group = (g, label, show) => `<div class="ssb-sz" role="group" aria-label="${label}" data-group="${g}">${show ? `<span class="ssb-gl">${show}</span>` : ''}${['S', 'M', 'L', 'XL'].map(z => btn(z, g)).join('')}</div>`;
@@ -531,7 +538,7 @@ function top(s, o = {}) {
       ${fitSwitch(s, 'ss-fits')}
     </div>
     <div class="ss-body">
-      ${sheet(s)}
+      ${sheet(s)}${giftCardLine(s)}
       ${o.help || ''}
       ${/* 27 Nov 2026 (Faheem, placement panel: "Move it below the buy card"): the size finder leads; WhatsApp is the fallback */''}${waLine(s, o.h1)}
       ${/* 14 Nov 2026 (Faheem, after the r139 scorecard: "Line under price only"): Tabby shows once, as the line under the price; the widget box is gone */''}

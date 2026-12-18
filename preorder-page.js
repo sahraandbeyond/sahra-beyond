@@ -1071,6 +1071,7 @@ html body .hs .hs-g{display:grid!important;grid-template-columns:repeat(4,minmax
 .hs-all{display:inline-flex;align-items:center;justify-content:center;min-height:48px;margin:22px 0 0;padding:0 26px;background:#111A1F;color:#E9ECE6;text-decoration:none;font:600 13px/1 Archivo,SB Fallback,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase}
 .hs-foot{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px}
 .hs .sbc-link{margin:22px 0 0}
+.hs .hs-gcard{margin:14px 0 0;font:15px/1.45 Archivo,SB Fallback,system-ui,sans-serif;color:#444F52}
 @media(max-width:860px){html body .hs .hs-g{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.hs{padding:32px 0 32px}.hs-all{width:100%}}
 </style>`;
   return stageHead() + NB_CSS + '<!--HOMECARD:START--><!--HOMECARD:END-->' + BIG_CSS + require('./house.js').scoped('body .hl') + css + HOME_HOUSE_CSS + `<section class="hl hs" id="s-shopnow" aria-labelledby="collection">
@@ -1078,6 +1079,7 @@ html body .hs .hs-g{display:grid!important;grid-template-columns:repeat(4,minmax
   <div class="hs-top"><h2 id="collection">Shop</h2></div>
   <div class="pcards nb-pc hs-g">${cards.join('')}</div>
   <div class="hs-foot"><a class="hs-all" href="/shop/" data-track="home_shop_all"><span data-ar-rule="shop-all|${total}">Shop all ${total} pieces &rarr;</span></a>${require('./capture.js').link('home')}</div>
+  ${/* r198 (18 Dec 2026, gift-card handoff): the homepage lost its Christmas band in r195, so the card line sits under the Shop grid (UAE visitors, until 31 Dec) */ Date.now() < Date.parse('2026-12-31T20:00:00Z') ? '<p class="hs-gcard sb-ship-uae" data-sb-until="2026-12-31T20:00:00Z">Gift? Tick \u201cThis is a gift\u201d in your bag and we add a card with your message.</p>' : ''}
   </div>
 </section>`;
 }

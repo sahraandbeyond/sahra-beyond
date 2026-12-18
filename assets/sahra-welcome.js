@@ -93,14 +93,21 @@
     /* r193 (13 Dec 2026, outside audit): the Christmas order-by line, from the push until 2 pm UAE on Tue 22 Dec
        (the r183 cut-off: orders placed by 2 pm on a working day arrive the next working day). Worded for the UAE, since
        the GCC cut-off (Mon 14 Dec) has passed. */
+    /* r198 (18 Dec 2026, gift-card handoff): the card for gift-ticked orders rotates in as the bar's second message (alt), since
+       both sentences and the delivery line do not fit two lines on a 390 px phone; then New Year until 2 pm Wed 30 Dec */
     { from: Date.UTC(2026, 11, 12, 20, 0, 0), href: '/christmas-gifts/',
       en: 'Christmas in the UAE: order by 2 pm on Tue 22 Dec.',
-      ar: 'لعيد الميلاد داخل الإمارات: اطلب قبل الساعة 2 ظهرًا يوم الثلاثاء 22 ديسمبر.' },
-    { from: Date.UTC(2026, 11, 22, 10, 0, 0), href: '/shop/',
+      ar: 'لعيد الميلاد داخل الإمارات: اطلب قبل الساعة 2 ظهرًا يوم الثلاثاء 22 ديسمبر.',
+      alt: { en: 'Marked as a gift? We add a card with your message.', ar: 'طلبك هدية؟ نضيف بطاقة برسالتك.' } },
+    { from: Date.UTC(2026, 11, 22, 10, 0, 0), href: '/christmas-gifts/',
+      en: 'New Year\u2019s Eve in the UAE: order by 2 pm on Wed 30 Dec.',
+      ar: 'لليلة رأس السنة داخل الإمارات: اطلب قبل الساعة 2 ظهرًا يوم الأربعاء 30 ديسمبر.',
+      alt: { en: 'Marked as a gift? We add a card with your message.', ar: 'طلبك هدية؟ نضيف بطاقة برسالتك.' } },
+    { from: Date.UTC(2026, 11, 30, 10, 0, 0), href: '/shop/',
       en: 'Designed in the UAE for everyone who loves it.',
       ar: 'صُمّمت في الإمارات لكل من يحبّها.' }
   ];
-  /* ?sbstage=0|1|2|3|4|5|6 previews (0 to 6: seven stages) a stage (for checking before the date; nothing is stored) */
+  /* ?sbstage=0|1|2|3|4|5|6|7 previews (0 to 7: eight stages) a stage (for checking before the date; nothing is stored) */
   var forced = null;
   try { var fm = /[?&]sbstage=(\d)/.exec(location.search || ''); if (fm && STAGES[+fm[1]]) forced = +fm[1]; } catch (e) {}
   /* 10 Nov 2026 (site scorecard; Faheem: "Quiet it today"): the sale line shows only where there is something to buy
@@ -146,7 +153,7 @@
       '<span class="sbw-sheen"></span>' +
       '<span class="sbw-bar-in">' +
         '<span class="sbw-dot" aria-hidden="true"></span>' +
-        '<span class="sbw-msg"' + (AR ? ' dir="rtl" lang="ar"' : '') + '>' + esc(AR ? S.ar : S.en) +
+        '<span class="sbw-msg"' + (AR ? ' dir="rtl" lang="ar"' : '') + '>' + (S.alt ? '<span class="sbw-mm"><span class="sbw-m1">' + esc(AR ? S.ar : S.en) + '</span><span class="sbw-m2"> ' + esc(AR ? S.alt.ar : S.alt.en) + '</span></span>' : esc(AR ? S.ar : S.en)) +
           /* below 1240px the delivery line has no room beside the message, so it follows it (12 Nov 2026) */
           (k === 1 ? '' : ' <span class="sbw-msg-ship">' + SHIPS('.') + '</span>') + '</span>' +
         /* no next-day promise beside the pre-order stage: those pieces ship from Fri 30 Oct */
@@ -154,7 +161,12 @@
         '<span class="sbw-ship sbw-shipwrap"' + (AR ? ' dir="rtl" lang="ar"' : '') + '>' + SHIPS('') + '</span>') +
       '</span>';
     try { if (window.SBMoney) window.SBMoney.paint(bar); } catch (e) {}
+    /* r198: a stage with a second message shows them in turn, 6 s each; with reduced motion both stay, one after the other */
+    clearInterval(altT); bar.classList.remove('sbw-alt', 'sbw-alt2');
+    if (S.alt) { var rm = false; try { rm = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+      if (!rm) { bar.classList.add('sbw-alt'); altT = setInterval(function () { bar.classList.toggle('sbw-alt2'); }, 6000); } }
   }
+  var altT = null;
   render();
   /* a page left open across a stage boundary switches by itself */
   (function schedule() {

@@ -359,6 +359,9 @@ html[lang="ar"] .sbw-code b{font-family:SB Label,SB Fallback,system-ui,sans-seri
    never cut. */
 a.sbw-bar,a.sbw-bar:visited{text-decoration:none;color:#111A1F}
 .sbw-msg{font-weight:700;letter-spacing:1.6px}
+/* r198: the bar's second message (the gift card) takes turns with the first */
+/* both messages share one grid cell, so the bar keeps the height of the longer one and the page never jumps */
+.sbw-alt .sbw-mm{display:inline-grid;vertical-align:top}.sbw-alt .sbw-m1,.sbw-alt .sbw-m2{grid-area:1/1}.sbw-alt .sbw-m2{visibility:hidden}.sbw-alt.sbw-alt2 .sbw-m1{visibility:hidden}.sbw-alt.sbw-alt2 .sbw-m2{visibility:visible}
 @media(max-width:1239px){.sbw-wrap .sbw-shipwrap{display:none!important}}
 /* 12 Nov 2026 (Faheem: "Top banner should also say shipping worldwide"): where the delivery line cannot sit beside the
    message, it follows the message instead */

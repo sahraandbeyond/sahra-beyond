@@ -440,6 +440,8 @@ html.ss-page body .po-rv{background:none!important;border:0!important;box-shadow
    One quiet line under the fit tabs, above the sizes: the WhatsApp glyph in ink, no box, no badge, no green. The whole line
    is the tap target (44px tall); "Ask us on WhatsApp" is the underlined part. */
 html body .ss p.ss-wa{margin:10px 0 0;font-size:14.5px!important;line-height:1.4!important}
+/* r198: the gift card line under Add to bag (UAE visitors, until 31 Dec) */
+html body .ss p.ss-gcard{margin:12px 0 0;font-size:14.5px!important;line-height:1.45!important;color:#444F52}
 .ss-wa-a{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--ss-ink2);text-decoration:none}
 .ss-wa-a b{font-weight:500;color:var(--ss-ink);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 .ss-wa-a:hover b{color:var(--ss-copper-d)}

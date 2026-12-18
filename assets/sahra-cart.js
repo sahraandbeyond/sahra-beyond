@@ -511,6 +511,10 @@
     if (IN_APP) deAP.classList.add('sb-inapp');
   } catch (e) {}
   var AR = (function () { try { var d = document.documentElement; return !!(d && d.getAttribute && /^ar/i.test(d.getAttribute('lang') || '')); } catch (e) { return false; } })();
+  /* r198 (18 Dec 2026): dated lines (the gift card offer) carry data-sb-until; they leave the page at that instant (UTC),
+     whatever the build date, so no stale date is ever shown */
+  (function () { function run() { [].forEach.call(document.querySelectorAll('[data-sb-until]'), function (e) { var t = Date.parse(e.getAttribute('data-sb-until')); if (t && Date.now() >= t && e.parentNode) e.parentNode.removeChild(e); }); }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run(); })();
   /* "go on" arrows point the way the page reads (RTL QA S6) */
   var ARR = AR ? '&larr;' : '&rarr;';
   var STR = {
@@ -593,6 +597,19 @@
     if (SAHEL_REL.test(h)) t = t.replace(/(\s+[\u2014-]\s+)Regular$/, '$1Relaxed');   /* 22 Nov 2026: the Sahel Regular tee is shown as Relaxed */
     return short ? t.replace(/\s+[\u2014-]\s+(Regular|Relaxed|Super Oversized|Oversized)$/, '') : t;
   }
+  /* r198 (18 Dec 2026, claude/HANDOFF-Website-gift-card-18-Dec-2026.md; Faheem: "we need to highlight the same offer on the
+     site"): orders marked as a gift come with a Christmas or New Year card carrying the buyer's message. Only gift-ticked
+     orders get a card. Until midnight UAE on 31 Dec the gift row says so; after that it goes back to the plain wording. */
+  var CARD_SEASON = Date.now() < Date.UTC(2026, 11, 31, 20, 0, 0);
+  if (CARD_SEASON) {
+    STR.en.gift = 'This is a gift \u00b7 we add a Christmas or New Year card';
+    STR.en.giftNote = 'We write your message on a Christmas or New Year card and pack it with their piece.';
+    STR.en.giftPh = 'Merry Christmas, from all of us';
+    STR.ar.gift = 'هذا الطلب هدية \u00b7 نضيف بطاقة لعيد الميلاد أو رأس السنة';
+    STR.ar.giftNote = 'نكتب رسالتك على بطاقة لعيد الميلاد أو رأس السنة ونضعها مع القطعة.';
+  }
+  STR.en.pkGift = CARD_SEASON ? 'This is a gift \u00b7 add a card' : 'This is a gift \u00b7 add a message';
+  STR.ar.pkGift = CARD_SEASON ? 'هذا الطلب هدية \u00b7 أضف بطاقة' : 'هذا الطلب هدية \u00b7 أضف رسالة';
   function T(k, a) {
     var s = (AR && STR.ar[k] != null) ? STR.ar[k] : (STR.en[k] != null ? STR.en[k] : k);
     if (a) for (var x in a) s = s.split('{' + x + '}').join(a[x]);
@@ -695,6 +712,9 @@
         /* r190 (9 Dec 2026, Faheem: "shouldn't we have something on our site saying tote and store credit come free"): the peek
            says the free tote (or Trailhead Bag) and the next-order credit went in with the piece, so the extra lines are no surprise */
         '<p class="sb-pk-free" id="sbPkFree" hidden></p>' +
+        /* r198 (18 Dec 2026, gift-card handoff): the peek's Checkout skipped the gift box in the bag, so a gift buyer could not
+           add a message. This link opens the bag with "This is a gift" ticked and the message box focused. */
+        '<button type="button" class="sb-pk-gift" id="sbPkGift">' + T('pkGift') + '</button>' +
         '<div class="sb-pk-f"><span class="sb-pk-tot"><small>' + T('total') + '</small><b id="sbPkTot"></b></span><a class="sb-pk-go" id="sbPkGo" href="#">' + T('checkout') + '</a></div>' +
       '</div>';
     while (wrap.firstChild) document.body.appendChild(wrap.firstChild);
@@ -743,6 +763,13 @@
     $('sbBagWa').addEventListener('click', function () { try { if (window.track && CART && CART.lines) { var its = CART.lines.edges.map(function (e) { return e.node; }).filter(function (l) { return !isGift(l) && !isFreeBag(l) && !isCredit(l); }).map(function (l) { return gaItem(l); }); track('bag_whatsapp', { items: its, via: 'bag' }); track('whatsapp_click', { placement: 'bag', items: its }); } if (window.sbMeta) window.sbMeta('Contact', { content_type: 'product', contact_reason: 'bag' }); } catch (e) {} });   /* r171: also whatsapp_click (placement bag), as every other WhatsApp link */
     /* the peek */
     $('sbPkOpen').addEventListener('click', function () { hidePeek(); open(); });
+    $('sbPkGift').addEventListener('click', function () {
+      hidePeek(); open();
+      var chk = $('sbGiftChk'), ta = $('sbGiftMsg'), box = $('sbGiftBox');
+      if (chk && !chk.checked) chk.click();   /* the change handler opens the box and saves the Gift flag to the cart */
+      setTimeout(function () { try { var row = $('sbGiftRow') || box; if (row) row.scrollIntoView({ block: 'start' }); if (ta) ta.focus({ preventScroll: true }); } catch (e) {} }, 160);   /* the label (with the card) and the box both in view */
+      try { if (window.track) window.track('gift_link', { via: 'peek' }); } catch (e) {}
+    });
     $('sbPkX').addEventListener('click', hidePeek);
     $('sbPkGo').addEventListener('click', function (e) {
       if (!CART || !CART.checkoutUrl) return;
