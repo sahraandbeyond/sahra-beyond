@@ -464,3 +464,74 @@ function sbStage() {
   document.addEventListener('DOMContentLoaded', place);
   window.addEventListener('load', place);
 })();
+
+/* Header search (17 Dec 2026, r197). The 18 Dec website handoff asked for search by place and product name; Faheem chose
+   "Add the search icon". A magnifier before the account icon on every page opens a panel that matches pieces, places and
+   collections as you type, in English or Arabic. The index (/search-index.json, written by build.js) loads on first open. */
+(function () {
+  'use strict';
+  var AR = (document.documentElement.getAttribute('lang') || '').slice(0, 2) === 'ar';
+  var L = AR ? { open: '\u0627\u0628\u062d\u062b', ph: '\u0627\u0628\u062d\u062b \u0639\u0646 \u0645\u0643\u0627\u0646 \u0623\u0648 \u0642\u0637\u0639\u0629', close: '\u0625\u063a\u0644\u0627\u0642', p: '\u0642\u0637\u0639\u0629', l: '\u0645\u0643\u0627\u0646', c: '\u0645\u062c\u0645\u0648\u0639\u0629', none: '\u0644\u0627 \u0646\u062a\u0627\u0626\u062c.', all: '\u0643\u0644 \u0627\u0644\u0642\u0637\u0639', places: '\u0643\u0644 \u0627\u0644\u0623\u0645\u0627\u0643\u0646', hint: '\u0645\u062b\u0644 \u062d\u062c\u0631 \u0623\u0648 \u0644\u064a\u0648\u0627 \u0623\u0648 \u0647\u0648\u062f\u064a' }
+                : { open: 'Search', ph: 'Search a place or a piece', close: 'Close', p: 'Piece', l: 'Place', c: 'Collection', none: 'No matches.', all: 'All pieces', places: 'All places', hint: 'Try Hajar, Liwa or hoodie' };
+  var IDX = null, loading = null, panel, input, list, btn, lastFocus;
+  function fold(s) { return String(s || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f\u064b-\u0652]/g, '').replace(/[\u0623\u0625\u0622]/g, '\u0627').replace(/\u0629/g, '\u0647').replace(/\u0649/g, '\u064a').replace(/&amp;/g, '&').replace(/[^\w\u0600-\u06ff&]+/g, ' ').trim(); }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
+  function load() {
+    if (IDX) return Promise.resolve(IDX);
+    if (!loading) loading = fetch('/search-index.json', { credentials: 'same-origin' }).then(function (r) { return r.json(); }).then(function (d) {
+      IDX = d.map(function (e) { e.h = fold(e.t + ' ' + (e.a || '') + ' ' + (e.w || '')); e.n = fold(AR && e.a ? e.a : e.t); return e; }); return IDX; }).catch(function () { loading = null; return []; });
+    return loading;
+  }
+  function render(q) {
+    var f = fold(q), rows;
+    if (!f) { list.innerHTML = '<li class="sbs-hint">' + esc(L.hint) + '</li>'; return; }
+    var toks = f.split(' ');
+    rows = (IDX || []).filter(function (e) { return toks.every(function (t) { return e.h.indexOf(t) > -1; }); })
+      .map(function (e) { var s = (e.n.indexOf(f) === 0 ? 0 : e.n.indexOf(' ' + toks[0]) > -1 ? 1 : 2) * 10 + ({ p: 0, l: 1, c: 2 })[e.k]; return [s, e]; })
+      .sort(function (a, b) { return a[0] - b[0]; }).slice(0, 8).map(function (x) { return x[1]; });
+    if (!rows.length) { list.innerHTML = '<li class="sbs-none">' + esc(L.none) + ' <a href="' + (AR ? '/ar' : '') + '/shop/">' + esc(L.all) + '</a> \u00b7 <a href="' + (AR ? '/ar' : '') + '/places/">' + esc(L.places) + '</a></li>'; return; }
+    list.innerHTML = rows.map(function (e) {
+      var u = AR && e.ua ? e.ua : e.u, t = AR && e.a ? e.a : e.t;
+      return '<li><a href="' + esc(u) + '" data-k="' + e.k + '"><span class="sbs-k">' + esc(L[e.k]) + '</span><b>' + esc(t) + '</b></a></li>';
+    }).join('');
+  }
+  function build() {
+    panel = document.createElement('div'); panel.className = 'sbs-panel'; panel.hidden = true;
+    panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-modal', 'true'); panel.setAttribute('aria-label', L.open);
+    if (AR) { panel.setAttribute('dir', 'rtl'); panel.setAttribute('lang', 'ar'); }
+    panel.innerHTML = '<div class="sbs-in"><div class="sbs-row"><input type="search" id="sbsQ" autocomplete="off" enterkeyhint="search" placeholder="' + esc(L.ph) + '" aria-label="' + esc(L.ph) + '" aria-controls="sbsList"><button type="button" class="sbs-x" aria-label="' + esc(L.close) + '">&#10005;</button></div><ul class="sbs-list" id="sbsList" aria-live="polite"></ul></div>';
+    document.body.appendChild(panel);
+    input = panel.querySelector('input'); list = panel.querySelector('ul');
+    input.addEventListener('input', function () { load().then(function () { render(input.value); }); });
+    input.addEventListener('keydown', function (e) { if (e.key === 'Enter') { var a = list.querySelector('a[data-k]'); e.preventDefault(); if (a) a.click(); } });
+    panel.querySelector('.sbs-x').addEventListener('click', close);
+    panel.addEventListener('click', function (e) {
+      if (e.target === panel) close();
+      var a = e.target.closest && e.target.closest('.sbs-list a');
+      if (a) { try { if (window.track) window.track('header_search_pick', { q: input.value.slice(0, 40), kind: a.getAttribute('data-k'), href: a.getAttribute('href') }); } catch (er) {} }
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) close(); });
+  }
+  function open() {
+    if (!panel) build();
+    lastFocus = document.activeElement; panel.hidden = false; document.documentElement.classList.add('sbs-on');
+    render(input.value); setTimeout(function () { input.focus(); }, 30); load().then(function () { render(input.value); });
+    try { if (window.track) window.track('header_search_open', { path: location.pathname }); } catch (e) {}
+  }
+  function close() { panel.hidden = true; document.documentElement.classList.remove('sbs-on'); if (lastFocus && lastFocus.focus) lastFocus.focus(); }
+  function place() {
+    var hdr = document.querySelector('.hdr') || document.getElementById('nav') || document.querySelector('body > nav') || document.querySelector('nav');
+    if (!hdr) return;
+    if (!btn) {
+      btn = document.createElement('button'); btn.type = 'button'; btn.className = 'sbn-srch'; btn.setAttribute('aria-label', L.open);
+      btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.3"/><path d="M15.3 15.3 20 20"/></svg>';
+      btn.addEventListener('click', open);
+    }
+    var ref = hdr.querySelector('.sbn-acct') || hdr.querySelector('#sbCartBtn, #cartBtn, .cart-btn, .sb-cart-btn') || hdr.querySelector('.mnav');
+    if (ref && ref.parentNode) { if (ref.previousSibling !== btn) ref.parentNode.insertBefore(btn, ref); }
+    else if (btn.parentNode !== hdr) hdr.appendChild(btn);
+  }
+  place();
+  document.addEventListener('DOMContentLoaded', place);
+  window.addEventListener('load', place);
+})();

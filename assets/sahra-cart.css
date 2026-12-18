@@ -28,6 +28,7 @@
 .sb-sub{display:flex;justify-content:space-between;font-weight:600;margin-bottom:6px}
 .sb-note{font-size:12px;opacity:1;margin:0 0 12px}
 .sb-free{margin:2px 0 10px}
+.sb-go+.sb-free{margin:10px 0 4px}   /* r197: under Checkout now */
 .sb-free-t{display:block;font-family:Archivo,SB Fallback,system-ui,sans-serif;font-size:13.5px;font-weight:500;letter-spacing:0;color:#5A6568;margin-bottom:6px}   /* 23 Oct 2026: Archivo, like the rest of the delivery lines */
 .sb-free-ok{color:#3F6B3A}
 .sb-free-bar{display:block;height:4px;border-radius:0;background:rgba(17,26,31,.12);overflow:hidden}

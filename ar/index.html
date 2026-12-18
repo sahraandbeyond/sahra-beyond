@@ -235,7 +235,7 @@ footer{background:#111A1F;color:rgba(255,255,255,.72);padding:64px 0 30px;text-a
 @media(max-width:340px){.logo>div,.logo-text{display:none}}
 @media(min-width:821px){.m-panel{display:none}}
 </style>
-<link rel="stylesheet" href="/assets/sahra-cart.css?v=4c4490e5">
+<link rel="stylesheet" href="/assets/sahra-cart.css?v=18bc1f3b">
 <style>
 /* market-aware shipping copy + currency selector (mirrors build.js shell) */
 .sb-ship-gcc,.sb-ship-intl{display:none}
@@ -1745,11 +1745,19 @@ html:not([dir="rtl"]) body .place-band h2{font-family:SB Display,SB Display Fall
 body.feed-page .crumbs,body.feed-page .crumbs a{color:#5A6568!important}
 /* a focus ring on a dark page is sand, not clay (clay on ink measures 2:1) */
 body.dark-bg a:focus-visible,body.dark-bg button:focus-visible{outline-color:#CFDAD5!important}
+/* 17 Dec 2026 (r197, readability; Faheem chose "Readability fixes" after the UX panel): the smallest grey text a shopper
+   reads (card place labels, fit measurements, delivery lines, payment marks, tags) goes to 13px and the darker #444F52
+   (7.9:1 on Salt Flat). Wrapper classes that sit inside bigger text take max(13px, 1em) so they never shrink it. The
+   logo lockup and photo credits keep their own sizes. */
+html body .pcard-place,html body .ss-fitm,html body .lg-gk,html body .lg-near,html body .lg-gs,html body .ss-eb,html body .ss-eb a,html body .ss-eb span,html body .ss-k,html body .ss-next-t small,html body .p7-e,html body .new-b,html body .cyc-worn,html body .foot-pay,html body .links .foot-pay,html body .ig-eyebrow,html body .ssb-ex,html body .po-tabby-fine,html body .lg-slide span,html body .pack-grp-title,html body .pk-qty,html body .minitee-eye,html body .spb-k,html body .rv-src,html body .rv-src a,html body .foot-tag,html body .foot-notop{font-size:13px!important}
+html body .sb-ship-uae,html body .sb-ship-gcc,html body .sb-ship-intl,html body .sb-curhint,html body .st02{font-size:max(13px,1em)!important}
+html body .pcard-place,html body .ss-fitm,html body .lg-gk,html body .lg-near,html body .lg-gs,html body .lg-slide span,html body .ssz caption{color:#444F52}
+html body .ssz small{font-size:13px;color:#444F52}
 </style>
 <link rel="stylesheet" href="/assets/sahra-welcome.css?v=c7f1e114">
 <script src="/assets/sahra-welcome.js?v=f46aba11" data-sbw defer></script>
-<link rel="stylesheet" href="/assets/sahra-nav.css?v=1fa0edd5">
-<script src="/assets/sahra-nav.js?v=10b84367" data-sbn defer></script>
+<link rel="stylesheet" href="/assets/sahra-nav.css?v=faba0833">
+<script src="/assets/sahra-nav.js?v=37d635c1" data-sbn defer></script>
 <!--SBIMGS:START--><script>window.SB_IMGS={"al-quaa-galaxy-regular":["/shirts/alquaa-dune-back.webp","/shirts/alquaa-dune-front.webp","/shirts/alquaa-dune-print.webp","/shirts/alquaa-dune-print-2.webp","/shirts/alquaa-dune-chest.webp","/shirts/alquaa-dune-mark.webp"],"al-quaa-galaxy-oversized":["/shirts/alquaa-model-back.webp","/shirts/alquaa-model-front.webp","/shirts/alquaa-lake-back-close.webp","/shirts/alquaa-lake-back-her.webp","/shirts/alquaa-lake-front.webp","/shirts/alquaa-lake-front-her.webp","/shirts/alquaa-lake-back.webp","/shirts/alquaa-female-1.webp","/shirts/alquaa-female-2.webp","/shirts/alquaa-model-dusk.webp","/shirts/alquaa-female-3.webp"],"empty-quarter-regular":["/shirts/emptyquarter-dune-front.webp","/shirts/emptyquarter-dune-back.webp","/shirts/emptyquarter-dune-chest.webp","/shirts/emptyquarter-dune-detail.webp","/shirts/emptyquarter-dune-neck.webp"],"empty-quarter-oversized":["/shirts/emptyquarter-model-stand.webp","/shirts/emptyquarter-model-sunset.webp","/shirts/emptyquarter-lake-front.webp","/shirts/emptyquarter-lake-side.webp","/shirts/emptyquarter-model-front.webp","/shirts/emptyquarter-female-1.webp","/shirts/emptyquarter-female-2.webp","/shirts/emptyquarter-female-3.webp","/shirts/emptyquarter-female-4.webp","/shirts/emptyquarter-female-5.webp","/shirts/emptyquarter-female-6.webp"],"hajar-mountains-regular":["/shirts/hajar-dune-back.webp","/shirts/hajar-dune-front.webp"],"hajar-mountains-oversized":["/shirts/hajar-lake-back-her.webp","/shirts/hajar-model-front.webp","/shirts/hajar-lake-back-kneel.webp","/shirts/hajar-lake-full.webp","/shirts/hajar-model-back.webp","/shirts/hajar-female-1.webp","/shirts/hajar-female-2.webp","/shirts/hajar-female-3.webp","/shirts/hajar-female-4.webp"],"sand-polo":["/shirts/polo-dune-front.webp","/shirts/polo-dune-back.webp","/shirts/polo-dune-three-quarter.webp","/shirts/polo-dune-side.webp","/shirts/polo-dune-look.webp","/shirts/polo-dune-collar.webp","/shirts/polo-dune-placket.webp","/shirts/polo-dune-sunset.webp"]};</script><!--SBIMGS:END-->
 
 <link rel="alternate" hreflang="en" href="https://www.sahraandbeyond.ae/">
@@ -1801,7 +1809,7 @@ html body .op h1{margin:0 0 12px;padding:0;max-width:none!important;width:auto!i
 /* r193 (13 Dec 2026, Faheem chose "Hero with offer + proof"): the offer opens the sign-up sheet; the score is the store's */
 /* r194 (16 Dec 2026, Faheem: "Trust line under hero button") */
 .op-tr{margin:14px 0 0;font:400 13px/1.5 Archivo,SB Fallback,system-ui,sans-serif;color:#E9ECE6}
-.op-d .sbc-hero{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}.op-d .hx-rv{white-space:nowrap}.op-d .hx-rv b{font-weight:400;letter-spacing:1px}
+.op-d .sbc-hero{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}.op-d .hx-rv{display:block;margin-top:8px;white-space:nowrap}/* r197 (17 Dec 2026, Faheem: "Hero line break"): the stars sit on their own line, apart from the offer link */.op-d .hx-rv b{font-weight:400;letter-spacing:1px}
 .op-b{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 34px;border-radius:0;background:#E9ECE6;color:#111A1F;font:500 16px/1 Archivo,SB Fallback,system-ui,sans-serif;letter-spacing:.02em;text-decoration:none;transition:background .25s ease,color .25s ease}
 .op-b:hover{background:#FFFFFF}
 .op-b:focus-visible{outline:2px solid #E9ECE6;outline-offset:3px}
@@ -3746,7 +3754,7 @@ footer .foot-cred a{color:inherit;text-decoration:underline;text-underline-offse
 })();
 </script>
 
-<script src="/assets/sahra-cart.js?v=dbcd61f8" defer></script>
+<script src="/assets/sahra-cart.js?v=870a455c" defer></script>
 <script src="/assets/sahra-market.js?v=c24ef9ff" defer></script>
 <script data-hx>
 /* Home hero: one piece per slide. Crossfade only, so it cannot fight the page's

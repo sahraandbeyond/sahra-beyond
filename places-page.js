@@ -295,6 +295,18 @@ function sourcesList(l) {
 
 function fmtDate(iso) { const d = new Date(iso + 'T00:00:00Z'); return isNaN(d) ? '' : `${d.getUTCDate()} ${MONTHS_LONG[d.getUTCMonth()]} ${d.getUTCFullYear()}`; }
 
+/* 17 Dec 2026 (r197, 18 Dec website handoff): the guide closes with the piece drawn from it and two more places we have
+   drawn, nearest first, each with its own piece. Only on guides that have a piece of their own. */
+function wearBlock(l, ctx) {
+  const t = ctx.topPieceFor ? ctx.topPieceFor(l) : null; if (!t) return '';
+  const dz = h => h.replace(/-(regular|oversized|super-oversized)$/, '');
+  const more = ctx.locations.filter(x => x.id !== l.id && typeof x.lat === 'number' && typeof l.lat === 'number')
+    .map(x => ({ x, t: ctx.topPieceFor(x), d: km(l, x) })).filter(o => o.t && dz(o.t.h) !== dz(t.h)).sort((a, b) => a.d - b.d).slice(0, 2);
+  return `<section class="lg-wear lg-rise" aria-labelledby="lg-wear-h"><h2 id="lg-wear-h">Wear this place</h2>
+    <a class="lg-wear-p" href="/products/${t.h}/">${t.img ? `<img src="${esc(t.img)}" alt="" width="96" height="120" loading="lazy" decoding="async">` : ''}<span><b>${esc(t.name)}</b><span class="sb-price" data-handle="${esc(t.h)}" data-aed="${esc(String(t.price))}">AED ${esc(String(t.price))}</span><i>See the ${t.noun} &rarr;</i></span></a>
+    ${more.length ? `<p class="lg-wear-k">Two more places we have drawn</p><div class="lg-wear-m">${more.map(o => `<a href="/locations/${o.x.id}/"><b>${esc(o.x.name)}</b><span>${esc(o.t.name)}</span></a>`).join('')}</div>` : ''}
+  </section>`;
+}
 function renderPlace(l, ctx) {
   const g = l.guide || {};
   const wadiish = l.category === 'Wadis' || l.category === 'Mountains' || /^wadi-/.test(l.id);
@@ -319,6 +331,7 @@ function renderPlace(l, ctx) {
       <h1>${esc(l.name)}</h1>
       ${l.nameAr ? `<p class="lg-ar" lang="ar" dir="rtl">${esc(l.nameAr)}</p>` : ''}
       <p class="lede">${esc(l.area || l.emirate)}${l.area && l.area.indexOf(l.emirate) === -1 ? ' &middot; ' + esc(l.emirate) : ''}</p>
+      ${(() => { const t = ctx.topPieceFor ? ctx.topPieceFor(l) : null; /* r197: the piece in the first screen of a phone, under the place name */ return t ? `<a class="lg-hero-tee" href="/products/${t.h}/" data-track="guide_hero_tee">${esc(t.eye)} &rarr;</a>` : ''; })()}
       <div class="lg-chips"><span>${esc(l.category)}</span><span>${esc(l.difficultyLabel || l.difficulty)}</span>${l.season ? `<span>Best ${esc(l.season)}</span>` : ''}</div>
       <div class="lg-hero-row"><div class="wx" id="wx" data-lat="${l.lat}" data-lng="${l.lng}">Loading live weather…</div>
       <button type="button" id="share-btn" class="lg-share">${icon('link')} Share this place</button></div>
@@ -329,7 +342,7 @@ function renderPlace(l, ctx) {
   const main = `
   <nav class="lg-tabs" aria-label="On this page"><div class="lg-tabs-in">${tabs.map(t => `<a href="#${t[0]}">${t[1]}</a>`).join('')}</div></nav>
   <main class="lg-main">
-    <div class="lg-side">${exact ? ctx.miniTee(l.id) : ''}
+    <div class="lg-side">${(ctx.topTee && ctx.topTee(l)) || (exact ? ctx.miniTee(l.id) : '')}
     ${glance(l)}</div>
     <div class="lg-col">
     ${l.notice && (!l.noticeUntil || new Date().toISOString().slice(0, 10) <= l.noticeUntil) ? `<p class="lg-notice" role="note"${l.noticeUntil ? ` data-until="${esc(l.noticeUntil)}"` : ''}><strong>${esc(l.noticeLabel || 'Before you go')}:</strong> ${esc(l.notice)}</p>` : ''}
@@ -399,6 +412,7 @@ function renderPlace(l, ctx) {
       ((HIKES_BY_PLACE[l.id] || []).length || /^(Mountains|Wadis)$/.test(l.category || '')) && /^(Abu Dhabi|Dubai|Sharjah|Ajman|Umm Al Quwain|Ras Al Khaimah|Fujairah)$/.test(l.emirate || '') ? `<nav class="lg-guides lg-rise lg-tw" aria-label="Running and trail wear"><h2>What to wear on the trail</h2><p>Running and trail wear designed in the UAE, from Sahra Trail.</p><div><a href="/products/sahra-trail-tee/">Sahra Trail Tee &rarr;</a><a href="/products/sahra-trail-2-in-1-short/">2-in-1 Running Shorts &rarr;</a><a href="/products/sahra-trail-kit/">The Kit &rarr;</a><a href="/activewear/">All activewear &rarr;</a></div></nav>` : ''}
     ${ctx.guidesFor && ctx.guidesFor(l.id).length ? `<nav class="lg-guides lg-rise" aria-label="Guides that cover ${esc(l.name)}"><h2>Guides that include ${esc(l.name)}</h2><div>${ctx.guidesFor(l.id).map(g => `<a href="${g[0]}">${esc(g[1])} &rarr;</a>`).join('')}</div></nav>` : ''}
     ${sourcesList(l) ? `<details class="lg-fold lg-srcf lg-rise" id="sources"><summary><span class="lg-fi">${icon('link')}</span><span class="lg-ft"><b>Sources</b><small>Where the facts on this page come from</small></span><span class="lg-fx" aria-hidden="true"></span></summary><div class="lg-fb">${sourcesList(l)}${credit ? credit.replace('lg-credit', 'lg-credit2') : ''}</div></details>` : ''}
+    ${wearBlock(l, ctx)}
     ${nearby.length ? `<section class="related lg-rise"><h2>Near ${esc(l.name)}</h2><div class="cards">${nearby.map(n => ctx.locCard(n.x).replace('</strong>', `</strong><i class="lg-near">about ${Math.max(5, Math.round(n.d / 5) * 5)} km away</i>`)).join('')}</div><p class="lg-all"><a href="/places/">All places on the map &rarr;</a></p></section>` : ''}
     </div>
   </main>`;
@@ -778,6 +792,13 @@ html:has(.lg-tabs){scroll-padding-top:calc(var(--lg-hdr,67px) + 64px)}
 /* answer box (SEO plan, 1 Oct 2026): the questions people search, answered in the first screen of the guide */
 .lg-notice{background:#E9ECE6;border:1px solid #CFDAD5;border-radius:0;padding:12px 16px;margin:0 0 14px;font-size:15px;line-height:1.5;color:#111A1F}
 .lg-notice strong{color:#3B2F5C}
+.lg-wear{margin:26px 0 18px;padding:18px;background:#fff;border:1px solid rgba(17,26,31,.14)}.lg-wear h2{font-family:SB Display,SB Display Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.04em;font-size:22px;font-weight:600;margin:0 0 12px;color:#111A1F}
+.lg-wear-p{display:flex;gap:14px;align-items:center;color:#111A1F;text-decoration:none}.lg-wear-p img{flex:none;width:96px;height:120px;object-fit:cover;background:#BFC6C0}.lg-wear-p>span{display:flex;flex-direction:column;gap:4px;font-size:15px}.lg-wear-p b{font-size:17px;font-weight:600}.lg-wear-p i{font-style:normal;font-weight:600;color:#3B2F5C;text-decoration:underline;text-underline-offset:3px}
+.lg-wear-k{margin:16px 0 8px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#444F52}.lg-wear-m{display:grid;grid-template-columns:1fr 1fr;gap:8px}.lg-wear-m a{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border:1px solid rgba(17,26,31,.18);color:#111A1F;text-decoration:none;font-size:14px}.lg-wear-m a span{color:#444F52;font-size:13px}.lg-wear-m a:hover{border-color:#3B2F5C}
+.minitee-ship{display:block;font-size:13px;line-height:1.35;color:#444F52;margin-top:2px}
+html body .lg-hero .lg-credit{top:auto;bottom:56px;right:12px;max-width:60%;font-size:11px!important;line-height:1.35!important;letter-spacing:0!important;text-transform:none!important}
+@media(max-width:560px){html body .lg-hero .lg-credit{bottom:44px;max-width:calc(100% - 24px)}}
+.lg-hero-tee{display:inline-block;margin:2px 0 12px;padding:9px 14px;background:#E9ECE6;color:#111A1F!important;font:600 14px/1.25 Archivo,SB Fallback,system-ui,sans-serif;text-decoration:none!important;border:0}.lg-hero-tee:hover{background:#fff}.lg-hero-tee:focus-visible{outline:2px solid #E9ECE6;outline-offset:3px}
 .lg-guides{margin:18px 0}.lg-guides h2{font-family:SB Display,SB Display Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.04em;font-size:22px;font-weight:600;margin:0 0 8px;color:#111A1F}.lg-guides div{display:flex;flex-wrap:wrap;gap:8px}.lg-guides a{display:inline-block;padding:9px 14px;border:1px solid rgba(17,26,31,.18);border-radius:0;background:#fff;color:#111A1F;font-size:14px;text-decoration:none}.lg-guides a:hover{border-color:#3B2F5C}.lg-tw p{margin:0 0 10px;font-size:15px;line-height:1.5;color:#444F52}
 .lg-quick{background:#fff;border:1px solid var(--lg-line,rgba(17,26,31,.12));border-radius:0;padding:18px 20px;margin:0 0 18px}
 .lg-quick h2{font-family:SB Display,SB Display Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.04em;font-size:24px;font-weight:600;margin:0 0 10px;color:var(--lg-ink,#111A1F)}

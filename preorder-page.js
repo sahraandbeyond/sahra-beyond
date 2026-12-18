@@ -509,7 +509,7 @@ function productPage(p, all, SITE, stage) {
   const own = ownReviews(p);
   const others = all.filter(o => (p.own ? /hoodie/i.test(o.kind || '') : o.line === p.line && !o.own) && o.handle !== p.handle && !(o.name === p.name) && onSale(o)).filter((o, i, a) => a.findIndex(x => x.name === o.name) === i).slice(0, 4);   /* 14 Nov 2026: one row of four (review panel) */
   const card = o => `<a class="po-card" href="/products/${o.handle}/">${o.images.length ? `<div class="po-fig" data-cycle>${cycleImgs(o, { sizes: '(max-width: 900px) 50vw, 220px' })}${o.images[0].mock ? '<figcaption class="po-mock">Mock-up</figcaption>' : ''}</div>` : `<div class="po-ph"><div><span>Photo to follow</span></div></div>`}<b>${cardName(o)}</b>${cardPrice(o.price, 'span', o.inHand, o.handle)}</a>`;
-  const placeLink = p.place ? `<p class="po-small">The place: <a href="/locations/${p.place[1]}/">${p.place[0]} &rarr;</a></p>` : '';
+  const placeLink = p.place ? `<p class="po-small">The place behind this design: <a href="/locations/${p.place[1]}/">${p.place[0]} &rarr;</a></p>` : '';
   /* 30 Oct 2026 (Faheem approved): the Specimen Sheet, the same top and buy sheet as the Founding Edition pages (specimen.js) */
   const S = SP.fromPreorder(p);
   /* 31 Oct 2026: the fit line by the sizes on a Super Oversized page; a paused Oversized page has no chart until the fit returns */

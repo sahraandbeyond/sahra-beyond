@@ -839,7 +839,7 @@ html[lang=ar] .rv-text[lang=en]{direction:ltr;text-align:left}
 
 </style>
 <link rel="stylesheet" href="/assets/sahra-sky.css?v=c8e27f84">
-<link rel="stylesheet" href="/assets/sahra-cart.css?v=4c4490e5">
+<link rel="stylesheet" href="/assets/sahra-cart.css?v=18bc1f3b">
 
 <link rel="alternate" hreflang="en" href="https://www.sahraandbeyond.ae/snorkeling/">
 <link rel="alternate" hreflang="ar" href="https://www.sahraandbeyond.ae/ar/snorkeling/">
@@ -848,8 +848,8 @@ html[lang=ar] .rv-text[lang=en]{direction:ltr;text-align:left}
 <script src="/assets/sahra-ar-ui.js?v=7ad5209f" defer></script>
 <link rel="stylesheet" href="/assets/sahra-welcome.css?v=c7f1e114">
 <script src="/assets/sahra-welcome.js?v=f46aba11" data-sbw defer></script>
-<link rel="stylesheet" href="/assets/sahra-nav.css?v=1fa0edd5">
-<script src="/assets/sahra-nav.js?v=10b84367" data-sbn defer></script>
+<link rel="stylesheet" href="/assets/sahra-nav.css?v=faba0833">
+<script src="/assets/sahra-nav.js?v=37d635c1" data-sbn defer></script>
 <link rel="preload" href="/assets/fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/sahra-system.css?v=2013b8b0">
 <script src="/assets/sahra-measure.js?v=994865e3" defer></script>
@@ -1403,6 +1403,14 @@ html:not([dir="rtl"]) body .place-band h2{font-family:SB Display,SB Display Fall
 body.feed-page .crumbs,body.feed-page .crumbs a{color:#5A6568!important}
 /* a focus ring on a dark page is sand, not clay (clay on ink measures 2:1) */
 body.dark-bg a:focus-visible,body.dark-bg button:focus-visible{outline-color:#CFDAD5!important}
+/* 17 Dec 2026 (r197, readability; Faheem chose "Readability fixes" after the UX panel): the smallest grey text a shopper
+   reads (card place labels, fit measurements, delivery lines, payment marks, tags) goes to 13px and the darker #444F52
+   (7.9:1 on Salt Flat). Wrapper classes that sit inside bigger text take max(13px, 1em) so they never shrink it. The
+   logo lockup and photo credits keep their own sizes. */
+html body .pcard-place,html body .ss-fitm,html body .lg-gk,html body .lg-near,html body .lg-gs,html body .ss-eb,html body .ss-eb a,html body .ss-eb span,html body .ss-k,html body .ss-next-t small,html body .p7-e,html body .new-b,html body .cyc-worn,html body .foot-pay,html body .links .foot-pay,html body .ig-eyebrow,html body .ssb-ex,html body .po-tabby-fine,html body .lg-slide span,html body .pack-grp-title,html body .pk-qty,html body .minitee-eye,html body .spb-k,html body .rv-src,html body .rv-src a,html body .foot-tag,html body .foot-notop{font-size:13px!important}
+html body .sb-ship-uae,html body .sb-ship-gcc,html body .sb-ship-intl,html body .sb-curhint,html body .st02{font-size:max(13px,1em)!important}
+html body .pcard-place,html body .ss-fitm,html body .lg-gk,html body .lg-near,html body .lg-gs,html body .lg-slide span,html body .ssz caption{color:#444F52}
+html body .ssz small{font-size:13px;color:#444F52}
 </style>
 </head>
 <body><a class="sb-skip" href="#sb-main">انتقل إلى المحتوى</a>
@@ -1461,6 +1469,7 @@ html body .loc-hero.lh-ph.lh-ph .lede{font-size:clamp(17px,1.6vw,21px)!important
     <h2>اختياراتنا الأولى</h2><div class="cards"><a class="card" data-id="al-jazirah-al-hamra" data-cat="Coast" data-em="Ras Al Khaimah" data-v="2wd" data-diff="Easy" data-m="222100000122" href="/ar/locations/al-jazirah-al-hamra/"><span class="card-thumb" style="background-image:url('/uploads/places/al-jazirah-al-hamra.webp')" role="img" aria-label="مبانٍ مسطّحة السقف من الحجر المرجاني والجص في الجزيرة الحمراء، تُرى من الأعلى وفوقها سماء غائمة"></span><span class="card-body"><strong>الجزيرة الحمراء</strong><em>رأس الخيمة · ساحل</em><span>بلدة مهجورة من حجر المرجان كان أهلها يعملون بالغوص على اللؤلؤ والصيد على ساحل رأس الخيمة، وتُدار اليوم كقرية تراثية فيها حصن وسوق ومسجد وبيوت بأفنية جرى ترميمها. وهي على القائمة التمهيدية لليونسكو.</span></span></a><a class="card" data-id="dibba" data-cat="Coast" data-em="Fujairah" data-v="boat" data-diff="Moderate" data-m="222100000122" href="/ar/locations/dibba/"><span class="card-thumb" style="background-image:url('/uploads/thumbs/dibba.webp')" role="img" aria-label="مياه صافية وشاطئ صخري على ساحل دبا الفجيرة، حيث تنطلق القوارب إلى صخرة دبا"></span><span class="card-body"><strong>صخرة دبا</strong><em>الفجيرة · ساحل</em><span>نتوء صخري قبالة ساحل دبا في الفجيرة، يُوصل إليه برحلة قصيرة بالقارب، بمياه صافية ومرجان وسلاحف. موقع موثوق للغطس السطحي والغوص على الساحل الشرقي، وأفضل وقت له من أكتوبر إلى أبريل.</span></span></a><a class="card" data-id="khor-fakkan-beach" data-cat="Coast" data-em="Sharjah" data-v="2wd" data-diff="Easy" data-m="222100000122" href="/ar/locations/khor-fakkan-beach/"><span class="card-thumb" style="background-image:url('/uploads/thumbs/khor-fakkan-beach.webp')" role="img" aria-label="مياه خضراء صافية ورمال في شاطئ خورفكان، وجبال الحجر في آخر الخليج"></span><span class="card-body"><strong>شاطئ خورفكان</strong><em>الشارقة · ساحل</em><span>شاطئ عام مجاني على شكل هلال من الرمل على خليج عُمان في المنطقة الشرقية من الشارقة، فيه كورنيش أُعيد تطويره وملاعب أطفال ورحلات بالقارب إلى جزيرة القرش وشلال مضاء بجانبه.</span></span></a><a class="card" data-id="ras-al-khor" data-cat="Coast" data-em="Dubai" data-v="2wd" data-diff="Easy" data-m="222100001222" href="/ar/locations/ras-al-khor/"><span class="card-thumb" style="background-image:url('/uploads/places/ras-al-khor.webp')" role="img" aria-label="مئات من طيور الفلامنغو الكبيرة واقفة في المياه الضحلة في رأس الخور، وخلفها أشجار القرم"></span><span class="card-body"><strong>محمية رأس الخور للحياة البرية</strong><em>دبي · ساحل</em><span>أرض رطبة محمية ضمن اتفاقية رامسار عند رأس خور دبي، فيها ثلاثة مخابئ لمراقبة الطيور، وتُرصد فيها طيور الفلامنغو طوال العام وأعداد كبيرة من الطيور في الشتاء. أفادت التقارير بأن مشروع إعادة تطوير بقيمة 650 مليون درهم أغلقها مؤقتًا، فتحقق قبل الزيارة.</span></span></a><a class="card" data-id="shuweihat-island" data-cat="Coast" data-em="Abu Dhabi" data-v="2wd" data-diff="Moderate" data-m="222100000122" href="/ar/locations/shuweihat-island/"><span class="card-thumb" style="background-image:url('/uploads/thumbs/shuweihat-island.webp')" role="img" aria-label="صخور على شكل فطر منحوتة بفعل الرياح وبها خطوط برتقالية على شاطئ جزيرة الشويهات"></span><span class="card-body"><strong>جزيرة الشويهات</strong><em>أبوظبي · ساحل</em><span>يضم ساحل أبوظبي الغربي النائي صخورًا فطرية الشكل تشبه تضاريس المريخ في جزيرة الشويهات، ويُوصل إليها بجسر بري، لكن وصول الزوار إليها محل خلاف حقيقي قرب مطار عسكري.</span></span></a><a class="card" data-id="sir-bani-yas-island" data-cat="Coast" data-em="Abu Dhabi" data-v="boat" data-diff="Easy" data-m="222211111222" href="/ar/locations/sir-bani-yas-island/"><span class="card-thumb" style="background-image:url('/uploads/thumbs/sir-bani-yas-island.webp')" role="img" aria-label="زرافة بين أشجار الأكاسيا في حديقة الحياة البرية بجزيرة صير بني ياس"></span><span class="card-body"><strong>جزيرة صير بني ياس</strong><em>أبوظبي · ساحل</em><span>جزيرة طبيعية قبالة أبوظبي يُوصل إليها بالعبّارة من جبل الظنة: المها العربي والزرافات والفهود تتجول بحرية، ودير يعود إلى القرن السابع، ورحلات سفاري تحجزها عبر المنتجعات.</span></span></a><a class="card" data-id="snoopy-island" data-cat="Coast" data-em="Fujairah" data-v="on-foot" data-diff="Moderate" data-m="222210000122" href="/ar/locations/snoopy-island/"><span class="card-thumb" style="background-image:url('/uploads/thumbs/snoopy-island.webp')" role="img" aria-label="غطّاس حر يسبح صعودًا عبر حلقة من الأسماك في مياه صافية قرب جزيرة سنوبي"></span><span class="card-body"><strong>جزيرة سنوبي</strong><em>الفجيرة · ساحل</em><span>جزيرة صخرية صغيرة قبالة شاطئ العقة في الفجيرة، يُوصل إليها سباحةً أو بالتجديف. السلاحف وأسماك قرش الشعاب وأسماك الشعاب جعلتها مكانًا معروفًا للغطس السطحي من الشاطئ في الإمارات، وأفضل وقت لها من أكتوبر إلى مايو.</span></span></a></div>
     
     
+    
     <section class="ig-rail-sec" aria-label="من إنستغرام">
   <div class="ig-head"><h2 class="ig-eyebrow">من إنستغرام</h2><a class="ig-follow" href="/ar/feed/">كل المنشورات &larr;</a></div>
   <div class="ig-rail ig-rail-short"><article class="ig-card" data-id="Df97ba8BiM-" data-date="2026-11-20T15:00:53.201Z">
@@ -1472,7 +1481,7 @@ html body .loc-hero.lh-ph.lh-ph .lede{font-size:clamp(17px,1.6vw,21px)!important
     <span class="ig-kind">ريل</span>
   </div>
   <div class="ig-txt">
-    <span class="ig-ago" data-date="2026-11-20T15:00:53.201Z">نُشر قبل 3 أسابيع</span>
+    <span class="ig-ago" data-date="2026-11-20T15:00:53.201Z">نُشر في 20 نوفمبر</span>
     <h3 class="ig-label"><a href="https://www.instagram.com/sahraandbeyond.ae/reel/Df97ba8BiM-/" target="_blank" rel="noopener" aria-label="تيشيرت شعاب العقة عند البحر: الشعاب والصخور على امتداد الظهر، وسلحفاة في الأمام، ريل على @sahraandbeyond.ae، يُفتح على إنستغرام">تيشيرت شعاب العقة عند البحر: الشعاب والصخور على امتداد الظهر، وسلحفاة في الأمام</a></h3>
     <a class="ig-wear" href="/ar/products/al-aqah-reef-tee-regular/">تيشيرت شعاب العقة &larr;</a>
   </div>
@@ -1659,7 +1668,7 @@ var on=w.querySelector('.pcard.on');if(window.track)track('fit_switch',on&&on.ge
   addEventListener('keydown',function(e){if(e.key==='Escape')close();});})();</script>
 <script>/* time-limited notes (e.g. this month's dark-sky window) hide themselves once their date passes, even before the next build */(function(){var t=new Date().toISOString().slice(0,10);[].forEach.call(document.querySelectorAll('[data-until]'),function(e){if(t>e.getAttribute('data-until'))e.hidden=true;});})();</script>
 <!-- one cart and one sky for the whole site, so pages cannot drift apart -->
-<script src="/assets/sahra-cart.js?v=dbcd61f8" defer></script>
+<script src="/assets/sahra-cart.js?v=870a455c" defer></script>
 <script src="/assets/sahra-market.js?v=c24ef9ff" defer></script>
 <script>(function(){
 var cards=[].slice.call(document.querySelectorAll('.ig-card'));if(!cards.length&&!document.querySelector('.ig-foot-card'))return;

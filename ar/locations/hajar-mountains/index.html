@@ -990,6 +990,13 @@ html:has(.lg-tabs){scroll-padding-top:calc(var(--lg-hdr,67px) + 64px)}
 /* answer box (SEO plan, 1 Oct 2026): the questions people search, answered in the first screen of the guide */
 .lg-notice{background:#E9ECE6;border:1px solid #CFDAD5;border-radius:0;padding:12px 16px;margin:0 0 14px;font-size:15px;line-height:1.5;color:#111A1F}
 .lg-notice strong{color:#3B2F5C}
+.lg-wear{margin:26px 0 18px;padding:18px;background:#fff;border:1px solid rgba(17,26,31,.14)}.lg-wear h2{font-family:SB Display,SB Display Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.04em;font-size:22px;font-weight:600;margin:0 0 12px;color:#111A1F}
+.lg-wear-p{display:flex;gap:14px;align-items:center;color:#111A1F;text-decoration:none}.lg-wear-p img{flex:none;width:96px;height:120px;object-fit:cover;background:#BFC6C0}.lg-wear-p>span{display:flex;flex-direction:column;gap:4px;font-size:15px}.lg-wear-p b{font-size:17px;font-weight:600}.lg-wear-p i{font-style:normal;font-weight:600;color:#3B2F5C;text-decoration:underline;text-underline-offset:3px}
+.lg-wear-k{margin:16px 0 8px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#444F52}.lg-wear-m{display:grid;grid-template-columns:1fr 1fr;gap:8px}.lg-wear-m a{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border:1px solid rgba(17,26,31,.18);color:#111A1F;text-decoration:none;font-size:14px}.lg-wear-m a span{color:#444F52;font-size:13px}.lg-wear-m a:hover{border-color:#3B2F5C}
+.minitee-ship{display:block;font-size:13px;line-height:1.35;color:#444F52;margin-top:2px}
+html body .lg-hero .lg-credit{top:auto;bottom:56px;right:12px;max-width:60%;font-size:11px!important;line-height:1.35!important;letter-spacing:0!important;text-transform:none!important}
+@media(max-width:560px){html body .lg-hero .lg-credit{bottom:44px;max-width:calc(100% - 24px)}}
+.lg-hero-tee{display:inline-block;margin:2px 0 12px;padding:9px 14px;background:#E9ECE6;color:#111A1F!important;font:600 14px/1.25 Archivo,SB Fallback,system-ui,sans-serif;text-decoration:none!important;border:0}.lg-hero-tee:hover{background:#fff}.lg-hero-tee:focus-visible{outline:2px solid #E9ECE6;outline-offset:3px}
 .lg-guides{margin:18px 0}.lg-guides h2{font-family:SB Display,SB Display Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.04em;font-size:22px;font-weight:600;margin:0 0 8px;color:#111A1F}.lg-guides div{display:flex;flex-wrap:wrap;gap:8px}.lg-guides a{display:inline-block;padding:9px 14px;border:1px solid rgba(17,26,31,.18);border-radius:0;background:#fff;color:#111A1F;font-size:14px;text-decoration:none}.lg-guides a:hover{border-color:#3B2F5C}.lg-tw p{margin:0 0 10px;font-size:15px;line-height:1.5;color:#444F52}
 .lg-quick{background:#fff;border:1px solid var(--lg-line,rgba(17,26,31,.12));border-radius:0;padding:18px 20px;margin:0 0 18px}
 .lg-quick h2{font-family:SB Display,SB Display Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.04em;font-size:24px;font-weight:600;margin:0 0 10px;color:var(--lg-ink,#111A1F)}
@@ -1133,7 +1140,7 @@ html[lang=ar] .rv-text[lang=en]{direction:ltr;text-align:left}
 
 </style>
 <link rel="stylesheet" href="/assets/sahra-sky.css?v=c8e27f84">
-<link rel="stylesheet" href="/assets/sahra-cart.css?v=4c4490e5">
+<link rel="stylesheet" href="/assets/sahra-cart.css?v=18bc1f3b">
 
 <link rel="alternate" hreflang="en" href="https://www.sahraandbeyond.ae/locations/hajar-mountains/">
 <link rel="alternate" hreflang="ar" href="https://www.sahraandbeyond.ae/ar/locations/hajar-mountains/">
@@ -1142,8 +1149,8 @@ html[lang=ar] .rv-text[lang=en]{direction:ltr;text-align:left}
 <script src="/assets/sahra-ar-ui.js?v=7ad5209f" defer></script>
 <link rel="stylesheet" href="/assets/sahra-welcome.css?v=c7f1e114">
 <script src="/assets/sahra-welcome.js?v=f46aba11" data-sbw defer></script>
-<link rel="stylesheet" href="/assets/sahra-nav.css?v=1fa0edd5">
-<script src="/assets/sahra-nav.js?v=10b84367" data-sbn defer></script>
+<link rel="stylesheet" href="/assets/sahra-nav.css?v=faba0833">
+<script src="/assets/sahra-nav.js?v=37d635c1" data-sbn defer></script>
 <link rel="preload" href="/assets/fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/sahra-system.css?v=2013b8b0">
 <script src="/assets/sahra-measure.js?v=994865e3" defer></script>
@@ -1697,6 +1704,14 @@ html:not([dir="rtl"]) body .place-band h2{font-family:SB Display,SB Display Fall
 body.feed-page .crumbs,body.feed-page .crumbs a{color:#5A6568!important}
 /* a focus ring on a dark page is sand, not clay (clay on ink measures 2:1) */
 body.dark-bg a:focus-visible,body.dark-bg button:focus-visible{outline-color:#CFDAD5!important}
+/* 17 Dec 2026 (r197, readability; Faheem chose "Readability fixes" after the UX panel): the smallest grey text a shopper
+   reads (card place labels, fit measurements, delivery lines, payment marks, tags) goes to 13px and the darker #444F52
+   (7.9:1 on Salt Flat). Wrapper classes that sit inside bigger text take max(13px, 1em) so they never shrink it. The
+   logo lockup and photo credits keep their own sizes. */
+html body .pcard-place,html body .ss-fitm,html body .lg-gk,html body .lg-near,html body .lg-gs,html body .ss-eb,html body .ss-eb a,html body .ss-eb span,html body .ss-k,html body .ss-next-t small,html body .p7-e,html body .new-b,html body .cyc-worn,html body .foot-pay,html body .links .foot-pay,html body .ig-eyebrow,html body .ssb-ex,html body .po-tabby-fine,html body .lg-slide span,html body .pack-grp-title,html body .pk-qty,html body .minitee-eye,html body .spb-k,html body .rv-src,html body .rv-src a,html body .foot-tag,html body .foot-notop{font-size:13px!important}
+html body .sb-ship-uae,html body .sb-ship-gcc,html body .sb-ship-intl,html body .sb-curhint,html body .st02{font-size:max(13px,1em)!important}
+html body .pcard-place,html body .ss-fitm,html body .lg-gk,html body .lg-near,html body .lg-gs,html body .lg-slide span,html body .ssz caption{color:#444F52}
+html body .ssz small{font-size:13px;color:#444F52}
 </style>
 </head>
 <body class="lg-page"><a class="sb-skip" href="#sb-main">انتقل إلى المحتوى</a>
@@ -1713,6 +1728,7 @@ body.dark-bg a:focus-visible,body.dark-bg button:focus-visible{outline-color:#CF
       <h1>جبال الحجر</h1>
       <p class="lg-ar" lang="ar" dir="rtl">جبال الحجر</p>
       <p class="lede">شمال الإمارات، من رأس الخيمة مرورًا بالشارقة والفجيرة إلى حتا، وتمتد عبر الحدود إلى عُمان &middot; رأس الخيمة والفجيرة والشارقة ودبي (حتا)</p>
+      <a class="lg-hero-tee" href="/ar/products/hajar-mountains-oversized/" data-track="guide_hero_tee">التيشيرت المستوحى من هذه الجبال &larr;</a>
       <div class="lg-chips"><span>جبال</span><span>يختلف</span><span>الأفضل من أكتوبر إلى أبريل</span></div>
       <div class="lg-hero-row"><div class="wx" id="wx" data-lat="25.694806" data-lng="56.045361">جارٍ تحميل حالة الطقس…</div>
       <button type="button" id="share-btn" class="lg-share"><svg class="lg-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg> شارك هذا المكان</button></div>
@@ -1727,7 +1743,7 @@ body.dark-bg a:focus-visible,body.dark-bg button:focus-visible{outline-color:#CF
 @media(max-width:700px){.sb-notop{font-size:13.5px;padding:12px 14px;margin-top:14px}.sb-notop-w{padding:14px 14px 4px}}</style><aside class="sb-notop" role="note" aria-label="عن صحراء وما بعدها"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 3.5 4 5.8 2.5 10l3.3 1.4V20.5h12.4V11.4l3.3-1.4L20 5.8l-4.5-2.3c-.6 1.5-1.9 2.4-3.5 2.4s-2.9-.9-3.5-2.4Z"/></svg><p><b>نصنع الملابس، لا الرحلات.</b> صحراء وما بعدها علامة ملابس إماراتية، وهذا دليل مجاني للأماكن التي تُلهم تصاميمنا. لا ننظّم الجولات أو الرحلات أو وسائل النقل، ولا نبيعها ولا نحجزها؛ وأي أسعار مذكورة هنا تحدّدها الجهات والمواقع المذكورة. <a href="/ar/shop/" data-track="notop_shop">شاهد الملابس &larr;</a></p></aside></div>
   <nav class="lg-tabs" aria-label="في هذه الصفحة"><div class="lg-tabs-in"><a href="#overview">نظرة عامة</a><a href="#getting-there">الوصول</a><a href="#when-to-go">متى تذهب</a><a href="#safety">السلامة</a><a href="#pack">التجهيز</a><a href="#faq">أسئلة شائعة</a><a href="#tee">ارتدِ المكان</a></div></nav>
   <main id="sb-main" class="lg-main">
-    <div class="lg-side">
+    <div class="lg-side"><aside class="minitee" data-top="hajar-mountains-oversized"><a class="minitee-img" href="/ar/products/hajar-mountains-oversized/" tabindex="-1" aria-hidden="true"><img src="/shirts/hajar-lake-back-her.webp" alt="" width="72" height="90" loading="lazy" decoding="async"></a><div class="minitee-txt"><span class="minitee-eye">التيشيرت المستوحى من هذه الجبال</span><b>جبال الحجر — أوفرسايز</b><span class="minitee-sub"><span class="sb-price" data-handle="hajar-mountains-oversized" data-aed="199">199 درهمًا</span></span><span class="minitee-ship"><span class="sb-ship-uae">توصيل مجاني في يوم العمل التالي في أنحاء الإمارات للطلبات فوق 100 درهم &middot; إرجاع مجاني خلال 30 يومًا</span><span class="sb-ship-gcc">التوصيل إلى دول الخليج خلال 3&ndash;5 أيام عمل &middot; إرجاع خلال 30 يومًا</span><span class="sb-ship-intl">توصيل عالمي &middot; إرجاع خلال 30 يومًا</span></span></div><a class="minitee-go" href="/ar/products/hajar-mountains-oversized/">شاهد التيشيرت &larr;</a></aside>
     <section class="lg-glance lg-rise" aria-label="في لمحة">
     <div class="lg-gg">
       
@@ -1852,7 +1868,7 @@ body.dark-bg a:focus-visible,body.dark-bg button:focus-visible{outline-color:#CF
     <span class="ig-kind">منشور بشرائح · 6 شرائح</span>
   </div>
   <div class="ig-txt">
-    <span class="ig-ago" data-date="2026-11-20T07:00:06.720Z">نُشر قبل 3 أسابيع</span>
+    <span class="ig-ago" data-date="2026-11-20T07:00:06.720Z">نُشر في 20 نوفمبر</span>
     <h3 class="ig-label"><a href="https://www.instagram.com/sahraandbeyond.ae/p/Df9EaHzwnOp/" target="_blank" rel="noopener" aria-label="جبل أم صحراء: تيشيرت جبال الحجر أو تيشيرت الربع الخالي على @sahraandbeyond.ae، يُفتح على إنستغرام">جبل أم صحراء: تيشيرت جبال الحجر أو تيشيرت الربع الخالي</a></h3>
     <a class="ig-wear" href="/ar/t-shirts/">التيشيرتات &larr;</a>
   </div>
@@ -1862,6 +1878,10 @@ body.dark-bg a:focus-visible,body.dark-bg button:focus-visible{outline-color:#CF
     
     <nav class="lg-guides lg-rise" aria-label="أدلة تتناول جبال الحجر"><h2>أدلة تشمل جبال الحجر</h2><div><a href="/ar/mountain-escapes/">أفضل الملاذات الجبلية في الإمارات &larr;</a><a href="/ar/hiking/">رحلات المشي في الإمارات: مسارات في دبي ورأس الخيمة والفجيرة &larr;</a></div></nav>
     <details class="lg-fold lg-srcf lg-rise" id="sources"><summary><span class="lg-fi"><svg class="lg-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span><span class="lg-ft"><b>المصادر</b><small>من أين جاءت المعلومات في هذه الصفحة</small></span><span class="lg-fx" aria-hidden="true"></span></summary><div class="lg-fb"><ol class="lg-src"><li><a href="https://en.wikipedia.org/wiki/Hajar_Mountains" target="_blank" rel="noopener nofollow">ويكيبيديا — جبال الحجر</a></li><li><a href="https://www.bayut.com/mybayut/hajar-mountains-uae/" target="_blank" rel="noopener nofollow">Bayut — جبال الحجر في الإمارات: الأودية والحقائق والجيولوجيا وغيرها</a></li><li><a href="https://visitrasalkhaimah.com/location/place/jebel-jais/" target="_blank" rel="noopener nofollow">Visit Ras Al Khaimah — جبل جيس</a></li><li><a href="https://en.wikipedia.org/wiki/Jebel_Jais" target="_blank" rel="noopener nofollow">ويكيبيديا — جبل جيس</a></li><li><a href="https://visitrasalkhaimah.com/blog/wadi-naqab-hike/" target="_blank" rel="noopener nofollow">Visit Ras Al Khaimah — مسار وادي نقب</a></li><li><a href="https://en.wikipedia.org/wiki/Wadi_Naqab" target="_blank" rel="noopener nofollow">ويكيبيديا — وادي نقب</a></li><li><a href="https://en.wikipedia.org/wiki/Jebel_Hafeet" target="_blank" rel="noopener nofollow">ويكيبيديا — جبل حفيت</a></li><li><a href="https://en.wikipedia.org/wiki/Hatta,_United_Arab_Emirates" target="_blank" rel="noopener nofollow">ويكيبيديا — حتا، الإمارات العربية المتحدة</a></li><li><a href="https://en.wikipedia.org/wiki/Wadi_Wurayah" target="_blank" rel="noopener nofollow">ويكيبيديا — وادي الوريعة</a></li><li><a href="https://www.khaleejtimes.com/travel/uae-attractions/how-to-visit-wadi-wurayah-fujairah" target="_blank" rel="noopener nofollow">Khaleej Times — وادي الوريعة في الفجيرة: كيف تزوره</a></li><li><a href="https://www.thenationalnews.com/news/uae/2026/07/25/uaes-wadi-wurayah-national-park-added-to-unesco-world-heritage-list/" target="_blank" rel="noopener nofollow">The National — إضافة متنزه وادي الوريعة الوطني إلى قائمة اليونسكو للتراث العالمي</a></li><li><a href="https://gulfnews.com/uae/weather/heavy-rain-in-uae-waterfalls-in-fujairah-rocks-fall-on-roads-1.500313674" target="_blank" rel="noopener nofollow">Gulf News — أمطار غزيرة في الإمارات: شلالات في الفجيرة وصخور تتساقط على الطرق</a></li></ol><p class="lg-credit2">الصورة: <a href="https://commons.wikimedia.org/wiki/File:Jebel_Jais_mountain_wall.jpg" target="_blank" rel="noopener nofollow">Angela Manthorpe</a>، <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener nofollow">CC BY-SA 4.0</a>، ويكيميديا كومنز (بحجم مصغّر)</p></div></details>
+    <section class="lg-wear lg-rise" aria-labelledby="lg-wear-h"><h2 id="lg-wear-h">ارتدِ هذا المكان</h2>
+    <a class="lg-wear-p" href="/ar/products/hajar-mountains-oversized/"><img src="/shirts/hajar-lake-back-her.webp" alt="" width="96" height="120" loading="lazy" decoding="async"><span><b>جبال الحجر — أوفرسايز</b><span class="sb-price" data-handle="hajar-mountains-oversized" data-aed="199">199 درهمًا</span><i>شاهد التيشيرت &larr;</i></span></a>
+    <p class="lg-wear-k">مكانان آخران رسمناهما</p><div class="lg-wear-m"><a href="/ar/locations/al-jazirah-al-hamra/"><b>الجزيرة الحمراء</b><span>تيشيرت غوّاص اللؤلؤ في الحمرا — ريلاكسد</span></a><a href="/ar/locations/snoopy-island/"><b>جزيرة سنوبي</b><span>تيشيرت شعاب العقة — ريلاكسد</span></a></div>
+  </section>
     <section class="related lg-rise"><h2>بالقرب من جبال الحجر</h2><div class="cards"><a class="card" data-id="wadi-naqab" data-cat="Mountains" data-em="Ras Al Khaimah" data-v="high-clearance" data-diff="Hard" data-m="222100000122" href="/ar/locations/wadi-naqab/"><span class="card-thumb" style="background-image:url('/uploads/thumbs/wadi-naqab.webp')" role="img" aria-label="مجرى وادي نقب الصخري بين جروف صخرية شاحبة شديدة الانحدار، وفيه شجرة سمر وحيدة"></span><span class="card-body"><strong>وادي نقب</strong><i class="lg-near">على بُعد نحو 5 كم</i><em>رأس الخيمة · جبال</em><span>وادٍ مهيب في جبال الحجر برأس الخيمة، فيه صخور حمراء للتسلق وبرك موسمية وسد صغير. مسار جبلي حقيقي، وخطر السيول المفاجئة فيه قائم بعد المطر.</span></span></a><a class="card" data-id="jabal-yanas" data-cat="Mountains" data-em="Ras Al Khaimah" data-v="4wd" data-diff="Moderate" data-m="222100000122" href="/ar/locations/jabal-yanas/"><span class="card-thumb" style="background-image:url('/uploads/thumbs/jabal-yanas.webp')" role="img" aria-label="شخص يمارس الهايكنغ يطلّ على قمم الحجر من جبل يانس تحت غروب برتقالي"></span><span class="card-body"><strong>جبل يانس</strong><i class="lg-near">على بُعد نحو 10 كم</i><em>رأس الخيمة · جبال</em><span>قمة وعرة في رأس الخيمة تصلها عبر طريق وادي نقب. فيها إطلالات الغروب على الحافة، وقرية جبلية قديمة، ونقطة تفتيش تعبرها دون رسوم.</span></span></a><a class="card" data-id="al-rams-beach" data-cat="Camping" data-em="Ras Al Khaimah" data-v="4wd" data-diff="Moderate" data-m="222100000122" href="/ar/locations/al-rams-beach/"><span class="card-thumb" style="background-image:url('/uploads/thumbs/al-rams-beach.webp')" role="img" aria-label="شاطئ الرمس"></span><span class="card-body"><strong>شاطئ الرمس</strong><i class="lg-near">على بُعد نحو 20 كم</i><em>رأس الخيمة · تخييم</em><span>شاطئ هادئ يصله جسر في أقصى شمال رأس الخيمة، على جزر السرايا. مياهه هادئة وضحلة للكاياك والتجديف، لكن استكشاف ما بعد أول امتداد من الرمال يتطلب سيارة دفع رباعي بإطارات مخفَّفة الضغط.</span></span></a><a class="card" data-id="wadi-kub" data-cat="Camping" data-em="Ras Al Khaimah / Fujairah" data-v="high-clearance" data-diff="Moderate" data-m="222100000122" href="/ar/locations/wadi-kub/"><span class="card-thumb" style="background-image:url('/uploads/thumbs/wadi-kub.webp')" role="img" aria-label="وادي كب"></span><span class="card-body"><strong>وادي كب</strong><i class="lg-near">على بُعد نحو 25 كم</i><em>رأس الخيمة / الفجيرة · تخييم</em><span>وادٍ هادئ للتخييم البرّي في جبال الحجر قرب مسافي، يمكن الوصول إليه عبر طريق قرقرة–غُب. فيه أشجار سدر عمرها قرن، وبرك صخرية بعد المطر، ولا توجد فيه أي مرافق.</span></span></a></div><p class="lg-all"><a href="/ar/places/">كل الأماكن على الخريطة &larr;</a></p></section>
     </div>
   </main><script>
@@ -2045,7 +2065,7 @@ body.dark-bg a:focus-visible,body.dark-bg button:focus-visible{outline-color:#CF
   addEventListener('keydown',function(e){if(e.key==='Escape')close();});})();</script>
 <script>/* time-limited notes (e.g. this month's dark-sky window) hide themselves once their date passes, even before the next build */(function(){var t=new Date().toISOString().slice(0,10);[].forEach.call(document.querySelectorAll('[data-until]'),function(e){if(t>e.getAttribute('data-until'))e.hidden=true;});})();</script>
 <!-- one cart and one sky for the whole site, so pages cannot drift apart -->
-<script src="/assets/sahra-cart.js?v=dbcd61f8" defer></script>
+<script src="/assets/sahra-cart.js?v=870a455c" defer></script>
 <script src="/assets/sahra-market.js?v=c24ef9ff" defer></script>
 <script>(function(){
 var cards=[].slice.call(document.querySelectorAll('.ig-card'));if(!cards.length&&!document.querySelector('.ig-foot-card'))return;

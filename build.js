@@ -415,6 +415,42 @@ function miniTee(placeSlug) {
   const img = cardShots(p)[0];
   return `<aside class="minitee"><a class="minitee-img" href="/products/${p.id}/" tabindex="-1" aria-hidden="true">${img ? `<img src="${esc(img[0])}" alt="" width="72" height="90" loading="lazy" decoding="async">` : ''}</a><div class="minitee-txt"><span class="minitee-eye">The tee drawn from this place</span><b>${esc(p.name)}</b><span class="minitee-sub"><span class="sb-price" data-handle="${esc(p.id)}" data-aed="${esc(String(p.price))}">AED ${esc(String(p.price))}</span></span></div><a class="minitee-go" href="/products/${p.id}/">See the tee &rarr;</a></aside>`;
 }
+/* 17 Dec 2026 (r197; 18 Dec website handoff, panel review; Faheem chose "Guides: product up top"). Guide readers from Google
+   met the matching piece six screens down on Khor Fakkan, Hajar and Ras Al Khor. Every guide with a piece of its own now
+   opens with it (the strip at the top of the page), with the delivery and returns line, and closes with "Wear this place".
+   The fit a guide leads with is the one asked for in the handoff, unless that fit has one size or none left, when the
+   design's fit with the most sizes in stock takes its place (content/stock.json, refreshed at every build). */
+const TOP_PIECE = { 'liwa': 'liwa-falcon-hoodie-oversized', 'hajar-mountains': 'hajar-mountains-oversized', 'khor-fakkan-beach': 'khor-fakkan-bay-tee-oversized', 'ras-al-khor': 'ras-al-khor-hoodie' };
+const TOP_EYE = { 'hajar-mountains': 'The tee drawn from these mountains' };
+const STOCK_NOW = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'stock.json'), 'utf8')).stock || {}; } catch (e) { return {}; } })();
+function sizesIn(h) { const s = STOCK_NOW[h]; return s ? Object.keys(s).filter(k => s[k]).length : 4; }
+function pieceInfo(h) {
+  const f = PRODUCTS_ALL.find(x => x.id === h);
+  if (f) { const im = cardShots(f)[0]; return { h, name: f.name, price: f.price, img: im ? im[0] : '', noun: /hoodie/i.test(f.name) ? 'hoodie' : 'tee' }; }
+  const PO = require('./preorder-page.js'), p = PO.products().find(x => x.handle === h);
+  if (!p || !PO.onSale(p)) return null;
+  const im = (p.images || [])[0];
+  return { h, name: p.plain || p.name, price: p.price, img: im ? `/assets/preorder/${im.k}-480.webp` : '', noun: /hoodie/i.test(p.kind || p.name) ? 'hoodie' : 'tee' };
+}
+function topPieceFor(l) {
+  if (!l || !l.id) return null;
+  const PO = require('./preorder-page.js');
+  let h = TOP_PIECE[l.id] || (PRODUCT_BY_PLACE[l.id] && PRODUCT_BY_PLACE[l.id].id) || ((PO.pieceFor(l.id) || {}).handle) || '';
+  if (!h) return null;
+  if (sizesIn(h) <= 1) {
+    const base = x => x.replace(/-(regular|oversized|super-oversized)$/, '');
+    const sib = PRODUCTS_ALL.map(x => x.id).concat(PO.products().filter(PO.onSale).map(x => x.handle))
+      .filter(x => x !== h && base(x) === base(h) && pieceInfo(x)).sort((a, b) => sizesIn(b) - sizesIn(a))[0];
+    if (sib && sizesIn(sib) > sizesIn(h)) h = sib;
+  }
+  const info = pieceInfo(h);
+  return info ? Object.assign(info, { eye: TOP_EYE[l.id] || `The ${info.noun} drawn from this place` }) : null;
+}
+const SHIP_LINE = '<span class="sb-ship-uae">Free next-working-day UAE delivery over AED 100 &middot; free 30-day returns</span><span class="sb-ship-gcc">GCC delivery in 3&ndash;5 working days &middot; 30-day returns</span><span class="sb-ship-intl">Worldwide delivery &middot; 30-day returns</span>';
+function topTee(l) {
+  const t = topPieceFor(l); if (!t) return '';
+  return `<aside class="minitee" data-top="${esc(t.h)}"><a class="minitee-img" href="/products/${t.h}/" tabindex="-1" aria-hidden="true">${t.img ? `<img src="${esc(t.img)}" alt="" width="72" height="90" loading="lazy" decoding="async">` : ''}</a><div class="minitee-txt"><span class="minitee-eye">${esc(t.eye)}</span><b>${esc(t.name)}</b><span class="minitee-sub"><span class="sb-price" data-handle="${esc(t.h)}" data-aed="${esc(String(t.price))}">AED ${esc(String(t.price))}</span></span><span class="minitee-ship">${SHIP_LINE}</span></div><a class="minitee-go" href="/products/${t.h}/">See the ${t.noun} &rarr;</a></aside>`;
+}
 function shopBlock(l) {
   const place = (l && l.name)
     ? `Original tees inspired by real places like ${esc(l.name)} — every design carries a place.`
@@ -1590,7 +1626,7 @@ function locCard(l) {
    motion). Markup, graphics and the client script live in places-page.js; the facts
    live in content/locations/<id>.json, each with its sources. */
 const PLACE_CTX = { locations, PRODUCT_BY_PLACE, PRODUCTS_ALL, DESIGNS, CAT_BG, CAT_HASH, WEATHER_KEY,
-  teeBlock, miniTee, cardShots, withProductLink, newsletterBlock, locCard, faqsFor };
+  teeBlock, miniTee, cardShots, withProductLink, newsletterBlock, locCard, faqsFor, topTee, topPieceFor };
 const renderLocationPage = l => {
   const canonical = `${SITE}/locations/${l.id}/`;
   const title = l.seoTitle || `${l.name}: ${l.category} in ${l.emirate}, UAE | Sahra & Beyond`;
@@ -2382,6 +2418,9 @@ LANDINGS.forEach(L => {
     <div class="content">${withProductLink(paras(L.intro), L.productLink)}</div>
     ${L.pick.length ? `<h2>Our top picks</h2><div class="cards">${L.pick.map(locCard).join('')}</div>` : ''}
     ${L.compare && L.pick.length ? `<section class="guide-sec"><h2>The beaches side by side</h2><div class="cmp-wrap" style="overflow-x:auto"><table class="cmp" style="border-collapse:collapse;width:100%;min-width:560px;font-size:14px"><thead><tr>${['Beach', 'Emirate', 'Sea', 'Getting there', 'Toilets', 'Best months'].map(h => `<th style="text-align:left;padding:8px 10px;border-bottom:2px solid rgba(17,26,31,.2)">${h}</th>`).join('')}</tr></thead><tbody>${L.pick.map(l => { const a = (l.access || {}).vehicle, f = (l.facilities || {}).toilets; const V = { '2wd': 'Any car', '4wd': '4x4', boat: 'Boat', 'on-foot': 'Car, then on foot', 'high-clearance': 'High-clearance car' }; const T = { yes: 'Yes', no: 'No', some: 'Some', nearby: 'Nearby' }; return `<tr>${[`<a href="/locations/${l.id}/">${esc(l.name)}</a>`, esc(l.emirate), Number(l.lng) > 56.2 ? 'Gulf of Oman' : 'Arabian Gulf', V[a] || 'See guide', T[f] || 'Not confirmed', esc(l.season || '')].map(c => `<td style="padding:8px 10px;border-bottom:1px solid rgba(17,26,31,.1)">${c}</td>`).join('')}</tr>`; }).join('')}</tbody></table></div><p style="font-size:13px;opacity:.8">Taken from each beach's guide; open a guide for the detail and its sources.</p></section>` : ''}
+    ${/* r197 (17 Dec 2026, 18 Dec handoff; Faheem chose "Trail on hubs"): the hiking, wadi and mountain hubs name the running
+       and trail wear, as the mountain and wadi place guides do (names only, no claims: the Sahra Trail rule) */
+      /^(hiking|wadis|mountain-escapes|hatta-guide)$/.test(L.slug) ? `<nav class="hub-tw" aria-label="Running and trail wear"><h2>What to wear on the trail</h2><p>Running and trail wear designed in the UAE, from Sahra Trail.</p><div><a href="/products/sahra-trail-tee/">Sahra Trail Tee &rarr;</a><a href="/products/sahra-trail-2-in-1-short/">2-in-1 Running Shorts &rarr;</a><a href="/products/sahra-trail-kit/">The Kit &rarr;</a><a href="/activewear/">All activewear &rarr;</a></div></nav><style>.hub-tw{margin:22px 0}.hub-tw p{margin:0 0 10px;font-size:15px;line-height:1.5;color:#444F52}.hub-tw div{display:flex;flex-wrap:wrap;gap:8px}.hub-tw a{display:inline-block;padding:9px 14px;border:1px solid rgba(17,26,31,.18);background:#fff;color:#111A1F;font-size:14px;text-decoration:none}.hub-tw a:hover{border-color:#3B2F5C}</style>` : ''}
     ${sectionsHtml}
     ${IG.railHtml(IG.forGuide('/' + L.slug + '/'), { title: 'From our Instagram' })}
     ${Array.isArray(L.related) && L.related.length ? `<section class="guide-sec"><h2>Related guides</h2><nav class="catnav" aria-label="Related guides">${L.related.map(r => `<a href="${r[0]}"><b>${esc(r[1])}</b><span>${esc(r[2] || '')}</span></a>`).join('')}</nav></section>` : ''}
@@ -2517,6 +2556,7 @@ function contactWays() {
 
     <section class="guide-sec"><h2>The name</h2><div class="content">
       <p>&ldquo;Sahra&rdquo; &mdash; <span lang="ar" dir="rtl">صحراء</span> &mdash; means desert in Arabic. &ldquo;Beyond&rdquo; is everything else the Emirates hold once you leave the tarmac behind: the wadis, the mountains, the coast and the quiet. That is the invitation. Come and see it, then wear it.</p>
+      <p>You may also see us written as Sahra and Beyond. Our shop is online at <a href="/">sahraandbeyond.ae</a>, and journalists will find the brand in brief on our <a href="/press/">press page</a>.</p>
     </div></section>
 
     ${shopBlock(null)}
@@ -3960,17 +4000,21 @@ COMMERCE.forEach(P => {
     const PLACES = [
       ['Al Quaa, Al Ain', 'Al Quaa Galaxy Tee', 'One of the darkest skies you can drive to; printed direct to garment', '/locations/al-quaa-desert/'],
       ['Wadi Naqab, Ras Al Khaimah', 'Hajar Mountains Tee', 'The peaks above the wadi; printed direct to garment', '/locations/wadi-naqab/'],
-      ['Liwa', 'Empty Quarter Tee', 'The edge of the Rub al Khali; embroidered', '/locations/liwa/'],
+      ['Liwa', 'Empty Quarter Tee and Liwa Falcon Hoodie', 'The edge of the Rub al Khali; the tee embroidered, the hoodie a saker falcon printed across the back', '/locations/liwa/'],
       ['Khor Fakkan', 'Khor Fakkan Bay Tee and Hoodie', 'The east-coast bay and its corniche', '/locations/khor-fakkan-beach/'],
       ['Al Jazirah Al Hamra, Ras Al Khaimah', 'Al Hamra Pearl Diver Tee', 'The old pearling village', '/locations/al-jazirah-al-hamra/'],
       ['Al Aqah, Fujairah', 'Al Aqah Reef Tee', 'The reef off the Fujairah shore', '/fujairah-beaches/'],
       ['Al Qudra, Dubai', 'Al Qudra Lakes Tee', 'The desert lakes south of the city', '/locations/love-lake/'],
       ['Ras Al Khor, Dubai', 'Ras Al Khor Hoodie', 'The flamingo reserve at the head of the creek', '/locations/ras-al-khor/']
     ];
+    /* r197 (17 Dec 2026, 18 Dec handoff; Faheem chose "Press page and brand names"): the lockup, the one-line boilerplate, the
+       name as people spell it, best sellers (the homepage eight) and the Passport */
+    const PRESS_BEST = ['liwa-falcon-hoodie-oversized', 'ras-al-khor-hoodie', 'sahra-trail-kit', 'khor-fakkan-bay-tee-regular', 'barr-and-bahr-hoodie', 'hajar-mountains-regular', 'empty-quarter-regular', 'al-aqah-reef-tee-regular'];
     const h1 = 'Press', title = 'Press and Media | Sahra & Beyond, a Clothing Brand from the UAE';
     const desc = 'Press information for Sahra & Beyond, a clothing brand designed in the UAE: the brand in brief, the place behind each design, prices, photographs and the press contact.';
     const facts = [
-      ['Brand', 'Sahra &amp; Beyond (<span lang="ar">صحراء وما بعدها</span>), with Sahra Trail, its activewear line'],
+      ['Brand', 'Sahra &amp; Beyond (<span lang="ar">صحراء وما بعدها</span>), also written Sahra and Beyond, with Sahra Trail, its activewear line'],
+      ['Website', '<a href="/" dir="ltr">sahraandbeyond.ae</a>'],
       ['What it makes', 'T-shirts, polos and hoodies drawn from real places in the UAE, and running and hiking wear'],
       ['Ranges', 'The Founding Edition (three tees and the Sahra Polo); Sahel, the Coast Edition (nine pieces); Sahra Trail'],
       ['Prices', `Tees from AED ${minTee}; any two AED 199 tees for AED 359; hoodies AED ${hoodie ? hoodie.price : 229}`],
@@ -3994,7 +4038,10 @@ COMMERCE.forEach(P => {
   </section>
   <main>
     <div class="content press">
+      <p class="press-lock"><img src="/logo/mark-full-dark.png" alt="Sahra &amp; Beyond" width="375" height="160"></p>
       <p>Sahra &amp; Beyond is a clothing brand from the UAE. Every design starts at a real place in the Emirates, the kind people drive out to on a weekend, and each one has a free guide on this site to getting there. This page is for journalists, editors and creators. Everything on it may be quoted.</p>
+      <h2>In one line</h2>
+      <p class="press-bp">Sahra &amp; Beyond: Wear a place, not a logo. Designed in the UAE for everyone who loves it.</p>
       <h2>In brief</h2>
       <dl class="press-facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
       <h2>The place behind each design</h2>
@@ -4003,14 +4050,17 @@ COMMERCE.forEach(P => {
       <p><b>Gifts that are not souvenirs.</b> For Christmas, a leaving gift or a visitor: a tee drawn from a place they have been, rather than a skyline and a camel. See our <a href="/christmas-gifts/">Christmas gifts</a> and <a href="/gifts/">gifts from the UAE</a>.</p>
       <p><b>A t-shirt you can visit.</b> Each design comes with a guide to its place: how to get there, when to go and what to pack. <a href="/places/">All places</a>.</p>
       <p><b>Running and hiking in the UAE.</b> Sahra Trail makes a running tee and 2-in-1 shorts for the Hajar trails, with <a href="/trail/hikes/">eleven UAE hikes, graded</a>.</p>
-      <h2>Photographs and samples</h2>
-      <p>We can send high-resolution product and lifestyle photographs, and samples for review, on request.</p>
+      <p><b>A passport for the places.</b> The <a href="/passport/">Sahra Passport</a> gives a stamp, and store credit, for each place a customer visits.</p>
+      <h2>Best sellers</h2>
+      <ul class="press-best">${PRESS_BEST.map(h => pieceInfo(h)).filter(Boolean).map(t => `<li><a href="/products/${t.h}/">${esc(t.name)}</a>, AED ${esc(String(t.price))}</li>`).join('')}</ul>
+      <h2>Photographs, logo and samples</h2>
+      <p>We can send high-resolution product and lifestyle photographs, the logo, and samples for review, on request.</p>
       <h2>Press contact</h2>
       <p>Email <a href="mailto:hello@sahraandbeyond.ae">hello@sahraandbeyond.ae</a> with "Press" in the subject line.</p>
     </div>
     <p class="back"><a href="/shop/">All products &rarr;</a></p>
   </main>
-  <style>.press-facts{display:grid;gap:0;margin:0 0 8px;border-top:1px solid currentColor;border-color:rgba(0,0,0,.12)}.press-facts>div{display:grid;grid-template-columns:minmax(110px,30%) 1fr;gap:12px;padding:10px 0;border-bottom:1px solid rgba(0,0,0,.12)}.press-facts dt{font-weight:600}.press-facts dd{margin:0}.press-tw{overflow-x:auto;margin:0 0 8px}.press-t{border-collapse:collapse;width:100%;font-size:.95em}.press-t th,.press-t td{text-align:start;vertical-align:top;padding:9px 10px 9px 0;border-bottom:1px solid rgba(0,0,0,.12)}.press-t th{font-weight:600}@media (max-width:520px){.press-facts>div{grid-template-columns:1fr;gap:2px}}</style>`;
+  <style>.press-lock img{width:180px;height:auto;display:block;margin:0 0 6px}.press-bp{font-size:1.15em;font-weight:600}.press-best{padding-left:1.1em}.press-best li{margin:4px 0}.press-facts{display:grid;gap:0;margin:0 0 8px;border-top:1px solid currentColor;border-color:rgba(0,0,0,.12)}.press-facts>div{display:grid;grid-template-columns:minmax(110px,30%) 1fr;gap:12px;padding:10px 0;border-bottom:1px solid rgba(0,0,0,.12)}.press-facts dt{font-weight:600}.press-facts dd{margin:0}.press-tw{overflow-x:auto;margin:0 0 8px}.press-t{border-collapse:collapse;width:100%;font-size:.95em}.press-t th,.press-t td{text-align:start;vertical-align:top;padding:9px 10px 9px 0;border-bottom:1px solid rgba(0,0,0,.12)}.press-t th{font-weight:600}@media (max-width:520px){.press-facts>div{grid-template-columns:1fr;gap:2px}}</style>`;
     write('press/index.html', shell({ title, desc, canonical, jsonld, bodyHtml: html, activeNav: 'none', bodyClass: 'buy-page ls-page' }));
   }
 
@@ -5893,6 +5943,31 @@ applyOpenAIPixel();   /* 3 Dec 2026: the same second pass for the OpenAI Ads pix
     if (out !== src) { fs.writeFileSync(f, out); touched++; }
   }
   console.log(`  ✓ WebP: ${refs} image reference(s) on ${touched} page(s)`);
+})();
+
+/* 17 Dec 2026 (r197; 18 Dec website handoff; Faheem chose "Add the search icon"): the header search reads one small index,
+   written here on every build: the pieces on sale (sold-out pieces left out, content/stock.json), every place guide, and
+   the collections. Arabic names come from the Emirati-reviewed mirror dictionaries and the place files. The icon and the
+   panel live in assets/sahra-nav.js; the index loads only when someone taps the icon. */
+(function searchIndex() {
+  const dict = {};
+  try { for (const f of fs.readdirSync(path.join(ROOT, 'content', 'ar-mirror'))) if (/^t\d+\.json$/.test(f)) Object.assign(dict, JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'ar-mirror', f), 'utf8'))); } catch (e) {}
+  const arOf = t => dict[t] || dict[String(t).replace(/&/g, '&amp;')] || '';
+  const arUrl = u => fs.existsSync(path.join(ROOT, 'ar', u.replace(/^\//, ''), 'index.html')) ? '/ar' + u : '';
+  const out = [], seen = new Set();
+  /* the Arabic name: the dictionary entry, else the h1 of the page's Arabic twin (built by the mirror) */
+  const arH1 = u => { try { const m = fs.readFileSync(path.join(ROOT, 'ar', u.replace(/^\//, ''), 'index.html'), 'utf8').match(/<h1[^>]*>([\s\S]*?)<\/h1>/); return m ? m[1].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim() : ''; } catch (e) { return ''; } };
+  const plain = x => String(x || '').replace(/&mdash;/g, '\u2014').replace(/&ndash;/g, '\u2013').replace(/&rsquo;/g, '\u2019').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&');
+  const add = (k, t, u, kw) => { if (seen.has(u)) return; seen.add(u); out.push({ k, t: plain(t), a: plain(arOf(t) || (/[\u0600-\u06ff]/.test(arH1(u)) ? arH1(u) : '')), u, ua: arUrl(u), w: plain(kw) }); };
+  const soldOut = h => { const st = STOCK_NOW[h]; return !!st && Object.keys(st).length > 0 && Object.keys(st).every(x => !st[x]); };
+  PRODUCTS_ALL.filter(p => !soldOut(p.id)).forEach(p => add('p', p.name, `/products/${p.id}/`, [p.placeName, p.garment, p.fit, 'tee t-shirt', p.colour].filter(Boolean).join(' ')));
+  const PO = require('./preorder-page.js');
+  PO.products().filter(PO.onSale).filter(p => !soldOut(p.handle)).forEach(p => add('p', p.plain || p.name, `/products/${p.handle}/`, [(p.place || [])[0], p.kind, p.fitLabel, p.colour, p.line === 'trail' ? 'sahra trail running activewear' : ''].filter(Boolean).join(' ')));
+  locations.forEach(l => { add('l', l.name, `/locations/${l.id}/`, [l.emirate, l.category, l.area].filter(Boolean).join(' ')); if (l.nameAr) out[out.length - 1].a = l.nameAr; });
+  [['T-shirts', '/t-shirts/'], ['Hoodies', '/hoodies/'], ['Polos', '/polos/'], ['Activewear', '/activewear/', 'sahra trail running'], ['All products', '/shop/'], ['Sahel, the Coast Edition', '/sahel/'], ['Gifts', '/gifts/'], ['Christmas gifts', '/christmas-gifts/'], ['All places', '/places/'], ['The Sahra Passport', '/passport/'], ['Size guide', '/size-guide/', 'sizes fit chart']]
+    .forEach(([t, u, kw]) => add('c', t, u, kw));
+  fs.writeFileSync(path.join(ROOT, 'search-index.json'), JSON.stringify(out));
+  console.log(`  ✓ search index: ${out.length} entries`);
 })();
 
 /* ==========================================================================

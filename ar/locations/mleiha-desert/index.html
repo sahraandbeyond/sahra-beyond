@@ -990,6 +990,13 @@ html:has(.lg-tabs){scroll-padding-top:calc(var(--lg-hdr,67px) + 64px)}
 /* answer box (SEO plan, 1 Oct 2026): the questions people search, answered in the first screen of the guide */
 .lg-notice{background:#E9ECE6;border:1px solid #CFDAD5;border-radius:0;padding:12px 16px;margin:0 0 14px;font-size:15px;line-height:1.5;color:#111A1F}
 .lg-notice strong{color:#3B2F5C}
+.lg-wear{margin:26px 0 18px;padding:18px;background:#fff;border:1px solid rgba(17,26,31,.14)}.lg-wear h2{font-family:SB Display,SB Display Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.04em;font-size:22px;font-weight:600;margin:0 0 12px;color:#111A1F}
+.lg-wear-p{display:flex;gap:14px;align-items:center;color:#111A1F;text-decoration:none}.lg-wear-p img{flex:none;width:96px;height:120px;object-fit:cover;background:#BFC6C0}.lg-wear-p>span{display:flex;flex-direction:column;gap:4px;font-size:15px}.lg-wear-p b{font-size:17px;font-weight:600}.lg-wear-p i{font-style:normal;font-weight:600;color:#3B2F5C;text-decoration:underline;text-underline-offset:3px}
+.lg-wear-k{margin:16px 0 8px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#444F52}.lg-wear-m{display:grid;grid-template-columns:1fr 1fr;gap:8px}.lg-wear-m a{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border:1px solid rgba(17,26,31,.18);color:#111A1F;text-decoration:none;font-size:14px}.lg-wear-m a span{color:#444F52;font-size:13px}.lg-wear-m a:hover{border-color:#3B2F5C}
+.minitee-ship{display:block;font-size:13px;line-height:1.35;color:#444F52;margin-top:2px}
+html body .lg-hero .lg-credit{top:auto;bottom:56px;right:12px;max-width:60%;font-size:11px!important;line-height:1.35!important;letter-spacing:0!important;text-transform:none!important}
+@media(max-width:560px){html body .lg-hero .lg-credit{bottom:44px;max-width:calc(100% - 24px)}}
+.lg-hero-tee{display:inline-block;margin:2px 0 12px;padding:9px 14px;background:#E9ECE6;color:#111A1F!important;font:600 14px/1.25 Archivo,SB Fallback,system-ui,sans-serif;text-decoration:none!important;border:0}.lg-hero-tee:hover{background:#fff}.lg-hero-tee:focus-visible{outline:2px solid #E9ECE6;outline-offset:3px}
 .lg-guides{margin:18px 0}.lg-guides h2{font-family:SB Display,SB Display Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.04em;font-size:22px;font-weight:600;margin:0 0 8px;color:#111A1F}.lg-guides div{display:flex;flex-wrap:wrap;gap:8px}.lg-guides a{display:inline-block;padding:9px 14px;border:1px solid rgba(17,26,31,.18);border-radius:0;background:#fff;color:#111A1F;font-size:14px;text-decoration:none}.lg-guides a:hover{border-color:#3B2F5C}.lg-tw p{margin:0 0 10px;font-size:15px;line-height:1.5;color:#444F52}
 .lg-quick{background:#fff;border:1px solid var(--lg-line,rgba(17,26,31,.12));border-radius:0;padding:18px 20px;margin:0 0 18px}
 .lg-quick h2{font-family:SB Display,SB Display Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.04em;font-size:24px;font-weight:600;margin:0 0 10px;color:var(--lg-ink,#111A1F)}
@@ -1133,7 +1140,7 @@ html[lang=ar] .rv-text[lang=en]{direction:ltr;text-align:left}
 
 </style>
 <link rel="stylesheet" href="/assets/sahra-sky.css?v=c8e27f84">
-<link rel="stylesheet" href="/assets/sahra-cart.css?v=4c4490e5">
+<link rel="stylesheet" href="/assets/sahra-cart.css?v=18bc1f3b">
 
 <link rel="alternate" hreflang="en" href="https://www.sahraandbeyond.ae/locations/mleiha-desert/">
 <link rel="alternate" hreflang="ar" href="https://www.sahraandbeyond.ae/ar/locations/mleiha-desert/">
@@ -1142,8 +1149,8 @@ html[lang=ar] .rv-text[lang=en]{direction:ltr;text-align:left}
 <script src="/assets/sahra-ar-ui.js?v=7ad5209f" defer></script>
 <link rel="stylesheet" href="/assets/sahra-welcome.css?v=c7f1e114">
 <script src="/assets/sahra-welcome.js?v=f46aba11" data-sbw defer></script>
-<link rel="stylesheet" href="/assets/sahra-nav.css?v=1fa0edd5">
-<script src="/assets/sahra-nav.js?v=10b84367" data-sbn defer></script>
+<link rel="stylesheet" href="/assets/sahra-nav.css?v=faba0833">
+<script src="/assets/sahra-nav.js?v=37d635c1" data-sbn defer></script>
 <link rel="preload" href="/assets/fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/sahra-system.css?v=2013b8b0">
 <script src="/assets/sahra-measure.js?v=994865e3" defer></script>
@@ -1697,6 +1704,14 @@ html:not([dir="rtl"]) body .place-band h2{font-family:SB Display,SB Display Fall
 body.feed-page .crumbs,body.feed-page .crumbs a{color:#5A6568!important}
 /* a focus ring on a dark page is sand, not clay (clay on ink measures 2:1) */
 body.dark-bg a:focus-visible,body.dark-bg button:focus-visible{outline-color:#CFDAD5!important}
+/* 17 Dec 2026 (r197, readability; Faheem chose "Readability fixes" after the UX panel): the smallest grey text a shopper
+   reads (card place labels, fit measurements, delivery lines, payment marks, tags) goes to 13px and the darker #444F52
+   (7.9:1 on Salt Flat). Wrapper classes that sit inside bigger text take max(13px, 1em) so they never shrink it. The
+   logo lockup and photo credits keep their own sizes. */
+html body .pcard-place,html body .ss-fitm,html body .lg-gk,html body .lg-near,html body .lg-gs,html body .ss-eb,html body .ss-eb a,html body .ss-eb span,html body .ss-k,html body .ss-next-t small,html body .p7-e,html body .new-b,html body .cyc-worn,html body .foot-pay,html body .links .foot-pay,html body .ig-eyebrow,html body .ssb-ex,html body .po-tabby-fine,html body .lg-slide span,html body .pack-grp-title,html body .pk-qty,html body .minitee-eye,html body .spb-k,html body .rv-src,html body .rv-src a,html body .foot-tag,html body .foot-notop{font-size:13px!important}
+html body .sb-ship-uae,html body .sb-ship-gcc,html body .sb-ship-intl,html body .sb-curhint,html body .st02{font-size:max(13px,1em)!important}
+html body .pcard-place,html body .ss-fitm,html body .lg-gk,html body .lg-near,html body .lg-gs,html body .lg-slide span,html body .ssz caption{color:#444F52}
+html body .ssz small{font-size:13px;color:#444F52}
 </style>
 </head>
 <body class="lg-page"><a class="sb-skip" href="#sb-main">انتقل إلى المحتوى</a>
@@ -1713,6 +1728,7 @@ body.dark-bg a:focus-visible,body.dark-bg button:focus-visible{outline-color:#CF
       <h1>مليحة</h1>
       <p class="lg-ar" lang="ar" dir="rtl">مليحة</p>
       <p class="lede">المنطقة الوسطى، الشارقة، حول جبل فاية وممر صحراء مليحة – فاية، قرب الذيد</p>
+      
       <div class="lg-chips"><span>كثبان</span><span>متوسط</span><span>الأفضل من أكتوبر إلى أبريل</span></div>
       <div class="lg-hero-row"><div class="wx" id="wx" data-lat="25.1264" data-lng="55.8575">جارٍ تحميل حالة الطقس…</div>
       <button type="button" id="share-btn" class="lg-share"><svg class="lg-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg> شارك هذا المكان</button></div>
@@ -1835,6 +1851,7 @@ body.dark-bg a:focus-visible,body.dark-bg button:focus-visible{outline-color:#CF
     
     <nav class="lg-guides lg-rise" aria-label="أدلة تتناول مليحة"><h2>أدلة تشمل مليحة</h2><div><a href="/ar/stargazing/">أفضل الأماكن لمشاهدة مجرة درب التبانة في الإمارات &larr;</a><a href="/ar/desert-safari/">سفاري الصحراء وأفضل مواقع الكثبان في الإمارات &larr;</a></div></nav>
     <details class="lg-fold lg-srcf lg-rise" id="sources"><summary><span class="lg-fi"><svg class="lg-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span><span class="lg-ft"><b>المصادر</b><small>من أين جاءت المعلومات في هذه الصفحة</small></span><span class="lg-fx" aria-hidden="true"></span></summary><div class="lg-fb"><ol class="lg-src"><li><a href="https://en.wikipedia.org/wiki/Mleiha" target="_blank" rel="noopener nofollow">ويكيبيديا — مليحة</a></li><li><a href="https://en.wikipedia.org/wiki/Mleiha_Archaeological_Centre" target="_blank" rel="noopener nofollow">ويكيبيديا — مركز مليحة للآثار</a></li><li><a href="https://www.visitsharjah.com/activities/adventure/mleiha-national-park/" target="_blank" rel="noopener nofollow">Visit Sharjah — متنزه مليحة الوطني</a></li><li><a href="https://www.visitsharjah.com/regions/central-region/mleiha/" target="_blank" rel="noopener nofollow">Visit Sharjah — مدينة مليحة (المنطقة الوسطى)</a></li><li><a href="https://mleihanationalpark.com/" target="_blank" rel="noopener nofollow">متنزه مليحة الوطني (الموقع الرسمي)</a></li><li><a href="https://www.thenationalnews.com/news/uae/2025/07/11/sharjah-faya-unesco-world-heritage-status/" target="_blank" rel="noopener nofollow">The National — فاية في الشارقة تنال صفة التراث العالمي لدى اليونسكو</a></li><li><a href="https://whc.unesco.org/en/list/1735/" target="_blank" rel="noopener nofollow">مركز التراث العالمي لدى اليونسكو — المشهد الطبيعي القديم في فاية</a></li><li><a href="https://www.propertyfinder.ae/blog/mleiha-archaeological-centre/" target="_blank" rel="noopener nofollow">PropertyFinder — كل شيء عن مركز مليحة للآثار</a></li><li><a href="https://www.theroadreel.com/mleiha-travel-guide/" target="_blank" rel="noopener nofollow">The Road Reel — الدليل الشامل إلى مليحة وصخرة الأحافير</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Fossil_Rock,_UAE.jpg" target="_blank" rel="noopener nofollow">Wikimedia Commons — الصورة File:Fossil Rock, UAE.jpg</a></li></ol><p class="lg-credit2">الصورة: <a href="https://commons.wikimedia.org/wiki/File:Fossil_Rock,_UAE.jpg" target="_blank" rel="noopener nofollow">Johnhpbarlow</a>، <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener nofollow">CC BY-SA 4.0</a>، ويكيميديا كومنز (بحجم مصغّر)</p></div></details>
+    
     <section class="related lg-rise"><h2>بالقرب من مليحة</h2><div class="cards"><a class="card" data-id="wadi-showka" data-cat="Wadis" data-em="Ras Al Khaimah" data-v="2wd" data-diff="Easy" data-m="222200000122" href="/ar/locations/wadi-showka/"><span class="card-thumb" style="background-image:url('/uploads/thumbs/wadi-showka.webp')" role="img" aria-label="طبقات من قمم الحجر الضبابية كما تُرى من السفوح فوق وادي شوكة"></span><span class="card-body"><strong>وادي شوكة</strong><i class="lg-near">على بُعد نحو 20 كم</i><em>رأس الخيمة · أودية</em><span>وادٍ مناسب للعائلات في جبال الحجر برأس الخيمة، فيه متنزه سد مجاني وبرك موسمية بعد المطر ومسارات معلّمة، إضافة إلى مسارات أطول لمحبي المشي الجادين.</span></span></a><a class="card" data-id="big-red" data-cat="Dunes" data-em="Sharjah" data-v="2wd" data-diff="Moderate" data-m="222000000122" href="/ar/locations/big-red/"><span class="card-thumb" style="background-image:url('/uploads/thumbs/big-red.webp')" role="img" aria-label="سيارات دفع رباعي بين الكثبان الحمراء في المدام، قرب بيغ ريد"></span><span class="card-body"><strong>بيغ ريد</strong><i class="lg-near">على بُعد نحو 25 كم</i><em>الشارقة · كثبان</em><span>بيغ ريد كثيب رملي أحمر بارتفاع 60 إلى 100 م على طريق دبي – حتا عند المدام، من جهة الشارقة، وهو أشهر مكان في الإمارات للتطعيس والدراجات الرباعية والتزلج على الرمال.</span></span></a><a class="card" data-id="falaj-al-mualla-tower" data-cat="Heritage" data-em="Umm Al Quwain" data-v="2wd" data-diff="Easy" data-m="222100000122" href="/ar/locations/falaj-al-mualla-tower/"><span class="card-thumb" style="background-image:url('/uploads/thumbs/falaj-al-mualla-tower.webp')" role="img" aria-label="فلج المعلا"></span><span class="card-body"><strong>فلج المعلا</strong><i class="lg-near">على بُعد نحو 25 كم</i><em>أم القيوين · تراث</em><span>واحة تاريخية في أم القيوين، يعود حصنها إلى عام 1825، وتبرز أبراج مراقبتها المتناثرة من بين بساتين النخيل والصحراء المفتوحة. محطة هادئة أصيلة في رحلة تراثية أو صحراوية في الإمارات.</span></span></a><a class="card" data-id="half-desert" data-cat="Dunes" data-em="Dubai" data-v="2wd" data-diff="Easy" data-m="222100000122" href="/ar/locations/half-desert/"><span class="card-thumb" style="background-image:url('/uploads/thumbs/half-desert.webp')" role="img" aria-label="سيارة دفع رباعي على ضفة رملية فوق مياه ساكنة عند الغروب، قرب هاف ديزرت"></span><span class="card-body"><strong>هاف ديزرت</strong><i class="lg-near">على بُعد نحو 40 كم</i><em>دبي · كثبان</em><span>هاف ديزرت امتداد من طريق قديم قرب العوير غطّت الكثبان المتحركة نصف إسفلته، وهو وجهة سهلة ومحبوبة لتعلّم القيادة في الصحراء أو لتصوير الرمل وهو يستعيد الطريق.</span></span></a></div><p class="lg-all"><a href="/ar/places/">كل الأماكن على الخريطة &larr;</a></p></section>
     </div>
   <style>.pp-here{margin:18px 0;padding:14px 16px;border-radius:0;background:#CFDAD5;border:1px solid rgba(59,47,92,.2);font-size:15.5px;line-height:1.5;color:#111A1F}.pp-here a{color:inherit;text-decoration:none}.pp-here b{display:block;font:700 11px SB Label,SB Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.16em;letter-spacing:.12em;text-transform:uppercase;color:#3B2F5C;margin-bottom:4px}.pp-here span{text-decoration:underline;text-underline-offset:3px;color:#3B2F5C;font-weight:600}</style><p class="pp-here"><a href="/ar/passport/"><b>اختم هنا</b>مليحة نقطة تفتيش في جواز صحراء، وفيها تبحث عن بولو صحراء. اجمع الختم واحصل على رصيد بقيمة 15 درهمًا في المتجر. <span>كيف يعمل</span></a></p>
@@ -2019,7 +2036,7 @@ body.dark-bg a:focus-visible,body.dark-bg button:focus-visible{outline-color:#CF
   addEventListener('keydown',function(e){if(e.key==='Escape')close();});})();</script>
 <script>/* time-limited notes (e.g. this month's dark-sky window) hide themselves once their date passes, even before the next build */(function(){var t=new Date().toISOString().slice(0,10);[].forEach.call(document.querySelectorAll('[data-until]'),function(e){if(t>e.getAttribute('data-until'))e.hidden=true;});})();</script>
 <!-- one cart and one sky for the whole site, so pages cannot drift apart -->
-<script src="/assets/sahra-cart.js?v=dbcd61f8" defer></script>
+<script src="/assets/sahra-cart.js?v=870a455c" defer></script>
 <script src="/assets/sahra-market.js?v=c24ef9ff" defer></script>
 <script>(function(){
 var cards=[].slice.call(document.querySelectorAll('.ig-card'));if(!cards.length&&!document.querySelector('.ig-foot-card'))return;

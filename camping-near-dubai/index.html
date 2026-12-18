@@ -839,15 +839,15 @@ html[lang=ar] .rv-text[lang=en]{direction:ltr;text-align:left}
 
 </style>
 <link rel="stylesheet" href="/assets/sahra-sky.css?v=c8e27f84">
-<link rel="stylesheet" href="/assets/sahra-cart.css?v=4c4490e5">
+<link rel="stylesheet" href="/assets/sahra-cart.css?v=18bc1f3b">
 
 <link rel="alternate" hreflang="en" href="https://www.sahraandbeyond.ae/camping-near-dubai/">
 <link rel="alternate" hreflang="ar" href="https://www.sahraandbeyond.ae/ar/camping-near-dubai/">
 <link rel="alternate" hreflang="x-default" href="https://www.sahraandbeyond.ae/camping-near-dubai/">
 <link rel="stylesheet" href="/assets/sahra-welcome.css?v=c7f1e114">
 <script src="/assets/sahra-welcome.js?v=f46aba11" data-sbw defer></script>
-<link rel="stylesheet" href="/assets/sahra-nav.css?v=1fa0edd5">
-<script src="/assets/sahra-nav.js?v=10b84367" data-sbn defer></script>
+<link rel="stylesheet" href="/assets/sahra-nav.css?v=faba0833">
+<script src="/assets/sahra-nav.js?v=37d635c1" data-sbn defer></script>
 <link rel="preload" href="/assets/fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/sahra-system.css?v=2013b8b0">
 <script src="/assets/sahra-measure.js?v=994865e3" defer></script>
@@ -1401,6 +1401,14 @@ html:not([dir="rtl"]) body .place-band h2{font-family:SB Display,SB Display Fall
 body.feed-page .crumbs,body.feed-page .crumbs a{color:#5A6568!important}
 /* a focus ring on a dark page is sand, not clay (clay on ink measures 2:1) */
 body.dark-bg a:focus-visible,body.dark-bg button:focus-visible{outline-color:#CFDAD5!important}
+/* 17 Dec 2026 (r197, readability; Faheem chose "Readability fixes" after the UX panel): the smallest grey text a shopper
+   reads (card place labels, fit measurements, delivery lines, payment marks, tags) goes to 13px and the darker #444F52
+   (7.9:1 on Salt Flat). Wrapper classes that sit inside bigger text take max(13px, 1em) so they never shrink it. The
+   logo lockup and photo credits keep their own sizes. */
+html body .pcard-place,html body .ss-fitm,html body .lg-gk,html body .lg-near,html body .lg-gs,html body .ss-eb,html body .ss-eb a,html body .ss-eb span,html body .ss-k,html body .ss-next-t small,html body .p7-e,html body .new-b,html body .cyc-worn,html body .foot-pay,html body .links .foot-pay,html body .ig-eyebrow,html body .ssb-ex,html body .po-tabby-fine,html body .lg-slide span,html body .pack-grp-title,html body .pk-qty,html body .minitee-eye,html body .spb-k,html body .rv-src,html body .rv-src a,html body .foot-tag,html body .foot-notop{font-size:13px!important}
+html body .sb-ship-uae,html body .sb-ship-gcc,html body .sb-ship-intl,html body .sb-curhint,html body .st02{font-size:max(13px,1em)!important}
+html body .pcard-place,html body .ss-fitm,html body .lg-gk,html body .lg-near,html body .lg-gs,html body .lg-slide span,html body .ssz caption{color:#444F52}
+html body .ssz small{font-size:13px;color:#444F52}
 </style>
 </head>
 <body><a class="sb-skip" href="#sb-main">Skip to content</a>
@@ -1457,6 +1465,7 @@ html body .loc-hero.lh-ph.lh-ph .lede{font-size:clamp(17px,1.6vw,21px)!important
     <aside class="minitee"><a class="minitee-img" href="/products/al-quaa-galaxy-regular/" tabindex="-1" aria-hidden="true"><img src="/shirts/alquaa-dune-back.webp" alt="" width="72" height="90" loading="lazy" decoding="async"></a><div class="minitee-txt"><span class="minitee-eye">The tee drawn from this place</span><b>Al Quaa Galaxy — Regular</b><span class="minitee-sub"><span class="sb-price" data-handle="al-quaa-galaxy-regular" data-aed="199">AED 199</span></span></div><a class="minitee-go" href="/products/al-quaa-galaxy-regular/">See the tee &rarr;</a></aside>
     <div class="content"><p>You don't have to drive for hours to camp under a sky full of stars. Some of the best camping near Dubai is less than an hour from the city — quiet desert lakes, rolling dunes and wide-open sand where you can pitch a tent, light a fire and watch the sun go down.</p><p>This guide rounds up our favourite weekend camping spots within easy reach of Dubai, each with accurate GPS, the best season to go and a difficulty rating. Most are free, facility-free desert sites, so the trade-off for that solitude is coming fully self-sufficient.</p></div>
     <h2>Our top picks</h2><div class="cards"><a class="card" data-id="love-lake" data-cat="Camping" data-em="Dubai" data-v="2wd" data-diff="Easy" data-m="222211111222" href="/locations/love-lake/"><span class="card-thumb" style="background-image:url('/uploads/thumbs/love-lake.webp')" role="img" aria-label="Love Lake"></span><span class="card-body"><strong>Love Lake</strong><em>Dubai · Camping</em><span>Two heart-shaped artificial lakes in Dubai's Al Marmoom reserve, reached by paved road. A free photo, picnic and camping spot with resident birdlife.</span></span></a><a class="card" data-id="crescent-moon-lake" data-cat="Camping" data-em="Dubai" data-v="4wd" data-diff="Moderate" data-m="222200000222" href="/locations/crescent-moon-lake/"><span class="card-thumb" style="background-image:url('/uploads/thumbs/crescent-moon-lake.webp')" role="img" aria-label="An Arabian oryx crossing a sandy track in the Al Qudra desert"></span><span class="card-body"><strong>Crescent Moon Lake</strong><em>Dubai · Camping</em><span>A crescent-shaped artificial lake off the beaten track in Dubai's Al Qudra desert, known for oryx sightings at dawn. Reaching it needs a 4x4 — there's no paved road for the final stretch.</span></span></a><a class="card" data-id="desert-camping-lake-view" data-cat="Camping" data-em="Dubai" data-v="high-clearance" data-diff="Moderate" data-m="222000000122" href="/locations/desert-camping-lake-view/"><span class="card-thumb" style="background-image:url('/uploads/thumbs/desert-camping-lake-view.webp')" role="img" aria-label="A small tent pitched on sand among desert shrubs at dusk, Al Qudra"></span><span class="card-body"><strong>Al Qudra Desert Lake</strong><em>Dubai · Camping</em><span>A small, undocumented lake inside Dubai's Al Qudra Lakes cluster, a couple of kilometres from Love Lake — quieter than the named lakes nearby, with no facilities at all.</span></span></a><a class="card" data-id="big-red" data-cat="Dunes" data-em="Sharjah" data-v="2wd" data-diff="Moderate" data-m="222000000122" href="/locations/big-red/"><span class="card-thumb" style="background-image:url('/uploads/thumbs/big-red.webp')" role="img" aria-label="4x4s among red dunes at Al Madam, near Big Red"></span><span class="card-body"><strong>Big Red</strong><em>Sharjah · Dunes</em><span>Big Red is a 60–100m red sand dune on the Dubai–Hatta road at Al Madam, on the Sharjah side — the UAE's best-known spot for dune bashing, quad biking and sandboarding.</span></span></a><a class="card" data-id="half-desert" data-cat="Dunes" data-em="Dubai" data-v="2wd" data-diff="Easy" data-m="222100000122" href="/locations/half-desert/"><span class="card-thumb" style="background-image:url('/uploads/thumbs/half-desert.webp')" role="img" aria-label="A 4x4 on a sand bank above still water at sunset, near Half Desert"></span><span class="card-body"><strong>Half Desert</strong><em>Dubai · Dunes</em><span>Half Desert is a stretch of old road near Al Awir where drifting dunes have half-buried the tarmac — a favourite easy spot to learn desert driving or take a photo of sand reclaiming a road.</span></span></a></div>
+    
     
     <section class="guide-sec"><h2>How far is each spot from the city?</h2><div class="content"><p>All of the picks above sit within roughly a 40–75 minute drive of central Dubai, which makes them ideal for a Friday-night-out, Saturday-morning-back weekend. The desert-lake sites are the gentlest introduction; the dune spots reward a bit more confidence behind the wheel. Always check the access notes on each location page, because the last stretch is often soft sand.</p></div></section><section class="guide-sec"><h2>Do you need a 4x4?</h2><div class="content"><p>For the lake and lake-view sites you can usually park on firm ground near the edge and walk in. For the dune spots, a 4x4 with lowered tyre pressures is strongly recommended, and you should never head into soft sand alone — go in a convoy of at least two vehicles, carry a tow rope and recovery boards, and know how to air your tyres back up before you hit tarmac.</p></div></section><section class="guide-sec"><h2>What to bring</h2><div class="content"><p>These are wild sites with no toilets, bins, water or shops. Bring more water than you think you need (around four litres per person per day), shade, warm layers for the night, a power bank, a first-aid kit and rubbish bags. Each location page on this site has a packing checklist you can tailor to your group size and whether you're staying overnight.</p></div></section><section class="guide-sec"><h2>Rules and etiquette</h2><div class="content"><p>Camping in the desert is a privilege, not a right. Pack out everything you bring in, keep fires small and contained, give wildlife and other campers space, and avoid driving over vegetation. Leaving these places exactly as you found them is what keeps them open and beautiful for the next group.</p></div></section>
     
@@ -1585,7 +1594,7 @@ html body .loc-hero.lh-ph.lh-ph .lede{font-size:clamp(17px,1.6vw,21px)!important
   addEventListener('keydown',function(e){if(e.key==='Escape')close();});})();</script>
 <script>/* time-limited notes (e.g. this month's dark-sky window) hide themselves once their date passes, even before the next build */(function(){var t=new Date().toISOString().slice(0,10);[].forEach.call(document.querySelectorAll('[data-until]'),function(e){if(t>e.getAttribute('data-until'))e.hidden=true;});})();</script>
 <!-- one cart and one sky for the whole site, so pages cannot drift apart -->
-<script src="/assets/sahra-cart.js?v=dbcd61f8" defer></script>
+<script src="/assets/sahra-cart.js?v=870a455c" defer></script>
 <script src="/assets/sahra-market.js?v=c24ef9ff" defer></script>
 <script>(function(){
 var cards=[].slice.call(document.querySelectorAll('.ig-card'));if(!cards.length&&!document.querySelector('.ig-foot-card'))return;

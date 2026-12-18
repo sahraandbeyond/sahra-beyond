@@ -990,6 +990,13 @@ html:has(.lg-tabs){scroll-padding-top:calc(var(--lg-hdr,67px) + 64px)}
 /* answer box (SEO plan, 1 Oct 2026): the questions people search, answered in the first screen of the guide */
 .lg-notice{background:#E9ECE6;border:1px solid #CFDAD5;border-radius:0;padding:12px 16px;margin:0 0 14px;font-size:15px;line-height:1.5;color:#111A1F}
 .lg-notice strong{color:#3B2F5C}
+.lg-wear{margin:26px 0 18px;padding:18px;background:#fff;border:1px solid rgba(17,26,31,.14)}.lg-wear h2{font-family:SB Display,SB Display Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.04em;font-size:22px;font-weight:600;margin:0 0 12px;color:#111A1F}
+.lg-wear-p{display:flex;gap:14px;align-items:center;color:#111A1F;text-decoration:none}.lg-wear-p img{flex:none;width:96px;height:120px;object-fit:cover;background:#BFC6C0}.lg-wear-p>span{display:flex;flex-direction:column;gap:4px;font-size:15px}.lg-wear-p b{font-size:17px;font-weight:600}.lg-wear-p i{font-style:normal;font-weight:600;color:#3B2F5C;text-decoration:underline;text-underline-offset:3px}
+.lg-wear-k{margin:16px 0 8px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#444F52}.lg-wear-m{display:grid;grid-template-columns:1fr 1fr;gap:8px}.lg-wear-m a{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border:1px solid rgba(17,26,31,.18);color:#111A1F;text-decoration:none;font-size:14px}.lg-wear-m a span{color:#444F52;font-size:13px}.lg-wear-m a:hover{border-color:#3B2F5C}
+.minitee-ship{display:block;font-size:13px;line-height:1.35;color:#444F52;margin-top:2px}
+html body .lg-hero .lg-credit{top:auto;bottom:56px;right:12px;max-width:60%;font-size:11px!important;line-height:1.35!important;letter-spacing:0!important;text-transform:none!important}
+@media(max-width:560px){html body .lg-hero .lg-credit{bottom:44px;max-width:calc(100% - 24px)}}
+.lg-hero-tee{display:inline-block;margin:2px 0 12px;padding:9px 14px;background:#E9ECE6;color:#111A1F!important;font:600 14px/1.25 Archivo,SB Fallback,system-ui,sans-serif;text-decoration:none!important;border:0}.lg-hero-tee:hover{background:#fff}.lg-hero-tee:focus-visible{outline:2px solid #E9ECE6;outline-offset:3px}
 .lg-guides{margin:18px 0}.lg-guides h2{font-family:SB Display,SB Display Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.04em;font-size:22px;font-weight:600;margin:0 0 8px;color:#111A1F}.lg-guides div{display:flex;flex-wrap:wrap;gap:8px}.lg-guides a{display:inline-block;padding:9px 14px;border:1px solid rgba(17,26,31,.18);border-radius:0;background:#fff;color:#111A1F;font-size:14px;text-decoration:none}.lg-guides a:hover{border-color:#3B2F5C}.lg-tw p{margin:0 0 10px;font-size:15px;line-height:1.5;color:#444F52}
 .lg-quick{background:#fff;border:1px solid var(--lg-line,rgba(17,26,31,.12));border-radius:0;padding:18px 20px;margin:0 0 18px}
 .lg-quick h2{font-family:SB Display,SB Display Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.04em;font-size:24px;font-weight:600;margin:0 0 10px;color:var(--lg-ink,#111A1F)}
@@ -1133,7 +1140,7 @@ html[lang=ar] .rv-text[lang=en]{direction:ltr;text-align:left}
 
 </style>
 <link rel="stylesheet" href="/assets/sahra-sky.css?v=c8e27f84">
-<link rel="stylesheet" href="/assets/sahra-cart.css?v=4c4490e5">
+<link rel="stylesheet" href="/assets/sahra-cart.css?v=18bc1f3b">
 
 <link rel="alternate" hreflang="en" href="https://www.sahraandbeyond.ae/locations/snoopy-island/">
 <link rel="alternate" hreflang="ar" href="https://www.sahraandbeyond.ae/ar/locations/snoopy-island/">
@@ -1142,8 +1149,8 @@ html[lang=ar] .rv-text[lang=en]{direction:ltr;text-align:left}
 <script src="/assets/sahra-ar-ui.js?v=7ad5209f" defer></script>
 <link rel="stylesheet" href="/assets/sahra-welcome.css?v=c7f1e114">
 <script src="/assets/sahra-welcome.js?v=f46aba11" data-sbw defer></script>
-<link rel="stylesheet" href="/assets/sahra-nav.css?v=1fa0edd5">
-<script src="/assets/sahra-nav.js?v=10b84367" data-sbn defer></script>
+<link rel="stylesheet" href="/assets/sahra-nav.css?v=faba0833">
+<script src="/assets/sahra-nav.js?v=37d635c1" data-sbn defer></script>
 <link rel="preload" href="/assets/fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/sahra-system.css?v=2013b8b0">
 <script src="/assets/sahra-measure.js?v=994865e3" defer></script>
@@ -1697,6 +1704,14 @@ html:not([dir="rtl"]) body .place-band h2{font-family:SB Display,SB Display Fall
 body.feed-page .crumbs,body.feed-page .crumbs a{color:#5A6568!important}
 /* a focus ring on a dark page is sand, not clay (clay on ink measures 2:1) */
 body.dark-bg a:focus-visible,body.dark-bg button:focus-visible{outline-color:#CFDAD5!important}
+/* 17 Dec 2026 (r197, readability; Faheem chose "Readability fixes" after the UX panel): the smallest grey text a shopper
+   reads (card place labels, fit measurements, delivery lines, payment marks, tags) goes to 13px and the darker #444F52
+   (7.9:1 on Salt Flat). Wrapper classes that sit inside bigger text take max(13px, 1em) so they never shrink it. The
+   logo lockup and photo credits keep their own sizes. */
+html body .pcard-place,html body .ss-fitm,html body .lg-gk,html body .lg-near,html body .lg-gs,html body .ss-eb,html body .ss-eb a,html body .ss-eb span,html body .ss-k,html body .ss-next-t small,html body .p7-e,html body .new-b,html body .cyc-worn,html body .foot-pay,html body .links .foot-pay,html body .ig-eyebrow,html body .ssb-ex,html body .po-tabby-fine,html body .lg-slide span,html body .pack-grp-title,html body .pk-qty,html body .minitee-eye,html body .spb-k,html body .rv-src,html body .rv-src a,html body .foot-tag,html body .foot-notop{font-size:13px!important}
+html body .sb-ship-uae,html body .sb-ship-gcc,html body .sb-ship-intl,html body .sb-curhint,html body .st02{font-size:max(13px,1em)!important}
+html body .pcard-place,html body .ss-fitm,html body .lg-gk,html body .lg-near,html body .lg-gs,html body .lg-slide span,html body .ssz caption{color:#444F52}
+html body .ssz small{font-size:13px;color:#444F52}
 </style>
 </head>
 <body class="lg-page"><a class="sb-skip" href="#sb-main">انتقل إلى المحتوى</a>
@@ -1713,6 +1728,7 @@ body.dark-bg a:focus-visible,body.dark-bg button:focus-visible{outline-color:#CF
       <h1>جزيرة سنوبي</h1>
       
       <p class="lede">قبالة شاطئ العقة، على الساحل الشمالي للفجيرة</p>
+      <a class="lg-hero-tee" href="/ar/products/al-aqah-reef-tee-regular/" data-track="guide_hero_tee">التيشيرت المستوحى من هذا المكان &larr;</a>
       <div class="lg-chips"><span>ساحل</span><span>متوسط</span><span>الأفضل أكتوبر–مايو</span></div>
       <div class="lg-hero-row"><div class="wx" id="wx" data-lat="25.492221" data-lng="56.364053">جارٍ تحميل حالة الطقس…</div>
       <button type="button" id="share-btn" class="lg-share"><svg class="lg-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg> شارك هذا المكان</button></div>
@@ -1727,7 +1743,7 @@ body.dark-bg a:focus-visible,body.dark-bg button:focus-visible{outline-color:#CF
 @media(max-width:700px){.sb-notop{font-size:13.5px;padding:12px 14px;margin-top:14px}.sb-notop-w{padding:14px 14px 4px}}</style><aside class="sb-notop" role="note" aria-label="عن صحراء وما بعدها"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 3.5 4 5.8 2.5 10l3.3 1.4V20.5h12.4V11.4l3.3-1.4L20 5.8l-4.5-2.3c-.6 1.5-1.9 2.4-3.5 2.4s-2.9-.9-3.5-2.4Z"/></svg><p><b>نصنع الملابس، لا الرحلات.</b> صحراء وما بعدها علامة ملابس إماراتية، وهذا دليل مجاني للأماكن التي تُلهم تصاميمنا. لا ننظّم الجولات أو الرحلات أو وسائل النقل، ولا نبيعها ولا نحجزها؛ وأي أسعار مذكورة هنا تحدّدها الجهات والمواقع المذكورة. <a href="/ar/shop/" data-track="notop_shop">شاهد الملابس &larr;</a></p></aside></div>
   <nav class="lg-tabs" aria-label="في هذه الصفحة"><div class="lg-tabs-in"><a href="#overview">نظرة عامة</a><a href="#getting-there">الوصول</a><a href="#when-to-go">متى تذهب</a><a href="#safety">السلامة</a><a href="#pack">التجهيز</a><a href="#faq">أسئلة شائعة</a><a href="#tee">ارتدِ المكان</a></div></nav>
   <main id="sb-main" class="lg-main">
-    <div class="lg-side">
+    <div class="lg-side"><aside class="minitee" data-top="al-aqah-reef-tee-regular"><a class="minitee-img" href="/ar/products/al-aqah-reef-tee-regular/" tabindex="-1" aria-hidden="true"><img src="/assets/preorder/pm-al-aqah-reef-tee-regular-02-back-480.webp" alt="" width="72" height="90" loading="lazy" decoding="async"></a><div class="minitee-txt"><span class="minitee-eye">التيشيرت المستوحى من هذا المكان</span><b>تيشيرت شعاب العقة — ريلاكسد</b><span class="minitee-sub"><span class="sb-price" data-handle="al-aqah-reef-tee-regular" data-aed="199">199 درهمًا</span></span><span class="minitee-ship"><span class="sb-ship-uae">توصيل مجاني في يوم العمل التالي في أنحاء الإمارات للطلبات فوق 100 درهم &middot; إرجاع مجاني خلال 30 يومًا</span><span class="sb-ship-gcc">التوصيل إلى دول الخليج خلال 3&ndash;5 أيام عمل &middot; إرجاع خلال 30 يومًا</span><span class="sb-ship-intl">توصيل عالمي &middot; إرجاع خلال 30 يومًا</span></span></div><a class="minitee-go" href="/ar/products/al-aqah-reef-tee-regular/">شاهد التيشيرت &larr;</a></aside>
     <section class="lg-glance lg-rise" aria-label="في لمحة">
     <div class="lg-gg">
       <div class="lg-g"><span class="lg-gi"><svg class="lg-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21l2-6-2-3 1-5M10 7l4 2 2 3M13 15l2 6M10 4.5a1.5 1.5 0 1 0 0-.01"/></svg></span><span class="lg-gk">الوصول</span><span class="lg-gv">سباحة أو تجديف</span><span class="lg-gs">امشِ في الماء الضحل أو اسبح من شاطئ العقة؛ ومع المد العالي يصبح البحر مفتوحًا، فيستعين السبّاحون الأضعف بكاياك</span></div>
@@ -1849,7 +1865,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <span class="ig-kind">منشور بشرائح · 6 شرائح</span>
   </div>
   <div class="ig-txt">
-    <span class="ig-ago" data-date="2026-11-27T07:00:09.546Z">نُشر قبل أسبوعين</span>
+    <span class="ig-ago" data-date="2026-11-27T07:00:09.546Z">نُشر قبل 3 أسابيع</span>
     <h3 class="ig-label"><a href="https://www.instagram.com/sahraandbeyond.ae/p/DgPF-l4hyCj/" target="_blank" rel="noopener" aria-label="شعاب أم خليج: تيشيرت شعاب العقة أو تيشيرت خليج خورفكان، على العارضة عند البحر على @sahraandbeyond.ae، يُفتح على إنستغرام">شعاب أم خليج: تيشيرت شعاب العقة أو تيشيرت خليج خورفكان، على العارضة عند البحر</a></h3>
     <a class="ig-wear" href="/ar/sahel/">مجموعة ساحل &larr;</a>
   </div>
@@ -1859,6 +1875,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     
     <nav class="lg-guides lg-rise" aria-label="أدلة تتناول جزيرة سنوبي"><h2>أدلة تشمل جزيرة سنوبي</h2><div><a href="/ar/snorkeling/">أفضل أماكن الغطس السطحي في الإمارات &larr;</a><a href="/ar/best-beaches/">أفضل الشواطئ في الإمارات ليوم خارجي &larr;</a><a href="/ar/family-friendly-outdoors/">أماكن خارجية مناسبة للعائلات قرب دبي &larr;</a><a href="/ar/outdoor-things-to-do/">أنشطة خارجية في الإمارات لنهاية هذا الأسبوع &larr;</a><a href="/ar/fujairah-beaches/">شواطئ الفجيرة: دليل ميداني للساحل الشرقي &larr;</a></div></nav>
     <details class="lg-fold lg-srcf lg-rise" id="sources"><summary><span class="lg-fi"><svg class="lg-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span><span class="lg-ft"><b>المصادر</b><small>من أين جاءت المعلومات في هذه الصفحة</small></span><span class="lg-fx" aria-hidden="true"></span></summary><div class="lg-fb"><ol class="lg-src"><li><a href="https://en.wikipedia.org/wiki/Snoopy_Island" target="_blank" rel="noopener nofollow">ويكيبيديا — جزيرة سنوبي</a></li><li><a href="https://en.wikipedia.org/wiki/Al_Aqah" target="_blank" rel="noopener nofollow">ويكيبيديا — العقة</a></li><li><a href="https://www.bayut.com/mybayut/snoopy-island-guide/" target="_blank" rel="noopener nofollow">ماي بيوت — دليل جزيرة سنوبي</a></li><li><a href="https://missionsoffroad.com/snoopy-island/" target="_blank" rel="noopener nofollow">MissionsOffroad — جزيرة سنوبي</a></li><li><a href="https://www.moet.gov.ae/en/-/snoopy-island" target="_blank" rel="noopener nofollow">وزارة الاقتصاد والسياحة في الإمارات — جزيرة سنوبي</a></li><li><a href="https://sandybeach.ae/day-pass-beach-access/" target="_blank" rel="noopener nofollow">Sandy Beach Resort — تذكرة اليوم الواحد</a></li><li><a href="https://nemodivingcenter.com/blog/best-time-to-dive-fujairah/" target="_blank" rel="noopener nofollow">Nemo Diving Center — أفضل وقت للغوص في الفجيرة</a></li><li><a href="https://visitrasalkhaimah.com/blog/what-are-the-emergency-services-numbers-in-uae-police-ambulance-fire-coastguard/" target="_blank" rel="noopener nofollow">زيارة رأس الخيمة — أرقام الطوارئ في الإمارات</a></li></ol></div></details>
+    <section class="lg-wear lg-rise" aria-labelledby="lg-wear-h"><h2 id="lg-wear-h">ارتدِ هذا المكان</h2>
+    <a class="lg-wear-p" href="/ar/products/al-aqah-reef-tee-regular/"><img src="/assets/preorder/pm-al-aqah-reef-tee-regular-02-back-480.webp" alt="" width="96" height="120" loading="lazy" decoding="async"><span><b>تيشيرت شعاب العقة — ريلاكسد</b><span class="sb-price" data-handle="al-aqah-reef-tee-regular" data-aed="199">199 درهمًا</span><i>شاهد التيشيرت &larr;</i></span></a>
+    <p class="lg-wear-k">مكانان آخران رسمناهما</p><div class="lg-wear-m"><a href="/ar/locations/khor-fakkan-beach/"><b>شاطئ خورفكان</b><span>تيشيرت خليج خورفكان — أوفرسايز</span></a><a href="/ar/locations/hajar-mountains/"><b>جبال الحجر</b><span>جبال الحجر — أوفرسايز</span></a></div>
+  </section>
     <section class="related lg-rise"><h2>بالقرب من جزيرة سنوبي</h2><div class="cards"><a class="card" data-id="wadi-wurayah" data-cat="Wadis" data-em="Fujairah" data-v="varies" data-diff="Varies" data-m="222100000222" href="/ar/locations/wadi-wurayah/"><span class="card-thumb" style="background-image:url('/uploads/thumbs/wadi-wurayah.webp')" role="img" aria-label="مجرى حصوي جاف وضفاف متآكلة لرافد في وادي الوريعة بالفجيرة، تحت جبال الحجر"></span><span class="card-body"><strong>وادي الوريعة</strong><i class="lg-near">على بعد نحو 10 كم</i><em>الفجيرة · أودية</em><span>محمية الفجيرة الجبلية المدرجة في قائمة اليونسكو في سلسلة الحجر، وفيها ما تسميه ذا ناشيونال وخليج تايمز الشلال الطبيعي الدائم الوحيد في الدولة. لا تُفتح للزوّار إلا ضمن جولات بمرشد.</span></span></a><a class="card" data-id="dibba" data-cat="Coast" data-em="Fujairah" data-v="boat" data-diff="Moderate" data-m="222100000122" href="/ar/locations/dibba/"><span class="card-thumb" style="background-image:url('/uploads/thumbs/dibba.webp')" role="img" aria-label="مياه صافية وشاطئ صخري على ساحل دبا الفجيرة، حيث تنطلق القوارب إلى صخرة دبا"></span><span class="card-body"><strong>صخرة دبا</strong><i class="lg-near">على بعد نحو 10 كم</i><em>الفجيرة · ساحل</em><span>نتوء صخري قبالة ساحل دبا في الفجيرة، يُوصل إليه برحلة قصيرة بالقارب، بمياه صافية ومرجان وسلاحف، وهو موقع موثوق للغطس السطحي والغوص على الساحل الشرقي، والأفضل من أكتوبر إلى أبريل.</span></span></a><a class="card" data-id="khor-fakkan-beach" data-cat="Coast" data-em="Sharjah" data-v="2wd" data-diff="Easy" data-m="222100000122" href="/ar/locations/khor-fakkan-beach/"><span class="card-thumb" style="background-image:url('/uploads/thumbs/khor-fakkan-beach.webp')" role="img" aria-label="مياه خضراء صافية ورمال في شاطئ خورفكان، وجبال الحجر في آخر الخليج"></span><span class="card-body"><strong>شاطئ خورفكان</strong><i class="lg-near">على بعد نحو 15 كم</i><em>الشارقة · ساحل</em><span>شاطئ عام مجاني على شكل هلال رملي على خليج عُمان في المنطقة الشرقية من الشارقة، فيه كورنيش أُعيد تطويره وملاعب للأطفال ورحلات بالقوارب إلى جزيرة القرش وشلال مضاء بجانبه.</span></span></a><a class="card" data-id="al-rafisah-dam" data-cat="Mountains" data-em="Sharjah" data-v="2wd" data-diff="Moderate" data-m="222100000122" href="/ar/locations/al-rafisah-dam/"><span class="card-thumb" style="background-image:url('/uploads/thumbs/al-rafisah-dam.webp')" role="img" aria-label="سد الرفيصة"></span><span class="card-body"><strong>سد الرفيصة</strong><i class="lg-near">على بعد نحو 15 كم</i><em>الشارقة · جبال</em><span>خزان بلون الزمرد في جبال الحجر فوق خورفكان، فيه منتزه منسّق على ضفة البحيرة ومسارات مشي وتجديف بالكاياك وشلال صناعي بارتفاع 55 مترًا على ساحل الشارقة الشرقي.</span></span></a></div><p class="lg-all"><a href="/ar/places/">كل الأماكن على الخريطة &larr;</a></p></section>
     </div>
   <style>.pp-here{margin:18px 0;padding:14px 16px;border-radius:0;background:#CFDAD5;border:1px solid rgba(59,47,92,.2);font-size:15.5px;line-height:1.5;color:#111A1F}.pp-here a{color:inherit;text-decoration:none}.pp-here b{display:block;font:700 11px SB Label,SB Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.16em;letter-spacing:.12em;text-transform:uppercase;color:#3B2F5C;margin-bottom:4px}.pp-here span{text-decoration:underline;text-underline-offset:3px;color:#3B2F5C;font-weight:600}</style><p class="pp-here"><a href="/ar/passport/"><b>اختم هنا</b>العقة نقطة تفتيش في جواز صحراء، ومنها استُوحي تيشيرت شعاب العقة. اجمع الختم واحصل على رصيد بقيمة 15 درهمًا في المتجر. <span>كيف يعمل</span></a></p>
@@ -2043,7 +2063,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   addEventListener('keydown',function(e){if(e.key==='Escape')close();});})();</script>
 <script>/* time-limited notes (e.g. this month's dark-sky window) hide themselves once their date passes, even before the next build */(function(){var t=new Date().toISOString().slice(0,10);[].forEach.call(document.querySelectorAll('[data-until]'),function(e){if(t>e.getAttribute('data-until'))e.hidden=true;});})();</script>
 <!-- one cart and one sky for the whole site, so pages cannot drift apart -->
-<script src="/assets/sahra-cart.js?v=dbcd61f8" defer></script>
+<script src="/assets/sahra-cart.js?v=870a455c" defer></script>
 <script src="/assets/sahra-market.js?v=c24ef9ff" defer></script>
 <script>(function(){
 var cards=[].slice.call(document.querySelectorAll('.ig-card'));if(!cards.length&&!document.querySelector('.ig-foot-card'))return;

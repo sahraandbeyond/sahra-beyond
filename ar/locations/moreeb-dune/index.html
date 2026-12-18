@@ -990,6 +990,13 @@ html:has(.lg-tabs){scroll-padding-top:calc(var(--lg-hdr,67px) + 64px)}
 /* answer box (SEO plan, 1 Oct 2026): the questions people search, answered in the first screen of the guide */
 .lg-notice{background:#E9ECE6;border:1px solid #CFDAD5;border-radius:0;padding:12px 16px;margin:0 0 14px;font-size:15px;line-height:1.5;color:#111A1F}
 .lg-notice strong{color:#3B2F5C}
+.lg-wear{margin:26px 0 18px;padding:18px;background:#fff;border:1px solid rgba(17,26,31,.14)}.lg-wear h2{font-family:SB Display,SB Display Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.04em;font-size:22px;font-weight:600;margin:0 0 12px;color:#111A1F}
+.lg-wear-p{display:flex;gap:14px;align-items:center;color:#111A1F;text-decoration:none}.lg-wear-p img{flex:none;width:96px;height:120px;object-fit:cover;background:#BFC6C0}.lg-wear-p>span{display:flex;flex-direction:column;gap:4px;font-size:15px}.lg-wear-p b{font-size:17px;font-weight:600}.lg-wear-p i{font-style:normal;font-weight:600;color:#3B2F5C;text-decoration:underline;text-underline-offset:3px}
+.lg-wear-k{margin:16px 0 8px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#444F52}.lg-wear-m{display:grid;grid-template-columns:1fr 1fr;gap:8px}.lg-wear-m a{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border:1px solid rgba(17,26,31,.18);color:#111A1F;text-decoration:none;font-size:14px}.lg-wear-m a span{color:#444F52;font-size:13px}.lg-wear-m a:hover{border-color:#3B2F5C}
+.minitee-ship{display:block;font-size:13px;line-height:1.35;color:#444F52;margin-top:2px}
+html body .lg-hero .lg-credit{top:auto;bottom:56px;right:12px;max-width:60%;font-size:11px!important;line-height:1.35!important;letter-spacing:0!important;text-transform:none!important}
+@media(max-width:560px){html body .lg-hero .lg-credit{bottom:44px;max-width:calc(100% - 24px)}}
+.lg-hero-tee{display:inline-block;margin:2px 0 12px;padding:9px 14px;background:#E9ECE6;color:#111A1F!important;font:600 14px/1.25 Archivo,SB Fallback,system-ui,sans-serif;text-decoration:none!important;border:0}.lg-hero-tee:hover{background:#fff}.lg-hero-tee:focus-visible{outline:2px solid #E9ECE6;outline-offset:3px}
 .lg-guides{margin:18px 0}.lg-guides h2{font-family:SB Display,SB Display Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.04em;font-size:22px;font-weight:600;margin:0 0 8px;color:#111A1F}.lg-guides div{display:flex;flex-wrap:wrap;gap:8px}.lg-guides a{display:inline-block;padding:9px 14px;border:1px solid rgba(17,26,31,.18);border-radius:0;background:#fff;color:#111A1F;font-size:14px;text-decoration:none}.lg-guides a:hover{border-color:#3B2F5C}.lg-tw p{margin:0 0 10px;font-size:15px;line-height:1.5;color:#444F52}
 .lg-quick{background:#fff;border:1px solid var(--lg-line,rgba(17,26,31,.12));border-radius:0;padding:18px 20px;margin:0 0 18px}
 .lg-quick h2{font-family:SB Display,SB Display Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.04em;font-size:24px;font-weight:600;margin:0 0 10px;color:var(--lg-ink,#111A1F)}
@@ -1133,7 +1140,7 @@ html[lang=ar] .rv-text[lang=en]{direction:ltr;text-align:left}
 
 </style>
 <link rel="stylesheet" href="/assets/sahra-sky.css?v=c8e27f84">
-<link rel="stylesheet" href="/assets/sahra-cart.css?v=4c4490e5">
+<link rel="stylesheet" href="/assets/sahra-cart.css?v=18bc1f3b">
 
 <link rel="alternate" hreflang="en" href="https://www.sahraandbeyond.ae/locations/moreeb-dune/">
 <link rel="alternate" hreflang="ar" href="https://www.sahraandbeyond.ae/ar/locations/moreeb-dune/">
@@ -1142,8 +1149,8 @@ html[lang=ar] .rv-text[lang=en]{direction:ltr;text-align:left}
 <script src="/assets/sahra-ar-ui.js?v=7ad5209f" defer></script>
 <link rel="stylesheet" href="/assets/sahra-welcome.css?v=c7f1e114">
 <script src="/assets/sahra-welcome.js?v=f46aba11" data-sbw defer></script>
-<link rel="stylesheet" href="/assets/sahra-nav.css?v=1fa0edd5">
-<script src="/assets/sahra-nav.js?v=10b84367" data-sbn defer></script>
+<link rel="stylesheet" href="/assets/sahra-nav.css?v=faba0833">
+<script src="/assets/sahra-nav.js?v=37d635c1" data-sbn defer></script>
 <link rel="preload" href="/assets/fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/sahra-system.css?v=2013b8b0">
 <script src="/assets/sahra-measure.js?v=994865e3" defer></script>
@@ -1697,6 +1704,14 @@ html:not([dir="rtl"]) body .place-band h2{font-family:SB Display,SB Display Fall
 body.feed-page .crumbs,body.feed-page .crumbs a{color:#5A6568!important}
 /* a focus ring on a dark page is sand, not clay (clay on ink measures 2:1) */
 body.dark-bg a:focus-visible,body.dark-bg button:focus-visible{outline-color:#CFDAD5!important}
+/* 17 Dec 2026 (r197, readability; Faheem chose "Readability fixes" after the UX panel): the smallest grey text a shopper
+   reads (card place labels, fit measurements, delivery lines, payment marks, tags) goes to 13px and the darker #444F52
+   (7.9:1 on Salt Flat). Wrapper classes that sit inside bigger text take max(13px, 1em) so they never shrink it. The
+   logo lockup and photo credits keep their own sizes. */
+html body .pcard-place,html body .ss-fitm,html body .lg-gk,html body .lg-near,html body .lg-gs,html body .ss-eb,html body .ss-eb a,html body .ss-eb span,html body .ss-k,html body .ss-next-t small,html body .p7-e,html body .new-b,html body .cyc-worn,html body .foot-pay,html body .links .foot-pay,html body .ig-eyebrow,html body .ssb-ex,html body .po-tabby-fine,html body .lg-slide span,html body .pack-grp-title,html body .pk-qty,html body .minitee-eye,html body .spb-k,html body .rv-src,html body .rv-src a,html body .foot-tag,html body .foot-notop{font-size:13px!important}
+html body .sb-ship-uae,html body .sb-ship-gcc,html body .sb-ship-intl,html body .sb-curhint,html body .st02{font-size:max(13px,1em)!important}
+html body .pcard-place,html body .ss-fitm,html body .lg-gk,html body .lg-near,html body .lg-gs,html body .lg-slide span,html body .ssz caption{color:#444F52}
+html body .ssz small{font-size:13px;color:#444F52}
 </style>
 </head>
 <body class="lg-page"><a class="sb-skip" href="#sb-main">انتقل إلى المحتوى</a>
@@ -1713,6 +1728,7 @@ body.dark-bg a:focus-visible,body.dark-bg button:focus-visible{outline-color:#CF
       <h1>كثيب تل مرعب</h1>
       <p class="lg-ar" lang="ar" dir="rtl">تل مرعب</p>
       <p class="lede">ليوا، الظفرة &middot; أبوظبي</p>
+      
       <div class="lg-chips"><span>كثبان</span><span>متوسط</span><span>الأفضل من أكتوبر إلى أبريل</span></div>
       <div class="lg-hero-row"><div class="wx" id="wx" data-lat="22.9797" data-lng="53.7862">جارٍ تحميل حالة الطقس…</div>
       <button type="button" id="share-btn" class="lg-share"><svg class="lg-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg> شارك هذا المكان</button></div>
@@ -1835,6 +1851,7 @@ body.dark-bg a:focus-visible,body.dark-bg button:focus-visible{outline-color:#CF
     
     <nav class="lg-guides lg-rise" aria-label="أدلة تتناول تل مرعب"><h2>أدلة تشمل تل مرعب</h2><div><a href="/ar/desert-safari/">سفاري الصحراء وأفضل مواقع الكثبان في الإمارات &larr;</a></div></nav>
     <details class="lg-fold lg-srcf lg-rise" id="sources"><summary><span class="lg-fi"><svg class="lg-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span><span class="lg-ft"><b>المصادر</b><small>من أين جاءت المعلومات في هذه الصفحة</small></span><span class="lg-fx" aria-hidden="true"></span></summary><div class="lg-fb"><ol class="lg-src"><li><a href="https://en.wikipedia.org/wiki/Moreeb_Dune" target="_blank" rel="noopener nofollow">ويكيبيديا — كثيب تل مرعب</a></li><li><a href="https://en.wikipedia.org/wiki/Liwa_Moreeb_Dune_Festival" target="_blank" rel="noopener nofollow">ويكيبيديا — مهرجان تل مرعب في ليوا</a></li><li><a href="https://visitabudhabi.ae/en/things-to-do/nature-and-wildlife/natural-wonders/tel-moreeb" target="_blank" rel="noopener nofollow">زر أبوظبي — تل مرعب</a></li><li><a href="https://liwainternationalfestival.ae/en/plan-your-visit" target="_blank" rel="noopener nofollow">مهرجان ليوا الدولي — خطّط لزيارتك</a></li><li><a href="https://liwainternationalfestival.ae/en" target="_blank" rel="noopener nofollow">مهرجان ليوا الدولي — الموقع الرسمي (نسخة 2026–27)</a></li><li><a href="https://www.khaleejtimes.com/uae/tallest-dune-tal-moreeb-700000-visitors-liwa-festival-2026" target="_blank" rel="noopener nofollow">خليج تايمز — أطول كثيب في الإمارات يستقبل أكثر من 700,000 زائر في مهرجان ليوا 2026</a></li><li><a href="https://gulfnews.com/uae/liwa-festival-2026-launches-packed-winter-programme-from-dune-races-to-concerts-and-camping-1.500376627" target="_blank" rel="noopener nofollow">غلف نيوز — مهرجان ليوا 2026 ينطلق ببرنامج شتوي حافل</a></li><li><a href="https://www.desertsafarisbooking.com/moreeb-dune/" target="_blank" rel="noopener nofollow">Desert Safaris Booking — تل مرعب: لا تحتاج إلى دفع رباعي للوصول إليه</a></li><li><a href="https://www.tripadvisor.com/Attraction_Review-g1027121-d7592398-Reviews-or40-Moreeb_Dune-Liwa_Oasis_Emirate_of_Abu_Dhabi.html" target="_blank" rel="noopener nofollow">تريب أدفايزر — تقييمات تل مرعب</a></li><li><a href="https://peakvisor.com/peak/moreeb-dune.html" target="_blank" rel="noopener nofollow">PeakVisor — تل مرعب</a></li><li><a href="https://ghostaroundtheglobe.com/moreeb-dune-and-liwa-oasis-wild-camping-road-trip/" target="_blank" rel="noopener nofollow">Ghost Around the Globe — رحلة برية إلى تل مرعب وواحة ليوا مع تخييم في العراء</a></li><li><a href="https://nightdrive.online/blog/liwa-moreeb-dune-festival" target="_blank" rel="noopener nofollow">Nightdrive — مهرجان ليوا وتل مرعب 2026: البرنامج الكامل والدليل</a></li></ol><p class="lg-credit2">الصورة: <a href="https://commons.wikimedia.org/wiki/File:Moreeb001.jpg" target="_blank" rel="noopener nofollow">Nepenthes</a>، <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener nofollow">CC BY-SA 3.0</a>، ويكيميديا كومنز (بحجم مصغّر)</p></div></details>
+    
     <section class="related lg-rise"><h2>بالقرب من تل مرعب</h2><div class="cards"><a class="card" data-id="liwa" data-cat="Dunes" data-em="Abu Dhabi" data-v="4wd" data-diff="Hard" data-m="222100000122" href="/ar/locations/liwa/"><span class="card-thumb" style="background-image:url('/uploads/thumbs/liwa.webp')" role="img" aria-label="واحة ليوا"></span><span class="card-body"><strong>واحة ليوا</strong><i class="lg-near">على بعد نحو 5 كم</i><em>أبوظبي · كثبان</em><span>تل مرعب، كثيب ضخم يُذكر عادةً بارتفاع نحو 300 متر، على حافة واحة ليوا حيث يبدأ الربع الخالي. يستضيف مهرجان تسلّق الكثبان بالمركبات السنوي، وتمتد خلفه على طريق الواحة مزارع التمور والحصون.</span></span></a><a class="card" data-id="empty-quarter" data-cat="Dunes" data-em="Abu Dhabi" data-v="2wd" data-diff="Hard" data-m="222100000122" href="/ar/locations/empty-quarter/"><span class="card-thumb" style="background-image:url('/uploads/thumbs/empty-quarter.webp')" role="img" aria-label="حافات كثبان متموجة في الربع الخالي جنوب أبوظبي"></span><span class="card-body"><strong>الربع الخالي</strong><i class="lg-near">على بعد نحو 15 كم</i><em>أبوظبي · كثبان</em><span>صحراء الرمال الشاسعة في جنوب شبه الجزيرة العربية، وتتقاسمها أربع دول، وتبلغها الإمارات عند حافتها الشمالية حول ليوا في منطقة الظفرة بأبوظبي.</span></span></a><a class="card" data-id="al-quaa-desert" data-cat="Camping" data-em="Abu Dhabi" data-v="disputed" data-diff="Moderate" data-m="111122222211" href="/ar/locations/al-quaa-desert/"><span class="card-thumb" style="background-image:url('/uploads/thumbs/al-quaa-desert.webp')" role="img" aria-label="كثبان رملية ناعمة تمتد إلى الأفق في القوع، وبينها سيارة دفع رباعي واحدة متوقفة"></span><span class="card-body"><strong>صحراء القوع</strong><i class="lg-near">على بعد نحو 115 كم</i><em>أبوظبي · تخييم</em><span>من أظلم السماوات التي يمكن بلوغها في الإمارات. في عمق الصحراء الجنوبية، بعيدًا عن أضواء المدن، تجذب مراقبي النجوم ومصوّري الفلك الباحثين عن مجرة درب التبانة.</span></span></a><a class="card" data-id="shuweihat-island" data-cat="Coast" data-em="Abu Dhabi" data-v="2wd" data-diff="Moderate" data-m="222100000122" href="/ar/locations/shuweihat-island/"><span class="card-thumb" style="background-image:url('/uploads/thumbs/shuweihat-island.webp')" role="img" aria-label="صخور على شكل فطر منحوتة بفعل الرياح وبها خطوط برتقالية على شاطئ جزيرة الشويهات"></span><span class="card-body"><strong>جزيرة الشويهات</strong><i class="lg-near">على بعد نحو 185 كم</i><em>أبوظبي · ساحل</em><span>يضم ساحل أبوظبي الغربي النائي صخورًا فطرية الشكل تشبه تضاريس المريخ في جزيرة الشويهات، ويُوصل إليها بجسر بري، لكن وصول الزوار إليها محل خلاف حقيقي قرب مطار عسكري.</span></span></a></div><p class="lg-all"><a href="/ar/places/">كل الأماكن على الخريطة &larr;</a></p></section>
     </div>
   </main><script>
@@ -2018,7 +2035,7 @@ body.dark-bg a:focus-visible,body.dark-bg button:focus-visible{outline-color:#CF
   addEventListener('keydown',function(e){if(e.key==='Escape')close();});})();</script>
 <script>/* time-limited notes (e.g. this month's dark-sky window) hide themselves once their date passes, even before the next build */(function(){var t=new Date().toISOString().slice(0,10);[].forEach.call(document.querySelectorAll('[data-until]'),function(e){if(t>e.getAttribute('data-until'))e.hidden=true;});})();</script>
 <!-- one cart and one sky for the whole site, so pages cannot drift apart -->
-<script src="/assets/sahra-cart.js?v=dbcd61f8" defer></script>
+<script src="/assets/sahra-cart.js?v=870a455c" defer></script>
 <script src="/assets/sahra-market.js?v=c24ef9ff" defer></script>
 <script>(function(){
 var cards=[].slice.call(document.querySelectorAll('.ig-card'));if(!cards.length&&!document.querySelector('.ig-foot-card'))return;

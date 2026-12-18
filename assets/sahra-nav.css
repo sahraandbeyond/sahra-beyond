@@ -195,3 +195,33 @@ html body :is(.logo,.brand,.sb-logo) img[src^="/logo/mark-full-"]{height:44px!im
 @media(min-width:821px){html body .hdr .hdr-nav a,html body>nav#nav .nav-links a{padding-left:10px;padding-right:10px}}
 @media(max-width:560px){html body>nav#nav,html body>header.hdr{column-gap:4px!important}.sbn-acct{width:34px;margin-inline-end:-4px}}
 @media(max-width:400px){html body>nav#nav,html body>header.hdr{column-gap:2px!important}.sbn-acct{width:32px}}
+/* Header search (17 Dec 2026, r197): the icon sits before the account icon; the panel drops from the top */
+.sbn-srch{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;flex:0 0 auto;padding:0;border:0;background:transparent;color:inherit;cursor:pointer;margin-inline-end:-8px}
+.sbn-srch svg{display:block;width:22px;height:22px}
+.sbn-srch:focus-visible{outline:2px solid #3B2F5C;outline-offset:2px}
+@media(max-width:560px){.sbn-srch{width:32px;margin-inline-end:-4px}}
+/* phones up to 400px wide (iPhone 13 and smaller): the header has room for the full logo and four icons, not five, so the
+   account icon steps back to the menu (where "My account" already sits, last) and search keeps a full 40px tap area */
+@media(max-width:400px){.sbn-acct{display:none!important}.sbn-srch{width:40px;margin-inline-end:-6px}}
+@media(max-width:370px){.sbn-srch{margin-inline-start:-6px;margin-inline-end:-8px}}
+.sbs-panel{position:fixed;inset:0;z-index:1000;background:rgba(17,26,31,.5);display:flex;align-items:flex-start;justify-content:center}
+.sbs-panel[hidden]{display:none}
+.sbs-in{width:100%;max-width:640px;background:#E9ECE6;color:#111A1F;padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px));padding-top:calc(14px + env(safe-area-inset-top,0px));box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.sbs-row{display:flex;gap:8px;align-items:center}
+.sbs-row input{flex:1;min-width:0;height:48px;padding:0 14px;border:1px solid #111A1F;border-radius:0;background:#fff;color:#111A1F;font:16px/1.2 Archivo,SB Fallback,system-ui,sans-serif;-webkit-appearance:none;appearance:none}
+.sbs-row input:focus{outline:2px solid #3B2F5C;outline-offset:1px}
+.sbs-x{flex:none;width:44px;height:48px;border:0;background:transparent;font-size:18px;color:#111A1F;cursor:pointer}
+.sbs-list{list-style:none;margin:10px 0 0;padding:0;max-height:min(60vh,480px);overflow:auto}
+.sbs-list li{border-bottom:1px solid #BFC6C0}
+.sbs-list a{display:flex;align-items:baseline;gap:12px;padding:12px 4px;color:#111A1F;text-decoration:none;font:16px/1.35 Archivo,SB Fallback,system-ui,sans-serif}
+.sbs-list a:hover,.sbs-list a:focus-visible{background:#CFDAD5;outline:none}
+.sbs-list b{font-weight:500}
+.sbs-k{flex:0 0 84px;font:13px/1.3 SB Label,SB Fallback,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#444F52}
+[dir="rtl"] .sbs-k{letter-spacing:0;text-transform:none}
+.sbs-hint,.sbs-none{padding:12px 4px;font:15px/1.45 Archivo,SB Fallback,system-ui,sans-serif;color:#444F52;border-bottom:0!important}
+.sbs-none a{color:#3B2F5C}
+html.sbs-on{overflow:hidden}
+.sbs-row input::-webkit-search-cancel-button,.sbs-row input::-webkit-search-decoration{-webkit-appearance:none;appearance:none}
+/* r197: the search icon takes 40px of the desktop header, so the menu links tighten a little on mid-size screens
+   rather than the last one (العربية) being cut off */
+@media(min-width:1093px){html body .hdr-nav a{padding-left:7px!important;padding-right:7px!important}}

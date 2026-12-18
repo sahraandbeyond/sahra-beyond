@@ -990,6 +990,13 @@ html:has(.lg-tabs){scroll-padding-top:calc(var(--lg-hdr,67px) + 64px)}
 /* answer box (SEO plan, 1 Oct 2026): the questions people search, answered in the first screen of the guide */
 .lg-notice{background:#E9ECE6;border:1px solid #CFDAD5;border-radius:0;padding:12px 16px;margin:0 0 14px;font-size:15px;line-height:1.5;color:#111A1F}
 .lg-notice strong{color:#3B2F5C}
+.lg-wear{margin:26px 0 18px;padding:18px;background:#fff;border:1px solid rgba(17,26,31,.14)}.lg-wear h2{font-family:SB Display,SB Display Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.04em;font-size:22px;font-weight:600;margin:0 0 12px;color:#111A1F}
+.lg-wear-p{display:flex;gap:14px;align-items:center;color:#111A1F;text-decoration:none}.lg-wear-p img{flex:none;width:96px;height:120px;object-fit:cover;background:#BFC6C0}.lg-wear-p>span{display:flex;flex-direction:column;gap:4px;font-size:15px}.lg-wear-p b{font-size:17px;font-weight:600}.lg-wear-p i{font-style:normal;font-weight:600;color:#3B2F5C;text-decoration:underline;text-underline-offset:3px}
+.lg-wear-k{margin:16px 0 8px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#444F52}.lg-wear-m{display:grid;grid-template-columns:1fr 1fr;gap:8px}.lg-wear-m a{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border:1px solid rgba(17,26,31,.18);color:#111A1F;text-decoration:none;font-size:14px}.lg-wear-m a span{color:#444F52;font-size:13px}.lg-wear-m a:hover{border-color:#3B2F5C}
+.minitee-ship{display:block;font-size:13px;line-height:1.35;color:#444F52;margin-top:2px}
+html body .lg-hero .lg-credit{top:auto;bottom:56px;right:12px;max-width:60%;font-size:11px!important;line-height:1.35!important;letter-spacing:0!important;text-transform:none!important}
+@media(max-width:560px){html body .lg-hero .lg-credit{bottom:44px;max-width:calc(100% - 24px)}}
+.lg-hero-tee{display:inline-block;margin:2px 0 12px;padding:9px 14px;background:#E9ECE6;color:#111A1F!important;font:600 14px/1.25 Archivo,SB Fallback,system-ui,sans-serif;text-decoration:none!important;border:0}.lg-hero-tee:hover{background:#fff}.lg-hero-tee:focus-visible{outline:2px solid #E9ECE6;outline-offset:3px}
 .lg-guides{margin:18px 0}.lg-guides h2{font-family:SB Display,SB Display Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.04em;font-size:22px;font-weight:600;margin:0 0 8px;color:#111A1F}.lg-guides div{display:flex;flex-wrap:wrap;gap:8px}.lg-guides a{display:inline-block;padding:9px 14px;border:1px solid rgba(17,26,31,.18);border-radius:0;background:#fff;color:#111A1F;font-size:14px;text-decoration:none}.lg-guides a:hover{border-color:#3B2F5C}.lg-tw p{margin:0 0 10px;font-size:15px;line-height:1.5;color:#444F52}
 .lg-quick{background:#fff;border:1px solid var(--lg-line,rgba(17,26,31,.12));border-radius:0;padding:18px 20px;margin:0 0 18px}
 .lg-quick h2{font-family:SB Display,SB Display Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.04em;font-size:24px;font-weight:600;margin:0 0 10px;color:var(--lg-ink,#111A1F)}
@@ -1133,15 +1140,15 @@ html[lang=ar] .rv-text[lang=en]{direction:ltr;text-align:left}
 
 </style>
 <link rel="stylesheet" href="/assets/sahra-sky.css?v=c8e27f84">
-<link rel="stylesheet" href="/assets/sahra-cart.css?v=4c4490e5">
+<link rel="stylesheet" href="/assets/sahra-cart.css?v=18bc1f3b">
 
 <link rel="alternate" hreflang="en" href="https://www.sahraandbeyond.ae/locations/big-red/">
 <link rel="alternate" hreflang="ar" href="https://www.sahraandbeyond.ae/ar/locations/big-red/">
 <link rel="alternate" hreflang="x-default" href="https://www.sahraandbeyond.ae/locations/big-red/">
 <link rel="stylesheet" href="/assets/sahra-welcome.css?v=c7f1e114">
 <script src="/assets/sahra-welcome.js?v=f46aba11" data-sbw defer></script>
-<link rel="stylesheet" href="/assets/sahra-nav.css?v=1fa0edd5">
-<script src="/assets/sahra-nav.js?v=10b84367" data-sbn defer></script>
+<link rel="stylesheet" href="/assets/sahra-nav.css?v=faba0833">
+<script src="/assets/sahra-nav.js?v=37d635c1" data-sbn defer></script>
 <link rel="preload" href="/assets/fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/sahra-system.css?v=2013b8b0">
 <script src="/assets/sahra-measure.js?v=994865e3" defer></script>
@@ -1695,6 +1702,14 @@ html:not([dir="rtl"]) body .place-band h2{font-family:SB Display,SB Display Fall
 body.feed-page .crumbs,body.feed-page .crumbs a{color:#5A6568!important}
 /* a focus ring on a dark page is sand, not clay (clay on ink measures 2:1) */
 body.dark-bg a:focus-visible,body.dark-bg button:focus-visible{outline-color:#CFDAD5!important}
+/* 17 Dec 2026 (r197, readability; Faheem chose "Readability fixes" after the UX panel): the smallest grey text a shopper
+   reads (card place labels, fit measurements, delivery lines, payment marks, tags) goes to 13px and the darker #444F52
+   (7.9:1 on Salt Flat). Wrapper classes that sit inside bigger text take max(13px, 1em) so they never shrink it. The
+   logo lockup and photo credits keep their own sizes. */
+html body .pcard-place,html body .ss-fitm,html body .lg-gk,html body .lg-near,html body .lg-gs,html body .ss-eb,html body .ss-eb a,html body .ss-eb span,html body .ss-k,html body .ss-next-t small,html body .p7-e,html body .new-b,html body .cyc-worn,html body .foot-pay,html body .links .foot-pay,html body .ig-eyebrow,html body .ssb-ex,html body .po-tabby-fine,html body .lg-slide span,html body .pack-grp-title,html body .pk-qty,html body .minitee-eye,html body .spb-k,html body .rv-src,html body .rv-src a,html body .foot-tag,html body .foot-notop{font-size:13px!important}
+html body .sb-ship-uae,html body .sb-ship-gcc,html body .sb-ship-intl,html body .sb-curhint,html body .st02{font-size:max(13px,1em)!important}
+html body .pcard-place,html body .ss-fitm,html body .lg-gk,html body .lg-near,html body .lg-gs,html body .lg-slide span,html body .ssz caption{color:#444F52}
+html body .ssz small{font-size:13px;color:#444F52}
 </style>
 </head>
 <body class="lg-page"><a class="sb-skip" href="#sb-main">Skip to content</a>
@@ -1711,6 +1726,7 @@ body.dark-bg a:focus-visible,body.dark-bg button:focus-visible{outline-color:#CF
       <h1>Big Red</h1>
       
       <p class="lede">Al Madam / Al Badayer, on the Dubai–Hatta road (E44) &middot; Sharjah</p>
+      
       <div class="lg-chips"><span>Dunes</span><span>Moderate</span><span>Best Oct–Mar</span></div>
       <div class="lg-hero-row"><div class="wx" id="wx" data-lat="24.9643" data-lng="55.7059">Loading live weather…</div>
       <button type="button" id="share-btn" class="lg-share"><svg class="lg-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg> Share this place</button></div>
@@ -1831,6 +1847,7 @@ body.dark-bg a:focus-visible,body.dark-bg button:focus-visible{outline-color:#CF
     
     <nav class="lg-guides lg-rise" aria-label="Guides that cover Big Red"><h2>Guides that include Big Red</h2><div><a href="/camping-near-dubai/">Camping Near Dubai: Best Spots for a Weekend Escape &rarr;</a><a href="/desert-safari/">Desert Safari &amp; Best Dune Spots in the UAE &rarr;</a><a href="/family-friendly-outdoors/">Family-Friendly Outdoor Spots Near Dubai &rarr;</a><a href="/outdoor-things-to-do/">Outdoor Things to Do in the UAE This Weekend &rarr;</a></div></nav>
     <details class="lg-fold lg-srcf lg-rise" id="sources"><summary><span class="lg-fi"><svg class="lg-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span><span class="lg-ft"><b>Sources</b><small>Where the facts on this page come from</small></span><span class="lg-fx" aria-hidden="true"></span></summary><div class="lg-fb"><ol class="lg-src"><li><a href="https://www.visitsharjah.com/en/activities/sports/big-red/" target="_blank" rel="noopener nofollow">Visit Sharjah — Big Red</a></li><li><a href="https://www.visitsharjah.com/regions/central-region/al-badayer/" target="_blank" rel="noopener nofollow">Visit Sharjah — Al Badayer</a></li><li><a href="https://moccae.gov.ae/en/knowledge/ecotourism/al-badayer-desert-and-big-red" target="_blank" rel="noopener nofollow">MOCCAE — Al Badayer Desert and Big Red (ecotourism area)</a></li><li><a href="https://www.visitdubai.com/en/places-to-visit/big-red-adventures" target="_blank" rel="noopener nofollow">Visit Dubai — Big Red Adventures</a></li><li><a href="https://bookmysafari.ae/locations/big-red-dune/" target="_blank" rel="noopener nofollow">BookMySafari — Big Red Dune</a></li><li><a href="https://www.holidify.com/places/dubai/big-red-sand-dune-sightseeing-10431.html" target="_blank" rel="noopener nofollow">Holidify — Big Red Sand Dune</a></li><li><a href="https://en.wikipedia.org/wiki/Al_Madam" target="_blank" rel="noopener nofollow">Wikipedia — Al Madam</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Desert_Safari!.jpg" target="_blank" rel="noopener nofollow">Wikimedia Commons — File:Desert Safari!.jpg (geodata)</a></li></ol><p class="lg-credit2">Photo: <a href="https://commons.wikimedia.org/wiki/File:Desert_Safari!.jpg" target="_blank" rel="noopener nofollow">Oiva Eskola</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener nofollow">CC BY-SA 2.0</a>, Wikimedia Commons (resized)</p></div></details>
+    
     <section class="related lg-rise"><h2>Near Big Red</h2><div class="cards"><a class="card" data-id="mleiha-desert" data-cat="Dunes" data-em="Sharjah" data-v="2wd" data-diff="Moderate" data-m="222100000122" href="/locations/mleiha-desert/"><span class="card-thumb" style="background-image:url('/uploads/thumbs/mleiha-desert.webp')" role="img" aria-label="Mleiha"></span><span class="card-body"><strong>Mleiha</strong><i class="lg-near">about 25 km away</i><em>Sharjah · Dunes</em><span>An archaeological desert in Sharjah where dunes meet Fossil Rock, Camel Rock and Bronze Age tombs — home to Mleiha National Park and the UNESCO-listed Faya Palaeolandscape.</span></span></a><a class="card" data-id="half-desert" data-cat="Dunes" data-em="Dubai" data-v="2wd" data-diff="Easy" data-m="222100000122" href="/locations/half-desert/"><span class="card-thumb" style="background-image:url('/uploads/thumbs/half-desert.webp')" role="img" aria-label="A 4x4 on a sand bank above still water at sunset, near Half Desert"></span><span class="card-body"><strong>Half Desert</strong><i class="lg-near">about 30 km away</i><em>Dubai · Dunes</em><span>Half Desert is a stretch of old road near Al Awir where drifting dunes have half-buried the tarmac — a favourite easy spot to learn desert driving or take a photo of sand reclaiming a road.</span></span></a><a class="card" data-id="desert-camping-lake-view" data-cat="Camping" data-em="Dubai" data-v="high-clearance" data-diff="Moderate" data-m="222000000122" href="/locations/desert-camping-lake-view/"><span class="card-thumb" style="background-image:url('/uploads/thumbs/desert-camping-lake-view.webp')" role="img" aria-label="A small tent pitched on sand among desert shrubs at dusk, Al Qudra"></span><span class="card-body"><strong>Al Qudra Desert Lake</strong><i class="lg-near">about 35 km away</i><em>Dubai · Camping</em><span>A small, undocumented lake inside Dubai's Al Qudra Lakes cluster, a couple of kilometres from Love Lake — quieter than the named lakes nearby, with no facilities at all.</span></span></a><a class="card" data-id="love-lake" data-cat="Camping" data-em="Dubai" data-v="2wd" data-diff="Easy" data-m="222211111222" href="/locations/love-lake/"><span class="card-thumb" style="background-image:url('/uploads/thumbs/love-lake.webp')" role="img" aria-label="Love Lake"></span><span class="card-body"><strong>Love Lake</strong><i class="lg-near">about 35 km away</i><em>Dubai · Camping</em><span>Two heart-shaped artificial lakes in Dubai's Al Marmoom reserve, reached by paved road. A free photo, picnic and camping spot with resident birdlife.</span></span></a></div><p class="lg-all"><a href="/places/">All places on the map &rarr;</a></p></section>
     </div>
   </main><script>
@@ -2014,7 +2031,7 @@ body.dark-bg a:focus-visible,body.dark-bg button:focus-visible{outline-color:#CF
   addEventListener('keydown',function(e){if(e.key==='Escape')close();});})();</script>
 <script>/* time-limited notes (e.g. this month's dark-sky window) hide themselves once their date passes, even before the next build */(function(){var t=new Date().toISOString().slice(0,10);[].forEach.call(document.querySelectorAll('[data-until]'),function(e){if(t>e.getAttribute('data-until'))e.hidden=true;});})();</script>
 <!-- one cart and one sky for the whole site, so pages cannot drift apart -->
-<script src="/assets/sahra-cart.js?v=dbcd61f8" defer></script>
+<script src="/assets/sahra-cart.js?v=870a455c" defer></script>
 <script src="/assets/sahra-market.js?v=c24ef9ff" defer></script>
 <script>(function(){
 var cards=[].slice.call(document.querySelectorAll('.ig-card'));if(!cards.length&&!document.querySelector('.ig-foot-card'))return;

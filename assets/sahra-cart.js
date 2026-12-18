@@ -671,9 +671,11 @@
         '<div class="sb-df" id="sbFoot" hidden>' +
           '<div class="sb-sum">' +
             '<div class="sb-row sb-tot"><span>' + T('total') + '</span><b id="sbSub">AED 0</b></div>' +
-            '<div class="sb-free" id="sbFree"></div>' +
           '</div>' +
+          /* r197 (17 Dec 2026, UX panel; Faheem chose "Bag: Checkout higher"): Checkout sits straight under the total, the
+             delivery and returns line just below it */
           '<a class="sb-go" id="sbGo" href="#">' + T('checkout') + '</a>' +
+          '<div class="sb-free" id="sbFree"></div>' +
           '<p class="sb-wc" id="sbWc" hidden>' + T('wcLine') + '</p>' +
           '<p class="sb-iabl" id="sbInapp" hidden>' + T('inapp') + '</p>' +
           '<p class="sb-pay"><span class="sb-pay-uae">' + T('payUae') + '</span><span class="sb-pay-x">' + T('payX') + '</span></p>' +

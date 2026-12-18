@@ -839,15 +839,15 @@ html[lang=ar] .rv-text[lang=en]{direction:ltr;text-align:left}
 
 </style>
 <link rel="stylesheet" href="/assets/sahra-sky.css?v=c8e27f84">
-<link rel="stylesheet" href="/assets/sahra-cart.css?v=4c4490e5">
+<link rel="stylesheet" href="/assets/sahra-cart.css?v=18bc1f3b">
 
 <link rel="alternate" hreflang="en" href="https://www.sahraandbeyond.ae/outdoor-things-to-do/">
 <link rel="alternate" hreflang="ar" href="https://www.sahraandbeyond.ae/ar/outdoor-things-to-do/">
 <link rel="alternate" hreflang="x-default" href="https://www.sahraandbeyond.ae/outdoor-things-to-do/">
 <link rel="stylesheet" href="/assets/sahra-welcome.css?v=c7f1e114">
 <script src="/assets/sahra-welcome.js?v=f46aba11" data-sbw defer></script>
-<link rel="stylesheet" href="/assets/sahra-nav.css?v=1fa0edd5">
-<script src="/assets/sahra-nav.js?v=10b84367" data-sbn defer></script>
+<link rel="stylesheet" href="/assets/sahra-nav.css?v=faba0833">
+<script src="/assets/sahra-nav.js?v=37d635c1" data-sbn defer></script>
 <link rel="preload" href="/assets/fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/sahra-system.css?v=2013b8b0">
 <script src="/assets/sahra-measure.js?v=994865e3" defer></script>
@@ -1401,6 +1401,14 @@ html:not([dir="rtl"]) body .place-band h2{font-family:SB Display,SB Display Fall
 body.feed-page .crumbs,body.feed-page .crumbs a{color:#5A6568!important}
 /* a focus ring on a dark page is sand, not clay (clay on ink measures 2:1) */
 body.dark-bg a:focus-visible,body.dark-bg button:focus-visible{outline-color:#CFDAD5!important}
+/* 17 Dec 2026 (r197, readability; Faheem chose "Readability fixes" after the UX panel): the smallest grey text a shopper
+   reads (card place labels, fit measurements, delivery lines, payment marks, tags) goes to 13px and the darker #444F52
+   (7.9:1 on Salt Flat). Wrapper classes that sit inside bigger text take max(13px, 1em) so they never shrink it. The
+   logo lockup and photo credits keep their own sizes. */
+html body .pcard-place,html body .ss-fitm,html body .lg-gk,html body .lg-near,html body .lg-gs,html body .ss-eb,html body .ss-eb a,html body .ss-eb span,html body .ss-k,html body .ss-next-t small,html body .p7-e,html body .new-b,html body .cyc-worn,html body .foot-pay,html body .links .foot-pay,html body .ig-eyebrow,html body .ssb-ex,html body .po-tabby-fine,html body .lg-slide span,html body .pack-grp-title,html body .pk-qty,html body .minitee-eye,html body .spb-k,html body .rv-src,html body .rv-src a,html body .foot-tag,html body .foot-notop{font-size:13px!important}
+html body .sb-ship-uae,html body .sb-ship-gcc,html body .sb-ship-intl,html body .sb-curhint,html body .st02{font-size:max(13px,1em)!important}
+html body .pcard-place,html body .ss-fitm,html body .lg-gk,html body .lg-near,html body .lg-gs,html body .lg-slide span,html body .ssz caption{color:#444F52}
+html body .ssz small{font-size:13px;color:#444F52}
 </style>
 </head>
 <body><a class="sb-skip" href="#sb-main">Skip to content</a>
@@ -1457,6 +1465,7 @@ html body .loc-hero.lh-ph.lh-ph .lede{font-size:clamp(17px,1.6vw,21px)!important
     <aside class="minitee minitee-all"><div class="minitee-txt"><span class="minitee-eye">Sahra &amp; Beyond</span><b>T-shirts drawn from real UAE places</b><span class="minitee-sub">From AED 199 &middot; cotton &middot; free next-working-day UAE delivery over AED 100</span></div><a class="minitee-go" href="/t-shirts/">Shop t-shirts &rarr;</a></aside>
     <div class="content"><p>Stuck for ideas this weekend? The UAE's outdoors offer far more than most people realise — desert camping, wadi swims, mountain hikes, reef snorkeling and golden dunes, all within a couple of hours of the cities. This guide is a quick-start menu of the best outdoor things to do, whatever kind of day you are after.</p><p>Pick a vibe below, then dive into the full guide or location page for GPS, the best season and what to bring.</p></div>
     <h2>Our top picks</h2><div class="cards"><a class="card" data-id="big-red" data-cat="Dunes" data-em="Sharjah" data-v="2wd" data-diff="Moderate" data-m="222000000122" href="/locations/big-red/"><span class="card-thumb" style="background-image:url('/uploads/thumbs/big-red.webp')" role="img" aria-label="4x4s among red dunes at Al Madam, near Big Red"></span><span class="card-body"><strong>Big Red</strong><em>Sharjah · Dunes</em><span>Big Red is a 60–100m red sand dune on the Dubai–Hatta road at Al Madam, on the Sharjah side — the UAE's best-known spot for dune bashing, quad biking and sandboarding.</span></span></a><a class="card" data-id="wadi-naqab" data-cat="Mountains" data-em="Ras Al Khaimah" data-v="high-clearance" data-diff="Hard" data-m="222100000122" href="/locations/wadi-naqab/"><span class="card-thumb" style="background-image:url('/uploads/thumbs/wadi-naqab.webp')" role="img" aria-label="The rocky bed of Wadi Naqab between steep pale rock cliffs, with a lone acacia"></span><span class="card-body"><strong>Wadi Naqab</strong><em>Ras Al Khaimah · Mountains</em><span>A dramatic Hajar Mountains wadi in Ras Al Khaimah with red-rock scrambles, seasonal pools and a small dam — a genuine mountain hike with real flash-flood risk after rain.</span></span></a><a class="card" data-id="jebel-hafeet" data-cat="Mountains" data-em="Abu Dhabi" data-v="2wd" data-diff="Easy" data-m="222100000122" href="/locations/jebel-hafeet/"><span class="card-thumb" style="background-image:url('/uploads/thumbs/jebel-hafeet.webp')" role="img" aria-label="Jebel Hafeet"></span><span class="card-body"><strong>Jebel Hafeet</strong><em>Abu Dhabi · Mountains</em><span>The only mountain in Abu Dhabi emirate, about 1,249m, straddling the Oman border above Al Ain. A paved road climbs 1,200m through 60 hairpin bends to a summit hotel, with hot springs and Bronze Age tombs at the base.</span></span></a><a class="card" data-id="snoopy-island" data-cat="Coast" data-em="Fujairah" data-v="on-foot" data-diff="Moderate" data-m="222210000122" href="/locations/snoopy-island/"><span class="card-thumb" style="background-image:url('/uploads/thumbs/snoopy-island.webp')" role="img" aria-label="A freediver swimming up through a ring of fish in clear water off Snoopy Island"></span><span class="card-body"><strong>Snoopy Island</strong><em>Fujairah · Coast</em><span>A small rock islet off Al Aqah beach in Fujairah, reached by swimming or paddling out — turtles, reef sharks and reef fish make it a well-known UAE shore snorkel, best Oct–May.</span></span></a><a class="card" data-id="crescent-moon-lake" data-cat="Camping" data-em="Dubai" data-v="4wd" data-diff="Moderate" data-m="222200000222" href="/locations/crescent-moon-lake/"><span class="card-thumb" style="background-image:url('/uploads/thumbs/crescent-moon-lake.webp')" role="img" aria-label="An Arabian oryx crossing a sandy track in the Al Qudra desert"></span><span class="card-body"><strong>Crescent Moon Lake</strong><em>Dubai · Camping</em><span>A crescent-shaped artificial lake off the beaten track in Dubai's Al Qudra desert, known for oryx sightings at dawn. Reaching it needs a 4x4 — there's no paved road for the final stretch.</span></span></a></div>
+    
     
     <section class="guide-sec"><h2>For a first-time adventure</h2><div class="content"><p>If you are easing into the outdoors, start gentle: a calm desert lake for an easy camp or picnic, an accessible beach for a first snorkel, or a short scenic drive into the mountains. These give you the scenery and the experience without demanding off-road skills or a big commitment.</p></div></section><section class="guide-sec"><h2>For a cooler-weather day</h2><div class="content"><p>When the weather is kind, this is prime time for the bigger trips: a wadi hike to a swimmable pool, a proper mountain hike with views, or a night of desert camping under the stars. The cooler months unlock the full range of what the UAE outdoors has to offer.</p></div></section><section class="guide-sec"><h2>For a weekend with friends</h2><div class="content"><p>Make a weekend of it: dune driving or a desert safari by day and a camp by night, a wadi-and-mountain combo, or a coast trip with snorkeling and a beach camp. Travel in a group for the dune and remote trips, share the gear, and plan around the season and the weather.</p></div></section><section class="guide-sec"><h2>Planning your trip</h2><div class="content"><p>Whatever you choose, the basics are the same: check the weather, carry plenty of water, tell someone your plans, download offline maps and pack out all your rubbish. Every location and guide on this site includes GPS, the best season, a difficulty rating and a tailored packing list to make planning easy.</p></div></section>
     <section class="ig-rail-sec" aria-label="From our Instagram">
@@ -1636,7 +1645,7 @@ html body .loc-hero.lh-ph.lh-ph .lede{font-size:clamp(17px,1.6vw,21px)!important
   addEventListener('keydown',function(e){if(e.key==='Escape')close();});})();</script>
 <script>/* time-limited notes (e.g. this month's dark-sky window) hide themselves once their date passes, even before the next build */(function(){var t=new Date().toISOString().slice(0,10);[].forEach.call(document.querySelectorAll('[data-until]'),function(e){if(t>e.getAttribute('data-until'))e.hidden=true;});})();</script>
 <!-- one cart and one sky for the whole site, so pages cannot drift apart -->
-<script src="/assets/sahra-cart.js?v=dbcd61f8" defer></script>
+<script src="/assets/sahra-cart.js?v=870a455c" defer></script>
 <script src="/assets/sahra-market.js?v=c24ef9ff" defer></script>
 <script>(function(){
 var cards=[].slice.call(document.querySelectorAll('.ig-card'));if(!cards.length&&!document.querySelector('.ig-foot-card'))return;

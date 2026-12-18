@@ -990,6 +990,13 @@ html:has(.lg-tabs){scroll-padding-top:calc(var(--lg-hdr,67px) + 64px)}
 /* answer box (SEO plan, 1 Oct 2026): the questions people search, answered in the first screen of the guide */
 .lg-notice{background:#E9ECE6;border:1px solid #CFDAD5;border-radius:0;padding:12px 16px;margin:0 0 14px;font-size:15px;line-height:1.5;color:#111A1F}
 .lg-notice strong{color:#3B2F5C}
+.lg-wear{margin:26px 0 18px;padding:18px;background:#fff;border:1px solid rgba(17,26,31,.14)}.lg-wear h2{font-family:SB Display,SB Display Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.04em;font-size:22px;font-weight:600;margin:0 0 12px;color:#111A1F}
+.lg-wear-p{display:flex;gap:14px;align-items:center;color:#111A1F;text-decoration:none}.lg-wear-p img{flex:none;width:96px;height:120px;object-fit:cover;background:#BFC6C0}.lg-wear-p>span{display:flex;flex-direction:column;gap:4px;font-size:15px}.lg-wear-p b{font-size:17px;font-weight:600}.lg-wear-p i{font-style:normal;font-weight:600;color:#3B2F5C;text-decoration:underline;text-underline-offset:3px}
+.lg-wear-k{margin:16px 0 8px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#444F52}.lg-wear-m{display:grid;grid-template-columns:1fr 1fr;gap:8px}.lg-wear-m a{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border:1px solid rgba(17,26,31,.18);color:#111A1F;text-decoration:none;font-size:14px}.lg-wear-m a span{color:#444F52;font-size:13px}.lg-wear-m a:hover{border-color:#3B2F5C}
+.minitee-ship{display:block;font-size:13px;line-height:1.35;color:#444F52;margin-top:2px}
+html body .lg-hero .lg-credit{top:auto;bottom:56px;right:12px;max-width:60%;font-size:11px!important;line-height:1.35!important;letter-spacing:0!important;text-transform:none!important}
+@media(max-width:560px){html body .lg-hero .lg-credit{bottom:44px;max-width:calc(100% - 24px)}}
+.lg-hero-tee{display:inline-block;margin:2px 0 12px;padding:9px 14px;background:#E9ECE6;color:#111A1F!important;font:600 14px/1.25 Archivo,SB Fallback,system-ui,sans-serif;text-decoration:none!important;border:0}.lg-hero-tee:hover{background:#fff}.lg-hero-tee:focus-visible{outline:2px solid #E9ECE6;outline-offset:3px}
 .lg-guides{margin:18px 0}.lg-guides h2{font-family:SB Display,SB Display Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.04em;font-size:22px;font-weight:600;margin:0 0 8px;color:#111A1F}.lg-guides div{display:flex;flex-wrap:wrap;gap:8px}.lg-guides a{display:inline-block;padding:9px 14px;border:1px solid rgba(17,26,31,.18);border-radius:0;background:#fff;color:#111A1F;font-size:14px;text-decoration:none}.lg-guides a:hover{border-color:#3B2F5C}.lg-tw p{margin:0 0 10px;font-size:15px;line-height:1.5;color:#444F52}
 .lg-quick{background:#fff;border:1px solid var(--lg-line,rgba(17,26,31,.12));border-radius:0;padding:18px 20px;margin:0 0 18px}
 .lg-quick h2{font-family:SB Display,SB Display Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.04em;font-size:24px;font-weight:600;margin:0 0 10px;color:var(--lg-ink,#111A1F)}
@@ -1133,15 +1140,15 @@ html[lang=ar] .rv-text[lang=en]{direction:ltr;text-align:left}
 
 </style>
 <link rel="stylesheet" href="/assets/sahra-sky.css?v=c8e27f84">
-<link rel="stylesheet" href="/assets/sahra-cart.css?v=4c4490e5">
+<link rel="stylesheet" href="/assets/sahra-cart.css?v=18bc1f3b">
 
 <link rel="alternate" hreflang="en" href="https://www.sahraandbeyond.ae/locations/wadi-showka/">
 <link rel="alternate" hreflang="ar" href="https://www.sahraandbeyond.ae/ar/locations/wadi-showka/">
 <link rel="alternate" hreflang="x-default" href="https://www.sahraandbeyond.ae/locations/wadi-showka/">
 <link rel="stylesheet" href="/assets/sahra-welcome.css?v=c7f1e114">
 <script src="/assets/sahra-welcome.js?v=f46aba11" data-sbw defer></script>
-<link rel="stylesheet" href="/assets/sahra-nav.css?v=1fa0edd5">
-<script src="/assets/sahra-nav.js?v=10b84367" data-sbn defer></script>
+<link rel="stylesheet" href="/assets/sahra-nav.css?v=faba0833">
+<script src="/assets/sahra-nav.js?v=37d635c1" data-sbn defer></script>
 <link rel="preload" href="/assets/fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/sahra-system.css?v=2013b8b0">
 <script src="/assets/sahra-measure.js?v=994865e3" defer></script>
@@ -1695,6 +1702,14 @@ html:not([dir="rtl"]) body .place-band h2{font-family:SB Display,SB Display Fall
 body.feed-page .crumbs,body.feed-page .crumbs a{color:#5A6568!important}
 /* a focus ring on a dark page is sand, not clay (clay on ink measures 2:1) */
 body.dark-bg a:focus-visible,body.dark-bg button:focus-visible{outline-color:#CFDAD5!important}
+/* 17 Dec 2026 (r197, readability; Faheem chose "Readability fixes" after the UX panel): the smallest grey text a shopper
+   reads (card place labels, fit measurements, delivery lines, payment marks, tags) goes to 13px and the darker #444F52
+   (7.9:1 on Salt Flat). Wrapper classes that sit inside bigger text take max(13px, 1em) so they never shrink it. The
+   logo lockup and photo credits keep their own sizes. */
+html body .pcard-place,html body .ss-fitm,html body .lg-gk,html body .lg-near,html body .lg-gs,html body .ss-eb,html body .ss-eb a,html body .ss-eb span,html body .ss-k,html body .ss-next-t small,html body .p7-e,html body .new-b,html body .cyc-worn,html body .foot-pay,html body .links .foot-pay,html body .ig-eyebrow,html body .ssb-ex,html body .po-tabby-fine,html body .lg-slide span,html body .pack-grp-title,html body .pk-qty,html body .minitee-eye,html body .spb-k,html body .rv-src,html body .rv-src a,html body .foot-tag,html body .foot-notop{font-size:13px!important}
+html body .sb-ship-uae,html body .sb-ship-gcc,html body .sb-ship-intl,html body .sb-curhint,html body .st02{font-size:max(13px,1em)!important}
+html body .pcard-place,html body .ss-fitm,html body .lg-gk,html body .lg-near,html body .lg-gs,html body .lg-slide span,html body .ssz caption{color:#444F52}
+html body .ssz small{font-size:13px;color:#444F52}
 </style>
 </head>
 <body class="lg-page"><a class="sb-skip" href="#sb-main">Skip to content</a>
@@ -1711,6 +1726,7 @@ body.dark-bg a:focus-visible,body.dark-bg button:focus-visible{outline-color:#CF
       <h1>Wadi Shawka</h1>
       
       <p class="lede">Hajar foothills near Khari village, off the E102/Shawka intersection &middot; Ras Al Khaimah</p>
+      
       <div class="lg-chips"><span>Wadis</span><span>Easy at the dam, hard upstream</span><span>Best Nov–Apr</span></div>
       <div class="lg-hero-row"><div class="wx" id="wx" data-lat="25.102" data-lng="56.06">Loading live weather…</div>
       <button type="button" id="share-btn" class="lg-share"><svg class="lg-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg> Share this place</button></div>
@@ -1845,6 +1861,7 @@ body.dark-bg a:focus-visible,body.dark-bg button:focus-visible{outline-color:#CF
     <nav class="lg-guides lg-rise lg-tw" aria-label="Running and trail wear"><h2>What to wear on the trail</h2><p>Running and trail wear designed in the UAE, from Sahra Trail.</p><div><a href="/products/sahra-trail-tee/">Sahra Trail Tee &rarr;</a><a href="/products/sahra-trail-2-in-1-short/">2-in-1 Running Shorts &rarr;</a><a href="/products/sahra-trail-kit/">The Kit &rarr;</a><a href="/activewear/">All activewear &rarr;</a></div></nav>
     <nav class="lg-guides lg-rise" aria-label="Guides that cover Wadi Shawka"><h2>Guides that include Wadi Shawka</h2><div><a href="/stargazing/">Best Places to See the Milky Way Galaxy in the UAE &rarr;</a><a href="/wadis/">Wadis in the UAE: Pools, Waterfalls and Where to Go &rarr;</a><a href="/hiking/">Hiking in the UAE: Trails in Dubai, RAK &amp; Fujairah &rarr;</a></div></nav>
     <details class="lg-fold lg-srcf lg-rise" id="sources"><summary><span class="lg-fi"><svg class="lg-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span><span class="lg-ft"><b>Sources</b><small>Where the facts on this page come from</small></span><span class="lg-fx" aria-hidden="true"></span></summary><div class="lg-fb"><ol class="lg-src"><li><a href="https://en.wikipedia.org/wiki/Wadi_Shawka" target="_blank" rel="noopener nofollow">Wikipedia — Wadi Shawka</a></li><li><a href="https://www.bayut.com/mybayut/wadi-shawka-rak/" target="_blank" rel="noopener nofollow">MyBayut — Wadi Shawka, RAK guide</a></li><li><a href="https://visitrasalkhaimah.com/location/place/wadi-shawka/" target="_blank" rel="noopener nofollow">Visit Ras Al Khaimah — Wadi Shawka</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Wadi_Shawka_Panorama.jpg" target="_blank" rel="noopener nofollow">Wikimedia Commons — Wadi Shawka Panorama</a></li><li><a href="https://wildyness.com/news/wadi-shawka" target="_blank" rel="noopener nofollow">WildyNess — Wadi Shawka</a></li><li><a href="https://www.thenationalnews.com/travel/2020/12/18/al-quaa-secluded-abu-dhabi-spot-that-offers-out-of-this-world-views-of-the-milky-way/" target="_blank" rel="noopener nofollow">The National — Al Quaa: secluded Abu Dhabi spot (mentions Al Showka Dam)</a></li><li><a href="https://gulfnews.com/uae/science/stargazers-in-the-uae-can-catch-the-milky-way-all-summer-long-1.500119274" target="_blank" rel="noopener nofollow">Gulf News — Stargazers in the UAE can catch the Milky Way all summer long</a></li></ol></div></details>
+    
     <section class="related lg-rise"><h2>Near Wadi Shawka</h2><div class="cards"><a class="card" data-id="mleiha-desert" data-cat="Dunes" data-em="Sharjah" data-v="2wd" data-diff="Moderate" data-m="222100000122" href="/locations/mleiha-desert/"><span class="card-thumb" style="background-image:url('/uploads/thumbs/mleiha-desert.webp')" role="img" aria-label="Mleiha"></span><span class="card-body"><strong>Mleiha</strong><i class="lg-near">about 20 km away</i><em>Sharjah · Dunes</em><span>An archaeological desert in Sharjah where dunes meet Fossil Rock, Camel Rock and Bronze Age tombs — home to Mleiha National Park and the UNESCO-listed Faya Palaeolandscape.</span></span></a><a class="card" data-id="falaj-al-mualla-tower" data-cat="Heritage" data-em="Umm Al Quwain" data-v="2wd" data-diff="Easy" data-m="222100000122" href="/locations/falaj-al-mualla-tower/"><span class="card-thumb" style="background-image:url('/uploads/thumbs/falaj-al-mualla-tower.webp')" role="img" aria-label="Falaj Al Mualla"></span><span class="card-body"><strong>Falaj Al Mualla</strong><i class="lg-near">about 35 km away</i><em>Umm Al Quwain · Heritage</em><span>A historic oasis in Umm Al Quwain, its 1825 fort and scattered watchtowers rising from date-palm groves and open desert — a real, low-key stop on a UAE heritage or desert drive.</span></span></a><a class="card" data-id="hatta" data-cat="Camping" data-em="Dubai" data-v="2wd" data-diff="Easy" data-m="222110000222" href="/locations/hatta/"><span class="card-thumb" style="background-image:url('/uploads/thumbs/hatta.webp')" role="img" aria-label="Hatta"></span><span class="card-body"><strong>Hatta</strong><i class="lg-near">about 35 km away</i><em>Dubai · Camping</em><span>Dubai's mountain exclave, cooler than the coast, in the Hajar range, on the Oman border. Kayak the turquoise Hatta Dam reservoir, ride graded trails at Hatta Wadi Hub, and walk the restored Heritage Village.</span></span></a><a class="card" data-id="al-rafisah-dam" data-cat="Mountains" data-em="Sharjah" data-v="2wd" data-diff="Moderate" data-m="222100000122" href="/locations/al-rafisah-dam/"><span class="card-thumb" style="background-image:url('/uploads/thumbs/al-rafisah-dam.webp')" role="img" aria-label="Al Rafisah Dam"></span><span class="card-body"><strong>Al Rafisah Dam</strong><i class="lg-near">about 35 km away</i><em>Sharjah · Mountains</em><span>An emerald reservoir in the Hajar Mountains above Khor Fakkan, with a landscaped lakeside park, hiking trails, kayaking and a 55m man-made waterfall on Sharjah's east coast.</span></span></a></div><p class="lg-all"><a href="/places/">All places on the map &rarr;</a></p></section>
     </div>
   </main><script>
@@ -2028,7 +2045,7 @@ body.dark-bg a:focus-visible,body.dark-bg button:focus-visible{outline-color:#CF
   addEventListener('keydown',function(e){if(e.key==='Escape')close();});})();</script>
 <script>/* time-limited notes (e.g. this month's dark-sky window) hide themselves once their date passes, even before the next build */(function(){var t=new Date().toISOString().slice(0,10);[].forEach.call(document.querySelectorAll('[data-until]'),function(e){if(t>e.getAttribute('data-until'))e.hidden=true;});})();</script>
 <!-- one cart and one sky for the whole site, so pages cannot drift apart -->
-<script src="/assets/sahra-cart.js?v=dbcd61f8" defer></script>
+<script src="/assets/sahra-cart.js?v=870a455c" defer></script>
 <script src="/assets/sahra-market.js?v=c24ef9ff" defer></script>
 <script>(function(){
 var cards=[].slice.call(document.querySelectorAll('.ig-card'));if(!cards.length&&!document.querySelector('.ig-foot-card'))return;
