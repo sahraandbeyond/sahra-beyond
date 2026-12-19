@@ -1,9 +1,24 @@
 {
  "handle": "al-quaa-galaxy-oversized",
- "count": 5,
+ "count": 6,
  "average": 5,
- "syncedAt": "2026-12-10",
+ "syncedAt": "2026-12-19",
  "reviews": [
+  {
+   "id": 1470344358,
+   "rating": 5,
+   "title": "",
+   "body": "Very well crafted and a great fit",
+   "name": "Uzair Iqbal",
+   "date": "2026-12-19",
+   "verified": true,
+   "photos": [],
+   "handle": "al-quaa-galaxy-oversized",
+   "externalId": 9498369720508,
+   "productTitle": "Al Quaa Galaxy — Oversized",
+   "reply": "",
+   "fit": null
+  },
   {
    "id": 1339950949,
    "rating": 5,

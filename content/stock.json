@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T16:24:16.119Z",
+ "updated": "2026-12-19T09:01:29.407Z",
  "stock": {
   "al-quaa-galaxy-regular": {
    "S": true,
@@ -53,7 +53,7 @@
    "S": true,
    "M": true,
    "L": true,
-   "XL": true
+   "XL": false
   },
   "sahra-trail-2-in-1-short": {
    "S": true,
@@ -74,10 +74,10 @@
    "L / M": true,
    "L / L": true,
    "L / XL": true,
-   "XL / S": true,
-   "XL / M": true,
-   "XL / L": true,
-   "XL / XL": true
+   "XL / S": false,
+   "XL / M": false,
+   "XL / L": false,
+   "XL / XL": false
   },
   "khor-fakkan-bay-tee-regular": {
    "S": true,
