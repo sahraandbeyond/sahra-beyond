@@ -301,42 +301,44 @@ function sbStage() {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', later); else later();
 })();
 
-/* Sahra Trail top-bar link (24 Sep 2026): after Shop on English pages, after
-   the shop link on Arabic ones. Injected here so every template, hand-kept or
-   generated, gets it from one place. */
+/* Sahra Trail top-bar link (24 Sep 2026), Sahel beside it (6 Oct 2026).
+   21 Dec 2026 (Faheem: "get rid of sahel and sahra trail. instead add shirts, hoodies,
+   activewear on desktop. phone is fine"): the desktop bar now carries three category
+   links after Shop; Sahra Trail and Sahel stay in the phone menu only, unbadged.
+   Injected here so every template, hand-kept or generated, gets it from one place. */
 (function () {
   'use strict';
   var ar = (document.documentElement.getAttribute('lang') || '').slice(0, 2) === 'ar';
   var row = document.querySelector('.nav-links, .hdr-nav');
-  if (!row || row.querySelector('.sbn-trail')) return;
-  var a = document.createElement('a');
-  a.className = 'sbn-trail'; a.href = ar ? '/ar/trail/' : '/trail/';
-  if (/^\/(ar\/)?trail\/?$/.test(location.pathname)) { a.classList.add('active'); a.setAttribute('aria-current', 'page'); }
-  /* 22 Oct 2026: the badge follows the release stage; on Arabic pages it simply goes once pre-order opens (no new Arabic copy yet) */
-  /* 21 Dec 2026 (Faheem: "sahel and trail are not new anymore"): once released, no badge; new additions get tagged separately */
+  if (!row || row.querySelector('.sbn-cat')) return;
   var STG = sbStage(), BADGE = STG === 0 ? 'Soon' : STG === 1 ? 'Pre-order' : '';
-  /* 30 Oct 2026 (RTL QA S3): the Arabic house name in the Arabic header; the Latin wordmark stays on the logo only */
-  a.innerHTML = (ar ? '\u0635\u062d\u0631\u0627\u0621 \u062a\u0631\u064a\u0644' : 'Sahra Trail') + (ar ? (STG === 0 ? '<span class="sbn-soon">\u0642\u0631\u064a\u0628\u064b\u0627</span>' : '') : BADGE ? '<span class="sbn-soon">' + BADGE + '</span>' : '');
+  function here(h) { return location.pathname.replace(/index\.html$/, '') === h; }
+  /* desktop bar: T-shirts, Hoodies, Activewear */
+  var CATS = ar ? [['/ar/t-shirts/', '\u0627\u0644\u062a\u064a\u0634\u064a\u0631\u062a\u0627\u062a'], ['/ar/hoodies/', '\u0627\u0644\u0647\u0648\u062f\u064a\u0627\u062a'], ['/ar/activewear/', '\u0645\u0644\u0627\u0628\u0633 \u0631\u064a\u0627\u0636\u064a\u0629']]
+                : [['/t-shirts/', 'T-shirts'], ['/hoodies/', 'Hoodies'], ['/activewear/', 'Activewear']];
   var after = row.querySelector('.sbn-trig') || row.querySelector('a[href="/shop/"], a[href="/ar/shop/"]');
-  if (after && after.parentNode === row) row.insertBefore(a, after.nextSibling); else row.insertBefore(a, row.firstChild);
+  var ref = after && after.parentNode === row ? after.nextSibling : row.firstChild;
+  CATS.forEach(function (c) {
+    var l = document.createElement('a');
+    l.className = 'sbn-cat'; l.href = c[0]; l.textContent = c[1];
+    if (here(c[0])) { l.classList.add('active'); l.setAttribute('aria-current', 'page'); }
+    row.insertBefore(l, ref);
+  });
+  /* phone menu: Sahra Trail, then Sahel (English pages only until it has an Arabic page) */
   var mn = document.getElementById('mobileNav');
-  if (mn && !mn.querySelector('a[href$="/trail/"]')) {
-    var m = a.cloneNode(true); m.classList.remove('active');
-    var close = mn.querySelector('.m-close');
-    mn.insertBefore(m, close ? close.nextSibling : mn.firstChild);
+  if (!mn) return;
+  var close = mn.querySelector('.m-close'), mt = mn.querySelector('a[href$="/trail/"]');
+  if (!mt) {
+    mt = document.createElement('a');
+    mt.className = 'sbn-trail'; mt.href = ar ? '/ar/trail/' : '/trail/';
+    mt.innerHTML = (ar ? '\u0635\u062d\u0631\u0627\u0621 \u062a\u0631\u064a\u0644' : 'Sahra Trail') + (ar ? (STG === 0 ? '<span class="sbn-soon">\u0642\u0631\u064a\u0628\u064b\u0627</span>' : '') : BADGE ? '<span class="sbn-soon">' + BADGE + '</span>' : '');
+    mn.insertBefore(mt, close ? close.nextSibling : mn.firstChild);
   }
-  /* Sahel, the Coast Edition (6 Oct 2026): beside Sahra Trail, English pages only until it has an Arabic page */
-  if (!ar && !row.querySelector('.sbn-sahel')) {
-    var s = document.createElement('a');
-    s.className = 'sbn-trail sbn-sahel'; s.href = '/sahel/';
-    if (/^\/sahel\/?$/.test(location.pathname)) { s.classList.add('active'); s.setAttribute('aria-current', 'page'); }
-    s.innerHTML = 'Sahel' + (BADGE ? '<span class="sbn-soon">' + BADGE + '</span>' : '');
-    row.insertBefore(s, a.nextSibling);
-    if (mn && !mn.querySelector('a[href$="/sahel/"]')) {
-      var ms = s.cloneNode(true); ms.classList.remove('active');
-      var mt = mn.querySelector('a[href$="/trail/"]');
-      if (mt && mt.parentNode === mn) mn.insertBefore(ms, mt.nextSibling); else mn.appendChild(ms);
-    }
+  if (!ar && !mn.querySelector('a[href$="/sahel/"]')) {
+    var ms = document.createElement('a');
+    ms.className = 'sbn-trail sbn-sahel'; ms.href = '/sahel/';
+    ms.innerHTML = 'Sahel' + (BADGE ? '<span class="sbn-soon">' + BADGE + '</span>' : '');
+    if (mt.parentNode === mn) mn.insertBefore(ms, mt.nextSibling); else mn.appendChild(ms);
   }
 })();
 

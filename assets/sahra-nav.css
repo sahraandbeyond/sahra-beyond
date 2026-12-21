@@ -79,6 +79,10 @@
 
 /* Sahra Trail (24 Sep 2026): top-bar link with a 'Soon' tag, and its mega-menu column */
 .sbn-trail{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+/* 21 Dec 2026: T-shirts / Hoodies / Activewear in the desktop bar never break mid-label */
+.sbn-cat{white-space:nowrap}
+/* the bar has three more links than before: tighten the spacing on narrower desktops so the icons stay on screen */
+@media(min-width:821px) and (max-width:1280px){html body>nav#nav .nav-links{gap:4px}html body .hdr .hdr-nav a,html body>nav#nav .nav-links a{padding-left:6px;padding-right:6px}html[lang^="ar"] body>nav#nav .nav-links{gap:0}html[lang^="ar"] body .hdr .hdr-nav a,html[lang^="ar"] body>nav#nav .nav-links a{padding-left:4px;padding-right:4px}}
 .sbn-soon{font-family:SB Label,SB Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.16em;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;line-height:1;
   padding:3px 6px;border-radius:0;background:#111A1F;color:#CFDAD5}
 .sbn-trailcard{display:flex;align-items:center;gap:12px;padding:12px;margin:0 0 6px;border-radius:0;background:#111A1F;color:#CFDAD5;text-decoration:none}
