@@ -313,9 +313,10 @@ function sbStage() {
   a.className = 'sbn-trail'; a.href = ar ? '/ar/trail/' : '/trail/';
   if (/^\/(ar\/)?trail\/?$/.test(location.pathname)) { a.classList.add('active'); a.setAttribute('aria-current', 'page'); }
   /* 22 Oct 2026: the badge follows the release stage; on Arabic pages it simply goes once pre-order opens (no new Arabic copy yet) */
-  var STG = sbStage(), BADGE = STG === 0 ? 'Soon' : STG === 1 ? 'Pre-order' : 'New';
+  /* 21 Dec 2026 (Faheem: "sahel and trail are not new anymore"): once released, no badge; new additions get tagged separately */
+  var STG = sbStage(), BADGE = STG === 0 ? 'Soon' : STG === 1 ? 'Pre-order' : '';
   /* 30 Oct 2026 (RTL QA S3): the Arabic house name in the Arabic header; the Latin wordmark stays on the logo only */
-  a.innerHTML = (ar ? '\u0635\u062d\u0631\u0627\u0621 \u062a\u0631\u064a\u0644' : 'Sahra Trail') + (ar ? (STG === 0 ? '<span class="sbn-soon">\u0642\u0631\u064a\u0628\u064b\u0627</span>' : '') : '<span class="sbn-soon">' + BADGE + '</span>');
+  a.innerHTML = (ar ? '\u0635\u062d\u0631\u0627\u0621 \u062a\u0631\u064a\u0644' : 'Sahra Trail') + (ar ? (STG === 0 ? '<span class="sbn-soon">\u0642\u0631\u064a\u0628\u064b\u0627</span>' : '') : BADGE ? '<span class="sbn-soon">' + BADGE + '</span>' : '');
   var after = row.querySelector('.sbn-trig') || row.querySelector('a[href="/shop/"], a[href="/ar/shop/"]');
   if (after && after.parentNode === row) row.insertBefore(a, after.nextSibling); else row.insertBefore(a, row.firstChild);
   var mn = document.getElementById('mobileNav');
@@ -329,7 +330,7 @@ function sbStage() {
     var s = document.createElement('a');
     s.className = 'sbn-trail sbn-sahel'; s.href = '/sahel/';
     if (/^\/sahel\/?$/.test(location.pathname)) { s.classList.add('active'); s.setAttribute('aria-current', 'page'); }
-    s.innerHTML = 'Sahel<span class="sbn-soon">' + BADGE + '</span>';
+    s.innerHTML = 'Sahel' + (BADGE ? '<span class="sbn-soon">' + BADGE + '</span>' : '');
     row.insertBefore(s, a.nextSibling);
     if (mn && !mn.querySelector('a[href$="/sahel/"]')) {
       var ms = s.cloneNode(true); ms.classList.remove('active');
