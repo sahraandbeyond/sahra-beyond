@@ -13,7 +13,7 @@ The buyer's journey crosses two sites, so there are two halves:
    **CompletePayment**. Nothing to install. `shopify-theme/tiktok-custom-pixel.js` in the project folder is a
    reference implementation only — **do not add it as a custom pixel**, it would double-count.
 
-To ship the site half: `node build.js`, check `prepush.js` is green, commit and push from GitHub Desktop.
+To ship the site half: `node build.js`, check `prepush.js` is green, follow CLAUDE.md (branch, preview, approval, merge).
 Verify in TikTok Ads Manager → Tools → Events → the pixel → Test events, or the TikTok Pixel Helper extension:
 sahraandbeyond.ae product page should show PageView + ViewContent; add to cart → AddToCart; the checkout should show
 InitiateCheckout and, after a test order, CompletePayment (from the channel).
