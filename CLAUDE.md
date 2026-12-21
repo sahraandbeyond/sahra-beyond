@@ -10,7 +10,7 @@ Faheem (founder) approves every site change on a preview. The source of truth fo
 
 ## Every change, in this order
 1. `git fetch origin && git checkout -B claude/<short-topic> origin/main`
-2. Edit sources. Build: `export NODE_PATH=$(npm root -g); node build.js` (it fetches live stock into content/stock.json).
+2. Edit sources. Build: `export NODE_PATH=$(npm root -g); NODE_USE_ENV_PROXY=1 node build.js` (it fetches live stock into content/stock.json; NODE_USE_ENV_PROXY=1 makes Node's fetch use the cloud proxy, without it the stock fetch silently keeps the old file).
 3. Arabic ships in the same push, always. `node ar-mirror.js extract`, translate everything pending into the newest `content/ar-mirror/tNN.json` (start a new tNN when one passes about 400 lines; later files win; one `"key": "value"` per line, ensure_ascii off), rebuild, repeat until pending is 0. No shadda in titles, no English transliterations (قصة عادية, قصة مريحة).
 4. Tests: `timeout 590 node prepush.js` must pass (cart, market, homepage-test.js, Arabic parity). Run tools/passport-test.js and subscribe-test.js when you touch those areas. Add a homepage-test.js check for anything new.
 5. Test browsers must never send analytics: start every Playwright script with `require('./tools/notrack.js')` (or run with `NODE_OPTIONS="--require ./tools/notrack.js"`). It blocks GA4, Meta, TikTok, Clarity, OpenAI, Bing and our /api/meta-capi.
