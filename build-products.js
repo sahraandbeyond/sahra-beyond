@@ -1194,7 +1194,7 @@ ${LEAN ? `<div class="wrap lean-first">${FIT_HTML.replace('04 — Size &amp; fit
     <span class="snum">02 — The design, in brief</span>
     <h2>${p.designHeading}</h2>
     <p>${esc(p.designIntro)}</p>
-    <p>${p.placeSlug ? `The place behind this design: <a href="/locations/${p.placeSlug}/">${esc(p.placeName)}, ${esc(p.placeEmirate)}</a>${/^hajar-mountains-/.test(p.id) ? `, in the <a href="/locations/hajar-mountains/">Hajar Mountains</a>` : ''}. ` : ''}</p>
+    <p>${p.placeSlug ? `The place behind this design: <a href="/locations/${p.placeSlug}/">${esc(p.placeName)}, ${esc(p.placeEmirate)}</a>${/^hajar-mountains-/.test(p.id) ? `, in the <a href="/locations/hajar-mountains/">Hajar Mountains</a>` : ''}. ` : ''}${/^hajar-mountains-/.test(p.id) ? 'More from <a href="/ras-al-khaimah/">Ras Al Khaimah</a>.' : /^(empty-quarter|al-quaa-galaxy)-/.test(p.id) ? 'More from <a href="/abu-dhabi/">Abu Dhabi</a>.' : ''}</p>
     ${guideLink(p) ? `<p>Planning a trip? ${guideLink(p)} &rarr;</p>` : ''}
   </section>
   <section class="sec reveal" id="fabric">

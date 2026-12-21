@@ -27,6 +27,12 @@ const SHOP_LINKS = [
   ['/women/', 'Women'],
   ['/new/', 'New: Sahel and Sahra Trail'],
   ['/t-shirts/', 'T-shirts'],
+  ['/dubai/', 'Dubai'],   /* r199 (21 Dec 2026): the emirate pages */
+  ['/abu-dhabi/', 'Abu Dhabi'],
+  ['/sharjah/', 'Sharjah'],
+  ['/ras-al-khaimah/', 'Ras Al Khaimah'],
+  ['/fujairah/', 'Fujairah'],
+  ['/gcc-delivery/', 'GCC delivery'],
   ['/t-shirts/oversized/', 'Oversized t-shirts'],
   ['/matching-t-shirts/', 'Matching t-shirts'],   /* r185 (8 Dec 2026): the apparel-search pages */
   ['/embroidered-t-shirts/', 'Embroidered t-shirts'],

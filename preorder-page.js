@@ -509,7 +509,8 @@ function productPage(p, all, SITE, stage) {
   const own = ownReviews(p);
   const others = all.filter(o => (p.own ? /hoodie/i.test(o.kind || '') : o.line === p.line && !o.own) && o.handle !== p.handle && !(o.name === p.name) && onSale(o)).filter((o, i, a) => a.findIndex(x => x.name === o.name) === i).slice(0, 4);   /* 14 Nov 2026: one row of four (review panel) */
   const card = o => `<a class="po-card" href="/products/${o.handle}/">${o.images.length ? `<div class="po-fig" data-cycle>${cycleImgs(o, { sizes: '(max-width: 900px) 50vw, 220px' })}${o.images[0].mock ? '<figcaption class="po-mock">Mock-up</figcaption>' : ''}</div>` : `<div class="po-ph"><div><span>Photo to follow</span></div></div>`}<b>${cardName(o)}</b>${cardPrice(o.price, 'span', o.inHand, o.handle)}</a>`;
-  const placeLink = p.place ? `<p class="po-small">The place behind this design: <a href="/locations/${p.place[1]}/">${p.place[0]} &rarr;</a></p>` : '';
+  const emP = SEO_EMIRATE[emirateKey(p)], emSlug = emP ? emP.toLowerCase().replace(/ /g, '-') : '';   /* r199: the emirate page */
+  const placeLink = p.place ? `<p class="po-small">The place behind this design: <a href="/locations/${p.place[1]}/">${p.place[0]} &rarr;</a>${emP ? ` More from <a href="/${emSlug}/">${emP}</a>.` : ''}</p>` : (emP ? `<p class="po-small">More from <a href="/${emSlug}/">${emP}</a></p>` : '');
   /* 30 Oct 2026 (Faheem approved): the Specimen Sheet, the same top and buy sheet as the Founding Edition pages (specimen.js) */
   const S = SP.fromPreorder(p);
   /* 31 Oct 2026: the fit line by the sizes on a Super Oversized page; a paused Oversized page has no chart until the fit returns */
@@ -1174,17 +1175,28 @@ const SEO_HOOK = {
   'sahra-trail-kit': 'the running tee and 2-in-1 shorts together, AED 29 less than apart',
   'trailhead-bag': 'canvas drawstring bag with rope straps, printed in sand' };
 const seoKey = p => Object.keys(SEO_HOOK).concat(Object.keys(SEO_NAME)).find(k => p.handle === k || p.handle.indexOf(k + '-') === 0 || p.key === k) || '';
+/* r199 (21 Dec 2026, SEO plan): the emirate each place is in, so "Dubai t-shirt" and "Sharjah hoodie" match the product page */
+const SEO_EMIRATE = { 'khor-fakkan-bay': 'Sharjah', 'al-hamra-pearl-diver': 'Ras Al Khaimah', 'al-qudra-lakes': 'Dubai', 'al-aqah-reef': 'Fujairah',
+  'ras-al-khor-hoodie': 'Dubai', 'khor-fakkan-hoodie': 'Sharjah', 'liwa-falcon-hoodie': 'Abu Dhabi', 'the-sahel-polo': 'Dubai' };
+const emirateKey = p => Object.keys(SEO_EMIRATE).find(k => p.handle === k || p.handle.indexOf(k + '-') === 0 || p.key === k) || '';
 function seoTitle(p) {
-  const base = `${SEO_NAME[seoKey(p)] || p.seo}${p.fit ? `, ${fitLab(p)} Fit` : ''}`;
+  const em = SEO_EMIRATE[emirateKey(p)];
+  const nm = SEO_NAME[seoKey(p)] || p.seo;
+  const withEm = n => em && !/,/.test(n) ? `${n} from ${em}` : n;
+  let base = `${withEm(nm)}${p.fit ? `, ${fitLab(p)} Fit` : ''}`;
+  if (base.length > 60) base = `${withEm(nm.replace(/ Graphic /, ' '))}${p.fit ? `, ${fitLab(p)} Fit` : ''}`;
+  if (base.length > 60 && em === 'Ras Al Khaimah') base = base.replace(' from Ras Al Khaimah', ' from RAK');
   return base.length + 17 <= 60 ? `${base} | Sahra & Beyond` : base;
 }
 const fitPhrase = p => p.fit === 'Super Oversized' ? ', Super Oversized with a dropped shoulder' : '';
 function seoDesc(p, stage) {
   const hook = SEO_HOOK[seoKey(p)];
   if (!hook) return `${p.plain}: ${p.md}${fitPhrase(p)}. Designed in the UAE. ${money(p.price)}, free UAE delivery over AED 100.`;
-  const nm = (p.name || p.plain).replace(/&amp;/g, '&') + (p.fit ? `, ${fitLab(p)} fit` : '');
+  const em = SEO_EMIRATE[emirateKey(p)];
+  const nm = (p.name || p.plain).replace(/&amp;/g, '&') + (em ? ` from ${em}` : '') + (p.fit ? `, ${fitLab(p)} fit` : '');
   const full = `${nm}: ${hook}. Designed in the UAE. ${money(p.price)}, free UAE delivery over AED 100.`;
-  return full.length <= 158 ? full : `${nm}: ${hook}. ${money(p.price)}, free UAE delivery over AED 100.`;
+  const mid = `${nm}: ${hook}. ${money(p.price)}, free UAE delivery over AED 100.`;
+  return full.length <= 158 ? full : mid.length <= 158 ? mid : `${nm}: ${hook}. ${money(p.price)}, free delivery over AED 100.`;
 }
 /* the fabric, as the neck labels say it (Sahel tees and hoodies: 100% cotton) */
 /* 20 Nov 2026 (Faheem): the Trail Tee is 95% polyester / 5% elastane; the short is a woven outer and a knit liner, both polyester and

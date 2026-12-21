@@ -1473,8 +1473,10 @@ console.log('\n\x1b[1mStage 3 - the house look on every listing page\x1b[0m');
     check('r193 Christmas: the top bar carries the UAE order-by line from 13 Dec until 2 pm UAE on 22 Dec', /from: Date\.UTC\(2026, 11, 12, 20, 0, 0\), href: '\/christmas-gifts\/',\s*en: 'Christmas in the UAE: order by 2 pm on Tue 22 Dec\.'/.test(wj) && /from: Date\.UTC\(2026, 11, 22, 10, 0, 0\), href: '\/christmas-gifts\/',\s*en: 'New Year\\u2019s Eve in the UAE: order by 2 pm on Wed 30 Dec\.'/.test(wj) && /from: Date\.UTC\(2026, 11, 30, 10, 0, 0\), href: '\/shop\/'/.test(wj));   /* r198: New Year until 2 pm UAE on 30 Dec */
     const D = require('./api/_passport-data.js');
     check('r193 Marjan cancelled: no stall stamp in the Passport and no stall line on its page', !D.CHECKPOINTS.some(c => c.kind === 'stall') && !/Marjan Winter Garden|at our stall/.test(rf('passport/index.html')) && !/حديقة الشتاء/.test(rf('ar/passport/index.html')));
-    const nd = ['index.html', 'shop/index.html', 't-shirts/index.html', 'products/al-quaa-galaxy-regular/index.html', 'products/al-aqah-reef-tee-regular/index.html', 'gifts/index.html', 'national-day/index.html'].filter(f => /next-day|Next-day/.test(rf(f).replace(/<!--[\s\S]*?-->/g, '').replace(/\/\*[\s\S]*?\*\//g, '')));
-    const ndAr = ['ar/index.html', 'ar/products/al-quaa-galaxy-regular/index.html', 'ar/shop/index.html'].filter(f => /توصيل[^<]{0,20}في اليوم التالي/.test(rf(f)));
+    /* r199 (21 Dec 2026, Faheem: "Allow next-day in titles"): search titles and descriptions may say next-day; the page itself keeps "next working day" */
+    const noMeta = h => h.replace(/<title>[\s\S]*?<\/title>/gi, '').replace(/<meta [^>]*>/gi, '').replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/gi, '');
+    const nd = ['index.html', 'shop/index.html', 't-shirts/index.html', 'products/al-quaa-galaxy-regular/index.html', 'products/al-aqah-reef-tee-regular/index.html', 'gifts/index.html', 'national-day/index.html'].filter(f => /next-day|Next-day/.test(noMeta(rf(f)).replace(/<!--[\s\S]*?-->/g, '').replace(/\/\*[\s\S]*?\*\//g, '')));
+    const ndAr = ['ar/index.html', 'ar/products/al-quaa-galaxy-regular/index.html', 'ar/shop/index.html'].filter(f => /توصيل[^<]{0,20}في اليوم التالي/.test(noMeta(rf(f))));
     check('r193 next working day: no page promises "next-day" delivery; the Arabic says يوم العمل التالي', !nd.length && !ndAr.length && /Free next-working-day UAE delivery over AED 100/.test(wj), nd.concat(ndAr).join(' '));
     check('r193 returns schema: 30 days in the product and homepage return policy markup', /"merchantReturnDays":30/.test(tee) && /"merchantReturnDays":30/.test(home) && !/"merchantReturnDays":14/.test(tee + home + sahel));
   }
@@ -1642,7 +1644,20 @@ console.log('\n\x1b[1mStage 3 - the house look on every listing page\x1b[0m');
   const vercel = JSON.parse(fs.readFileSync(path.join(__dirname, 'vercel.json'), 'utf8'));
   check('vercel.json redirects /journey/ to /', ['/journey', '/journey/'].every(s => vercel.redirects.some(r => r.source === s && r.destination === '/')));
   const sitemap = fs.existsSync(path.join(__dirname, 'sitemap.xml')) ? fs.readFileSync(path.join(__dirname, 'sitemap.xml'), 'utf8') : '';
-  check('the sitemap lists neither /classic/ nor /journey/', !/\/classic\/|\/journey\//.test(sitemap));
+  check('the sitemap lists neither /classic/ nor /journey/', !/<loc>[^<]*\/(classic|journey)\//.test(sitemap));   /* r199: image:loc entries may point at /journey/plates/ photos; only page URLs count */
+}
+
+/* r199 (21 Dec 2026, SEO plan): emirate pages, emirate words on product pages, the GCC delivery page */
+{
+  const rf = f => { const p = path.join(__dirname, f); return fs.existsSync(p) ? fs.readFileSync(p, 'utf8') : ''; };
+  const sm = rf('sitemap.xml'), EM = ['dubai', 'abu-dhabi', 'sharjah', 'ras-al-khaimah', 'fujairah'];
+  check('r199 emirate pages: five pages in English and Arabic, each a CollectionPage with FAQs, in the sitemap', EM.every(e => { const h = rf(e + '/index.html'), a = rf('ar/' + e + '/index.html'); return /"@type":"CollectionPage"/.test(h) && /"@type": "FAQPage"|"@type":"FAQPage"/.test(h) && a.length > 1000 && sm.indexOf('<loc>https://www.sahraandbeyond.ae/' + e + '/</loc>') > -1; }));
+  check('r199 emirate titles name the emirate and the product', /<title>Dubai T-Shirts/.test(rf('dubai/index.html')) && /<title>Abu Dhabi T-Shirts/.test(rf('abu-dhabi/index.html')) && /<title>Sharjah T-Shirts/.test(rf('sharjah/index.html')) && /<title>[^<]*دبي/.test(rf('ar/dubai/index.html')));
+  check('r199 product pages carry their emirate and link its page', /<title>Al Qudra Lakes Flamingo T-Shirt from Dubai/.test(rf('products/al-qudra-lakes-tee-oversized/index.html')) && /More from <a href="\/sharjah\/">Sharjah<\/a>/.test(rf('products/khor-fakkan-bay-tee-regular/index.html')) && /<title>Liwa Falcon Hoodie from Abu Dhabi/.test(rf('products/liwa-falcon-hoodie-oversized/index.html')));
+  check('r199 guides link their emirate page; /t-shirts/ shops by emirate', /More from Dubai: <a href="\/dubai\/">/.test(rf('locations/love-lake/index.html')) && /More from Ras Al Khaimah: <a href="\/ras-al-khaimah\/">/.test(rf('locations/jebel-jais/index.html')) && /aria-label="Shop by emirate"/.test(rf('t-shirts/index.html')));
+  check('r199 GCC delivery page: terms as policies.html, no cash on delivery, Tabby UAE only, English and Arabic', (h => /AED 50/.test(h) && /free over AED 229/.test(h) && /no cash on delivery/.test(h) && /Tabby is for UAE orders only/.test(h))(rf('gcc-delivery/index.html')) && /السعودية/.test(rf('ar/gcc-delivery/index.html')));
+  check('r199 sitemap names page images; llms.txt lists the emirate pages', /xmlns:image=/.test(sm) && /<image:loc>/.test(sm) && /\/dubai\//.test(rf('llms.txt')));
+  check('r199 copy: no exclamation marks or em dashes on the new pages', ['dubai', 'abu-dhabi', 'sharjah', 'ras-al-khaimah', 'fujairah', 'gcc-delivery'].every(e => { const m = rf(e + '/index.html').match(/<main[\s\S]*?<\/main>/); const t = m ? m[0].replace(/<section class="reviews rv-band"[\s\S]*?<\/section>/g, '').replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, '').replace(/<[^>]+>/g, ' ') : ''; return t && !/!/.test(t.replace(/<!--/g, '')) && !/\u2014/.test(t.replace(/[A-Za-z ]+ \u2014 (Oversized|Relaxed|Super Oversized|Regular)/g, '').replace(/Our tees are drawn from real places in the Emirates \u2014/g, ''))   /* the older shared newsletter line keeps its dash */; }));
 }
 
 /* ---- the legibility layer (5 Sep 2026) -----------------------------------

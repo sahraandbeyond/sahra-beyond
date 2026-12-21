@@ -7,7 +7,7 @@ const CARDS = `<div class="shipcards">
     <div class="shipcard shipcard-uae"><b>${FLAG} United Arab Emirates</b>
       <span>Next working day to every emirate, Al Ain included: order by 2 pm. <strong>Free on orders over AED 100</strong>, AED 15 below that</span>
       <span>Free returns and size exchanges within 30 days</span></div>
-    <div class="shipcard shipcard-gcc"><b>GCC <span class="shipsub">Saudi Arabia · Qatar · Oman · Bahrain · Kuwait</span></b>
+    <div class="shipcard shipcard-gcc"><b><a href="/gcc-delivery/" style="color:inherit">GCC</a> <span class="shipsub">Saudi Arabia · Qatar · Oman · Bahrain · Kuwait</span></b>
       <span>3–5 working days: <span class="sb-amt" data-aed="50">AED 50</span>, <strong>free over <span class="sb-thr" data-aed="229">AED 229</span></strong></span>
       <span>Duties, if any, are payable on arrival</span></div>
     <div class="shipcard shipcard-intl"><b>Worldwide</b>

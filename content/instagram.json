@@ -18,6 +18,266 @@
   },
   "posts": [
     {
+      "id": "DhImeY3TS4o",
+      "kind": "reel",
+      "label": "Collect the place: the Al Jazirah Al Hamra stamp in the Sahra Passport and the back of the Al Hamra Pearl Diver Tee share one picture, the dhow, the rope and the diver going down",
+      "topic": "places",
+      "wear": [
+        "/passport/",
+        "The Sahra Passport"
+      ],
+      "src": "BLENDER/concepts-dec/v2/upload/Stamped_PearlDiver_v2_S5_upload.mp4",
+      "srcNote": "Blender concept film 'Stamped' (v2, S5), made with CGI; the posted Reel and the file both run 18.0 s. There is no cover file in the folder, so the site cover is the frame at 1.8 s (10%), the 'Collect the place.' title card with the stamp, an illustration of our artwork and not a garment render, cropped to 4:5 from y=285. The posted caption gives the tee at AED 199. No products or places keys, so the CGI film stays off product pages (13 Oct rule) and place pages."
+    },
+    {
+      "id": "DhHzrUBjOTj",
+      "kind": "carousel",
+      "label": "A card with every gift: mark your order as a gift in the bag, write your message, and we pack it with their piece on a Christmas or New Year card",
+      "topic": "shop",
+      "wear": [
+        "/christmas-gifts/",
+        "Christmas gifts"
+      ],
+      "src": "CONTENT-HUB/Sahra-gift-card-push-18-Dec-2026.zip",
+      "srcNote": "Slides are the four posted image slides, 4-carousel-slide-1 to -4 from the gift card push zip (the same files as the content hub card 2026-12-19-carousel-gift-card), as WebP; slide 1 checked against the post. Only orders marked 'This is a gift' get the card (17 Dec rule). Slide 2 says the pop-up Checkout skips the gift box, which site r198 changes; slide 4 shows the order-by dates, Christmas Tue 22 Dec and New Year's Eve Wed 30 Dec, so from 31 Dec this card shows ended dates."
+    },
+    {
+      "id": "DhHzmDLsqP_",
+      "kind": "reel",
+      "label": "Sending a gift: add a piece to your bag, tap View bag, tick 'This is a gift' and write your message, shown step by step on our site",
+      "topic": "shop",
+      "wear": [
+        "/christmas-gifts/",
+        "Christmas gifts"
+      ],
+      "src": "CONTENT-HUB/Sahra-gift-card-push-18-Dec-2026.zip",
+      "srcNote": "The Reel is 2-story-2-AND-reel-how-to-add-your-card.mp4 from the gift card push zip (17 s, same as the posted Reel). Site cover is the posted cover, 18-dec-gift-how-to-cover.jpg from the content hub (frame at 10 s, step 4 of 5), cropped to 4:5 from y=285. Real screens of the live site; the music is generated and the post carries the AI label. The caption gives the order-by dates (22 Dec and 30 Dec), so the card dates itself after New Year."
+    },
+    {
+      "id": "DhDc352ivMu",
+      "kind": "reel",
+      "label": "One line, drawn along the Hajar: from the real ridge to the peak printed on the back of the Hajar Mountains Tee, our drone footage with a CGI line",
+      "topic": "brand",
+      "wear": [
+        "/products/hajar-mountains-regular/",
+        "The Hajar Mountains Tee"
+      ],
+      "src": "BLENDER/concepts-dec/v2/upload/OneLine_HajarMountains_v2_S6_upload.mp4",
+      "srcNote": "Blender concept film 'One Line' (v2, S6), 18.0 s as posted. Site cover is the posted cover, OneLine_cover.jpg ('One range.'), cropped to 4:5 from y=285 (real drone footage over Wadi Esfini). The line is CGI. No products or places keys (13 Oct rule); Wadi Esfini has no place page."
+    },
+    {
+      "id": "DhCVmH0Dh5d",
+      "kind": "carousel",
+      "label": "The Liwa Falcon Hoodie: Liwa on a saker falcon's wings, with a falconer and his saluki, a camel line, Moreeb Dune over the palms and Suhail on the lower wing",
+      "topic": "product",
+      "places": [
+        "liwa"
+      ],
+      "wear": [
+        "/products/liwa-falcon-hoodie-oversized/",
+        "The Liwa Falcon Hoodie"
+      ],
+      "src": "CONTENT-HUB",
+      "srcNote": "The launch slides are not in Social Media/; they come from the content hub card 2026-12-17-carousel-liwa-launch (approved by Faheem 17 Dec), copies kept in Claude outputs/_sync/ig-new-2026-12-21/hub/. Slide 1 is the 7 s motion slide, re-encoded 540 wide; slides 2 to 6 are the posted images as WebP; six slides, as posted. Cover is slide 1 at 4 s. Slides 1 and 6 use the approved flat lays (made from Faheem's photo of the real hoodie; per his 16 Dec call they carry no AI note, so no Mock-up tag); slides 3 to 5 are photos of the real print. Slide 6 shows AED 229, Oversized, S-XL. On the Liwa place page."
+    },
+    {
+      "id": "DhAO5BVhaQ5",
+      "kind": "reel",
+      "label": "Winter, and the sky arrives sooner: the Ras Al Khor Hoodie and the Barr & Bahr Hoodie at Al Qudra Lakes, then the Al Quaa Galaxy Tee under the Milky Way, with one AI-made shot of the lake at dusk",
+      "topic": "brand",
+      "wear": [
+        "/hoodies/",
+        "The hoodies"
+      ],
+      "src": "AI-CONCEPT-REELS/2026-12-16-night-comes-early/NightComesEarly_B_upload.mp4",
+      "srcNote": "Site cover is the posted cover, NightComesEarly_B_cover.jpg, cropped to 4:5 from y=285 (real photo of the Ras Al Khor Hoodie back at Al Qudra Lakes). One shot, the lake fading to dusk, is AI-made from a real photo; the hoodies, the Milky Way footage and the tee are real, the music is generated and the post carries the AI label. The root files are the posted version (older cut in _old-look-v1). No products or places keys."
+    },
+    {
+      "id": "Dg-TUOlBSNo",
+      "kind": "reel",
+      "label": "Aqua Splash and the water off Al Aqah: the sea at the rock island, then the Al Aqah Reef Tee in Lagoon, from the same blue-green family",
+      "topic": "sahel",
+      "wear": [
+        "/products/al-aqah-reef-tee-regular/",
+        "The Al Aqah Reef Tee"
+      ],
+      "src": "PANTONE-2027-AQUA-SPLASH-11-Dec-2026/pantone_aqua_splash_ig_upload.mp4",
+      "srcNote": "Site cover is the posted cover, cover.jpg, cropped to 4:5 from y=215 so the 'Pantone's colour of 2027' line shows whole (real sea footage at Al Aqah under a swatch card). Tee photographed on the RAK coast; the music is generated and the post carries the AI label. Not affiliated with Pantone, as the caption says. No products or places keys."
+    },
+    {
+      "id": "Dg9Vd_7JcQU",
+      "kind": "reel",
+      "label": "We asked the flamingos of Ras Al Khor for a hoodie: an AI-made opening, then the real Ras Al Khor Hoodie",
+      "topic": "sahel",
+      "wear": [
+        "/products/ras-al-khor-hoodie/",
+        "The Ras Al Khor Hoodie"
+      ],
+      "src": "TRIAL-REELS-8s-10-Dec-2026/rak_8s.mp4",
+      "srcNote": "8-second cut, 8.0 s as posted. The posted cover is the AI-made flamingo hoodie, so the site cover is the frame at 3.2 s (40%), real footage of the Ras Al Khor Hoodie back under 'The real one.', cropped to 4:5 from y=285. The opening shot is AI-made and the post carries the AI label. No products or places keys."
+    },
+    {
+      "id": "Dg794bPkyBT",
+      "kind": "carousel",
+      "label": "This week's place, Ras Al Khor: a protected wetland of mangroves and mudflats where Dubai Creek ends, flamingos you can watch from the public bird hides, and the Ras Al Khor Hoodie",
+      "topic": "places",
+      "places": [
+        "ras-al-khor"
+      ],
+      "wear": [
+        "/products/ras-al-khor-hoodie/",
+        "The Ras Al Khor Hoodie"
+      ],
+      "src": "CONTENT-HUB",
+      "srcNote": "The slides are not in Social Media/; they come from the content hub card 2026-12-20-carousel-place-guide-ras-al-khor (approved by Faheem 14 Dec), copies kept in Claude outputs/_sync/ig-new-2026-12-21/hub/. The four posted image slides as WebP; slide 1 checked against the post; cover is slide 1. Posted on Sun 20 Dec, but it was created in advance and its shortcode decodes to 14 Dec, so the site dates it 14 Dec. Slide 4 shows AED 229 and 'Free next-day UAE delivery on orders of AED 100 or more' as posted. On the Ras Al Khor place page."
+    },
+    {
+      "id": "Dg7udl1Bbcl",
+      "kind": "reel",
+      "label": "Barr is the land, Bahr is the sea: wind off the Al Quaa dunes and a wave on the east coast, joined by one line on the back of the Barr & Bahr Hoodie",
+      "topic": "sahel",
+      "wear": [
+        "/products/barr-and-bahr-hoodie/",
+        "The Barr & Bahr Hoodie"
+      ],
+      "src": "BLENDER/concepts-dec/v2/upload/WindLine_BarrBahr_v2_S4_upload.mp4",
+      "srcNote": "Blender concept film 'Wind Line' (v2, S4). The TikTok manifest still marks the source unconfirmed; matched here by length (18.0 s, as posted), the opening dune shot and the posted cover. Site cover is the posted cover, WindLine_cover.jpg, cropped to 4:5 from y=285 (real photo of the hoodie back). The posted caption says the dunes are embroidered, while the 14 Oct story card says the dunes are printed and the coast line embroidered; the site label says neither until Faheem confirms. No products or places keys."
+    },
+    {
+      "id": "Dg6wt-SJRns",
+      "kind": "reel",
+      "label": "We asked Khor Fakkan bay for a T-shirt: an AI-made opening of boats in the bay, then the real Khor Fakkan Bay Tee",
+      "topic": "sahel",
+      "wear": [
+        "/products/khor-fakkan-bay-tee-regular/",
+        "The Khor Fakkan Bay Tee"
+      ],
+      "src": "TRIAL-REELS-8s-10-Dec-2026/kfb_8s.mp4",
+      "srcNote": "8-second cut, 8.0 s as posted. The opening is AI-made, so the site cover is the frame at 3.2 s (40%), the title card over a close-up of the real print, cropped to 4:5 from y=285. The post carries the AI label. No products or places keys."
+    },
+    {
+      "id": "Dg4L0iPyx2O",
+      "kind": "carousel",
+      "label": "Where to watch the Geminids in the UAE: dark-sky spots from Al Qudra to Jebel Jais, a guided night at Al Khatim, and how to let your eyes adjust",
+      "topic": "places",
+      "wear": [
+        "/stargazing/",
+        "Milky Way guide"
+      ],
+      "src": "GEMINIDS-GUIDE-11-Dec-2026",
+      "srcNote": "Slides are the six posted image slides, gem_01 to gem_06, as WebP; slide 1 checked against the grid; cover is slide 1. Sky photographed by us at Al Quaa. The Geminids peaked on 13 to 14 December, so this card now shows a past night; no guides or places keys."
+    },
+    {
+      "id": "Dg2k4o4z3_J",
+      "kind": "reel",
+      "label": "Some suns are sewn: the sun on the Empty Quarter Tee is embroidered, over dunes stitched the same way, filmed by us in golden light",
+      "topic": "product",
+      "products": [
+        "empty-quarter-regular",
+        "empty-quarter-oversized"
+      ],
+      "wear": [
+        "/products/empty-quarter-regular/",
+        "The Empty Quarter Tee"
+      ],
+      "src": "BLENDER/films-dec/FINAL/upload/StitchedSun_S3_v2_upload.mp4",
+      "srcNote": "Golden-grade film 'Stitched Sun' (v2), 18.0 s, all our own footage (graded, no CGI or AI). Site cover is the posted cover, StitchedSun_S3_v2_cover.jpg, cropped to 4:5 from y=285."
+    },
+    {
+      "id": "Dg17sNJHAFU",
+      "kind": "reel",
+      "label": "Made of the place, Al Aqah: we asked the sea for a T-shirt in AI-made shots, then show the real Al Aqah Reef Tee on the model by the water",
+      "topic": "sahel",
+      "wear": [
+        "/products/al-aqah-reef-tee-regular/",
+        "The Al Aqah Reef Tee"
+      ],
+      "src": "AI-REEL-MADE-OF-THE-PLACE-AL-AQAH-9-Dec-2026/aqah_ig_upload.mp4",
+      "srcNote": "The posted cover (cover.jpg) is an AI-made frame, so the site cover is the frame at 10.7 s (60%), real footage of the Al Aqah Reef Tee back under 'The Al Aqah Reef Tee.', cropped to 4:5 from y=130 so the title shows whole. The sea shots are AI-made, the tee is real, and the post carries the AI label. No products or places keys."
+    },
+    {
+      "id": "Dg1nDp0JPLJ",
+      "kind": "reel",
+      "label": "We asked the pearl beds off Al Jazirah Al Hamra for a T-shirt: an AI-made opening, then the real Al Hamra Pearl Diver Tee",
+      "topic": "sahel",
+      "wear": [
+        "/products/al-hamra-pearl-diver-tee-regular/",
+        "The Al Hamra Pearl Diver Tee"
+      ],
+      "src": "TRIAL-REELS-8s-10-Dec-2026/pearl_8s.mp4",
+      "srcNote": "8-second cut, 8.0 s as posted. The opening is AI-made, so the site cover is the frame at 3.2 s (40%), real footage of the oyster on the chest under 'The real one.', cropped to 4:5 from y=285. The post carries the AI label. No products or places keys."
+    },
+    {
+      "id": "Dg0AF1tlDEu",
+      "kind": "reel",
+      "label": "9:40 AM at the desk, 5:40 PM somewhere else: the Sahra Polo, with our mark embroidered on the chest, from a meeting to a dune at sunset",
+      "topic": "product",
+      "products": [
+        "sand-polo"
+      ],
+      "wear": [
+        "/products/sand-polo/",
+        "The Sahra Polo Shirt"
+      ],
+      "src": "BLENDER/films-dec/FINAL/upload/DeskToDune_E2_v2_upload.mp4",
+      "srcNote": "Golden-grade film 'Desk to Dune' (v2), 18.0 s, all our own footage (graded, no CGI or AI). Site cover is the posted cover, DeskToDune_E2_v2_cover.jpg, cropped to 4:5 from y=285."
+    },
+    {
+      "id": "Dgz7qE7iATj",
+      "kind": "carousel",
+      "label": "Two nights, one sky: the Ursids on 22 to 23 December and the full moon of 24 December, a viewing guide made with Dubai Astronomy Group",
+      "topic": "places",
+      "guides": [
+        "/stargazing/"
+      ],
+      "wear": [
+        "/stargazing/",
+        "Milky Way guide"
+      ],
+      "src": "URSIDS-SUPERMOON-GUIDE-DAG-DRAFT/final-unmarked",
+      "srcNote": "Slides are the seven posted image slides, ursa_01 to ursa_07 from final-unmarked/, as WebP; slide 1 checked against the grid; cover is slide 1. Our post, made with @dubaiastronomy (tagged), not a creator's own post. Sky photographed by us at Al Quaa. Slide 6 shows Dubai Astronomy Group's supermoon night on 24 Dec; after 24 Dec this card shows past nights."
+    },
+    {
+      "id": "DgzW1r9hATF",
+      "kind": "carousel",
+      "label": "The Geminids, 13 to 14 December: when the sky is darkest, where to drive for it, and what to bring",
+      "topic": "places",
+      "wear": [
+        "/stargazing/",
+        "Milky Way guide"
+      ],
+      "src": "GEMINIDS-13-Dec-2026",
+      "srcNote": "Slides are the five posted image slides, geminids_slide01 to slide05, as WebP; cover is slide 1. Sky from Faheem's own Milky Way timelapse; slide 5 is the Al Quaa Galaxy Tee back on the model, and mentions the Winter Garden stall, which ended 20 Dec. The Geminids peaked on 13 to 14 December, so this card now shows a past night; no guides or places keys."
+    },
+    {
+      "id": "DgzCS9ipbbI",
+      "kind": "reel",
+      "label": "We asked the sea at Al Aqah for a T-shirt: an AI-made opening, then the real Al Aqah Reef Tee",
+      "topic": "sahel",
+      "wear": [
+        "/products/al-aqah-reef-tee-regular/",
+        "The Al Aqah Reef Tee"
+      ],
+      "src": "TRIAL-REELS-8s-10-Dec-2026/aqah_8s.mp4",
+      "srcNote": "8-second cut, 8.0 s as posted. The opening is AI-made, so the site cover is the frame at 3.2 s (40%), real footage of the turtle on the chest under 'The real one.', cropped to 4:5 from y=285. The post carries the AI label. No products or places keys."
+    },
+    {
+      "id": "DgxbSe_BXoJ",
+      "kind": "reel",
+      "label": "The Hajar from above: every ridge reads like a line on a map, and the same mountains on the back of the Hajar Mountains Tee",
+      "topic": "product",
+      "products": [
+        "hajar-mountains-regular",
+        "hajar-mountains-oversized"
+      ],
+      "wear": [
+        "/products/hajar-mountains-regular/",
+        "The Hajar Mountains Tee"
+      ],
+      "src": "BLENDER/films-dec/FINAL/upload/ReadTheRange_S8_v2_upload.mp4",
+      "srcNote": "Golden-grade film 'Read the Range' (v2), 18.0 s, all our own footage (drone over Wadi Esfini; graded, no CGI or AI). Site cover is the posted cover, ReadTheRange_S8_v2_cover.jpg, cropped to 4:5 from y=285. Wadi Esfini has no place page, so no places key."
+    },
+    {
       "id": "DguNUUawWbo",
       "kind": "reel",
       "label": "Look closer: the embroidered marks on the Sahra Polo, the Empty Quarter Tee and the Shams Tee up close, with one AI-made glide over the dunes",
