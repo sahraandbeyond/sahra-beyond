@@ -238,14 +238,18 @@ html[lang="ar"] body .card.card .card-place,html[lang="ar"] body .pcard.pcard .p
    the clipped second line whole, so a place's name is never cut. Quick add sits at the foot of the card, so a wrapped
    name or a missing rating no longer moves it (sahra-cart.js keeps it level while a card's sizes are open). */
 html :is(body .hs,body.shop-page) .pcard.pcard .pcard-place{height:1.45em;overflow:hidden!important}
+html[lang="ar"] :is(body .hs,body.shop-page) .pcard.pcard .pcard-place{height:1.9em;line-height:1.9!important}   /* room for the dots under a final ya */
 html :is(body .hs,body.shop-page) .pcard-place :is(.pl-n,.pl-e){display:inline-block;white-space:pre;vertical-align:top}
 html :is(body .hs,body.shop-page) .pcard.pcard .pcard-foot>:is(.qa,.pcard-cta){margin-top:auto!important}
 @media(max-width:699px){html:not([lang="ar"]) :is(body .hs,body.shop-page) .pcard.pcard .pcard-place{letter-spacing:.04em!important}}
+/* the kit and the bags have "Full details" (from 761 px) where the others have Quick add: same height, same line, any stock note above it */
+html :is(body .hs,body.shop-page) .pcard.pcard .pcard-b>.pcard-st{order:4!important}
+@media(min-width:761px){html :is(body .hs,body.shop-page) .pcard[data-noqa] .pcard-cta,html :is(body .hs,body.shop-page) .pcard:not([data-handle]) .pcard-cta{display:flex;align-items:center;min-height:48px;padding:0!important}}
 /* a photo's description, drawn until the photo arrives, uses the phone's own font: two of them quote the Arabic wordmark, and
    that alone made English pages download the 166 KB Arabic file */
 html:not([lang="ar"]) :is(body .hs,body.shop-page) .pcard-img img{font-family:system-ui,sans-serif!important}
 /* under 345 px the longest name (Al Jazirah Al Hamra) needs the second line */
-@media(max-width:344px){html :is(body .hs,body.shop-page) .pcard.pcard .pcard-place{height:auto}html :is(body .hs,body.shop-page) .pcard-place :is(.pl-n,.pl-e){display:inline;white-space:normal}}
+@media(max-width:344px){html:not(#sbx) :is(body .hs,body.shop-page) .pcard.pcard .pcard-place{height:auto}html :is(body .hs,body.shop-page) .pcard-place :is(.pl-n,.pl-e){display:inline;white-space:normal}}
 
 /* reviews (Judge.me cards): square, no shadow, a hairline edge; they keep their own ground (the homepage journey can be dark) */
 html body :is(.rv-card,.rv-item,.jm-card){box-shadow:none!important;border-radius:0!important;border:1px solid var(--sb-line)!important}

@@ -1801,7 +1801,7 @@
     /* what each card shows under its button now */
     var extra = row.map(function (c) { var q = c.querySelector('.qa'); return q ? Math.round(q.getBoundingClientRect().bottom - q.querySelector('.qa-open').getBoundingClientRect().bottom) : 0; });
     var most = Math.max.apply(null, extra);
-    row.forEach(function (c, i) { var q = c.querySelector('.qa'); if (q) q.style.marginBottom = most > extra[i] ? (most - extra[i]) + 'px' : ''; });
+    row.forEach(function (c, i) { var q = c.querySelector('.qa') || c.querySelector('.pcard-cta'); if (q) q.style.marginBottom = most > extra[i] ? (most - extra[i]) + 'px' : ''; });
   }
   function init() {
     var cards = document.querySelectorAll('.pcard[data-handle], .card[data-handle]');
@@ -1854,6 +1854,8 @@
         }).catch(function () { loading = false; openBtn.textContent = 'Quick add'; });
       });
     });
+    /* the kit and the bags have no Quick add: their link starts level with the buttons beside it */
+    [].forEach.call(document.querySelectorAll('.pcard[data-noqa], .pcard:not([data-handle])'), level);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
