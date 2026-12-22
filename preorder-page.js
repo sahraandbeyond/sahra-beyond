@@ -1079,14 +1079,19 @@ html body .hs .hs-g{display:grid!important;grid-template-columns:repeat(4,minmax
 .hs .hs-all a{display:inline-block;padding:10px 0;color:#111A1F;text-decoration:underline;text-underline-offset:4px}
 .hs .hs-all a:hover{color:#3B2F5C}
 .hs .hs-all a:focus-visible{outline:2px solid #3B2F5C;outline-offset:2px}
+.hs .hs-more{margin:24px 0 0;text-align:center}
+html body .hs .hs-more a{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:52px;padding:0 32px;background:#111A1F;color:#E9ECE6;text-decoration:none;font:600 16px/1.2 Archivo,SB Fallback,system-ui,sans-serif}
+html body .hs .hs-more a:hover{background:#3B2F5C}
+html body .hs .hs-more a:focus-visible{outline:2px solid #3B2F5C;outline-offset:3px}
 .hs .sbc-link{margin:6px 0 0;text-align:start}
 .hs .hs-gcard{margin:14px 0 0;font:15px/1.45 Archivo,SB Fallback,system-ui,sans-serif;color:#444F52}
-@media(max-width:860px){html body .hs .hs-g{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.hs{padding:32px 0 32px}}
+@media(max-width:860px){html body .hs .hs-g{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.hs{padding:32px 0 32px}html body .hs .hs-more a{width:100%}}
 </style>`;
   return stageHead() + NB_CSS + '<!--HOMECARD:START--><!--HOMECARD:END-->' + BIG_CSS + require('./house.js').scoped('body .hl') + css + HOME_HOUSE_CSS + `<section class="hl hs" id="s-shopnow" aria-labelledby="collection">
   <div class="hs-in">
   <div class="hs-top"><h2 id="collection">Shop</h2></div>
   <div class="pcards nb-pc hs-g">${homeCards(HOME_SHOP, extra)}</div>
+  ${/* 22 Dec 2026 (Faheem): the reviews come next, so say the grid goes on and jump to it */ ''}<p class="hs-more"><a href="#moreH">See ${HOME_MORE.length} more pieces &darr;</a></p>
   </div>
 </section>`;
 }
