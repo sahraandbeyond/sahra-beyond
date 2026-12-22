@@ -3099,8 +3099,8 @@ body.tote-page main{max-width:1180px}
   const SAHEL_TEES = require('./preorder-page.js').products().filter(p => p.place && byId[p.place[1]] && require('./preorder-page.js').primary(p))
     .map(p => [p.place[1], p.name.replace(/&amp;/g, '&'), `/assets/preorder/${p.images[0].k}-720.webp`, `/products/${p.handle}/`, /hoodie/i.test(p.kind) ? 'hoodie' : 'tee', p.images[0]]);
   const tees = TEES.map(([id, tee, img]) => `<a class="pl-tee" href="/products/${esc(byId[id].productLink.slug)}/"><img src="${esc(img)}" alt="${esc(tee)} tee" loading="lazy" width="120" height="150"><span><em>${esc(byId[id].name)}</em><b>${esc(tee)}</b><i>See the tee &rarr;</i></span></a>`).join('')
-    + SAHEL_TEES.map(([id, tee, img, href, noun, im]) => `<a class="pl-tee" href="${esc(href)}"><img src="${esc(img)}" alt="${esc(im && !im.mock ? im.alt : tee + ', studio mock-up')}" loading="lazy" width="120" height="150"${im && im.h / im.w > 1.4 ? ' style="object-fit:contain"' : ''}><span><em>${esc(byId[id].name)}</em><b>${esc(tee)}</b><i>See the ${noun} ${im && !im.mock ? '' : '(mock-up) '}&rarr;</i></span></a>`).join('');
-  const teeCount = TEES.length + SAHEL_TEES.length;
+    + SAHEL_TEES.map(([id, tee, img, href, noun, im]) => `<a class="pl-tee" href="${esc(href)}"><img src="${esc(img)}" alt="${esc(im && !im.mock ? im.alt : tee + ', studio mock-up')}" loading="lazy" width="120" height="150"${im && im.h / im.w > 1.4 ? ' style="object-fit:contain"' : ''}><span><em>${esc(byId[id].name)}</em><b>${esc(tee)}</b><i${im && !im.mock ? '' : ' class="mk"'}>See the ${noun} ${im && !im.mock ? '' : '(mock-up) '}&rarr;</i></span></a>`).join('');
+  const teeCount = new Set(TEES.concat(SAHEL_TEES).map(x => x[0])).size;   /* r201: places, not cards: Liwa, Khor Fakkan and Al Jazirah Al Hamra each have two pieces */
   const lede = `${locations.length} places, ${words[CATS.filter(catCount).length] || CATS.length} kinds of ground, ${words[emirates.size] || emirates.size} emirates` +
     (abroad.length ? ` and ${abroad.length === 1 ? 'one detour' : abroad.length + ' detours'} over the border` : '') +
     ` &mdash; each with a sourced guide: how to get there, when to go, the real risks and what to pack.`;
@@ -3145,7 +3145,7 @@ body.tote-page main{max-width:1180px}
   .pl-tees-h{grid-column:1/-1}
   .pl-tee{grid-template-columns:1fr;text-align:center;padding:10px 8px}
   .pl-tee img{margin:0 auto;width:56px;height:70px}
-  .pl-tee i{display:none}
+  .pl-tee i{display:none}.pl-tee i.mk{display:block}   /* r201: a mock-up says so on phones too */
 }
 @media(max-width:480px){.pl-mosaic{grid-template-columns:1fr 1fr}.pl-mosaic figure.tall{display:none}.pl-tee b{font-size:16px}}
 @media(prefers-reduced-motion:reduce){.pl-mosaic img{animation:none;transform:none}}
@@ -3684,18 +3684,18 @@ const CATEGORIES = [
     places: ['jebel-jais', 'al-jazirah-al-hamra', 'al-rams-beach', 'wadi-naqab', 'wadi-showka', 'jabal-yanas'],
     placesH: 'Places in Ras Al Khaimah we have written about',
     pick: p => /^hajar-mountains-/.test(p.id),
-    newList: () => require('./preorder-page.js').pickNew(p => /^al-hamra-pearl-diver-tee/.test(p.handle), true), newHeading: 'The Al Hamra Pearl Diver Tee',
-    h1:'Ras Al Khaimah T-Shirts',
-    title:'Ras Al Khaimah T-Shirts: Al Hamra Pearl Diver & Hajar',
-    desc:'Ras Al Khaimah t-shirts: a pearl diver from Al Jazirah Al Hamra and the Hajar Mountains above Wadi Naqab. Designed in the UAE. Next-day UAE delivery.',
-    intro:"Ras Al Khaimah, often shortened to RAK, gave us two designs: one from its coast and one from its mountains.\n\nThe Al Hamra Pearl Diver Tee comes from Al Jazirah Al Hamra, the Red Island, a coral-stone pearling town on the RAK coast left empty around 1970. Every summer the boats of this coast sailed for the big dive. AED 199, in Estate Blue, in Relaxed, Oversized and Super Oversized fits.\n\nThe Hajar Mountains tee is drawn from the range above Wadi Naqab, below Jebel Yanas: the peaks in contour lines on the front, red rock across the back. AED 199, in Regular and Oversized.",
+    newList: () => require('./preorder-page.js').pickNew(p => /^al-hamra-pearl-diver-(tee|hoodie)/.test(p.handle), true, false, true), newHeading: 'The Al Hamra Pearl Diver Tee and Hoodie',
+    h1:'Ras Al Khaimah T-Shirts & Hoodies',
+    title:'Ras Al Khaimah T-Shirts & Hoodies: Pearl Diver & Hajar',
+    desc:'Ras Al Khaimah t-shirts and a hoodie: a pearl diver from Al Jazirah Al Hamra and the Hajar above Wadi Naqab. Designed in the UAE. Next-day UAE delivery.',
+    intro:"Ras Al Khaimah, often shortened to RAK, gave us three designs: two from its coast and one from its mountains.\n\nThe Al Hamra Pearl Diver Tee comes from Al Jazirah Al Hamra, the Red Island, a coral-stone pearling town on the RAK coast left empty around 1970. Every summer the boats of this coast sailed for the big dive. AED 199, in Estate Blue, in Relaxed, Oversized and Super Oversized fits.\n\nThe Al Hamra Pearl Diver Hoodie comes from the same town: a dhow waits on the surface while the diver follows the rope down to the oyster beds, printed across the back. AED 229, in Estate Blue, Oversized fit.\n\nThe Hajar Mountains tee is drawn from the range above Wadi Naqab, below Jebel Yanas: the peaks in contour lines on the front, red rock across the back. AED 199, in Regular and Oversized.",
     sections: [
       { h2: 'A Ras Al Khaimah gift that is not a souvenir', body: "Jebel Jais, Wadi Naqab and Al Hamra are where people go for the cooler air, the hikes and the old town. A shirt drawn from one of them is a gift for someone who has been there. Tick \u201cThis is a gift\u201d in your bag to write a message and leave the prices off the order." },
       { h2: 'Designed in the UAE, delivered across it', body: "Every piece is designed in the UAE and made in Pakistan. Orders placed by 2 pm on a working day arrive the next working day anywhere in the UAE, Ras Al Khaimah included, and delivery is free over AED 100. We also deliver across the GCC." }
     ],
     related: [["/mountain-t-shirts/", "Mountain t-shirts", "The Hajar range"], ["/hiking-t-shirts/", "Hiking t-shirts", "For the Hajar trails"], ["/dubai/", "Dubai", "Al Qudra, Ras Al Khor, the Creek"], ["/abu-dhabi/", "Abu Dhabi", "Liwa, Al Quaa, the Empty Quarter"], ["/sharjah/", "Sharjah", "Khor Fakkan Bay"], ["/fujairah/", "Fujairah", "Al Aqah Reef"]],
     faqs: [
-      { q:'Where can I buy a Ras Al Khaimah t-shirt?', a:'Here. The Al Hamra Pearl Diver Tee and the Hajar Mountains tee are AED 199 each. The Pearl Diver comes in Relaxed, Oversized and Super Oversized fits, the Hajar in Regular and Oversized.' },
+      { q:'Where can I buy a Ras Al Khaimah t-shirt or hoodie?', a:'Here. The Al Hamra Pearl Diver Tee and the Hajar Mountains tee are AED 199 each. The Pearl Diver Tee comes in Relaxed, Oversized and Super Oversized fits, the Hajar in Regular and Oversized. The Al Hamra Pearl Diver Hoodie is AED 229, in the Oversized fit.' },
       { q:'Do you deliver in Ras Al Khaimah?', a:'Yes. Orders placed by 2 pm on a working day arrive the next working day, free on orders over AED 100. Returns and size exchanges are free within 30 days in the UAE.' },
       { q:'Is the Hajar Mountains tee a hiking shirt?', a:'No. It is a cotton t-shirt for the drive out and the evening after. For the climb itself, see our hiking t-shirts, including the Sahra Trail Tee.' }
     ] },
@@ -4006,7 +4006,7 @@ COMMERCE.forEach(P => {
   const canonical = `${SITE}/hoodies/`;
   const H = { h1: 'Hoodies in Dubai & the UAE',
     title: 'Hoodies in Dubai & UAE: Embroidered Coastline | Sahra & Beyond',
-    desc: 'The new Liwa Falcon Hoodie and the Barr & Bahr, Ras Al Khor and Khor Fakkan hoodies, in cotton fleece, Oversized or Super Oversized. AED 229, designed in the UAE.' };
+    desc: 'The new Al Hamra Pearl Diver and Liwa Falcon hoodies, with Barr & Bahr, Ras Al Khor and Khor Fakkan, in cotton fleece. AED 229, designed in the UAE.' };
   const faqs = [
     ['How much are the hoodies?', 'Each is AED 229, in sizes S to XL. Delivery is free across the UAE.'],
     HPAUSED ? ['Can I order one now?', 'Not just now. We are adjusting the fit of both hoodies, and they will be back soon. Message us on WhatsApp if you would like to hear when they return.'] : ['When do they ship?', 'The hoodies are in stock and ship the next working day, with free delivery across the UAE.'],
@@ -4025,14 +4025,14 @@ COMMERCE.forEach(P => {
     <div class="loc-hero-inner">
       <nav class="crumbs"><a href="/">Home</a> &rsaquo; <span>${esc(H.h1)}</span></nav>
       <h1>${esc(H.h1)}</h1>
-      <p class="lede">New: the Liwa Falcon Hoodie. And the Barr &amp; Bahr, Ras Al Khor and Khor Fakkan hoodies, with the UAE coastline embroidered</p>
+      <p class="lede">New: the Liwa Falcon and Al Hamra Pearl Diver hoodies. And the Barr &amp; Bahr, Ras Al Khor and Khor Fakkan hoodies, with the UAE coastline embroidered</p>
     </div>
   </section>
   <main>
     ${houseGrid({ news: list, fits: false, label: H.h1, note: HPAUSED ? 'We are adjusting the fit of both hoodies, so they are not on sale just now. They will be back soon.' : PO.newLede() })}
-    <div class="content"><p><strong>New: the <a href="/products/liwa-falcon-hoodie-oversized/">Liwa Falcon Hoodie</a>.</strong> A saker falcon carries Liwa across the back, with Moreeb Dune, the palms and Suhail over the dunes, and the Sahra mark is embroidered on the chest. Jet Set, AED 229, Oversized in sizes S to XL.</p></div>
+    <div class="content"><p><strong>New: the <a href="/products/liwa-falcon-hoodie-oversized/">Liwa Falcon Hoodie</a>.</strong> A saker falcon carries Liwa across the back, with Moreeb Dune, the palms and Suhail over the dunes, and the Sahra mark is embroidered on the chest. Jet Set, AED 229, Oversized in sizes S to XL.</p><p><strong>New: the <a href="/products/al-hamra-pearl-diver-hoodie-oversized/">Al Hamra Pearl Diver Hoodie</a>.</strong> Across the back, a dhow waits on the surface while a pearl diver follows the rope down to the oyster beds, and the Sahra mark is embroidered on the chest. Estate Blue, AED 229, Oversized in sizes S to XL.</p></div>
     <div class="content"><p>The first hoodies from Sahra &amp; Beyond are part of Sahel, the Coast Edition, designed in the UAE. There are three: the Barr &amp; Bahr Hoodie and the Khor Fakkan Hoodie in Salute, and the Ras Al Khor Hoodie in Estate Blue, each AED 229 in sizes S to XL. All three carry the UAE coastline embroidered across the back in sand thread, and each has its own scene printed on the lower back.</p></div>
-    <section class="guide-sec"><h2>The cut</h2><div class="content"><p>Two fits. Super Oversized: a roomy pullover with a dropped shoulder and a long, loose body; most people take one size down from their usual size. Oversized: our original hoodie cut, relaxed but closer; take your usual size. The Ras Al Khor Hoodie comes in both, the Barr &amp; Bahr in Super Oversized and the Khor Fakkan in Oversized. There is no drawcord and no hardware anywhere on it, so nothing crosses the mark embroidered at the centre of the chest. The neck label is printed rather than sewn in, so there is no tag to scratch.</p><p>Super Oversized runs from 24.5&Prime; across the chest (S) to 28&Prime; (XL), measured flat, and Oversized from 23&Prime; to 26.5&Prime;. <a href="/size-guide/#sahel">See the Sahel size chart</a>. If you are still unsure of your size, <a href="https://wa.me/971585449946?text=${encodeURIComponent('Hi, a size question about the Sahel hoodies before I order.')}" target="_blank" rel="noopener">message us before you order</a>.</p></div></section>
+    <section class="guide-sec"><h2>The cut</h2><div class="content"><p>Two fits. Super Oversized: a roomy pullover with a dropped shoulder and a long, loose body; most people take one size down from their usual size. Oversized: our original hoodie cut, relaxed but closer; take your usual size. The Ras Al Khor Hoodie comes in both, the Barr &amp; Bahr in Super Oversized, and the Khor Fakkan, Liwa Falcon and Al Hamra Pearl Diver in Oversized. There is no drawcord and no hardware anywhere on it, so nothing crosses the mark embroidered at the centre of the chest. The neck label is printed rather than sewn in, so there is no tag to scratch.</p><p>Super Oversized runs from 24.5&Prime; across the chest (S) to 28&Prime; (XL), measured flat, and Oversized from 23&Prime; to 26.5&Prime;. <a href="/size-guide/#sahel">See the Sahel size chart</a>. If you are still unsure of your size, <a href="https://wa.me/971585449946?text=${encodeURIComponent('Hi, a size question about the Sahel hoodies before I order.')}" target="_blank" rel="noopener">message us before you order</a>.</p></div></section>
     <section class="guide-sec"><h2>The coastline on the back</h2><div class="content"><p>Across the upper back runs the whole UAE coastline in a single line of sand thread, with Sahel written beneath it in Arabic and English. On the lower back, each hoodie carries its own printed scene. The <a href="/products/barr-and-bahr-hoodie/">Barr &amp; Bahr Hoodie</a> carries the crossing between land and sea: contour-line dunes running down into a stream and a wave (in the Gulf, barr is the open land and bahr is the sea). The <a href="/products/ras-al-khor-hoodie/">Ras Al Khor Hoodie</a> has greater flamingos at dusk at <a href="/locations/ras-al-khor/">Ras Al Khor</a>, the wetland where Dubai Creek ends. The <a href="/products/khor-fakkan-hoodie-oversized/">Khor Fakkan Hoodie</a> carries <a href="/locations/khor-fakkan-beach/">Khor Fakkan</a> Bay, the mountains coming down to one sweep of sand, as on our Khor Fakkan Bay Tee.</p></div></section>
     <section class="guide-sec"><h2>For cool desert and mountain nights</h2><div class="content"><p>Winter nights in the desert and up in the mountains get properly cold: Jebel Jais has recorded temperatures below freezing. If you are camping this season, our <a href="/camping/">camping guide</a> covers the rules by emirate, and the <a href="/stargazing/">stargazing guide</a> the darkest nights; the <a href="/locations/jebel-jais/">Jebel Jais guide</a> has the month-by-month temperatures.</p></div></section>
     <section class="faq"><h2>Frequently asked questions</h2>${faqs.map(q => `<details><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join('')}</section>
@@ -4145,7 +4145,7 @@ COMMERCE.forEach(P => {
       ['Wadi Naqab, Ras Al Khaimah', 'Hajar Mountains Tee', 'The peaks above the wadi; printed direct to garment', '/locations/wadi-naqab/'],
       ['Liwa', 'Empty Quarter Tee and Liwa Falcon Hoodie', 'The edge of the Rub al Khali; the tee embroidered, the hoodie a saker falcon printed across the back', '/locations/liwa/'],
       ['Khor Fakkan', 'Khor Fakkan Bay Tee and Hoodie', 'The east-coast bay and its corniche', '/locations/khor-fakkan-beach/'],
-      ['Al Jazirah Al Hamra, Ras Al Khaimah', 'Al Hamra Pearl Diver Tee', 'The old pearling village', '/locations/al-jazirah-al-hamra/'],
+      ['Al Jazirah Al Hamra, Ras Al Khaimah', 'Al Hamra Pearl Diver Tee and Hoodie', 'The old pearling village', '/locations/al-jazirah-al-hamra/'],
       ['Al Aqah, Fujairah', 'Al Aqah Reef Tee', 'The reef off the Fujairah shore', '/fujairah-beaches/'],
       ['Al Qudra, Dubai', 'Al Qudra Lakes Tee', 'The desert lakes south of the city', '/locations/love-lake/'],
       ['Ras Al Khor, Dubai', 'Ras Al Khor Hoodie', 'The flamingo reserve at the head of the creek', '/locations/ras-al-khor/']
@@ -4222,7 +4222,7 @@ COMMERCE.forEach(P => {
   const accBlock = PO.newBlock({ list: bag, pre: toteCard, heading: 'Canvas bags', kicker: 'Accessories &middot; one size', more: '/accessories/', moreText: 'Accessories' });
   page({ slug: 'men', h1: 'Men\u2019s T-Shirts, Polos, Hoodies & Activewear', grad: 'Dunes',
     title: 'Men\u2019s T-Shirts, Polos & Activewear in the UAE | Sahra & Beyond',
-    desc: 'Every Sahra & Beyond piece for men: unisex tees, the Sahra Polo and the Sahel Polo, three hoodies and Sahra Trail running wear. Designed in the UAE, free delivery across the UAE on orders over AED 100.',
+    desc: 'Every Sahra & Beyond piece for men: unisex tees, the Sahra Polo and the Sahel Polo, five hoodies and Sahra Trail running wear. Designed in the UAE, free delivery across the UAE on orders over AED 100.',
     lede: 'Every piece we make: the tees and hoodies, the polos and Sahra Trail',
     block: houseGrid({ founding, news: ownAll.concat(sahelAll, trailWear), post: toteCard + bag.map(p => PO.designCards(p, false)).join(''), label: 'Men', note: PO.newLede() }),
     body: '<div class="content"><p><strong>About the fit.</strong> Our tees and hoodies are cut unisex, worn by everyone. The polos and Sahra Trail are cut for men. Everything comes in sizes S to XL, so go by the chest measurement rather than the letter. <a href="/size-guide/">Find your size &rarr;</a></p></div>',
@@ -4234,7 +4234,7 @@ COMMERCE.forEach(P => {
   const wSahel = PO.pickNew(p => p.line === 'sahel' && PO.forWomen(p), true);
   page({ slug: 'women', h1: 'Women\u2019s T-Shirts & Hoodies', grad: 'Dunes',
     title: 'Women\u2019s T-Shirts & Hoodies in the UAE | Sahra & Beyond',
-    desc: 'Sahra & Beyond tees and hoodies for women: cotton tees drawn from real UAE places, cut unisex in Regular and Oversized fits, two Sahel hoodies and canvas bags. Designed in the UAE.',
+    desc: 'Sahra & Beyond tees and hoodies for women: cotton tees drawn from real UAE places, cut unisex in Regular and Oversized fits, five hoodies and canvas bags. Designed in the UAE.',
     lede: 'Our tees and hoodies are cut unisex. Go by the chest measurement in the size guide.',
     block: houseGrid({ founding: wFounding, news: ownAll.concat(wSahel), post: toteCard + bag.map(p => PO.designCards(p, false)).join(''), label: 'Women', note: PO.newLede() }),
     body: sizeNote,
@@ -4297,7 +4297,7 @@ COMMERCE.forEach(P => {
     const KIND_W = { tee: 't-shirt tee تيشيرت', hoodie: 'hoodie هودي', polo: 'polo بولو', short: 'shorts short شورت', kit: 'kit طقم', bag: 'bag حقيبة' };
     const qOf = (kind, html) => { const t = ((html.match(/class="pcard-t"[^>]*>([^<]*)</) || [])[1] || '').split(/\s*&mdash;\s*|\s+—\s+/)[0].trim();
       const ar = ARD[t] || ARD[t.replace(/^The /, '')] || ARD['The ' + t] || ''; return `${t} ${ar} ${KIND_W[kind] || ''}`.replace(/&amp;/g, '&').replace(/"/g, '').replace(/\s+/g, ' ').trim(); };
-    const LINE_W = { sahel: 'sahel ساحل', founding: 'founding edition الإصدار التأسيسي', trail: 'sahra trail activewear صحراء تريل ملابس رياضية', own: 'new liwa falcon جديد ليوا صقر', extra: '' };
+    const LINE_W = { sahel: 'sahel ساحل', founding: 'founding edition الإصدار التأسيسي', trail: 'sahra trail activewear صحراء تريل ملابس رياضية', own: 'new جديد', extra: '' };
     const wrap = (line, kind, html) => { const m = html.match(/class="[^"]*\bsb-price" data-handle="[^"]+" data-aed="([\d.]+)"/); return `<div class="sg-i" data-line="${line}" data-kind="${kind}"${m ? ` data-aed="${m[1]}"` : ''} data-q="${qOf(kind, html)} ${LINE_W[line] || ''}">${html}</div>`; };
     /* Founding Edition: one card per design, Regular and Oversized on the card's own switch (the Sahel pattern) */
     const designs = [];

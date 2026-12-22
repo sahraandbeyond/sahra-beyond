@@ -54,7 +54,7 @@
     'khor-fakkan-bay-tee-super-oversized': 'pm-khor-fakkan-bay-tee-super-oversized-02-back', 'al-hamra-pearl-diver-tee-super-oversized': 'pm-al-hamra-pearl-diver-tee-super-oversized-02-back', 'al-aqah-reef-tee-super-oversized': 'pm-al-aqah-reef-tee-super-oversized-02-back', 'shams-tee-super-oversized': 'pm-shams-tee-super-oversized-01-front',
     'barr-and-bahr-hoodie-oversized': 'ph-barr-04-front', 'ras-al-khor-hoodie-oversized': 'ph-rakh-06-front',
     /* 14 Nov 2026: the two new Oversized-only pieces (studio mock-ups) */
-    'al-qudra-lakes-tee-oversized': 'qudra-back', 'khor-fakkan-hoodie-oversized': 'kfhd-back', 'liwa-falcon-hoodie-oversized': 'ph-lfal-01-back-flat',
+    'al-qudra-lakes-tee-oversized': 'qudra-back', 'khor-fakkan-hoodie-oversized': 'kfhd-back', 'liwa-falcon-hoodie-oversized': 'ph-lfal-01-back-flat', 'al-hamra-pearl-diver-hoodie-oversized': 'ph-apdh-01-back-mock',
     'barr-and-bahr-hoodie': 'ph-barr-04-front', 'ras-al-khor-hoodie': 'ph-rakh-06-front', 'sahra-trail-tee': 'pm2-sahra-trail-kit-01-lunge', 'sahra-trail-2-in-1-short': 'pm2-sahra-trail-short-04-side', 'sahra-trail-kit': 'pm2-sahra-trail-kit-01-lunge' };
   /* 8 Nov 2026 (Faheem: "Everywhere should be models first"): the bag shows the model photo that opens each product page (paused fits keep the flat-lay) */
   var PRE_IN_HAND = true;   /* 30 Oct 2026 (Faheem: "In stock, ships next day"). Was:  set true (with IN_HAND in preorder-page.js) once Faheem confirms the pieces are in hand */
@@ -582,7 +582,7 @@
     'khor-fakkan-bay-tee-super-oversized': 'تيشيرت خليج خورفكان — سوبر أوفرسايز', 'al-aqah-reef-tee-super-oversized': 'تيشيرت شعاب العقة — سوبر أوفرسايز',
     'al-hamra-pearl-diver-tee-super-oversized': 'تيشيرت غوّاص اللؤلؤ في الحمرا — سوبر أوفرسايز', 'shams-tee-super-oversized': 'تيشيرت شمس — سوبر أوفرسايز',
     'barr-and-bahr-hoodie-oversized': 'هودي برّ وبحر — أوفرسايز', 'ras-al-khor-hoodie-oversized': 'هودي رأس الخور — أوفرسايز',
-    'al-qudra-lakes-tee-oversized': 'تيشيرت بحيرات القدرة — أوفرسايز', 'khor-fakkan-hoodie-oversized': 'هودي خورفكان — أوفرسايز', 'liwa-falcon-hoodie-oversized': 'هودي صقر ليوا، أوفرسايز',
+    'al-qudra-lakes-tee-oversized': 'تيشيرت بحيرات القدرة — أوفرسايز', 'khor-fakkan-hoodie-oversized': 'هودي خورفكان — أوفرسايز', 'liwa-falcon-hoodie-oversized': 'هودي صقر ليوا، أوفرسايز', 'al-hamra-pearl-diver-hoodie-oversized': 'هودي غواص اللؤلؤ في الحمرا، أوفرسايز',
     'sahra-trail-2-in-1-short': 'شورت صحراء تريل 2 في 1', 'sahra-trail-kit': 'طقم صحراء تريل', 'trailhead-bag': 'حقيبة ترايلهيد', 'sahra-tote': 'حقيبة صحراء القماشية' };
   /* the name a shopper reads: Arabic on Arabic pages, else Shopify's title; short drops the fit */
   var SAHEL_REL = /^(khor-fakkan-bay|al-hamra-pearl-diver|al-aqah-reef|shams)-tee-regular$/;   /* 22 Nov 2026 (Faheem, fit panel): Sahel Regular is printed as Relaxed */
@@ -624,8 +624,8 @@
     'hajar-mountains-regular': '/shirts/card/hajar-dune-back.webp', 'hajar-mountains-oversized': '/shirts/card/hajar-model-back.webp', 'sand-polo': '/shirts/card/polo-dune-front.webp',
     'barr-and-bahr-hoodie': 'ph-barr-01-back', 'ras-al-khor-hoodie': 'ph-rakh-01-back', 'the-sahel-polo': 'pm-the-sahel-polo-01-front', 'trailhead-bag': 'trail-bag-front',
     'barr-and-bahr-hoodie-oversized': 'ph-barr-01-back', 'ras-al-khor-hoodie-oversized': 'ph-rakh-01-back',
-    'al-qudra-lakes-tee-oversized': 'qudra-back', 'khor-fakkan-hoodie-oversized': 'kfhd-back', 'liwa-falcon-hoodie-oversized': 'ph-lfal-01-back-flat' };
-  var MOCKS = {};   /* 8 Nov 2026 (Faheem): no Mock-up label on the Trail and Sahel Polo images */
+    'al-qudra-lakes-tee-oversized': 'qudra-back', 'khor-fakkan-hoodie-oversized': 'kfhd-back', 'liwa-falcon-hoodie-oversized': 'ph-lfal-01-back-flat', 'al-hamra-pearl-diver-hoodie-oversized': 'ph-apdh-01-back-mock' };
+  var MOCKS = { 'al-hamra-pearl-diver-hoodie-oversized': 1 }, MOCK_T = AR ? 'نموذج توضيحي' : 'Mock-up';   /* 8 Nov 2026 (Faheem): no Mock-up label on the Trail and Sahel Polo images; r201: the Al Hamra Pearl Diver Hoodie carries it until it is photographed */
   function thumbOf(h, m) {
     var t = THUMB[h] || PRE[h];
     if (t) return t.charAt(0) === '/' ? t : '/assets/preorder/' + t + '-480.webp';
@@ -965,7 +965,7 @@
       var im = $('sbPkImg'), src = thumbOf(h, m); if (im) { if (src) im.setAttribute('src', src); else im.removeAttribute('src'); }
       $('sbPkName').textContent = nameOf(h, (m.product && m.product.title) || '');
       var pki = pk.querySelector('.sb-pk-i'), mt = pki && pki.querySelector('i');
-      if (pki) { if (MOCKS[h] && !mt) { mt = document.createElement('i'); mt.textContent = 'Mock-up'; pki.appendChild(mt); } else if (!MOCKS[h] && mt) mt.parentNode.removeChild(mt); }
+      if (pki) { if (MOCKS[h] && !mt) { mt = document.createElement('i'); mt.textContent = MOCK_T; pki.appendChild(mt); } else if (!MOCKS[h] && mt) mt.parentNode.removeChild(mt); }
       $('sbPkMeta').innerHTML = sizeText(m);
       $('sbPkTot').textContent = money(CART.cost.subtotalAmount.amount, CART.cost.subtotalAmount.currencyCode);
       try {
@@ -1167,7 +1167,7 @@
       var note = /^sahra-trail-(tee|2-in-1-short|kit)$/.test(hh || '') ? '<span class="sb-fitn">' + T('trailFit') + ' <a href="/size-guide/#trail">' + T('trailChart') + '</a></span>' : '';   /* 10 Nov 2026: the Trail charts are published; the bag points at them as it does for Sahel */
       var qa = m.quantityAvailable, capped = (typeof qa === 'number') && q >= qa;
       return '<div class="sb-line" data-lid="' + esc(l.id) + '">' +
-        '<a class="sb-th" href="' + href + '" tabindex="-1" aria-hidden="true">' + (img ? '<img src="' + esc(img) + '" alt="" width="64" height="80" loading="lazy">' : '<span class="sb-noimg"></span>') + (MOCKS[hh] ? '<i>Mock-up</i>' : '') + '</a>' +
+        '<a class="sb-th" href="' + href + '" tabindex="-1" aria-hidden="true">' + (img ? '<img src="' + esc(img) + '" alt="" width="64" height="80" loading="lazy">' : '<span class="sb-noimg"></span>') + (MOCKS[hh] ? '<i>' + MOCK_T + '</i>' : '') + '</a>' +
         '<div class="sb-lt">' +
           '<a class="sb-nm" dir="auto" href="' + href + '">' + esc(title) + '</a>' +
           '<div class="sb-meta">' + sizeCtl + '</div>' + chips +
@@ -1264,7 +1264,7 @@
          it (one size, one tap); a bag with a single Sahel piece is shown the rest of Sahel. */
       var hs = realLines.map(function (l) { return (l.merchandise && l.merchandise.product && l.merchandise.product.handle) || ''; });
       var trailIn = hs.some(function (h) { return /^sahra-trail-/.test(h); }), bagIn = hs.indexOf('trailhead-bag') >= 0;
-      var sahelN = 0; realLines.forEach(function (l) { var h = (l.merchandise && l.merchandise.product && l.merchandise.product.handle) || ''; if (/^(khor-fakkan-bay|khor-fakkan-hoodie|al-hamra-pearl-diver|al-aqah-reef|al-qudra-lakes|shams-tee|the-sahel-polo|barr-and-bahr|ras-al-khor)/.test(h)) sahelN += l.quantity; });
+      var sahelN = 0; realLines.forEach(function (l) { var h = (l.merchandise && l.merchandise.product && l.merchandise.product.handle) || ''; if (/^(khor-fakkan-bay|khor-fakkan-hoodie|al-hamra-pearl-diver-tee|al-aqah-reef|al-qudra-lakes|shams-tee|the-sahel-polo|barr-and-bahr|ras-al-khor)/.test(h)) sahelN += l.quantity; });
       /* 20 Nov 2026: the Trailhead Bag now comes free with any Trail piece, so the AED 50 offer is never shown */
       if (false && trailIn && !bagIn && cur === 'AED') {
         el.className = 'sb-bundle sb-second';

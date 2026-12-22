@@ -230,6 +230,8 @@ module.exports = async (req, res) => {
     'al-qudra-lakes-tee-oversized', 'khor-fakkan-hoodie-oversized',
     /* 16 Dec 2026: the Liwa Falcon Hoodie */
     'liwa-falcon-hoodie-oversized',
+    /* r201 (22 Dec 2026): the Al Hamra Pearl Diver Hoodie */
+    'al-hamra-pearl-diver-hoodie-oversized',
     /* 13 Nov 2026: the Founding Edition pieces, for "Tell me when it's back" on a sold-out size */
     'al-quaa-galaxy-regular', 'al-quaa-galaxy-oversized', 'empty-quarter-regular', 'empty-quarter-oversized',
     'hajar-mountains-regular', 'hajar-mountains-oversized', 'sand-polo'];

@@ -40,7 +40,7 @@ const CHECKPOINTS = [
     piece: 'Hajar Mountains Tee', art: '/assets/passport/stamps/v2/wadi-naqab-440.webp', gold: '/assets/passport/stamps/v2/wadi-naqab-gold-440.webp', handles: ['hajar-mountains-regular', 'hajar-mountains-oversized'],
     place: '/locations/wadi-naqab/', sets: ['mountains'] },
   { id: 'al-hamra', name: 'Al Jazirah Al Hamra', ar: 'الجزيرة الحمراء', emirate: 'Ras Al Khaimah', lat: 25.71204, lng: 55.79625, r: 300, kind: 'true',
-    piece: 'Al Hamra Pearl Diver Tee', art: '/assets/passport/stamps/v2/al-hamra-440.webp', gold: '/assets/passport/stamps/v2/al-hamra-gold-440.webp', handles: ['al-hamra-pearl-diver-tee-regular', 'al-hamra-pearl-diver-tee-oversized', 'al-hamra-pearl-diver-tee-super-oversized'],
+    piece: 'Al Hamra Pearl Diver Tee', art: '/assets/passport/stamps/v2/al-hamra-440.webp', gold: '/assets/passport/stamps/v2/al-hamra-gold-440.webp', handles: ['al-hamra-pearl-diver-tee-regular', 'al-hamra-pearl-diver-tee-oversized', 'al-hamra-pearl-diver-tee-super-oversized', 'al-hamra-pearl-diver-hoodie-oversized'],   /* r201: the hoodie is drawn from the same town, so its page carries this stamp's line */
     place: '/locations/al-jazirah-al-hamra/', sets: ['coast'] },
   { id: 'khor-fakkan', name: 'Khor Fakkan Bay', ar: 'خليج خورفكان', emirate: 'Sharjah', lat: 25.3515, lng: 56.3550, r: 400, kind: 'true',
     piece: 'Khor Fakkan Bay Tee', art: '/assets/passport/stamps/v2/khor-fakkan-440.webp', gold: '/assets/passport/stamps/v2/khor-fakkan-gold-440.webp', handles: ['khor-fakkan-bay-tee-regular', 'khor-fakkan-bay-tee-oversized', 'khor-fakkan-bay-tee-super-oversized'],

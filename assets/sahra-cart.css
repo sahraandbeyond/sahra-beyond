@@ -389,7 +389,8 @@ html body .sb-drawer .sb-q{width:40px;height:40px;min-width:40px;min-height:40px
 html body .sb-drawer .sb-fitn a,html body .sb-drawer .sb-bundle a,html body .sb-drawer .sb-sum a{padding:10px 0}
 /* S8: mock-ups are labelled in the peek too */
 .sb-pk-i{position:relative}
-.sb-pk-i i{position:absolute;left:3px;bottom:3px;font:400 7.5px/1 SB Label,SB Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.16em;letter-spacing:.06em;text-transform:uppercase;font-style:normal;padding:2px 3px;border-radius:0;background:rgba(233,236,230,.94);color:#111A1F}
+.sb-pk-i i{position:absolute;left:0;bottom:0;white-space:nowrap;font:400 7.5px/1 SB Label,SB Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.02em;text-transform:uppercase;font-style:normal;padding:3px 2px;border-radius:0;background:rgba(233,236,230,.94);color:#111A1F}
+html[lang^="ar"] .sb-pk-i i{white-space:normal}
 /* S3: one compact summary: the pair line scrolls with the lines; the foot is total, delivery and returns, Checkout */
 .sb-drawer .sb-lines + .sb-applied,.sb-db .sb-applied{margin:12px 0 0}
 .sb-drawer .sb-free{display:block;font-size:12.5px;line-height:1.4;color:#3F6B3A}

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T05:12:29.380Z",
+ "updated": "2026-12-22T06:34:38.555Z",
  "stock": {
   "al-quaa-galaxy-regular": {
    "S": true,
@@ -185,6 +185,12 @@
    "Default Title": true
   },
   "liwa-falcon-hoodie-oversized": {
+   "S": true,
+   "M": true,
+   "L": true,
+   "XL": true
+  },
+  "al-hamra-pearl-diver-hoodie-oversized": {
    "S": true,
    "M": true,
    "L": true,

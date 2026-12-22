@@ -473,6 +473,56 @@
     "lw": 1200,
     "lh": 1500
    }
+  ],
+  "al-hamra-pearl-diver-hoodie": [
+   {
+    "k": "ph-apdh-01-back-mock",
+    "alt": "Al Hamra Pearl Diver Hoodie in Estate Blue, back, with the pearl diver print, studio mock-up",
+    "mock": true,
+    "w": 720,
+    "h": 900,
+    "lw": 1200,
+    "lh": 1500
+   },
+   {
+    "k": "ph-apdh-02-front-mock",
+    "alt": "Al Hamra Pearl Diver Hoodie in Estate Blue, front, with the embroidered Sahra mark, studio mock-up",
+    "mock": true,
+    "w": 720,
+    "h": 900,
+    "lw": 1200,
+    "lh": 1500
+   },
+   {
+    "k": "ph-apdh-03-back-print",
+    "alt": "The back print artwork: a dhow on the surface and a pearl diver following the rope to the oyster beds",
+    "mock": false,
+    "cap": "Print artwork",
+    "w": 720,
+    "h": 900,
+    "lw": 1200,
+    "lh": 1500
+   },
+   {
+    "k": "ph-apdh-04-detail-diver",
+    "alt": "Artwork detail: the diver and the rope, with light coming down through the water",
+    "mock": false,
+    "cap": "Print artwork",
+    "w": 720,
+    "h": 900,
+    "lw": 1200,
+    "lh": 1500
+   },
+   {
+    "k": "ph-apdh-05-detail-oysters",
+    "alt": "Artwork detail: an open oyster with a pearl on the sea bed",
+    "mock": false,
+    "cap": "Print artwork",
+    "w": 720,
+    "h": 900,
+    "lw": 1200,
+    "lh": 1500
+   }
   ]
  },
  "onModel": {

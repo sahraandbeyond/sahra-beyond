@@ -122,6 +122,10 @@ const PRE = {
     more: [['ph-lfal-04-detail-falcon', 'Falcon'], ['ph-lfal-05-detail-night-wing', 'Night wing'], ['ph-lfal-06-detail-moreeb-palms', 'Moreeb']],
     alts: { 'ph-lfal-01-back-flat': 'Liwa Falcon Hoodie in Jet Set, back, laid flat, with the falcon print', 'ph-lfal-02-front-flat': 'Liwa Falcon Hoodie in Jet Set, front, laid flat, with the embroidered Sahra mark', 'ph-lfal-03-back-print': 'Liwa Falcon Hoodie back print: a saker falcon carrying Liwa on its wings',
       'ph-lfal-04-detail-falcon': 'Detail: the falcon, the camel line, the falconer and his saluki', 'ph-lfal-05-detail-night-wing': 'Detail: the night wing, with Suhail over the dunes and a campfire', 'ph-lfal-06-detail-moreeb-palms': 'Detail: Moreeb Dune over the Liwa palms, with a houbara' } },   /* 25 Nov 2026 (Faheem): the studio images darkened to Salute, almost black; new names so no browser keeps the grey ones */
+  /* r201 (22 Dec 2026): the Al Hamra Pearl Diver Hoodie: two studio mock-ups (labelled), then the print artwork, captioned as artwork */
+  'al-hamra-pearl-diver-hoodie': { face: 'back', mock: true, back: 'ph-apdh-01-back-mock', front: 'ph-apdh-02-front-mock', art: 'ph-apdh-03-back-print', artCap: 'Print artwork',
+    more: [['ph-apdh-04-detail-diver', 'Diver', 'Print artwork'], ['ph-apdh-05-detail-oysters', 'Oysters', 'Print artwork']],
+    alts: {'ph-apdh-01-back-mock': 'Al Hamra Pearl Diver Hoodie in Estate Blue, back, with the pearl diver print, studio mock-up', 'ph-apdh-02-front-mock': 'Al Hamra Pearl Diver Hoodie in Estate Blue, front, with the embroidered Sahra mark, studio mock-up', 'ph-apdh-03-back-print': 'The back print artwork: a dhow on the surface and a pearl diver following the rope to the oyster beds', 'ph-apdh-04-detail-diver': 'Artwork detail: the diver and the rope, with light coming down through the water', 'ph-apdh-05-detail-oysters': 'Artwork detail: an open oyster with a pearl on the sea bed'} },
   /* 8 Nov 2026 (Faheem: "real photos first"): the polo and Trail pages open on a male model photo (the Worn view, shown first), then the studio images */
   'the-sahel-polo': { face: 'worn', back: 'polo-back', front: 'polo-front', worn: 'pm-the-sahel-polo-01-front' },   /* 8 Nov 2026: no Mock-up label (Faheem) */
   'sahra-trail-tee': { face: 'worn', back: 'trail-tee-back', front: 'trail-tee-front', art: 'trail-chest', artCap: 'Close-up of the sample', worn: 'pm2-sahra-trail-kit-01-lunge' },   /* 9 Nov 2026: the daylight model leads */
@@ -139,7 +143,7 @@ const FITTED = new Set(['al-quaa-galaxy', 'empty-quarter', 'hajar-mountains', 'k
 const NAMES = { 'al-quaa-galaxy': 'Al Quaa Galaxy Tee', 'empty-quarter': 'Empty Quarter Tee', 'hajar-mountains': 'Hajar Mountains Tee', 'sand-polo': 'The Sahra Polo',
   'khor-fakkan-bay-tee': 'Khor Fakkan Bay Tee', 'al-aqah-reef-tee': 'Al Aqah Reef Tee', 'al-hamra-pearl-diver-tee': 'Al Hamra Pearl Diver Tee', 'shams-tee': 'Shams Tee',
   'barr-and-bahr-hoodie': 'Barr &amp; Bahr Hoodie', 'ras-al-khor-hoodie': 'Ras Al Khor Hoodie', 'the-sahel-polo': 'The Sahel Polo',
-  'al-qudra-lakes-tee': 'Al Qudra Lakes Tee', 'khor-fakkan-hoodie': 'Khor Fakkan Hoodie', 'liwa-falcon-hoodie': 'Liwa Falcon Hoodie',
+  'al-qudra-lakes-tee': 'Al Qudra Lakes Tee', 'khor-fakkan-hoodie': 'Khor Fakkan Hoodie', 'liwa-falcon-hoodie': 'Liwa Falcon Hoodie', 'al-hamra-pearl-diver-hoodie': 'Al Hamra Pearl Diver Hoodie',
   'sahra-trail-tee': 'Sahra Trail Tee', 'sahra-trail-2-in-1-short': 'Sahra Trail 2-in-1 Short', 'sahra-trail-kit': 'Sahra Trail Kit', 'trailhead-bag': 'The Trailhead Bag' };
 const LINES = { founding: 'Founding Edition', sahel: 'Sahel, the Coast Edition', trail: 'Sahra Trail' };
 /* 22 Nov 2026 (Faheem, fit panel): each fit says how it really fits, and the chest of a size M under it, so the fits can be
@@ -162,9 +166,9 @@ const CHEST_M = (function () {
 /* 31 Oct 2026 (Faheem: Super Oversized with drop shoulder, a third fit): the handle suffix of each fit, per design.
    Sahel tees: Regular, Oversized (paused, being re-cut) and Super Oversized (the current stock). Sahel hoodies:
    Oversized (paused) and Super Oversized, which keeps the hoodie's original handle so its links keep working. */
-const HOODIES = new Set(['barr-and-bahr-hoodie', 'ras-al-khor-hoodie', 'khor-fakkan-hoodie', 'liwa-falcon-hoodie']);
+const HOODIES = new Set(['barr-and-bahr-hoodie', 'ras-al-khor-hoodie', 'khor-fakkan-hoodie', 'liwa-falcon-hoodie', 'al-hamra-pearl-diver-hoodie']);
 /* 14 Nov 2026: pieces made in one fit only, Oversized (handle <key>-oversized) */
-const ONLY_OVERSIZED = new Set(['al-qudra-lakes-tee', 'khor-fakkan-hoodie', 'liwa-falcon-hoodie']);
+const ONLY_OVERSIZED = new Set(['al-qudra-lakes-tee', 'khor-fakkan-hoodie', 'liwa-falcon-hoodie', 'al-hamra-pearl-diver-hoodie']);
 const FIT_ORDER = ['Regular', 'Oversized', 'Super Oversized'];
 /* 13 Nov 2026 (Faheem): the Oversized fit of these two is not coming back (preorder-page.js RETIRED) */
 const NO_OVERSIZED = new Set(['al-aqah-reef-tee', 'barr-and-bahr-hoodie', 'shams-tee']);   /* 22 Nov 2026: and the Shams Tee */
@@ -239,7 +243,7 @@ function fromPreorder(p) {
     : [mk('back', 'Back', D.back), mk('front', 'Front', D.front, D.frontCap), mk('art', 'Art', D.art, D.artCap), mk('worn', 'Worn', D.worn, D.wornCap)].filter(Boolean);
   if (D.face === 'worn' && views.some(v => v.k === 'worn')) views.unshift(views.splice(views.findIndex(v => v.k === 'worn'), 1)[0]);
   /* 16 Dec 2026 (Liwa Falcon Hoodie): extra photos after the three tabs, and each photo's own alt text */
-  if (!ST && D.more) D.more.forEach(([file, label], i) => views.push(Object.assign(pre(file), { k: 'd' + (i + 1), label, cap: '', name: file })));
+  if (!ST && D.more) D.more.forEach(([file, label, cap], i) => views.push(Object.assign(pre(file), { k: 'd' + (i + 1), label, cap: cap || '', name: file })));
   if (D.alts) views.forEach(v => { if (D.alts[v.name]) v.mAlt = D.alts[v.name]; });   /* the model photo is the first tab too */
   const OM = onModelSet(p);
   if (ST && !BM && OM && (OM.size || OM.msize)) views.forEach(v => { if (v.model && !v.cap) v.cap = `Model wears ${OM.size || OM.msize}`; });

@@ -144,7 +144,7 @@ function withMale(handle, key, own, stage) {
   const base = own || { size: '', photos: [] };
   return Object.assign({}, base, { photos: base.photos.concat(add) });
 }
-const photoList = key => (PHOTOS[key] || []).map(x => Object.assign({}, x, x.mock ? {} : { cap: '' }));
+const photoList = key => (PHOTOS[key] || []).map(x => Object.assign({}, x, x.mock ? {} : { cap: x.cap || '' }));   /* r201: print artwork (not a photo) keeps its own caption */
 /* one <img> for any pre-order image: its own width and height, the large file's real width in srcset, and contain for 2:3 */
 const isTall = im => (im.h || 900) / (im.w || 720) > 1.4;
 /* 29 Oct 2026 (site speed): a card is about half a phone screen wide, and on a 3x phone that asked for the
@@ -154,7 +154,7 @@ const isTall = im => (im.h || 900) / (im.w || 720) > 1.4;
 const capSizes = s => String(s).replace(/(\(max-width:\s*(\d+)px\)\s*)(\d+)vw/, (a, q, mw, v) => +v <= 50 && +mw > 600 ? '(max-width: 600px) ' + Math.round(v * 0.68) + 'vw, ' + a : a);
 function imgTag(im, o = {}) {
   const w = im.w || 720, h = im.h || 900, lw = im.lw || 1200;
-  const alt = o.alt != null ? o.alt : esc(im.alt) + (im.mock && o.mockAlt !== false ? ', studio mock-up' : '');
+  const alt = o.alt != null ? o.alt : esc(im.alt) + (im.mock && o.mockAlt !== false && !/studio mock-up$/.test(im.alt) ? ', studio mock-up' : '');
   const fit = isTall(im) ? ` style="object-fit:contain;background:${o.bg || '#BFC6C0'}"` : '';
   return `<img${o.cls ? ` class="${o.cls}"` : ''}${o.zoom ? ` data-zoom="/assets/preorder/${im.k}-1200.webp"` : ''} src="/assets/preorder/${im.k}-720.webp" srcset="/assets/preorder/${im.k}-480.webp 480w, /assets/preorder/${im.k}-720.webp ${w}w, /assets/preorder/${im.k}-1200.webp ${lw}w" sizes="${capSizes(o.sizes || '(max-width: 900px) 50vw, 300px')}" width="${w}" height="${h}" alt="${alt}"${o.eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async"${fit}>`;
 }
@@ -171,7 +171,9 @@ const mockTag = (im, cls) => im && im.mock ? `<i${cls ? ` class="${cls}"` : ''}>
    (else Relaxed) model photos, with a "Model wears Super Oversized" note on the card so the fit is never misread. A
    piece with no model photo of its own print at all (Al Qudra Lakes Tee, Khor Fakkan Hoodie, the bag) keeps its studio
    images until the model shots arrive. */
-const FLAT_CARD = /^(ph\d?-(kfb|pearl|reef|shams)-|polo-(front|back)$|trail-|qudra-|kfhd-)/;
+/* r201 (22 Dec 2026): the Al Hamra Pearl Diver Hoodie's artwork images (ph-apdh-03 to 05) are not photos of the piece, so its cards
+   keep the two labelled mock-ups */
+const FLAT_CARD = /^(ph\d?-(kfb|pearl|reef|shams|apdh)-|polo-(front|back)$|trail-|qudra-|kfhd-)/;
 const onModelImgs = (handle, nm) => {
   const M = !SP.PAUSED[handle] && ON_MODEL[handle]; if (!M) return [];
   const st = M.stage || {}, face = /^shams-/.test(handle) ? 'front' : 'back';
@@ -249,8 +251,17 @@ const SAHEL = [
   { key: 'liwa-falcon-hoodie', own: 'New', name: 'Liwa Falcon Hoodie', seo: 'Liwa Falcon Hoodie, a Saker Falcon over Liwa', kind: 'Hoodie', md: 'a saker falcon carrying Liwa across the back, in Jet Set', colour: 'Jet Set', price: 229, fits: 'oversizedOnly', place: ['Liwa', 'liwa'],
     lede: 'A saker falcon carrying Liwa on its wings.',
     story: 'Liwa sits on the northern edge of the Empty Quarter: a crescent of date-palm oases under dunes that rise to around 300 metres at Moreeb. Across the back, a saker falcon carries the place on its wings. A camel line crosses the sand while a falconer swings his lure and his saluki runs ahead. Moreeb Dune stands over the palms with a houbara at its foot. The lower wing turns to night: Suhail, the star that tells the desert its summer is ending, over the dunes and a campfire. Designed in the UAE. Wear a place, not a logo.',
-    details: ['Heavyweight brushed-back cotton fleece, garment-dyed', 'The falcon DTG printed across the back', 'The Sahra mark embroidered on the chest', 'Printed neck label'] }
+    details: ['Heavyweight brushed-back cotton fleece, garment-dyed', 'The falcon DTG printed across the back', 'The Sahra mark embroidered on the chest', 'Printed neck label'] },
+  /* r201 (22 Dec 2026, Faheem): the Al Hamra Pearl Diver Hoodie, built as the Liwa Falcon Hoodie: its own label, not part of Sahel.
+     Images 01 and 02 are studio mock-ups, 03 to 05 the print artwork; `imgNote` says so. Real photos will come under new names. */
+  { key: 'al-hamra-pearl-diver-hoodie', own: 'New', name: 'Al Hamra Pearl Diver Hoodie', seo: 'Al Hamra Pearl Diver Hoodie', kind: 'Hoodie', md: 'a pearl diver following the rope down from a dhow across the back, in Estate Blue', colour: 'Estate Blue', price: 229, fits: 'oversizedOnly', place: ['Al Jazirah Al Hamra', 'al-jazirah-al-hamra'],
+    lede: 'A pearl diver follows the rope down to the oyster beds.',
+    story: 'Al Jazirah Al Hamra, the Red Island, is a coral-stone pearling town on the Ras Al Khaimah coast, left empty around 1970. Every summer the boats of this coast sailed for the big dive, from June to the end of September. A diver went down on a stone weight, filled his basket with oysters and tugged the rope to be hauled up. Across the back, a dhow waits on the surface while the diver follows the rope down to the oyster beds. Designed in the UAE. Wear a place, not a logo.',
+    imgNote: 'The hoodie images are studio mock-ups made with the real print artwork. Photos of the finished hoodie will follow.',
+    details: ['Heavyweight brushed-back cotton fleece, garment-dyed', 'The pearl diver DTG printed across the back', 'The Sahra mark embroidered on the chest', 'Printed neck label'] }
 ];
+/* r201: one link each way between the Pearl Diver Tee and the Pearl Diver Hoodie, two pieces drawn from the same town */
+const SISTER = { 'al-hamra-pearl-diver-tee': ['al-hamra-pearl-diver-hoodie-oversized', 'Al Hamra Pearl Diver Hoodie'], 'al-hamra-pearl-diver-hoodie': ['al-hamra-pearl-diver-tee-regular', 'Al Hamra Pearl Diver Tee'] };
 /* Trail features: the /trail/ page's own list (build.js, 8 Oct). No performance claims; "reflective", never "glows". */
 const TRAIL = [
   /* 25 Nov 2026 (Faheem, "Sahra trail" search): every Trail product title leads with Sahra Trail */
@@ -306,7 +317,7 @@ function products() {
       fl.forEach(x => { x.onSale = !SP.PAUSED[x.handle]; });
       fl.forEach(x => { x.label = FIT_LABEL(x.fit); });
       fl.forEach(({ fit: F, handle }) => out.push({ line: 'sahel', handle, title: p.own ? p.name : `${p.name} &mdash; ${FIT_LABEL(F)}`, plain: p.own ? `${plain}, ${FIT_LABEL(F)}` : `${plain} — ${FIT_LABEL(F)}`,   /* 16 Dec 2026: no em dash in a new piece's name (Faheem's copy rules) */ name: p.name, fit: F, fitLabel: FIT_LABEL(F), fitsList: fl,
-        colour: p.colour, price: p.price, story: p.story, own: p.own || '', lede: p.lede || '', details: FIT_DETAILS[F].concat(p.details), images: modelFirst(handle, `${p.name.replace(/^The /, '')} in ${FIT_LABEL(F)}`, images), place: p.place, key: p.key, seo: p.seo, kind: p.kind, md: p.md,
+        colour: p.colour, price: p.price, story: p.story, own: p.own || '', lede: p.lede || '', imgNote: p.imgNote || '', details: FIT_DETAILS[F].concat(p.details), images: modelFirst(handle, `${p.name.replace(/^The /, '')} in ${FIT_LABEL(F)}`, images), place: p.place, key: p.key, seo: p.seo, kind: p.kind, md: p.md,
         onModel: withMale(handle, p.key, !SP.PAUSED[handle] && ON_MODEL[handle] && ON_MODEL[handle].photos ? ON_MODEL[handle] : null,
           (!SP.PAUSED[handle] && ON_MODEL[handle] && ON_MODEL[handle].stage) || (!ON_MODEL[handle] && !SP.PAUSED[handle] && ON_MODEL[`${p.key}-super-oversized`] && ON_MODEL[`${p.key}-super-oversized`].stage) || null),
         borrowedModel: !ON_MODEL[handle] && !SP.PAUSED[handle] && ON_MODEL[`${p.key}-super-oversized`] && ON_MODEL[`${p.key}-super-oversized`].stage ? { stage: ON_MODEL[`${p.key}-super-oversized`].stage, worn: 'Super Oversized' } : null }));
@@ -392,6 +403,7 @@ ${FC_CSS_TXT}
 .po-wait.done .po-wait-f,.po-wait.done .po-small{display:none}.po-wait.done .po-wait-ok{display:block}.po-wait.err .po-wait-err{display:block}.po-wait.loading button{opacity:.6}
 .po-ask{font:15px/1.5 Archivo,SB Fallback,system-ui,sans-serif;margin:6px 0 14px}
 .po-ask a,.po-small a{color:#3B2F5C}
+.po-sister{font:15.5px/1.55 Archivo,SB Fallback,system-ui,sans-serif;color:#444F52;margin:0 0 18px}.po-sister a{color:#3B2F5C;font-weight:600;white-space:nowrap}
 .po-small{font:14px/1.55 Archivo,SB Fallback,system-ui,sans-serif;color:#444F52;margin:0 0 6px}
 .po-sib{font:14px/1.5 Archivo,SB Fallback,system-ui,sans-serif;margin:0 0 14px}
 .po-sib a{color:#3B2F5C}
@@ -558,12 +570,13 @@ function productPage(p, all, SITE, stage) {
        Tabby's legal line moved from under the promise lines to just after the delivery details, below */
   })}
   <div class="po-wrap">
+  ${SISTER[p.key] ? `<p class="po-sister">Also drawn from ${p.place[0]}: <a href="/products/${SISTER[p.key][0]}/">${SISTER[p.key][1]} &rarr;</a></p>` : ''}
   ${own ? own.section : p.line === 'sahel' ? firstReviews() : ''}
   ${/* 14 Nov 2026 (review panel): the story is the reason to buy, but opt-in: a closed group with its first lines showing */''}<details class="pdp-acc po-acc"><summary class="pdp-acc-h has-ts"><span class="pdp-acc-hr"><span>${p.line === 'sahel' ? 'The story and the design' : 'The piece and the details'}</span><i aria-hidden="true">+</i></span><span class="pdp-acc-ts">${teaser(p.story).replace(/AED (\d+(?:\.\d+)?)/g, (m, a) => `<span class="sb-amt" data-aed="${a}"${(AMT_OF[p.handle] || {})[a] || ''}>AED ${a}</span>`)} <b>Read the story</b></span></summary>
   <section class="po-story">
     <div><h2>${p.line === 'sahel' ? 'The story' : 'The piece'}</h2><p>${String(p.story).replace(/AED (\d+(?:\.\d+)?)/g, (m, a) => `<span class="sb-amt" data-aed="${a}"${(AMT_OF[p.handle] || {})[a] || ''}>AED ${a}</span>`)}</p>${placeLink}</div>
     <div><h2>Details</h2><ul>${p.details.map(d => `<li>${d}</li>`).join('')}</ul>
-      <p class="po-small" style="margin-top:12px">${p.images.length && p.images.every(i => i.mock) ? 'The studio images are mock-ups. We will add photos of the real pieces when they arrive.' : p.images.some(i => i.mock) ? (p.images[0].mock ? 'The images marked Mock-up are studio mock-ups; the close-ups are photographed from the sample.' : 'Photographed from the real piece. The image marked Mock-up is a studio mock-up until that side is photographed.') : p.inHand ? 'Photographed from the real bag, on a studio backdrop.' : p.images.some(i => i.studio) ? '' : p.line === 'sahel' ? 'Photographed from the real piece.' : ''} Designed in the UAE.</p></div>
+      <p class="po-small" style="margin-top:12px">${p.imgNote ? p.imgNote : (p.images.length && p.images.every(i => i.mock) ? 'The studio images are mock-ups. We will add photos of the real pieces when they arrive.' : p.images.some(i => i.mock) ? (p.images[0].mock ? 'The images marked Mock-up are studio mock-ups; the close-ups are photographed from the sample.' : 'Photographed from the real piece. The image marked Mock-up is a studio mock-up until that side is photographed.') : p.inHand ? 'Photographed from the real bag, on a studio backdrop.' : p.images.some(i => i.studio) ? '' : p.line === 'sahel' ? 'Photographed from the real piece.' : '') + ' Designed in the UAE.'}</p></div>
   </section></details>
   ${fabricCareHtml(p)}${DELIVERY_HTML}${TABBY_FINE}
   ${pausedChart}${(SZ.keyFor(p) || TSZ.keyFor(p) || sf) ? `<details class="pdp-acc po-acc" id="size-chart-g"><summary class="pdp-acc-h"><span>${p.kit ? 'Size charts' : 'Size chart'}</span><i aria-hidden="true">+</i></summary>${sf ? sf + SFD.SCRIPT : ''}${SZ.keyFor(p) ? `<section class="po-size" id="size-chart"><h2>Size chart</h2>${/* r170 (29 Nov 2026, Faheem: the Founding/Sahel difference "Nowhere on product pages"): the table and one line */''}${SZ.block(SZ.keyFor(p), { polo: /polo/i.test(p.kind || ''), lean: true })}</section>` : ''}${TSZ.keyFor(p) ? `<section class="po-size" id="size-chart"><h2>${p.kit ? 'Size charts' : 'Size chart'}</h2>${TSZ.block(TSZ.keyFor(p), { lean: true })}</section>` : ''}</details>` : ''}
@@ -802,6 +815,8 @@ const trailLede = () => 'Men&rsquo;s cuts, S to XL, each with its own size chart
 /* 23 Oct 2026 (site review): a place guide whose place became a Sahel piece shows that piece
    (Khor Fakkan, Al Jazirah Al Hamra, Al Aqah / Snoopy Island, Ras Al Khor), on the place page and on
    the guides that name the place. Same stage rules as everywhere else. */
+/* r201: a new piece with its own label drawn from a place whose lead piece is another one (the Pearl Diver Hoodie beside the tee) */
+function ownPieceFor(placeId) { return products().find(p => p.own && p.place && p.place[1] === placeId && primary(p)) || null; }
 function pieceFor(placeId) { return products().find(p => p.place && p.place[1] === placeId && primary(p)) || null; }
 const PB_CSS = `<style>
 .spb{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:24px;align-items:center;max-width:860px;margin:34px auto;padding:20px;border-radius:0;background:#111A1F;color:#E9ECE6}
@@ -817,11 +832,11 @@ ${CYCLE_CSS}
 .spb-a:focus-visible{outline:3px solid #CFDAD5;outline-offset:3px}
 @media(max-width:640px){.spb{grid-template-columns:1fr;margin:26px 16px;padding:16px}.spb-f{max-width:240px}}
 </style>`;
-function pieceBlock(placeId, lead) {
-  const p = pieceFor(placeId); if (!p) return '';
-  const im = p.images[0], first = String(p.story).split(/(?<=\.)\s/)[0];
+function pieceBlock(placeId, lead, piece) {
+  const p = piece || pieceFor(placeId); if (!p) return '';
+  const im = p.images[0], first = piece && p.lede ? p.lede : String(p.story).split(/(?<=\.)\s/)[0];   /* beside the lead piece: its own line, not the place's sentence twice */
   const tee = isTee(p), noun = tee ? 'tee' : /hoodie/i.test(p.kind) ? 'hoodie' : 'piece';
-  return stageHead() + PB_CSS + `<section class="spb"${p.own ? ' id="piece-new" data-match="own"' : ' id="tee" data-match="sahel"'} aria-label="${esc(p.name.replace(/&amp;/g, '&'))}">
+  return (piece ? '' : stageHead() + PB_CSS) + `<section class="spb"${p.own ? ' id="piece-new" data-match="own"' : ' id="tee" data-match="sahel"'} aria-label="${esc(p.name.replace(/&amp;/g, '&'))}">
   ${im ? `<a class="spb-f" href="/products/${p.handle}/" tabindex="-1" aria-hidden="true" data-cycle>${cycleImgs(p, { alt: '', sizes: '240px', bg: '#111A1F' })}${mockTag(im)}</a>` : ''}
   <div><p class="spb-k">${lead || `The ${noun} drawn from this place`} &middot; ${p.own || 'Sahel'}</p><h2>${p.name}</h2><p>${first}</p>
   <p class="spb-p">${cardPrice(p.price, 'span', false, p.handle)}${p.fitsList ? ' &middot; ' + bothFits(p) : ''}</p>
@@ -1056,10 +1071,10 @@ html body .collection .card .qa-b{flex:1 1 0;min-width:0!important;height:40px!i
    opener's category strip sits just above, so the section has no second one. `extra` carries the Founding Edition cards,
    drawn by build.js productCard, and the paid tote's card (the one on /shop/).
    r200 (22 Dec 2026, Faheem): the homepage shows every design once, so people keep scrolling: the same eight, the reviews,
-   then "More pieces" with the other eleven. The "Shop all N pieces" button is gone; a text link to /shop/, the welcome-code
+   then "More pieces" with the others (eleven; twelve since r201, the Al Hamra Pearl Diver Hoodie first). The "Shop all N pieces" button is gone; a text link to /shop/, the welcome-code
    line and the gift line close the second grid. */
 const HOME_SHOP = ['liwa-falcon-hoodie', 'ras-al-khor-hoodie', 'sahra-trail-kit', 'khor-fakkan-bay-tee', 'barr-and-bahr-hoodie', 'F:hajar-mountains-regular', 'F:empty-quarter-regular', 'al-aqah-reef-tee'];
-const HOME_MORE = ['al-hamra-pearl-diver-tee-regular', 'al-qudra-lakes-tee-oversized', 'shams-tee-regular', 'F:al-quaa-galaxy-regular', 'khor-fakkan-hoodie-oversized', 'F:sand-polo', 'the-sahel-polo', 'sahra-trail-tee', 'sahra-trail-2-in-1-short', 'trailhead-bag', 'F:sahra-tote'];
+const HOME_MORE = ['al-hamra-pearl-diver-hoodie-oversized', 'al-hamra-pearl-diver-tee-regular', 'al-qudra-lakes-tee-oversized', 'shams-tee-regular', 'F:al-quaa-galaxy-regular', 'khor-fakkan-hoodie-oversized', 'F:sand-polo', 'the-sahel-polo', 'sahra-trail-tee', 'sahra-trail-2-in-1-short', 'trailhead-bag', 'F:sahra-tote'];
 function homeCards(keys, extra) {
   const all = products();
   return keys.map(k => {
@@ -1182,9 +1197,11 @@ const LINE = { sahel: 'Sahel, the Coast Edition', trail: 'Sahra Trail' };
 /* 20 Nov 2026 (SEO check, Faheem: "Go ahead"): Google shows about 60 characters of a title and about 155 of a description,
    so the brand is added only when it fits, the longest hoodie names are shorter, and each piece has one short line in plain
    words (what it is, the fit, the colour, what is on it). Facts only from the product data and the approved ad copy. */
-const SEO_NAME = { 'liwa-falcon-hoodie': 'Liwa Falcon Hoodie', 'barr-and-bahr': 'Barr & Bahr Embroidered Hoodie', 'ras-al-khor-hoodie': 'Ras Al Khor Flamingo Hoodie', 'khor-fakkan-hoodie': 'Khor Fakkan Graphic Hoodie' };
+const SEO_NAME = { 'al-hamra-pearl-diver-hoodie': 'Al Hamra Pearl Diver Hoodie', 'liwa-falcon-hoodie': 'Liwa Falcon Hoodie', 'barr-and-bahr': 'Barr & Bahr Embroidered Hoodie', 'ras-al-khor-hoodie': 'Ras Al Khor Flamingo Hoodie', 'khor-fakkan-hoodie': 'Khor Fakkan Graphic Hoodie' };
 const SEO_HOOK = {
   'khor-fakkan-bay': 'black cotton, Khor Fakkan Bay printed on the back',
+  /* r201: the hoodie before the tee: these maps match on the start of the handle, first match wins */
+  'al-hamra-pearl-diver-hoodie': 'navy cotton fleece, a pearl diver and dhow printed on the back',
   'al-hamra-pearl-diver': 'navy cotton, a pearl diver and dhow printed on the back',
   'al-qudra-lakes': 'cotton in Demitasse, Al Qudra flamingos printed on the back',
   'al-aqah-reef': 'cotton in Lagoon, reef on the back and a turtle on the front',
@@ -1199,7 +1216,7 @@ const SEO_HOOK = {
   'trailhead-bag': 'canvas drawstring bag with rope straps, printed in sand' };
 const seoKey = p => Object.keys(SEO_HOOK).concat(Object.keys(SEO_NAME)).find(k => p.handle === k || p.handle.indexOf(k + '-') === 0 || p.key === k) || '';
 /* r199 (21 Dec 2026, SEO plan): the emirate each place is in, so "Dubai t-shirt" and "Sharjah hoodie" match the product page */
-const SEO_EMIRATE = { 'khor-fakkan-bay': 'Sharjah', 'al-hamra-pearl-diver': 'Ras Al Khaimah', 'al-qudra-lakes': 'Dubai', 'al-aqah-reef': 'Fujairah',
+const SEO_EMIRATE = { 'khor-fakkan-bay': 'Sharjah', 'al-hamra-pearl-diver-hoodie': 'Ras Al Khaimah', 'al-hamra-pearl-diver': 'Ras Al Khaimah', 'al-qudra-lakes': 'Dubai', 'al-aqah-reef': 'Fujairah',
   'ras-al-khor-hoodie': 'Dubai', 'khor-fakkan-hoodie': 'Sharjah', 'liwa-falcon-hoodie': 'Abu Dhabi', 'the-sahel-polo': 'Dubai' };
 const emirateKey = p => Object.keys(SEO_EMIRATE).find(k => p.handle === k || p.handle.indexOf(k + '-') === 0 || p.key === k) || '';
 function seoTitle(p) {
@@ -1219,6 +1236,7 @@ function seoDesc(p, stage) {
   const nm = (p.name || p.plain).replace(/&amp;/g, '&') + (em ? ` from ${em}` : '') + (p.fit ? `, ${fitLab(p)} fit` : '');
   const full = `${nm}: ${hook}. Designed in the UAE. ${money(p.price)}, free UAE delivery over AED 100.`;
   const mid = `${nm}: ${hook}. ${money(p.price)}, free UAE delivery over AED 100.`;
+  if (p.own && mid.length > 158) return `${nm.replace(' from Ras Al Khaimah', ' from RAK')}: ${hook}. ${money(p.price)}, free delivery over AED 100.`;   /* r201 */
   return full.length <= 158 ? full : mid.length <= 158 ? mid : `${nm}: ${hook}. ${money(p.price)}, free delivery over AED 100.`;
 }
 /* the fabric, as the neck labels say it (Sahel tees and hoodies: 100% cotton) */
@@ -1334,6 +1352,7 @@ module.exports.isTee = isTee;
 module.exports.bothFits = bothFits;
 module.exports.pickNew = pickNew;
 module.exports.pieceFor = pieceFor;
+module.exports.ownPieceFor = ownPieceFor;
 module.exports.pieceBlock = pieceBlock;
 module.exports.newBlock = newBlock;
 module.exports.newLede = newLede;

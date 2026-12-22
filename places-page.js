@@ -187,7 +187,8 @@ function productPanel(l, ctx) {
   if (exact) return ctx.teeBlock(l).replace('<section class="teecta"', '<section id="tee" data-match="exact" class="teecta"') + (own && own.own ? require('./preorder-page.js').pieceBlock(l.id, 'Also drawn from ' + l.name) : '');
   /* 23 Oct 2026 (site review): the four Sahel places show their own piece */
   const sahel = require('./preorder-page.js').pieceBlock(l.id);
-  if (sahel) return sahel;
+  /* r201 (22 Dec 2026, Faheem): the Al Hamra Pearl Diver Hoodie beside the tee, which stays the lead piece */
+  if (sahel) { const O = require('./preorder-page.js'), extra = own && !own.own && O.ownPieceFor(l.id); return sahel + (extra ? O.pieceBlock(l.id, 'Also drawn from ' + l.name, extra) : ''); }
   const pl = l.productLink;
   const p = pl && pl.slug ? ctx.PRODUCTS_ALL.find(x => x.id === pl.slug) : null;
   if (p) {
