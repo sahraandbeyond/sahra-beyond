@@ -91,8 +91,6 @@ const RULES = {
   'rv-card'(a, el) {
     return { inner: el.inner.replace(/(<span class="pcard-rv-n">)[^<]*(<\/span>)/, `$1${a[0]} · ${reviews(a[1])}$2`) };
   },
-  /* r195: "Shop all 29 pieces" under the homepage grid; the count follows the shop, so it is written by rule */
-  'shop-all'(a) { return { inner: `تسوّق كل القطع الـ${a[0]} &larr;` }; },
   /* r193: "5.0 from 24 reviews." in the homepage hero's line */
   'rv-hero'(a) { return { inner: `${a[0]} من ${reviews(a[1], true)}.` }; },
   /* "from 20 reviews · 18 verified buyers" */

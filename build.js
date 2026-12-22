@@ -3799,15 +3799,18 @@ function catCards(list) {
 /* 11 Nov 2026 (Stage 3 on the homepage): the homepage's Sahel and Sahra Trail blocks now draw the site's product card.
    index.html is hand-kept and has no product-card rules of its own, so they are filled in here, where the site
    stylesheet exists (the HOMELINES splice near the top of this file runs before it does). */
-/* r195 (16 Dec 2026): the homepage shop grid (preorder-page.js homeShop), with the Founding Edition cards drawn here */
+/* 3 Nov 2026: the tote as the same product card as every other piece (PO.bigCard / productCard) */
+const toteCard = `<article class="pcard"><span class="pcard-img" style="background:#CFDAD5"><a class="pcard-imglink" href="/tote/" tabindex="-1"><img src="/shirts/card/tote-model.webp" width="720" height="900" alt="The Sahra Tote in natural canvas, carried over the shoulder" loading="lazy" decoding="async"></a><em class="cut-b">One size</em><button type="button" class="pcard-zoom" data-zoom="/shirts/card/tote-model.webp" aria-label="Zoom The Sahra Tote"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.2 15.2 20 20M10.5 7.8v5.4M7.8 10.5h5.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></span><span class="pcard-b"><a class="pcard-t" href="/tote/">The Sahra Tote</a><span class="pcard-place">Sahra &amp; Beyond</span><span class="pcard-spec"><span>Natural canvas</span><span>One size</span></span><span class="pcard-st">Free with orders without Sahra Trail</span><span class="pcard-foot"><span class="pcard-p"><span class="sb-price" data-handle="sahra-tote" data-aed="50">AED 50</span></span><a class="pcard-cta" href="/tote/">Full details &rarr;</a></span></span></article>`;
+/* r195 (16 Dec 2026), r200 (22 Dec 2026): the two homepage grids (preorder-page.js homeShop and homeMore), with the Founding
+   Edition cards and the tote drawn here */
 (function homeShopGrid() {
   const fp = path.join(ROOT, 'index.html'); if (!fs.existsSync(fp)) return;
   const h = fs.readFileSync(fp, 'utf8'); if (h.indexOf('<!--HOMESHOP:START-->') < 0) return;
   const PO = require('./preorder-page.js');
-  const extra = {}; ['hajar-mountains-regular', 'empty-quarter-regular'].forEach(id => { const p = PRODUCTS_ALL.find(x => x.id === id); if (p) extra[id] = productCard(p); });
-  /* the /shop/ count: every new-line fit on sale, every Founding Edition fit, and the paid tote (the shop page is built later) */
-  const total = PO.products().filter(PO.onSale).length + PRODUCTS_ALL.length + 1;
-  const n = h.replace(/<!--HOMESHOP:START-->[\s\S]*?<!--HOMESHOP:END-->/, () => '<!--HOMESHOP:START-->' + PO.homeShop(extra, total) + '<!--HOMESHOP:END-->');
+  const extra = {}; ['hajar-mountains-regular', 'empty-quarter-regular', 'al-quaa-galaxy-regular', 'sand-polo'].forEach(id => { const p = PRODUCTS_ALL.find(x => x.id === id); if (p) extra[id] = productCard(p); });
+  extra['sahra-tote'] = toteCard;
+  const put = (html, mark, out) => html.replace(new RegExp(`<!--${mark}:START-->[\\s\\S]*?<!--${mark}:END-->`), () => `<!--${mark}:START-->${out}<!--${mark}:END-->`);
+  const n = put(put(h, 'HOMESHOP', PO.homeShop(extra)), 'HOMEMORE', PO.homeMore(extra));
   if (n !== h) fs.writeFileSync(fp, n);
 })();
 (function homeCardCss() {
@@ -4076,8 +4079,6 @@ COMMERCE.forEach(P => {
   };
   /* Accessories: the Sahra Tote (its own page, /tote/) and the Trailhead Bag */
   const bag = PO.pickNew(p => p.handle === 'trailhead-bag');
-  /* 3 Nov 2026: the tote as the same product card as every other piece (PO.bigCard / productCard) */
-  const toteCard = `<article class="pcard"><span class="pcard-img" style="background:#CFDAD5"><a class="pcard-imglink" href="/tote/" tabindex="-1"><img src="/shirts/card/tote-model.webp" width="720" height="900" alt="The Sahra Tote in natural canvas, carried over the shoulder" loading="lazy" decoding="async"></a><em class="cut-b">One size</em><button type="button" class="pcard-zoom" data-zoom="/shirts/card/tote-model.webp" aria-label="Zoom The Sahra Tote"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.2 15.2 20 20M10.5 7.8v5.4M7.8 10.5h5.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></span><span class="pcard-b"><a class="pcard-t" href="/tote/">The Sahra Tote</a><span class="pcard-place">Sahra &amp; Beyond</span><span class="pcard-spec"><span>Natural canvas</span><span>One size</span></span><span class="pcard-st">Free with orders without Sahra Trail</span><span class="pcard-foot"><span class="pcard-p"><span class="sb-price" data-handle="sahra-tote" data-aed="50">AED 50</span></span><a class="pcard-cta" href="/tote/">Full details &rarr;</a></span></span></article>`;
   page({ slug: 'accessories', h1: 'Accessories', grad: 'Dunes',
     title: 'Accessories: Canvas Tote and Drawstring Bag | Sahra & Beyond',
     desc: 'The Sahra Tote and the Trailhead Bag from Sahra Trail: natural canvas bags designed in the UAE, AED 50 each. Free delivery across the UAE on orders over AED 100.',
@@ -6166,6 +6167,19 @@ applyOpenAIPixel();   /* 3 Dec 2026: the same second pass for the OpenAI Ads pix
   });
   walk(ROOT);
   console.log(`  ✓ one badge per card: the cut tag shows under the name on ${cards} card(s)` + (pages ? ` (${pages} page(s) updated)` : ''));
+})();
+/* ---------- the place on one line (r200, 22 Dec 2026) ----------------------
+   Faheem, on a 360 px phone: "Al Aqah · Fujairah" wrapped to two lines and pushed the Quick add button down. On the
+   homepage and /shop/ the label is split into the place and what follows it; sahra-system.css shows one line, so where
+   both do not fit the emirate steps aside whole and the place's name is never cut. After the mirror, so the Arabic
+   dictionary keys do not change. Idempotent. */
+(function () {
+  ['index.html', 'shop/index.html', 'ar/index.html', 'ar/shop/index.html'].forEach(f => {
+    const fp = path.join(ROOT, f); if (!fs.existsSync(fp)) return;
+    const src = fs.readFileSync(fp, 'utf8');
+    const out = src.replace(/(<span class="pcard-place"[^>]*>)([^<]*?)( (?:·|&middot;) [^<]*)<\/span>/g, '$1<span class="pl-n">$2</span><span class="pl-e">$3</span></span>');
+    if (out !== src) fs.writeFileSync(fp, out);
+  });
 })();
 
 /* ---------- fit tabs under the name (14 Nov 2026) ------------------------

@@ -37,7 +37,8 @@ const ROOT = __dirname;
 const SITE = 'https://www.sahraandbeyond.ae';
 const DICT_DIR = path.join(ROOT, 'content', 'ar-mirror');
 /* 11.11 sale (r99): English pages are read without the sale markup sale.js adds after this mirror has run */
-const readEn = f => require('./sale.js').strip(fs.readFileSync(f, 'utf8'));
+/* r200: build.js splits the card's place label after the mirror ran; the dictionary keys on the whole label */
+const readEn = f => require('./sale.js').strip(fs.readFileSync(f, 'utf8')).replace(/<span class="pl-n">([^<]*)<\/span><span class="pl-e">([^<]*)<\/span>/g, '$1$2');
 
 /* English pages whose Arabic is NOT mirrored but hand-written elsewhere (English URL -> Arabic URL).
    Empty since 31 Oct 2026 (Faheem, hard rule: "every site update must reach the Arabic pages in the

@@ -1793,6 +1793,16 @@
    Quick-add on product cards (category pages and homepage).
    ========================================================================== */
 (function () {
+  /* r200 (22 Dec 2026): on the homepage and /shop/ Quick add sits at the foot of its card (sahra-system.css). When a card's
+     sizes show, its row grows; the other cards in the row keep that much room under their button, so it does not move. */
+  function level(card) {
+    var grid = card.closest('.hs .pcards, .shop-page .pcards'); if (!grid) return;
+    var row = [].filter.call(grid.querySelectorAll('.pcard'), function (c) { return c.offsetParent && c.offsetTop === card.offsetTop; });
+    /* what each card shows under its button now */
+    var extra = row.map(function (c) { var q = c.querySelector('.qa'); return q ? Math.round(q.getBoundingClientRect().bottom - q.querySelector('.qa-open').getBoundingClientRect().bottom) : 0; });
+    var most = Math.max.apply(null, extra);
+    row.forEach(function (c, i) { var q = c.querySelector('.qa'); if (q) q.style.marginBottom = most > extra[i] ? (most - extra[i]) + 'px' : ''; });
+  }
   function init() {
     var cards = document.querySelectorAll('.pcard[data-handle], .card[data-handle]');
     if (!cards.length) return;
@@ -1818,13 +1828,13 @@
         } catch (e) {}
       }
       openBtn.addEventListener('click', function () {
-        if (loaded) { sizes.hidden = !sizes.hidden; if (!sizes.hidden) ga('quick_add_open'); return; }
+        if (loaded) { sizes.hidden = !sizes.hidden; level(card); if (!sizes.hidden) ga('quick_add_open'); return; }
         if (!loading) ga('quick_add_open');   /* a second tap while the sizes load is the same open */
         loading = true;
         openBtn.textContent = 'Loading…';
         window.SahraCart.variants(handle).then(function (vs) {
           loaded = true; openBtn.textContent = 'Quick add';
-          if (!vs.length) { sizes.innerHTML = '<a href="/products/' + handle + '/">View product</a>'; sizes.hidden = false; return; }
+          if (!vs.length) { sizes.innerHTML = '<a href="/products/' + handle + '/">View product</a>'; sizes.hidden = false; level(card); return; }
           sizes.innerHTML = '';
           vs.forEach(function (v) {
             var b = document.createElement('button');
@@ -1840,7 +1850,7 @@
             });
             sizes.appendChild(b);
           });
-          sizes.hidden = false;
+          sizes.hidden = false; level(card);
         }).catch(function () { loading = false; openBtn.textContent = 'Quick add'; });
       });
     });

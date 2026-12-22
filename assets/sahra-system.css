@@ -233,6 +233,19 @@ html body .pcard.pcard .pcard-b>.pcard-foot{display:contents!important}
 html body .pcard.pcard .pcard-foot>.pcard-p{order:3!important}
 html body .pcard.pcard .pcard-foot>:is(.qa,.pcard-cta){order:5!important;margin-top:6px}
 html[lang="ar"] body .card.card .card-place,html[lang="ar"] body .pcard.pcard .pcard-place{font-size:12.5px!important}
+/* r200 (22 Dec 2026, Faheem, on a 360 px phone): on the homepage and /shop/ the cards of a row line up. The place stays on
+   one line: build.js splits it into the place (.pl-n) and the emirate (.pl-e), and where both do not fit the emirate drops to
+   the clipped second line whole, so a place's name is never cut. Quick add sits at the foot of the card, so a wrapped
+   name or a missing rating no longer moves it (sahra-cart.js keeps it level while a card's sizes are open). */
+html :is(body .hs,body.shop-page) .pcard.pcard .pcard-place{height:1.45em;overflow:hidden!important}
+html :is(body .hs,body.shop-page) .pcard-place :is(.pl-n,.pl-e){display:inline-block;white-space:pre;vertical-align:top}
+html :is(body .hs,body.shop-page) .pcard.pcard .pcard-foot>:is(.qa,.pcard-cta){margin-top:auto!important}
+@media(max-width:699px){html:not([lang="ar"]) :is(body .hs,body.shop-page) .pcard.pcard .pcard-place{letter-spacing:.04em!important}}
+/* a photo's description, drawn until the photo arrives, uses the phone's own font: two of them quote the Arabic wordmark, and
+   that alone made English pages download the 166 KB Arabic file */
+html:not([lang="ar"]) :is(body .hs,body.shop-page) .pcard-img img{font-family:system-ui,sans-serif!important}
+/* under 345 px the longest name (Al Jazirah Al Hamra) needs the second line */
+@media(max-width:344px){html :is(body .hs,body.shop-page) .pcard.pcard .pcard-place{height:auto}html :is(body .hs,body.shop-page) .pcard-place :is(.pl-n,.pl-e){display:inline;white-space:normal}}
 
 /* reviews (Judge.me cards): square, no shadow, a hairline edge; they keep their own ground (the homepage journey can be dark) */
 html body :is(.rv-card,.rv-item,.jm-card){box-shadow:none!important;border-radius:0!important;border:1px solid var(--sb-line)!important}

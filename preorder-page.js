@@ -1052,35 +1052,53 @@ html body .collection .card .qa-b{flex:1 1 0;min-width:0!important;height:40px!i
 </style>`;
 /* r195 (16 Dec 2026, Faheem: "Homepage should be simple and lead to products quickly"; chose "New + bestsellers" and removing
    "The collection" slider, "Sahel is out now", the Founding Edition ring and the Sahel and Sahra Trail rows from the homepage).
-   One grid of eight pieces right after the opener: the new Liwa Falcon Hoodie, then the best sellers since 15 Oct (Al Quaa
-   Galaxy left out: 6 left). The opener's category strip sits just above, so the section has no second one. `extra` carries the Founding Edition cards, drawn by build.js productCard. */
+   One grid of eight pieces right after the opener: the new Liwa Falcon Hoodie, then the best sellers since 15 Oct. The
+   opener's category strip sits just above, so the section has no second one. `extra` carries the Founding Edition cards,
+   drawn by build.js productCard, and the paid tote's card (the one on /shop/).
+   r200 (22 Dec 2026, Faheem): the homepage shows every design once, so people keep scrolling: the same eight, the reviews,
+   then "More pieces" with the other eleven. The "Shop all N pieces" button is gone; a text link to /shop/, the welcome-code
+   line and the gift line close the second grid. */
 const HOME_SHOP = ['liwa-falcon-hoodie', 'ras-al-khor-hoodie', 'sahra-trail-kit', 'khor-fakkan-bay-tee', 'barr-and-bahr-hoodie', 'F:hajar-mountains-regular', 'F:empty-quarter-regular', 'al-aqah-reef-tee'];
-function homeShop(extra, total) {
+const HOME_MORE = ['al-hamra-pearl-diver-tee-regular', 'al-qudra-lakes-tee-oversized', 'shams-tee-regular', 'F:al-quaa-galaxy-regular', 'khor-fakkan-hoodie-oversized', 'F:sand-polo', 'the-sahel-polo', 'sahra-trail-tee', 'sahra-trail-2-in-1-short', 'trailhead-bag', 'F:sahra-tote'];
+function homeCards(keys, extra) {
   const all = products();
-  const cards = HOME_SHOP.map(k => {
+  return keys.map(k => {
     if (k.indexOf('F:') === 0) return (extra || {})[k.slice(2)] || '';
     const p = all.find(x => (x.key === k || x.handle === k) && primary(x)) || all.find(x => x.handle === k && onSale(x));
     return p ? bigCard(p) : '';
-  }).filter(Boolean);
+  }).join('');
+}
+function homeShop(extra) {
   const css = `<style>
 .hs{position:relative;z-index:2;display:block;background:#E9ECE6;padding:44px 0 40px}
 .hs-in{max-width:1180px;margin:0 auto;padding:0 16px}
 .hs-top{margin:0 0 18px}
 .hs h2{margin:0;scroll-margin-top:96px;font:500 clamp(28px,3.4vw,42px)/1.05 SB Display,SB Display Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.04em;font-size-adjust:.44;color:#111A1F}
-.hs-all:focus-visible{outline:2px solid #3B2F5C;outline-offset:2px}
 html body .hs .hs-g{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.hs-all{display:inline-flex;align-items:center;justify-content:center;min-height:48px;margin:22px 0 0;padding:0 26px;background:#111A1F;color:#E9ECE6;text-decoration:none;font:600 13px/1 Archivo,SB Fallback,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase}
-.hs-foot{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px}
-.hs .sbc-link{margin:22px 0 0}
+.hs .hs-all{margin:22px 0 0;font:500 16px/1.4 Archivo,SB Fallback,system-ui,sans-serif}
+.hs .hs-all a{display:inline-block;padding:10px 0;color:#111A1F;text-decoration:underline;text-underline-offset:4px}
+.hs .hs-all a:hover{color:#3B2F5C}
+.hs .hs-all a:focus-visible{outline:2px solid #3B2F5C;outline-offset:2px}
+.hs .sbc-link{margin:6px 0 0;text-align:start}
 .hs .hs-gcard{margin:14px 0 0;font:15px/1.45 Archivo,SB Fallback,system-ui,sans-serif;color:#444F52}
-@media(max-width:860px){html body .hs .hs-g{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.hs{padding:32px 0 32px}.hs-all{width:100%}}
+@media(max-width:860px){html body .hs .hs-g{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.hs{padding:32px 0 32px}}
 </style>`;
   return stageHead() + NB_CSS + '<!--HOMECARD:START--><!--HOMECARD:END-->' + BIG_CSS + require('./house.js').scoped('body .hl') + css + HOME_HOUSE_CSS + `<section class="hl hs" id="s-shopnow" aria-labelledby="collection">
   <div class="hs-in">
   <div class="hs-top"><h2 id="collection">Shop</h2></div>
-  <div class="pcards nb-pc hs-g">${cards.join('')}</div>
-  <div class="hs-foot"><a class="hs-all" href="/shop/" data-track="home_shop_all"><span data-ar-rule="shop-all|${total}">Shop all ${total} pieces &rarr;</span></a>${require('./capture.js').link('home')}</div>
-  ${/* r198 (18 Dec 2026, gift-card handoff): the homepage lost its Christmas band in r195, so the card line sits under the Shop grid (UAE visitors, until 31 Dec) */ Date.now() < Date.parse('2026-12-31T20:00:00Z') ? '<p class="hs-gcard sb-ship-uae" data-sb-until="2026-12-31T20:00:00Z">Gift? Tick \u201cThis is a gift\u201d in your bag and we add a card with your message.</p>' : ''}
+  <div class="pcards nb-pc hs-g">${homeCards(HOME_SHOP, extra)}</div>
+  </div>
+</section>`;
+}
+/* the second grid; its styles come with the first one */
+function homeMore(extra) {
+  return `<section class="hl hs" id="s-more" aria-labelledby="moreH">
+  <div class="hs-in">
+  <div class="hs-top"><h2 id="moreH">More pieces</h2></div>
+  <div class="pcards nb-pc hs-g">${homeCards(HOME_MORE, extra)}</div>
+  <p class="hs-all"><a href="/shop/" data-track="home_shop_all">See every fit in the shop &rarr;</a></p>
+  ${require('./capture.js').link('home')}
+  ${/* r198 (18 Dec 2026, gift-card handoff): the gift card line (UAE visitors, until 31 Dec) */ Date.now() < Date.parse('2026-12-31T20:00:00Z') ? '<p class="hs-gcard sb-ship-uae" data-sb-until="2026-12-31T20:00:00Z">Gift? Tick \u201cThis is a gift\u201d in your bag and we add a card with your message.</p>' : ''}
   </div>
 </section>`;
 }
@@ -1300,6 +1318,7 @@ module.exports.homeRing = homeRing;
 module.exports.foundingCross = foundingCross;
 module.exports.homeLines = homeLines;
 module.exports.homeShop = homeShop;
+module.exports.homeMore = homeMore;
 module.exports.urls = urls;
 module.exports.handles = () => products().map(p => p.handle);
 module.exports.products = products;

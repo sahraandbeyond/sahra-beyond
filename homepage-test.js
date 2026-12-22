@@ -1188,16 +1188,55 @@ console.log('\n\x1b[1mhomepage - the scroll journey\x1b[0m');
   })();
   check('index.html canonical is the root', /<link rel="canonical" href="https:\/\/www\.sahraandbeyond\.ae\/">/.test(head));
   check('index.html does not load Lenis (native scroll drives the journey)', !/lenis/i.test(head));
-  /* r195 (16 Dec 2026, Faheem: "Homepage should be simple and lead to products quickly"): opener, eight pieces, Passport,
-     places, reviews, FAQ. The slider, the Sahel band, the Founding ring and the Sahel and Trail rows left the homepage. */
+  /* r195 (16 Dec 2026, Faheem: "Homepage should be simple and lead to products quickly"): the eight pieces right after the opener
+     (r200: then reviews, eleven more, Passport, places, FAQ). The slider, the Sahel band, the Founding ring and the Sahel and Trail rows left the homepage. */
   (function () {
     const a = page.indexOf('id="s-shopnow"'), sec = page.slice(a, page.indexOf('</section>', a));
     const hs = (sec.match(/<article class="pcard" data-handle="([^"]+)"/g) || []).map(x => x.match(/data-handle="([^"]+)"/)[1]);
     check('r195: the shop grid shows the eight agreed pieces in order, Liwa Falcon first, each a real link',
       hs.join(',') === 'liwa-falcon-hoodie-oversized,ras-al-khor-hoodie,sahra-trail-kit,khor-fakkan-bay-tee-regular,barr-and-bahr-hoodie,hajar-mountains-regular,empty-quarter-regular,al-aqah-reef-tee-regular' && hs.every(h => sec.includes('<a class="pcard-t" data-cut') && sec.includes('href="/products/' + h + '/"')) && !/class="card href/.test(page), hs.join(','));
-    check('r195: "Shop all N pieces" links to /shop/ and N is the live count', /<a class="hs-all" href="\/shop\/"[^>]*><span data-ar-rule="shop-all\|(\d+)">Shop all \1 pieces &rarr;<\/span><\/a>/.test(sec));
-    const ids = [...page.matchAll(/<section[^>]* id="(s-[a-z-]+)"/g)].map(m => m[1]);
-    check('r195: section order is opener, shop, Passport, places, reviews, shop by category, FAQ', ids.join(' ') === 's-open s-shopnow s-passport s-origin s-reviews s-shop s-faq', ids.join(' '));
+    /* r200 (22 Dec 2026, Faheem): every design once, in two grids with the reviews between them; a text link replaces "Shop all N pieces" */
+    const secOf = (h, id) => { const i = h.indexOf('id="' + id + '"'); return i < 0 ? '' : h.slice(i, h.indexOf('</section>', i)); };
+    const names = h => (h.match(/<article class="pcard"[\s\S]*?<\/article>/g) || []).map(c => (c.match(/class="pcard-t"[^>]*href="(?:\/ar)?\/(?:products\/)?([a-z0-9-]+)\/"/) || [])[1]);
+    const MORE = 'al-hamra-pearl-diver-tee-regular,al-qudra-lakes-tee-oversized,shams-tee-regular,al-quaa-galaxy-regular,khor-fakkan-hoodie-oversized,sand-polo,the-sahel-polo,sahra-trail-tee,sahra-trail-2-in-1-short,trailhead-bag,tote';
+    const design = h => h.replace(/-(regular|oversized|super-oversized)$/, '').replace(/-super$/, '');
+    const shopPage = fs.readFileSync(path.join(__dirname, 'shop/index.html'), 'utf8');
+    [['EN', page, '/shop/', 'More pieces', 'See every fit in the shop &rarr;'], ['AR', fs.readFileSync(path.join(__dirname, 'ar/index.html'), 'utf8'), '/ar/shop/', 'قطع أخرى', 'شاهد كل القصّات في المتجر &larr;']].forEach(([L, h, shop, title, link]) => {
+      const one = secOf(h, 's-shopnow'), two = secOf(h, 's-more'), all = names(one).concat(names(two));
+      check(`r200 ${L}: "${title}" holds the eleven agreed pieces in order`, two.includes(`<h2 id="moreH">${title}</h2>`) && names(two).join(',') === MORE, names(two).join(','));
+      check(`r200 ${L}: 19 cards, no design twice`, all.length === 19 && new Set(all.map(design)).size === 19, all.length + ' cards');
+      check(`r200 ${L}: between them the grids show every design in the shop`, names(shopPage).map(design).filter((d, i, a) => a.indexOf(d) === i).sort().join() === all.map(design).sort().join());
+      const ids = [...h.matchAll(/<section[^>]* id="(s-[a-z-]+)"/g)].map(m => m[1]);
+      check(`r200 ${L}: section order is opener, Shop, reviews, More pieces, Passport, places, brand paragraph, FAQ`, ids.join(' ') === 's-open s-shopnow s-reviews s-more s-passport s-origin s-shop s-faq', ids.join(' '));
+      check(`r200 ${L}: one text link to the shop, after the last card; no "Shop all" button`, two.lastIndexOf('</article>') < two.indexOf('class="hs-all"') && two.includes(`<p class="hs-all"><a href="${shop}" data-track="home_shop_all">${link}</a></p>`) && (h.match(/data-track="home_shop_all"/g) || []).length === 1 && !/data-ar-rule="shop-all/.test(h));
+      check(`r200 ${L}: the welcome line and the gift line sit under that link, not under the first grid`, two.indexOf('class="hs-all"') < two.indexOf('data-sbc-open="home"') && !/data-sbc-open|hs-gcard/.test(one) && (Date.now() >= Date.parse('2026-12-31T20:00:00Z') || /<p class="hs-gcard sb-ship-uae" data-sb-until="2026-12-31T20:00:00Z">/.test(two)));
+      check(`r200 ${L}: every card photo is lazy and only the first of each card has a src`, (one + two).match(/<article class="pcard"[\s\S]*?<\/article>/g).every(c => { const im = c.match(/<img\b[^>]*>/g); return / src="/.test(im[0]) && / loading="lazy"/.test(im[0]) && im.slice(1).every(x => !/ src="/.test(x) && / data-src="/.test(x)); }));
+      check(`r200 ${L}: the place label is split so the emirate, never the place, gives way on one line`, /<span class="pl-n">[^<]+<\/span><span class="pl-e"> · [^<]+<\/span>/.test(one) && !/class="pcard-place"[^>]*>[^<]* · /.test(one + two));
+    });
+    check('r200: the header reads as over paper on both grids and the reviews', /var paperStops = \['s-open', 's-shopnow', 's-reviews', 's-more', 's-passport', 's-shop', 's-faq'\]/.test(page));
+    check('r200: no stock numbers on the homepage grids', !/\b\d+ left\b|only \d+/i.test(sec + secOf(page, 's-more')));
+    const sysCss = fs.readFileSync(path.join(__dirname, 'assets/sahra-system.css'), 'utf8');
+    check('r200: homepage and /shop/ cards line up (place on one line, Quick add at the foot of the card)', /html :is\(body \.hs,body\.shop-page\) \.pcard\.pcard \.pcard-place\{height:1\.45em;overflow:hidden!important\}/.test(sysCss) && /html :is\(body \.hs,body\.shop-page\) \.pcard\.pcard \.pcard-foot>:is\(\.qa,\.pcard-cta\)\{margin-top:auto/.test(sysCss) && /<body class="[^"]*shop-page/.test(shopPage));
+    check('r200: a card photo\'s description never pulls the Arabic font onto an English page', /html:not\(\[lang="ar"\]\) :is\(body \.hs,body\.shop-page\) \.pcard-img img\{font-family:system-ui/.test(sysCss));
+    /* home_pieces_seen, run for real with a stand-in page: furthest half-seen card, once per page view, GA4's track only */
+    (function () {
+      const src = (page.match(/<script>\s*\/\* r200 \(22 Dec 2026, Faheem\): home_pieces_seen[\s\S]*?<\/script>/) || [''])[0].replace(/<\/?script>/g, '');
+      const run = () => {
+        const sentEv = [], on = {}, mk = (i, more) => ({ i, closest: s => s === '#s-more' && more ? {} : null });
+        const a = Array.from({ length: 8 }, (_, i) => mk(i, false)), b = Array.from({ length: 11 }, (_, i) => mk(i, true)); let cb;
+        const win = { SB_LAST: Date.now(), SB_POS: c => c.i + 1, track: (n, p) => sentEv.push([n, p.seen]) };
+        const IO = win.IntersectionObserver = function (f) { cb = f; this.observe = () => {}; };
+        const doc = { visibilityState: 'visible', querySelectorAll: s => s.includes('#s-more') ? a.concat(b) : a, addEventListener: (t, f) => { on[t] = f; } };
+        new Function('window', 'document', 'addEventListener', 'IntersectionObserver', src)(win, doc, (t, f) => { on[t] = f; }, IO);
+        return { sentEv, on, win, doc, a, b, see: (c, r) => cb([{ target: c, intersectionRatio: r }]) };
+      };
+      const x = run(); x.see(x.a[1], 0.6); x.see(x.b[2], 0.5); x.see(x.b[5], 0.4); x.see(x.a[0], 1); x.on.pagehide(); x.on.pagehide();
+      check('r200: home_pieces_seen sends the furthest card at least half seen (1 to 19 over both grids), once', JSON.stringify(x.sentEv) === '[["home_pieces_seen",11]]', JSON.stringify(x.sentEv));
+      const y = run(); y.doc.visibilityState = 'hidden'; y.on.visibilitychange(); const z = run(); z.win.SB_LAST = Date.now() - 30 * 60000; z.on.pagehide();
+      check('r200: home_pieces_seen is 0 when no card was seen, and is skipped after 29 idle minutes', JSON.stringify(y.sentEv) === '[["home_pieces_seen",0]]' && z.sentEv.length === 0);
+      check('r200: a card in More pieces reports its place after the first eight', y.win.SB_POS(y.b[0]) === 9 && y.win.SB_POS(y.a[7]) === 8);
+      check('r200: home_pieces_seen goes to GA4 only', !/fbq|ttq|oaiq|meta-capi/.test(src) && ['meta-pixel', 'tiktok-pixel', 'openai-pixel'].every(f => !/home_pieces_seen/.test(fs.readFileSync(path.join(__dirname, 'assets/' + f + '.js'), 'utf8'))) && !/home_pieces_seen/.test(shopPage));
+    })();
     check('r195: no slider, Sahel band, Founding ring or Sahel and Trail rows on the homepage', !/id="s-hero"|id="s-collection"|id="s-sahel-now"|<!--NOWBAND:START-->|<!--HOMELINES:START-->|id="grid"/.test(page));
     check('r195: /#collection links land on the shop grid', /<h2 id="collection">Shop<\/h2>/.test(sec));
     check('r195: with no photographic stop left, the WebGL stage is never built', /var STAGE_ON = STOPS\.some/.test(page) && /if \(STAGE_ON && hasThree/.test(page) && /if \(!STAGE_ON \|\| hasThree/.test(page));
@@ -1221,7 +1260,7 @@ console.log('\n\x1b[1mhomepage - the scroll journey\x1b[0m');
   check('the film has left the homepage (r115); the Instagram strip left too (r140, 14 Nov: "Drop Tote and Instagram")', !/id="brandVideo"/.test(page) && !/<!--IG:STRIP-->/.test(page) && !/id="s-film"/.test(page) && !/id="home-tote"/.test(page));
   check('r115: one full-photo opener leads the page and holds the only h1', /<section class="op" id="s-open"/.test(page) && (page.match(/<h1[\s>]/g) || []).length === 1 && /<h1 id="opH">Wear a place, not a logo<\/h1>/.test(page) && page.indexOf('id="s-open"') < page.indexOf('id="s-shopnow"'));
   /* 10 Nov 2026 (r116; Faheem: one screen, "and do the same for Sahel places"): the three full-screen stories are one row of seven places */
-  check('r116: one row of seven places sits after the Passport band (r195)', /<section class="p7" id="s-origin"/.test(page) && (page.match(/class="p7-t"/g) || []).length === 7 && page.indexOf('id="s-origin"') > page.indexOf('id="s-passport"') && page.indexOf('id="s-origin"') < page.indexOf('id="s-reviews"') && !/id="s-alquaa"|id="s-liwa"|id="s-naqab"/.test(page));
+  check('r116: one row of seven places sits after the Passport band (r195)', /<section class="p7" id="s-origin"/.test(page) && (page.match(/class="p7-t"/g) || []).length === 7 && page.indexOf('id="s-origin"') > page.indexOf('id="s-passport"') && page.indexOf('id="s-origin"') < page.indexOf('id="s-shop"') && !/id="s-alquaa"|id="s-liwa"|id="s-naqab"/.test(page));
   check('r116: place tiles carry no price and use the place photos, with the Commons credits on the page', (function () { var a = page.indexOf('id="s-origin"'), z = page.indexOf('</section>', a), sec = page.slice(a, z); return !/AED|sb-price|% off/.test(sec) && (sec.match(/\/assets\/places\/[a-z-]+-400\.webp" srcset/g) || []).length === 7 && !/Kamyana/.test(sec) && (function (ft) { return /Kamyana/.test(ft) && /Karachun/.test(ft) && /Mohammed Abdul Haris/.test(ft) && /Xiaotong Gao/.test(ft) && /CC BY-SA 4\.0/.test(ft) && /CC BY-SA 3\.0/.test(ft); })(page.slice(page.indexOf('<footer'))); })());   /* r140 (14 Nov): the credits moved to the footer */
   check('r116: data-track clicks are sent to GA4 by one listener in the shared head', /closest\('\[data-track\]'\)/.test(page));
   /* 10 Nov 2026 (r117): Sahra Trail size charts, from the supplier spec (content/trail-sizing.json) */
@@ -1512,7 +1551,7 @@ console.log('\n\x1b[1mStage 3 - the house look on every listing page\x1b[0m');
       const all = [cj, wj2, xm, gf, xa, pk, pa, home].join('\n');
       check('r198 bag: the gift row names the Christmas or New Year card until 31 Dec; the peek has a gift link that opens the bag with the box ticked and focused', /CARD_SEASON = Date\.now\(\) < Date\.UTC\(2026, 11, 31, 20, 0, 0\)/.test(cj) && /STR\.en\.gift = 'This is a gift \\u00b7 we add a Christmas or New Year card'/.test(cj) && /STR\.en\.giftNote = 'We write your message on a Christmas or New Year card and pack it with their piece\.'/.test(cj) && /STR\.en\.giftPh = 'Merry Christmas, from all of us'/.test(cj) && /maxlength="250"/.test(cj) && /<button type="button" class="sb-pk-gift" id="sbPkGift">/.test(cj) && /\$\('sbPkGift'\)\.addEventListener\('click', function \(\) \{\s*hidePeek\(\); open\(\);[\s\S]{0,200}chk\.click\(\)/.test(cj) && /STR\.ar\.gift = /.test(cj));
       check('r198 top bar: the card rotates in beside Christmas, then New Year (order by 2 pm Wed 30 Dec), then gone', /alt: \{ en: 'Marked as a gift\? We add a card with your message\.'/.test(wj2) && (wj2.match(/alt: \{ en:/g) || []).length === 2 && /setInterval\(function \(\) \{ bar\.classList\.toggle\('sbw-alt2'\); \}, 6000\)/.test(wj2) && /prefers-reduced-motion/.test(wj2));
-      check('r198 pages: product pages carry the UAE gift line under the buy card; /christmas-gifts/ and /gifts/ open with "A card with every gift" and both dates, and answer "Can you add a card?" in the FAQ and its schema; the homepage has the line under the Shop grid', /<p class="ss-gcard sb-ship-uae" data-sb-until="2026-12-31T20:00:00Z">Gift\? Tick \u201cThis is a gift\u201d in your bag and we add a card with your message\.<\/p>/.test(pk) && /class="ss-gcard sb-ship-uae"[^>]*>هدية؟/.test(pa) && [xm, gf].every(x => /<h2 id="gcardH">A card with every gift<\/h2>/.test(x) && x.indexOf('id="gcardH"') < x.indexOf('class="faq"') && /order by 2 pm on Tue 22 Dec/.test(x) && /order by 2 pm on Wed 30 Dec/.test(x) && /"name":"Can you add a card\?"/.test(x.replace(/\s/g, ' ').replace(/": "/g, '":"').replace(/", "/g, '","')) ) && /بطاقة مع كل هدية/.test(xa) && /<p class="hs-gcard sb-ship-uae"/.test(home));
+      check('r198 pages: product pages carry the UAE gift line under the buy card; /christmas-gifts/ and /gifts/ open with "A card with every gift" and both dates, and answer "Can you add a card?" in the FAQ and its schema; the homepage has the line under More pieces (r200)', /<p class="ss-gcard sb-ship-uae" data-sb-until="2026-12-31T20:00:00Z">Gift\? Tick \u201cThis is a gift\u201d in your bag and we add a card with your message\.<\/p>/.test(pk) && /class="ss-gcard sb-ship-uae"[^>]*>هدية؟/.test(pa) && [xm, gf].every(x => /<h2 id="gcardH">A card with every gift<\/h2>/.test(x) && x.indexOf('id="gcardH"') < x.indexOf('class="faq"') && /order by 2 pm on Tue 22 Dec/.test(x) && /order by 2 pm on Wed 30 Dec/.test(x) && /"name":"Can you add a card\?"/.test(x.replace(/\s/g, ' ').replace(/": "/g, '":"').replace(/", "/g, '","')) ) && /بطاقة مع كل هدية/.test(xa) && /<p class="hs-gcard sb-ship-uae"/.test(home));
       check('r198 copy: the card is never promised for every order, no countdown or exclamation in the new lines', !/(every order|with every purchase)[^.]{0,60}card/i.test(all) && !/Marked as a gift\?[^<']*!/.test(all) && !/A card with every gift[^<]*!/.test(all));
     })();
     check('r196 Liwa Falcon: six photos, flat lays 01 and 02 lead, no rail photo and no 08 on any page or in the bag', ['products/liwa-falcon-hoodie-oversized/index.html', 'ar/products/liwa-falcon-hoodie-oversized/index.html', 'shop/index.html', 'hoodies/index.html', 'locations/liwa/index.html', 'index.html'].every(f => { const x = rf(f); return !/ph-lfal-08|ph-lfal-01-back-(480|720|1200)|ph-lfal-02-front-(480|720|1200)/.test(x); }) && /'liwa-falcon-hoodie-oversized': 'ph-lfal-01-back-flat'/.test(rf('assets/sahra-cart.js')) && !fs.existsSync(path.join(__dirname, 'assets/preorder/ph-lfal-08-detail-chest-mark-720.webp')) && lf.indexOf('ph-lfal-01-back-flat') > -1 && lf.indexOf('ph-lfal-01-back-flat') < lf.indexOf('ph-lfal-03-back-print') && /laid flat, with the falcon print/.test(lf) && fs.existsSync(path.join(__dirname, 'assets/preorder/og/ph-lfal-01-back-flat-og.jpg')) && !/on a rail/i.test(txt(lf)));
@@ -1625,7 +1664,7 @@ console.log('\n\x1b[1mStage 3 - the house look on every listing page\x1b[0m');
   /* 11 Nov 2026 (r123; Faheem: "Bring it into the house look next"): the homepage's product blocks */
   {
     const lines = hp.slice(hp.indexOf('<div class="hl" id="lines">'), hp.indexOf('id="s-reviews"'));
-    check('homepage (r195): the shop grid is the house product card on a plain ground', (hp.match(/<div class="pcards nb-pc hs-g">/g) || []).length === 1 && /\.hs\{position:relative;z-index:2;display:block;background:#E9ECE6/.test(hp) && !/<div class="hl" id="lines">/.test(hp));
+    check('homepage (r195, r200): both grids are the house product card on a plain ground', (hp.match(/<div class="pcards nb-pc hs-g">/g) || []).length === 2 && /\.hs\{position:relative;z-index:2;display:block;background:#E9ECE6/.test(hp) && !/<div class="hl" id="lines">/.test(hp));
     check('homepage: carries the base product-card rules and the house card', /<!--HOMECARD:START--><style>\/\* ---- Product cards/.test(hp) && /<style id="home-house">/.test(hp) && /html body \.hl \.pcard\{/.test(hp));
     check('homepage: its size-chip script leaves the product card\'s Quick add alone', /forEach\(function \(r\) \{ if \(!r\.closest\('\.pcard'\)\) watch\(r\); \}\)/.test(hp));
     check('homepage (r195): the Founding Edition grid left the homepage; two Founding pieces sit in the shop grid', !/<a class="card" href="\/products\/[^"]+\/">/.test(hp) && /data-handle="hajar-mountains-regular"/.test(hp) && /data-handle="empty-quarter-regular"/.test(hp));
@@ -1725,7 +1764,7 @@ console.log('\n\x1b[1memail capture\x1b[0m');
   const aq = rd('products/al-quaa-galaxy-regular/index.html');
   check('Founding page: the line sits after More from the drop, before the next piece', aq.indexOf('class="sbc-link"') > aq.indexOf('id="more"') && aq.indexOf('class="sbc-link"') < aq.indexOf('class="ss-next"'));
   const home = rd('index.html');
-  check('homepage (r195): the welcome line is a text link under the shop grid, before the Passport', home.indexOf('data-sbc-open="home"') > home.indexOf('id="s-shopnow"') && home.indexOf('data-sbc-open="home"') < home.indexOf('id="s-passport"') && !/id="welcome-code"/.test(home));
+  check('homepage (r200): the welcome line is a text link under More pieces, before the Passport', home.indexOf('data-sbc-open="home"') > home.indexOf('id="s-more"') && home.indexOf('data-sbc-open="home"') < home.indexOf('id="s-passport"') && !/id="welcome-code"/.test(home));
   check('homepage: the old newsletter stop is gone and STOPS[] matches the stops (r195: reviews only)', !/id="s-news"/.test(home) && (home.match(/<section class="stop\b/g) || []).length === 1 && (home.slice(home.indexOf('var STOPS'), home.indexOf('];', home.indexOf('var STOPS'))).match(/\{ bg:/g) || []).length === 1 && !/bg: 'night'/.test(home.slice(home.indexOf('var STOPS'), home.indexOf('];', home.indexOf('var STOPS')))));
   const shop = rd('shop/index.html');
   const g = shop.slice(shop.indexOf('id="shopGrid"'), shop.indexOf('id="shopNone"'));
