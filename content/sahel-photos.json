@@ -477,8 +477,9 @@
   "al-hamra-pearl-diver-hoodie": [
    {
     "k": "ph-apdh-01-back-mock",
-    "alt": "Al Hamra Pearl Diver Hoodie in Estate Blue, back, with the pearl diver print, studio mock-up",
-    "mock": true,
+    "alt": "Al Hamra Pearl Diver Hoodie in Estate Blue, back, with the pearl diver print",
+    "mock": false,
+    "studio": true,
     "w": 720,
     "h": 900,
     "lw": 1200,
@@ -486,8 +487,9 @@
    },
    {
     "k": "ph-apdh-02-front-mock",
-    "alt": "Al Hamra Pearl Diver Hoodie in Estate Blue, front, with the embroidered Sahra mark, studio mock-up",
-    "mock": true,
+    "alt": "Al Hamra Pearl Diver Hoodie in Estate Blue, front, with the embroidered Sahra mark",
+    "mock": false,
+    "studio": true,
     "w": 720,
     "h": 900,
     "lw": 1200,

@@ -625,7 +625,7 @@
     'barr-and-bahr-hoodie': 'ph-barr-01-back', 'ras-al-khor-hoodie': 'ph-rakh-01-back', 'the-sahel-polo': 'pm-the-sahel-polo-01-front', 'trailhead-bag': 'trail-bag-front',
     'barr-and-bahr-hoodie-oversized': 'ph-barr-01-back', 'ras-al-khor-hoodie-oversized': 'ph-rakh-01-back',
     'al-qudra-lakes-tee-oversized': 'qudra-back', 'khor-fakkan-hoodie-oversized': 'kfhd-back', 'liwa-falcon-hoodie-oversized': 'ph-lfal-01-back-flat', 'al-hamra-pearl-diver-hoodie-oversized': 'ph-apdh-01-back-mock' };
-  var MOCKS = { 'al-hamra-pearl-diver-hoodie-oversized': 1 }, MOCK_T = AR ? 'نموذج توضيحي' : 'Mock-up';   /* 8 Nov 2026 (Faheem): no Mock-up label on the Trail and Sahel Polo images; r201: the Al Hamra Pearl Diver Hoodie carries it until it is photographed */
+  var MOCKS = {}, MOCK_T = AR ? 'نموذج توضيحي' : 'Mock-up';   /* 8 Nov 2026 (Faheem): no Mock-up label on the Trail and Sahel Polo images; r202: nor on the Al Hamra Pearl Diver Hoodie */
   function thumbOf(h, m) {
     var t = THUMB[h] || PRE[h];
     if (t) return t.charAt(0) === '/' ? t : '/assets/preorder/' + t + '-480.webp';

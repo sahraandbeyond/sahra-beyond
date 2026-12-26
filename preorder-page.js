@@ -172,7 +172,7 @@ const mockTag = (im, cls) => im && im.mock ? `<i${cls ? ` class="${cls}"` : ''}>
    piece with no model photo of its own print at all (Al Qudra Lakes Tee, Khor Fakkan Hoodie, the bag) keeps its studio
    images until the model shots arrive. */
 /* r201 (22 Dec 2026): the Al Hamra Pearl Diver Hoodie's artwork images (ph-apdh-03 to 05) are not photos of the piece, so its cards
-   keep the two labelled mock-ups */
+   keep the two studio images (r202, 26 Dec 2026: these carry no Mock-up label any more) */
 const FLAT_CARD = /^(ph\d?-(kfb|pearl|reef|shams|apdh)-|polo-(front|back)$|trail-|qudra-|kfhd-)/;
 const onModelImgs = (handle, nm) => {
   const M = !SP.PAUSED[handle] && ON_MODEL[handle]; if (!M) return [];
@@ -192,7 +192,7 @@ function cardSet(p) {
     const b = onModelImgs(h, `${nm} in ${FIT_WORN[f]}`);
     if (b.length) return b.slice(0, 8).map(x => Object.assign({}, x, { worn: FIT_WORN[f] }));
   }
-  return im.length ? im.filter(x => !!x.mock === !!im[0].mock) : [];
+  return im.length ? im.filter(x => !!x.mock === !!im[0].mock && !!x.studio === !!im[0].studio) : [];   /* r202: a studio cover never cycles with the print artwork */
 }
 const cycleImgs = (p, o = {}) => { const set = cardSet(p); return set.map((im, i) => imgTag(im, Object.assign({}, o, { cls: i ? '' : 'on' }))).join('') + (set[0] && set[0].worn ? `<i class="cyc-worn">Model wears ${set[0].worn}</i>` : ''); };
 const CYCLE_CSS = `[data-cycle]{position:relative}
@@ -253,7 +253,7 @@ const SAHEL = [
     story: 'Liwa sits on the northern edge of the Empty Quarter: a crescent of date-palm oases under dunes that rise to around 300 metres at Moreeb. Across the back, a saker falcon carries the place on its wings. A camel line crosses the sand while a falconer swings his lure and his saluki runs ahead. Moreeb Dune stands over the palms with a houbara at its foot. The lower wing turns to night: Suhail, the star that tells the desert its summer is ending, over the dunes and a campfire. Designed in the UAE. Wear a place, not a logo.',
     details: ['Heavyweight brushed-back cotton fleece, garment-dyed', 'The falcon DTG printed across the back', 'The Sahra mark embroidered on the chest', 'Printed neck label'] },
   /* r201 (22 Dec 2026, Faheem): the Al Hamra Pearl Diver Hoodie, built as the Liwa Falcon Hoodie: its own label, not part of Sahel.
-     Images 01 and 02 are studio mock-ups, 03 to 05 the print artwork; `imgNote` says so. Real photos will come under new names. */
+     Images 01 and 02 are studio mock-ups (`studio` in content/sahel-photos.json, so no Mock-up label: r202, Faheem), 03 to 05 the print artwork; `imgNote` says so. Real photos will come under new names. */
   { key: 'al-hamra-pearl-diver-hoodie', own: 'New', name: 'Al Hamra Pearl Diver Hoodie', seo: 'Al Hamra Pearl Diver Hoodie', kind: 'Hoodie', md: 'a pearl diver following the rope down from a dhow across the back, in Estate Blue', colour: 'Estate Blue', price: 229, fits: 'oversizedOnly', place: ['Al Jazirah Al Hamra', 'al-jazirah-al-hamra'],
     lede: 'A pearl diver follows the rope down to the oyster beds.',
     story: 'Al Jazirah Al Hamra, the Red Island, is a coral-stone pearling town on the Ras Al Khaimah coast, left empty around 1970. Every summer the boats of this coast sailed for the big dive, from June to the end of September. A diver went down on a stone weight, filled his basket with oysters and tugged the rope to be hauled up. Across the back, a dhow waits on the surface while the diver follows the rope down to the oyster beds. Designed in the UAE. Wear a place, not a logo.',
@@ -1311,7 +1311,7 @@ module.exports = function buildPreorder({ shell, write, SITE }) {
   all.forEach(p => {
     const url = `${SITE}/products/${p.handle}/`;
     const desc = seoDesc(p, stage);
-    const img = p.images.length ? `${SITE}/assets/preorder/og/${p.images[0].k}-og.jpg` : undefined;   /* 23 Oct 2026: shares and search show the mock-up WITH its label baked in */
+    const img = p.images.length ? `${SITE}/assets/preorder/og/${p.images[0].k}-og.jpg` : undefined;   /* 23 Oct 2026: shares and search show the piece's first image (r202: the Pearl Diver Hoodie's has no label baked in any more) */
     write(`products/${p.handle}/index.html`, shell({
       title: seoTitle(p), desc, canonical: url, image: img, bodyClass: 'po-page', activeNav: p.line === 'sahel' ? 'sahel' : 'trail',
       noindex: false,   /* 23 Oct 2026 (Faheem): the pages go live before pre-order opens, so they can be found and shared */
