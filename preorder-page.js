@@ -213,48 +213,48 @@ const real = (k, alt, cap) => ({ k, alt, mock: false, cap });
 
 /* Story paragraphs: the approved card stories (14 Oct handover; content/sahel-pieces.json). */
 const SAHEL = [
-  { key: 'khor-fakkan-bay-tee', name: 'Khor Fakkan Bay Tee', seo: 'Khor Fakkan Bay Graphic T-Shirt', kind: 'Graphic T-shirt', md: 'cotton in Jet Set, DTG printed front and back', colour: 'Jet Set', price: 199, fits: 'tee', img: 'kfb', place: ['Khor Fakkan', 'khor-fakkan-beach'],
+  { key: 'khor-fakkan-bay-tee', name: 'Khor Fakkan Bay Tee', seo: 'Khor Fakkan Bay Graphic T-Shirt', kind: 'Graphic T-shirt', md: 'cotton in Black (Jet Set), DTG printed front and back', colour: 'Black (Jet Set)', price: 199, fits: 'tee', img: 'kfb', place: ['Khor Fakkan', 'khor-fakkan-beach'],
     story: "On Sharjah's east coast the Hajar Mountains come straight down to the Gulf of Oman. Khor Fakkan sits in the curve between two headlands, and its name is usually read as 'the creek of the two jaws'. We drew the bay the way it holds you: bare ridges, one sweep of pale sand and a dhow resting on still water.",
     details: ['Cotton', 'DTG printed front and back', 'Our mark embroidered at the back neck', 'Printed neck label'] },
-  { key: 'al-hamra-pearl-diver-tee', name: 'Al Hamra Pearl Diver Tee', seo: 'Al Hamra Pearl Diver Graphic T-Shirt', kind: 'Graphic T-shirt', md: 'cotton in Estate Blue, DTG printed', colour: 'Estate Blue', price: 199, fits: 'tee', img: 'pearl', place: ['Al Jazirah Al Hamra', 'al-jazirah-al-hamra'],
+  { key: 'al-hamra-pearl-diver-tee', name: 'Al Hamra Pearl Diver Tee', seo: 'Al Hamra Pearl Diver Graphic T-Shirt', kind: 'Graphic T-shirt', md: 'cotton in Navy (Estate Blue), DTG printed', colour: 'Navy (Estate Blue)', price: 199, fits: 'tee', img: 'pearl', place: ['Al Jazirah Al Hamra', 'al-jazirah-al-hamra'],
     story: 'Al Jazirah Al Hamra, the Red Island, is a coral-stone pearling town on the Ras Al Khaimah coast, left empty around 1970. Every summer the boats of this coast sailed for the big dive, from June to the end of September. A diver went down on a stone weight, filled his basket with oysters and tugged the rope to be hauled up.',
     details: ['Cotton', 'DTG printed', 'Our mark embroidered at the back neck', 'Printed neck label'] },
   /* 14 Nov 2026 (Faheem: "We also have one new shirt"; Sahel, AED 199, Oversized only). Studio mock-ups until it is photographed. */
-  { key: 'al-qudra-lakes-tee', name: 'Al Qudra Lakes Tee', seo: 'Al Qudra Lakes Flamingo Graphic T-Shirt', kind: 'Graphic T-shirt', md: 'cotton in Demitasse, DTG printed back and left chest', colour: 'Demitasse', price: 199, fits: 'oversizedOnly', img: 'qudra', studio: true, place: ['Al Qudra Lakes', 'love-lake'],
+  { key: 'al-qudra-lakes-tee', name: 'Al Qudra Lakes Tee', seo: 'Al Qudra Lakes Flamingo Graphic T-Shirt', kind: 'Graphic T-shirt', md: 'cotton in Dark Brown (Demitasse), DTG printed back and left chest', colour: 'Dark Brown (Demitasse)', price: 199, fits: 'oversizedOnly', img: 'qudra', studio: true, place: ['Al Qudra Lakes', 'love-lake'],
     story: 'Al Qudra is a chain of man-made lakes in the desert south of Dubai, ringed by ghaf trees and reeds. Late in the day the low sun lays a line of light across the water and the flamingos wade out into it. We drew the far shore at that hour: the trees, the sun on the lake and the flamingos standing in it. The same shore sits small on the chest.',
     details: ['Cotton', 'DTG printed back and left chest', 'Printed neck label'] },
-  { key: 'al-aqah-reef-tee', name: 'Al Aqah Reef Tee', seo: 'Al Aqah Reef Graphic T-Shirt', kind: 'Graphic T-shirt', md: 'cotton in Lagoon, DTG printed front and back', colour: 'Lagoon', price: 199, fits: 'tee', img: 'reef', place: ['Al Aqah', 'snoopy-island'],
+  { key: 'al-aqah-reef-tee', name: 'Al Aqah Reef Tee', seo: 'Al Aqah Reef Graphic T-Shirt', kind: 'Graphic T-shirt', md: 'cotton in Turquoise (Lagoon), DTG printed front and back', colour: 'Turquoise (Lagoon)', price: 199, fits: 'tee', img: 'reef', place: ['Al Aqah', 'snoopy-island'],
     story: "A small rock island sits a few hundred metres off Al Aqah beach, on Fujairah's northern coast. You don't need a boat: people swim, wade or paddle out to snorkel the reef around it, where turtles, blacktip reef sharks and parrotfish are reported. We drew both worlds at once, the rock above the waterline and the reef beneath it.",
     details: ['Cotton', 'DTG printed front and back', 'Our mark embroidered at the back neck', 'Printed neck label'] },
-  { key: 'shams-tee', name: 'Shams Tee', seo: 'Shams Embroidered T-Shirt', kind: 'Embroidered T-shirt', md: 'cotton in Jet Set, our mark embroidered in sand thread on the left chest', colour: 'Jet Set', price: 139, fits: 'tee', img: 'shams', front: true,
+  { key: 'shams-tee', name: 'Shams Tee', seo: 'Shams Embroidered T-Shirt', kind: 'Embroidered T-shirt', md: 'cotton in Black (Jet Set), our mark embroidered in sand thread on the left chest', colour: 'Black (Jet Set)', price: 139, fits: 'tee', img: 'shams', front: true,
     story: 'Shams is the sun, and in this country it decides everything: when to walk, when to rest, when the dunes turn gold. Sahra &amp; Beyond began with nights in the desert and a camera, waiting for it to rise. Our mark keeps that moment, the sun resting on a dune crest with sahra written beneath it, stitched in sand thread on the left chest.',
     details: ['Cotton', 'Our mark embroidered in sand thread on the left chest', 'Back plain', 'Printed neck label'] },
   { key: 'the-sahel-polo', name: 'The Sahel Polo', seo: 'The Sahel Polo, Black Piqu\u00e9 Polo Shirt', kind: 'Polo shirt', md: 'black mercerised piqu\u00e9, three buttons, antique-gold tipping and our mark in antique-gold thread', colour: 'Black', price: 229, img: 'polo', front: true,
     story: "After dark on Dubai Creek, the lights of the abras and dhows spill gold onto black water. This polo is cut from that view: black mercerised piqu&eacute;, three buttons, and our mark in antique-gold thread on the left chest. It's the one piece in Sahel made for evenings.",
     details: ['Black mercerised piqu&eacute;', 'Three buttons', 'Antique-gold tipping on the collar and cuffs', 'Our mark in antique-gold thread on the left chest', 'Printed neck label'] },
-  { key: 'barr-and-bahr-hoodie', name: 'Barr &amp; Bahr Hoodie', seo: 'Barr & Bahr Hoodie, Embroidered UAE Coastline', kind: 'Hoodie', md: 'the UAE coastline embroidered in sand thread across the back, in Salute', plain: 'Barr & Bahr Hoodie', colour: 'Salute', price: 229, fits: 'hoodie', img: 'barr',
+  { key: 'barr-and-bahr-hoodie', name: 'Barr &amp; Bahr Hoodie', seo: 'Barr & Bahr Hoodie, Embroidered UAE Coastline', kind: 'Hoodie', md: 'the UAE coastline embroidered in sand thread across the back, in Black (Salute)', plain: 'Barr & Bahr Hoodie', colour: 'Black (Salute)', price: 229, fits: 'hoodie', img: 'barr',
     story: 'In the Gulf, barr is the open land, the desert, and bahr is the sea. People say them together because life here has always moved between the two. The lower back carries that crossing: contour-line dunes running down into a stream and a wave. Above it, one line of sand thread traces the whole UAE coast.',
     details: ['The UAE coastline embroidered in sand thread across the back', 'Lower-back artwork DTG printed', 'Printed neck label'] },
-  { key: 'ras-al-khor-hoodie', name: 'Ras Al Khor Hoodie', seo: 'Ras Al Khor Hoodie, Flamingos and the UAE Coast', kind: 'Hoodie', md: 'flamingos at Ras Al Khor low on the back and the UAE coastline in sand thread, in Estate Blue', colour: 'Estate Blue', price: 229, fits: 'hoodie', img: 'rakh', place: ['Ras Al Khor', 'ras-al-khor'],
+  { key: 'ras-al-khor-hoodie', name: 'Ras Al Khor Hoodie', seo: 'Ras Al Khor Hoodie, Flamingos and the UAE Coast', kind: 'Hoodie', md: 'flamingos at Ras Al Khor low on the back and the UAE coastline in sand thread, in Navy (Estate Blue)', colour: 'Navy (Estate Blue)', price: 229, fits: 'hoodie', img: 'rakh', place: ['Ras Al Khor', 'ras-al-khor'],
     story: 'Ras Al Khor means the head of the creek: a protected wetland where Dubai Creek ends, in the middle of the city. Low on the back, greater flamingos wade there at dusk, with the mangroves behind them. Above them runs the whole UAE coast in a single line of sand thread, with Sahel written beneath it in Arabic and English.',
     details: ['The UAE coastline embroidered in sand thread across the back', 'Lower-back artwork DTG printed', 'Printed neck label'] },
   /* 14 Nov 2026 (Faheem: "This is actually Khor Fakkan hoodie"; "Color and Front remains same as Barr and Bahr"). Oversized only,
      AED 229, studio mock-ups (front as the Barr & Bahr; back built from the Khor Fakkan Bay print file and the coastline) */
   /* 25 Nov 2026 (Faheem: "the hoodie mockup shows as grey. It needs to be much darker, almost black"): kfhd-* are the studio images darkened to Salute */
-  { key: 'khor-fakkan-hoodie', name: 'Khor Fakkan Hoodie', seo: 'Khor Fakkan Hoodie, Khor Fakkan Bay and the UAE Coast', kind: 'Hoodie', md: 'Khor Fakkan Bay low on the back and the UAE coastline in sand thread, in Salute', colour: 'Salute', price: 229, fits: 'oversizedOnly', img: 'kfhd', studio: true, place: ['Khor Fakkan', 'khor-fakkan-beach'],
+  { key: 'khor-fakkan-hoodie', name: 'Khor Fakkan Hoodie', seo: 'Khor Fakkan Hoodie, Khor Fakkan Bay and the UAE Coast', kind: 'Hoodie', md: 'Khor Fakkan Bay low on the back and the UAE coastline in sand thread, in Black (Salute)', colour: 'Black (Salute)', price: 229, fits: 'oversizedOnly', img: 'kfhd', studio: true, place: ['Khor Fakkan', 'khor-fakkan-beach'],
     story: "On Sharjah's east coast the Hajar Mountains come straight down to the Gulf of Oman, around one sweep of pale sand. The lower back carries Khor Fakkan Bay as we drew it for the tee: bare ridges, the beach and a dhow on still water. Above it, one line of sand thread traces the whole UAE coast, with Sahel written beneath it in Arabic and English.",
     details: ['Our mark embroidered on the chest', 'The UAE coastline embroidered in sand thread across the back', 'Lower-back artwork DTG printed', 'Printed neck label'] },
   /* 16 Dec 2026 (Faheem: "New product live tonight: the Liwa Falcon Hoodie"; handoff claude/HANDOFF-Website-Liwa-Falcon-product-page-16-Dec-2026.md).
      Oversized only, AED 229 (no model shots yet; 17 Dec: flat lays 01 and 02, close-ups 03 to 06). Faheem chose "Its own piece": it
      is built through the Sahel machinery (charts, buy sheet, schema) but is NOT part of Sahel, the Coast Edition: `own` gives it
      its own label ("New"), keeps it out of every Sahel row and count (pickNew), and lists it with the hoodies and on Liwa. */
-  { key: 'liwa-falcon-hoodie', own: 'New', name: 'Liwa Falcon Hoodie', seo: 'Liwa Falcon Hoodie, a Saker Falcon over Liwa', kind: 'Hoodie', md: 'a saker falcon carrying Liwa across the back, in Jet Set', colour: 'Jet Set', price: 229, fits: 'oversizedOnly', place: ['Liwa', 'liwa'],
+  { key: 'liwa-falcon-hoodie', own: 'New', name: 'Liwa Falcon Hoodie', seo: 'Liwa Falcon Hoodie, a Saker Falcon over Liwa', kind: 'Hoodie', md: 'a saker falcon carrying Liwa across the back, in Black (Jet Set)', colour: 'Black (Jet Set)', price: 229, fits: 'oversizedOnly', place: ['Liwa', 'liwa'],
     lede: 'A saker falcon carrying Liwa on its wings.',
     story: 'Liwa sits on the northern edge of the Empty Quarter: a crescent of date-palm oases under dunes that rise to around 300 metres at Moreeb. Across the back, a saker falcon carries the place on its wings. A camel line crosses the sand while a falconer swings his lure and his saluki runs ahead. Moreeb Dune stands over the palms with a houbara at its foot. The lower wing turns to night: Suhail, the star that tells the desert its summer is ending, over the dunes and a campfire. Designed in the UAE. Wear a place, not a logo.',
     details: ['Heavyweight brushed-back cotton fleece, garment-dyed', 'The falcon DTG printed across the back', 'The Sahra mark embroidered on the chest', 'Printed neck label'] },
   /* r201 (22 Dec 2026, Faheem): the Al Hamra Pearl Diver Hoodie, built as the Liwa Falcon Hoodie: its own label, not part of Sahel.
      Images 01 and 02 are studio mock-ups (`studio` in content/sahel-photos.json, so no Mock-up label: r202, Faheem), 03 to 05 the print artwork; `imgNote` says so. Real photos will come under new names. */
-  { key: 'al-hamra-pearl-diver-hoodie', own: 'New', name: 'Al Hamra Pearl Diver Hoodie', seo: 'Al Hamra Pearl Diver Hoodie', kind: 'Hoodie', md: 'a pearl diver following the rope down from a dhow across the back, in Estate Blue', colour: 'Estate Blue', price: 229, fits: 'oversizedOnly', place: ['Al Jazirah Al Hamra', 'al-jazirah-al-hamra'],
+  { key: 'al-hamra-pearl-diver-hoodie', own: 'New', name: 'Al Hamra Pearl Diver Hoodie', seo: 'Al Hamra Pearl Diver Hoodie', kind: 'Hoodie', md: 'a pearl diver following the rope down from a dhow across the back, in Navy (Estate Blue)', colour: 'Navy (Estate Blue)', price: 229, fits: 'oversizedOnly', place: ['Al Jazirah Al Hamra', 'al-jazirah-al-hamra'],
     lede: 'A pearl diver follows the rope down to the oyster beds.',
     story: 'Al Jazirah Al Hamra, the Red Island, is a coral-stone pearling town on the Ras Al Khaimah coast, left empty around 1970. Every summer the boats of this coast sailed for the big dive, from June to the end of September. A diver went down on a stone weight, filled his basket with oysters and tugged the rope to be hauled up. Across the back, a dhow waits on the surface while the diver follows the rope down to the oyster beds. Designed in the UAE. Wear a place, not a logo.',
     imgNote: 'The hoodie images are studio mock-ups made with the real print artwork. Photos of the finished hoodie will follow.',
@@ -715,7 +715,7 @@ function newCard(p, fitsLabel) {
    choosing a Founding fit never changes a Sahel card. newCard() stays for the designed line pages (/sahel/, /trail/, the
    home Lines band). Colour swatches: the Pantone TCX colours of the Sahel cloth (Lagoon as in content/sahel-pieces.json). */
 const RV = require('./reviews-render.js');
-const SWATCH = { 'Jet Set': '#111A1F', 'Estate Blue': '#111A1F', 'Lagoon': '#111A1F', 'Salute': '#111A1F', 'Black': '#111A1F', 'Demitasse': '#111A1F' };
+const SWATCH = { 'Black (Jet Set)': '#111A1F', 'Navy (Estate Blue)': '#111A1F', 'Turquoise (Lagoon)': '#111A1F', 'Black (Salute)': '#111A1F', 'Black': '#111A1F', 'Dark Brown (Demitasse)': '#111A1F' };
 function specChips(p) {
   const det = (p.details || []).filter(x => !/neck label/i.test(x)).join(' | ');
   const c = [];
@@ -1192,8 +1192,8 @@ const SEO_HOOK = {
   /* r201: the hoodie before the tee: these maps match on the start of the handle, first match wins */
   'al-hamra-pearl-diver-hoodie': 'navy cotton fleece, a pearl diver and dhow printed on the back',
   'al-hamra-pearl-diver': 'navy cotton, a pearl diver and dhow printed on the back',
-  'al-qudra-lakes': 'cotton in Demitasse, Al Qudra flamingos printed on the back',
-  'al-aqah-reef': 'cotton in Lagoon, reef on the back and a turtle on the front',
+  'al-qudra-lakes': 'cotton in Dark Brown (Demitasse), Al Qudra flamingos printed on the back',
+  'al-aqah-reef': 'cotton in Turquoise (Lagoon), reef on the back, turtle on the front',
   'shams': 'black cotton, our mark embroidered in sand thread on the chest',
   'the-sahel-polo': 'black mercerised piqué, antique-gold tipping and an embroidered mark',
   'barr-and-bahr': 'cotton fleece, the UAE coastline embroidered across the back',
@@ -1233,7 +1233,7 @@ function seoDesc(p, stage) {
    elastane, ratios from the supplier pack v1.4 (outer 95/5, liner 87/13) */
 const TRAIL_MATERIAL = { 'sahra-trail-tee': '95% polyester, 5% elastane', 'sahra-trail-2-in-1-short': 'Woven outer 95% polyester, 5% elastane; knit liner 87% polyester, 13% elastane', 'sahra-trail-kit': 'Tee 95% polyester, 5% elastane; short woven outer 95% polyester, 5% elastane, knit liner 87% polyester, 13% elastane' };
 const SEO_MATERIAL = p => TRAIL_MATERIAL[p.handle] ? TRAIL_MATERIAL[p.handle] : p.line !== 'sahel' ? undefined : /hoodie/i.test(p.kind || '') ? '100% cotton brushed-back fleece' : /polo/i.test(p.kind || '') ? 'Mercerised cotton piqué' : '100% cotton';
-const SEO_COLOUR = { 'sahra-trail-tee': 'Powder Blue', 'sahra-trail-2-in-1-short': 'Charcoal', 'sahra-trail-kit': 'Powder Blue / Charcoal' };
+const SEO_COLOUR = { 'sahra-trail-tee': 'Light Blue (Powder Blue)', 'sahra-trail-2-in-1-short': 'Charcoal', 'sahra-trail-kit': 'Light Blue (Powder Blue) / Charcoal' };
 function allSoldOut(h) { try { const st = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, 'content', 'stock.json'), 'utf8')).stock[h]; return !!st && Object.keys(st).length > 0 && Object.keys(st).every(k => !st[k]); } catch (e) { return false; } }
 const RETURNS = { '@type': 'MerchantReturnPolicy', applicableCountry: 'AE', returnPolicyCountry: 'AE', returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
   merchantReturnDays: 30, returnMethod: 'https://schema.org/ReturnByMail', returnFees: 'https://schema.org/FreeReturn' };

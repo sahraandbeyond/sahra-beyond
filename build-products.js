@@ -62,7 +62,7 @@ function ldProduct(p, SITE, J) {
 "description":${J(p.ldDesc)},
 "brand":{"@type":"Brand","name":"Sahra & Beyond"},
 "material":${J(p.garment === 'polo' ? '100% cotton piqué' : '100% combed ring-spun cotton')},
-"color":${J(p.colourName+" (Pantone "+p.colourPantone+")")},${ldRating(p)}${ldReviews(p)}${ldGroup(p, SITE)}"offers":{"@type":"Offer","priceCurrency":"AED","price":${J(String(p.price))},"priceValidUntil":"${new Date().getFullYear() + 1}-12-31","availability":"https://schema.org/${FSOLD(p.id) ? 'OutOfStock' : 'InStock'}","itemCondition":"https://schema.org/NewCondition","url":"${SITE}/products/${p.id}/",${LD_SHIP}}}`;
+"color":${J(/\)$/.test(p.colourName) ? p.colourName.replace(/\)$/, ", Pantone " + p.colourPantone + ")") : p.colourName+" (Pantone "+p.colourPantone+")")},${ldRating(p)}${ldReviews(p)}${ldGroup(p, SITE)}"offers":{"@type":"Offer","priceCurrency":"AED","price":${J(String(p.price))},"priceValidUntil":"${new Date().getFullYear() + 1}-12-31","availability":"https://schema.org/${FSOLD(p.id) ? 'OutOfStock' : 'InStock'}","itemCondition":"https://schema.org/NewCondition","url":"${SITE}/products/${p.id}/",${LD_SHIP}}}`;
   return JSON.stringify(require('./ld-variants.js').group(JSON.parse(raw), p.id));
 }
 const LD_SHIP = '"shippingDetails":['

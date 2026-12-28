@@ -7,7 +7,7 @@
       "name": "Khor Fakkan Bay Tee",
       "type": "tee",
       "label": "Tee",
-      "colour": "Jet Set",
+      "colour": "Black (Jet Set)",
       "price": 199,
       "fits": [
         "Regular",
@@ -24,7 +24,7 @@
       "name": "Al Hamra Pearl Diver Tee",
       "type": "tee",
       "label": "Tee",
-      "colour": "Estate Blue",
+      "colour": "Navy (Estate Blue)",
       "price": 199,
       "fits": [
         "Regular",
@@ -41,7 +41,7 @@
       "name": "Al Qudra Lakes Tee",
       "type": "tee",
       "label": "Tee",
-      "colour": "Demitasse",
+      "colour": "Dark Brown (Demitasse)",
       "price": 199,
       "fits": [
         "Oversized"
@@ -58,7 +58,7 @@
       "name": "Al Aqah Reef Tee",
       "type": "tee",
       "label": "Tee",
-      "colour": "Lagoon",
+      "colour": "Turquoise (Lagoon)",
       "price": 199,
       "fits": [
         "Regular",
@@ -76,7 +76,7 @@
       "name": "Shams Tee",
       "type": "tee",
       "label": "Tee",
-      "colour": "Jet Set",
+      "colour": "Black (Jet Set)",
       "price": 139,
       "fits": [
         "Regular",
@@ -106,7 +106,7 @@
       "name": "Barr & Bahr Hoodie",
       "type": "hoodie",
       "label": "Hoodie",
-      "colour": "Salute",
+      "colour": "Black (Salute)",
       "price": 229,
       "placeName": null,
       "placeSlug": null,
@@ -119,7 +119,7 @@
       "name": "Ras Al Khor Hoodie",
       "type": "hoodie",
       "label": "Hoodie",
-      "colour": "Estate Blue",
+      "colour": "Navy (Estate Blue)",
       "price": 229,
       "placeName": "Ras Al Khor Wildlife Sanctuary",
       "placeSlug": "ras-al-khor",
@@ -132,7 +132,7 @@
       "name": "Khor Fakkan Hoodie",
       "type": "hoodie",
       "label": "Hoodie",
-      "colour": "Salute",
+      "colour": "Black (Salute)",
       "price": 229,
       "fits": [
         "Oversized"

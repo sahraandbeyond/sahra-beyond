@@ -90,7 +90,7 @@ function all() {
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/'/g, '&#39;').replace(/</g, '&lt;');
 /* 26 Nov 2026 (Size finder 3): the figure wears the piece in its own cloth colour. Founding Edition products carry a hex
    (content/products/*.json colourHex); the Sahel cloths are named (Pantone TCX), so they are looked up here. */
-const CLOTH = { 'Jet Set': '#272C2A', 'Estate Blue': '#2A3B57', 'Lagoon': '#0EAAAE', 'Salute': '#282B34', 'Black': '#1C1C1E', 'Demitasse': '#40332B', 'Beige': '#D5BA98' };
+const CLOTH = { 'Black (Jet Set)': '#272C2A', 'Navy (Estate Blue)': '#2A3B57', 'Turquoise (Lagoon)': '#0EAAAE', 'Black (Salute)': '#282B34', 'Black': '#1C1C1E', 'Dark Brown (Demitasse)': '#40332B', 'Beige': '#D5BA98' };
 const hex = c => (c && /^#[0-9a-f]{6}$/i.test(c)) ? c : (CLOTH[c] || '');
 function mount(cfg, opts = {}) {
   if (!cfg || !cfg.pieces || !cfg.pieces.length || cfg.pieces.some(x => !x)) return '';
