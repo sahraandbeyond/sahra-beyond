@@ -49,13 +49,13 @@ function foundingToSuper() {
   <div class="ssz-wrap"><table class="ssz ssz-match"><caption>Founding Edition Oversized to Sahel Super Oversized</caption><thead><tr><th scope="col">Founding Edition Oversized</th><th scope="col">Sahel Super Oversized</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
 }
 const cell = (i, c) => `${i}&Prime;<small>${Number(c).toFixed(1)}&nbsp;cm</small>`;
-function table(key, polo) {
+function table(key, polo, own) {
   /* measurements down the side, sizes across (as on the supplied charts), so even the six-row hoodie
      chart fits a phone without sideways scrolling */
   const t = D[key];
   const sizes = t.rows.map(r => r[0]);
   return `<div class="ssz-wrap"><table class="ssz">
-    <caption>${polo ? 'The Sahel Polo' : `Sahel &middot; ${t.label.replace(/^Sahel /, '')}`} &middot; measured flat</caption>
+    <caption>${polo ? 'The Sahel Polo' : own ? 'Oversized hoodie' : `Sahel &middot; ${t.label.replace(/^Sahel /, '')}`} &middot; measured flat</caption>
     <thead><tr><th scope="col">Measurement</th>${sizes.map(z => `<th scope="col">${z}</th>`).join('')}</tr></thead>
     <tbody>${t.cols.map((c, ci) => `<tr><th scope="row">${c}</th>${t.rows.map(r => `<td>${cell(r[1 + ci * 2], r[2 + ci * 2])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 }
@@ -69,7 +69,7 @@ function block(key, opts = {}) {
   const t = D[key];
   /* r170 (29 Nov 2026, text panel; Faheem: the line difference "Nowhere on product pages"): a product page gets the table and
      one line; the fit advice, the line note and the measuring method stay on the size guide */
-  if (opts.lean) return `${table(key, opts.polo)}${ONE}`;
+  if (opts.lean) return `${table(key, opts.polo, opts.own)}${ONE}`;   /* r205: a hoodie outside Sahel (own) is headed "Oversized hoodie" */
   /* r170: on the size guide, the heading, the fit in one line and the table; the page has one measuring block */
   if (opts.guide) return `${opts.heading ? `<h3 class="ssz-h">${t.label}</h3>` : ''}<p class="ssz-intent">${t.intent}</p>${table(key, opts.polo)}`;
   return `${opts.heading ? `<h3 class="ssz-h">${t.label}</h3>` : ''}${opts.polo ? '<p class="ssz-intent"><strong>The Sahel Polo has the same sizes as the Sahel Relaxed tee</strong>, so this is its chart.</p>' : `<p class="ssz-intent">${t.intent}</p>`}

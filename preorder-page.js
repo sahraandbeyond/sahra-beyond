@@ -173,12 +173,13 @@ const mockTag = (im, cls) => im && im.mock ? `<i${cls ? ` class="${cls}"` : ''}>
    images until the model shots arrive. */
 /* r201 (22 Dec 2026): the Al Hamra Pearl Diver Hoodie's artwork images (ph-apdh-03 to 05) are not photos of the piece, so its cards
    keep the two studio images (r202, 26 Dec 2026: these carry no Mock-up label any more) */
-const FLAT_CARD = /^(ph\d?-(kfb|pearl|reef|shams|apdh)-|polo-(front|back)$|trail-|qudra-|kfhd-)/;
+/* r205 (28 Dec 2026): the Liwa Falcon Hoodie has worn photos (07 to 10), so its flat lays and print details (01 to 06) leave the cards */
+const FLAT_CARD = /^(ph\d?-(kfb|pearl|reef|shams|apdh)-|ph-lfal-0[1-6]-|polo-(front|back)$|trail-|qudra-|kfhd-)/;
 const onModelImgs = (handle, nm) => {
   const M = !SP.PAUSED[handle] && ON_MODEL[handle]; if (!M) return [];
   const st = M.stage || {}, face = /^shams-/.test(handle) ? 'front' : 'back';
   const list = [face].concat(['back', 'front', 'art'].filter(k => k !== face)).filter(k => st[k]).map(k => st[k]).concat(M.photos || []);
-  return list.map(x => ({ k: x.k, alt: `Model wearing the ${String(nm).replace(/&amp;/g, '&')}, ${x.view}`, mock: false, cap: '', w: 720, h: 900, lw: 1200, lh: 1500 }));
+  return list.map(x => ({ k: x.k, alt: x.alt || `Model wearing the ${String(nm).replace(/&amp;/g, '&')}, ${x.view}`, mock: false, cap: '', w: 720, h: 900, lw: 1200, lh: 1500 }));
 };
 const FIT_WORN = { 'super-oversized': 'Super Oversized', regular: 'Relaxed' };
 function cardSet(p) {
@@ -579,7 +580,7 @@ function productPage(p, all, SITE, stage) {
       <p class="po-small" style="margin-top:12px">${p.imgNote ? p.imgNote : (p.images.length && p.images.every(i => i.mock) ? 'The studio images are mock-ups. We will add photos of the real pieces when they arrive.' : p.images.some(i => i.mock) ? (p.images[0].mock ? 'The images marked Mock-up are studio mock-ups; the close-ups are photographed from the sample.' : 'Photographed from the real piece. The image marked Mock-up is a studio mock-up until that side is photographed.') : p.inHand ? 'Photographed from the real bag, on a studio backdrop.' : p.images.some(i => i.studio) ? '' : p.line === 'sahel' ? 'Photographed from the real piece.' : '') + ' Designed in the UAE.'}</p></div>
   </section></details>
   ${fabricCareHtml(p)}${DELIVERY_HTML}${TABBY_FINE}
-  ${pausedChart}${(SZ.keyFor(p) || TSZ.keyFor(p) || sf) ? `<details class="pdp-acc po-acc" id="size-chart-g"><summary class="pdp-acc-h"><span>${p.kit ? 'Size charts' : 'Size chart'}</span><i aria-hidden="true">+</i></summary>${sf ? sf + SFD.SCRIPT : ''}${SZ.keyFor(p) ? `<section class="po-size" id="size-chart"><h2>Size chart</h2>${/* r170 (29 Nov 2026, Faheem: the Founding/Sahel difference "Nowhere on product pages"): the table and one line */''}${SZ.block(SZ.keyFor(p), { polo: /polo/i.test(p.kind || ''), lean: true })}</section>` : ''}${TSZ.keyFor(p) ? `<section class="po-size" id="size-chart"><h2>${p.kit ? 'Size charts' : 'Size chart'}</h2>${TSZ.block(TSZ.keyFor(p), { lean: true })}</section>` : ''}</details>` : ''}
+  ${pausedChart}${(SZ.keyFor(p) || TSZ.keyFor(p) || sf) ? `<details class="pdp-acc po-acc" id="size-chart-g"><summary class="pdp-acc-h"><span>${p.kit ? 'Size charts' : 'Size chart'}</span><i aria-hidden="true">+</i></summary>${sf ? sf + SFD.SCRIPT : ''}${SZ.keyFor(p) ? `<section class="po-size" id="size-chart"><h2>Size chart</h2>${/* r170 (29 Nov 2026, Faheem: the Founding/Sahel difference "Nowhere on product pages"): the table and one line */''}${SZ.block(SZ.keyFor(p), { polo: /polo/i.test(p.kind || ''), own: !!p.own, lean: true })}</section>` : ''}${TSZ.keyFor(p) ? `<section class="po-size" id="size-chart"><h2>${p.kit ? 'Size charts' : 'Size chart'}</h2>${TSZ.block(TSZ.keyFor(p), { lean: true })}</section>` : ''}</details>` : ''}
   ${others.length ? `<section class="po-more"><h2>${p.own ? 'More hoodies' : p.line === 'sahel' ? 'More from Sahel' : 'More from Sahra Trail'}</h2><div class="po-cards">${others.map(card).join('')}</div></section>` : ''}
   ${/* 14 Nov 2026 (Faheem: "One row + Next piece"): the other new line and the Founding Edition rows moved to the homepage and shop */''}${require('./capture.js').link('pdp')}
   </div>
@@ -1246,7 +1247,9 @@ const SHIP_UAE = price => ({ '@type': 'OfferShippingDetails', shippingRate: { '@
 const SHIP_GCC = price => ['SA', 'QA', 'OM', 'BH', 'KW'].map(c => ({ '@type': 'OfferShippingDetails', shippingRate: { '@type': 'MonetaryAmount', value: +price > 229 ? '0' : '50', currency: 'AED' }, shippingDestination: { '@type': 'DefinedRegion', addressCountry: c }, deliveryTime: DT(3, 5) }));
 function productLd(p, url, img, desc, stage, SITE) {
   const inWindow = stage === 1 && !p.inHand;
-  const more = (p.images || []).slice(1, 3).map(i => `${SITE}/assets/preorder/${i.k}-1200.webp`).filter(u => require('fs').existsSync(require('path').join(__dirname, u.replace(SITE + '/', ''))));
+  /* r205: the flat lay stays first; a piece whose worn photos are not in p.images (the Liwa Falcon Hoodie) lists them next, then its other flat lay */
+  const wornSet = p.own && p.onModel ? p.onModel.photos : [];
+  const more = wornSet.concat((p.images || []).slice(1, wornSet.length ? 2 : 3)).map(i => `${SITE}/assets/preorder/${i.k}-1200.webp`).filter(u => require('fs').existsSync(require('path').join(__dirname, u.replace(SITE + '/', ''))));
   const prod = { '@context': 'https://schema.org', '@type': 'Product', name: p.plain, sku: p.handle, description: desc, url, image: img ? [img].concat(more) : undefined,
     brand: p.line === 'sahel' ? { '@type': 'Brand', name: 'Sahra & Beyond' } : { '@type': 'Brand', name: 'Sahra Trail', '@id': 'https://www.sahraandbeyond.ae/trail/#brand', url: 'https://www.sahraandbeyond.ae/trail/' },   /* 25 Nov 2026: the Sahra Trail brand (brand-entity.js) */ color: p.colour || SEO_COLOUR[p.handle] || undefined, material: SEO_MATERIAL(p),
     offers: { '@type': 'Offer', price: (inWindow ? pre(p.price) : p.price).toFixed(2), priceCurrency: 'AED', url,
@@ -1333,6 +1336,7 @@ module.exports.homeMore = homeMore;
 module.exports.urls = urls;
 module.exports.handles = () => products().map(p => p.handle);
 module.exports.products = products;
+module.exports.cover = p => p.own && p.onModel ? cardSet(p)[0] : p.images[0];   /* r205: the single photo on a small card: the worn one where the piece has it */
 module.exports.onSale = onSale;
 module.exports.primary = primary;
 module.exports.primaryHandle = primaryHandle;

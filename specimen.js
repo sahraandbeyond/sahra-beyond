@@ -118,10 +118,10 @@ const PRE = {
   'khor-fakkan-hoodie': { face: 'back', back: 'kfhd-back', front: 'kfhd-front' },
   /* 16 Dec 2026: the Liwa Falcon Hoodie, each photo with its Shopify alt text. 17 Dec 2026 (handoff Liwa-Falcon-flatlays): 01 and 02 are
      the approved flat lays under new names (-flat) so no browser keeps the rail photos; the chest-mark detail (08) is gone: six photos */
-  'liwa-falcon-hoodie': { face: 'back', back: 'ph-lfal-01-back-flat', front: 'ph-lfal-02-front-flat', art: 'ph-lfal-03-back-print',
-    more: [['ph-lfal-04-detail-falcon', 'Falcon'], ['ph-lfal-05-detail-night-wing', 'Night wing'], ['ph-lfal-06-detail-moreeb-palms', 'Moreeb']],
-    alts: { 'ph-lfal-01-back-flat': 'Liwa Falcon Hoodie in Black (Jet Set), back, laid flat, with the falcon print', 'ph-lfal-02-front-flat': 'Liwa Falcon Hoodie in Black (Jet Set), front, laid flat, with the embroidered Sahra mark', 'ph-lfal-03-back-print': 'Liwa Falcon Hoodie back print: a saker falcon carrying Liwa on its wings',
-      'ph-lfal-04-detail-falcon': 'Detail: the falcon, the camel line, the falconer and his saluki', 'ph-lfal-05-detail-night-wing': 'Detail: the night wing, with Suhail over the dunes and a campfire', 'ph-lfal-06-detail-moreeb-palms': 'Detail: Moreeb Dune over the Liwa palms, with a houbara' } },   /* 25 Nov 2026 (Faheem): the studio images darkened to Salute, almost black; new names so no browser keeps the grey ones */
+  'liwa-falcon-hoodie': { face: 'back', back: 'ph-lfal-01-back-flat', front: 'ph-lfal-02-front-flat', wornAfter: 2,   /* r205 (28 Dec 2026): four worn photos (sahel-photos.json onModel) after the two flat lays; 03 and 04 left the gallery, photo 10 shows the print on the hoodie */
+    more: [['ph-lfal-05-detail-night-wing', 'Night wing'], ['ph-lfal-06-detail-moreeb-palms', 'Moreeb']],
+    alts: { 'ph-lfal-01-back-flat': 'Liwa Falcon Hoodie in Black (Jet Set), back, laid flat, with the falcon print', 'ph-lfal-02-front-flat': 'Liwa Falcon Hoodie in Black (Jet Set), front, laid flat, with the embroidered Sahra mark',
+      'ph-lfal-05-detail-night-wing': 'Detail: the night wing, with Suhail over the dunes and a campfire', 'ph-lfal-06-detail-moreeb-palms': 'Detail: Moreeb Dune over the Liwa palms, with a houbara' } },   /* 25 Nov 2026 (Faheem): the studio images darkened to Salute, almost black; new names so no browser keeps the grey ones */
   /* r201 (22 Dec 2026): the Al Hamra Pearl Diver Hoodie: two studio images (r202, 26 Dec 2026, Faheem: no Mock-up label; the note in Details says what they are), then the print artwork, captioned as artwork */
   'al-hamra-pearl-diver-hoodie': { face: 'back', back: 'ph-apdh-01-back-mock', front: 'ph-apdh-02-front-mock', art: 'ph-apdh-03-back-print', artCap: 'Print artwork',
     more: [['ph-apdh-04-detail-diver', 'Diver', 'Print artwork'], ['ph-apdh-05-detail-oysters', 'Oysters', 'Print artwork']],
@@ -247,7 +247,7 @@ function fromPreorder(p) {
   if (D.alts) views.forEach(v => { if (D.alts[v.name]) v.mAlt = D.alts[v.name]; });   /* the model photo is the first tab too */
   const OM = onModelSet(p);
   if (ST && !BM && OM && (OM.size || OM.msize)) views.forEach(v => { if (v.model && !v.cap) v.cap = `Model wears ${OM.size || OM.msize}`; });
-  mergeOnModel(views, OM);
+  mergeOnModel(views, OM, D.wornAfter);
   views.forEach(v => { if (v.h / v.w > 1.35) v.tall = true; });
   const fitted = !!(p.fit && p.fitsList);
   const spec = (p.details || []).filter(d => !/ fit$/.test(d)).map(d => String(d).replace(/^(\d{3})gsm/i, '$1 GSM').replace(/^Our mark/, 'Mark'));
@@ -295,7 +295,7 @@ function onModelSet(p) {
   /* 9 Nov 2026: a photo may carry its own size (two Trail models: L and M); the row then shows the size on each photo */
   /* 30 Nov 2026: a photo borrowed from the design's other fit (preorder-page.js withMale) carries `worn`, the fit he wears;
      its label then reads "Wears S · Relaxed" and the alt names that fit */
-  const photos = M.photos.map(x => Object.assign(pre(x.k), { key: x.k, alt: x.worn ? `Model wearing the ${String(p.name).replace(/&amp;/g, '&').replace(/^The /, '')} in ${x.worn}, ${x.view}` : modelAlt(p, x.view), size: x.size || M.size || '', worn: x.worn || '' }));
+  const photos = M.photos.map(x => Object.assign(pre(x.k), { key: x.k, alt: x.alt ? x.alt : x.worn ? `Model wearing the ${String(p.name).replace(/&amp;/g, '&').replace(/^The /, '')} in ${x.worn}, ${x.view}` : modelAlt(p, x.view), size: x.size || M.size || '', worn: x.worn || '' }));
   const mixed = new Set(photos.map(x => x.size + '|' + x.worn)).size > 1 || photos.some(x => x.worn);
   const own = photos.filter(x => !x.worn), one = own.length && new Set(own.map(x => x.size)).size === 1 ? own[0].size : '';   /* the page's own fit only */
   return { size: mixed ? '' : (M.size || ''), msize: one, mixed, photos };
@@ -306,14 +306,14 @@ function onModelSet(p) {
    in Faheem's approved order, right after the model photos the stage already opens on (and before any studio shot), each with
    the size worn as its caption. A photo already in the stage is not shown twice. The row itself is gone; s.onModel stays for
    the size chart's "Model wears" mark. */
-function mergeOnModel(views, M) {
+function mergeOnModel(views, M, after) {
   if (!M || !M.photos || !M.photos.length) return views;
   const have = new Set(views.map(v => v.name));
   const extra = M.photos.filter(x => !have.has(x.key)).map((x, i) => Object.assign({}, x, {
     k: 'm' + (i + 1), label: 'Model', name: x.key, model: true, mAlt: x.alt,
     cap: x.worn ? (x.size ? `Model wears ${x.size} \u00b7 ${x.worn} fit` : `${x.worn} fit`) : (x.size ? `Model wears ${x.size}` : '')
   }));
-  let at = 0; while (at < views.length && (views[at].model || (views[at].k === 'worn' && !views[at].mock))) at++;
+  let at = after || 0; while (at < views.length && (views[at].model || (views[at].k === 'worn' && !views[at].mock))) at++;
   views.splice(at, 0, ...extra);
   return views;
 }

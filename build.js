@@ -429,7 +429,7 @@ function pieceInfo(h) {
   if (f) { const im = cardShots(f)[0]; return { h, name: f.name, price: f.price, img: im ? im[0] : '', noun: /hoodie/i.test(f.name) ? 'hoodie' : 'tee' }; }
   const PO = require('./preorder-page.js'), p = PO.products().find(x => x.handle === h);
   if (!p || !PO.onSale(p)) return null;
-  const im = (p.images || [])[0];
+  const im = (p.images || []).length ? PO.cover(p) : null;
   return { h, name: p.plain || p.name, price: p.price, img: im ? `/assets/preorder/${im.k}-480.webp` : '', noun: /hoodie/i.test(p.kind || p.name) ? 'hoodie' : 'tee' };
 }
 function topPieceFor(l) {
@@ -3097,7 +3097,7 @@ body.tote-page main{max-width:1180px}
   ].filter(([id]) => byId[id] && byId[id].productLink && byId[id].productLink.slug);
   /* 23 Oct 2026 (site review): the four Sahel places join the three Founding ones (mock-up images, labelled in the alt and the link text) */
   const SAHEL_TEES = require('./preorder-page.js').products().filter(p => p.place && byId[p.place[1]] && require('./preorder-page.js').primary(p))
-    .map(p => [p.place[1], p.name.replace(/&amp;/g, '&'), `/assets/preorder/${p.images[0].k}-720.webp`, `/products/${p.handle}/`, /hoodie/i.test(p.kind) ? 'hoodie' : 'tee', p.images[0]]);
+    .map(p => [p.place[1], p.name.replace(/&amp;/g, '&'), `/assets/preorder/${require('./preorder-page.js').cover(p).k}-720.webp`, `/products/${p.handle}/`, /hoodie/i.test(p.kind) ? 'hoodie' : 'tee', require('./preorder-page.js').cover(p)]);
   const tees = TEES.map(([id, tee, img]) => `<a class="pl-tee" href="/products/${esc(byId[id].productLink.slug)}/"><img src="${esc(img)}" alt="${esc(tee)} tee" loading="lazy" width="120" height="150"><span><em>${esc(byId[id].name)}</em><b>${esc(tee)}</b><i>See the tee &rarr;</i></span></a>`).join('')
     + SAHEL_TEES.map(([id, tee, img, href, noun, im]) => `<a class="pl-tee" href="${esc(href)}"><img src="${esc(img)}" alt="${esc(im && !im.mock ? im.alt : tee + ', studio mock-up')}" loading="lazy" width="120" height="150"${im && im.h / im.w > 1.4 ? ' style="object-fit:contain"' : ''}><span><em>${esc(byId[id].name)}</em><b>${esc(tee)}</b><i${im && !im.mock ? '' : ' class="mk"'}>See the ${noun} ${im && !im.mock ? '' : '(mock-up) '}&rarr;</i></span></a>`).join('');
   const teeCount = new Set(TEES.concat(SAHEL_TEES).map(x => x[0])).size;   /* r201: places, not cards: Liwa, Khor Fakkan and Al Jazirah Al Hamra each have two pieces */
