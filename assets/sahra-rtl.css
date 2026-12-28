@@ -152,6 +152,8 @@ html[dir="rtl"] .slide-pause:not(#sb-ar-a){right:auto;left:10px}
 /* N1. Footer: the core pages' footer is Arabic now too (sahra-ar-ui.js), so it reads right to
    left like the mirrored pages; the guide columns follow. */
 html[dir="rtl"] .ftr:not(#sb-ar-a),html[dir="rtl"] footer .foot-guides:not(#sb-ar-a){direction:rtl}
+/* r206: the footer tagline is an Arabic sentence, so its full stop sits at the left end */
+html[dir="rtl"] .ftr .ftr-tagline:not(#sb-ar-a){direction:rtl}
 /* N2. The bag's quantity stepper keeps the usual "− 1 +" order */
 html[dir="rtl"] .sb-qty:not(#sb-ar-a){direction:ltr}
 /* N3. Card and wallet names in the payment line stay whole Latin runs */

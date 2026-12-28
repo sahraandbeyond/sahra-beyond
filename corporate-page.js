@@ -98,7 +98,7 @@ function page({ SITE, esc, HEROES, founding, news, WA }) {
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: T.h1, item: canonical }] },
     { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQS.map(q => ({ '@type': 'Question', name: q[0], acceptedAnswer: { '@type': 'Answer', text: q[1] } })) }
   ];
-  const line = n => `<b>AED ${n}</b>, <b>AED ${company(n)}</b> each on orders of 10 pieces or more.`;
+  const line = n => `<b>AED ${company(n)}</b> each from 10 pieces. Normal price AED ${n}.`;
   const card = (href, img, alt, h, use, rows) => `<a class="cg-card" href="${href}"><img src="/assets/preorder/${img}-720.webp" srcset="/assets/preorder/${img}-480.webp 480w, /assets/preorder/${img}-720.webp 720w" sizes="(min-width:700px) 350px, 100vw" width="720" height="900" alt="${esc(alt)}" loading="lazy" decoding="async"><span><h3>${h}</h3><span class="cg-p">${use}</span>${rows.map(r => `<span class="cg-p">${r}</span>`).join('')}</span></a>`;
   const opt = (v, t, on) => `<label><input type="radio" name="cgNeed" value="${v}"${on ? ' checked' : ''}><span>${t}</span></label>`;
   const bodyHtml = `${CSS}${HEROES.house(SLUG, { h1: esc(T.h1), line: esc(T.lede), crumbs: `<a href="/">Home</a> &rsaquo; <span>${esc(T.h1)}</span>`, free: false,
@@ -112,7 +112,7 @@ function page({ SITE, esc, HEROES, founding, news, WA }) {
       ${card('/polos/', 'pm-the-sahel-polo-01-front', 'Model wearing the Sahel Polo in Black, front view', 'Polos', 'For the office and client days.', [line(P.polo), 'A men&rsquo;s cut.'])}
       ${card('/t-shirts/', 'pm-khor-fakkan-bay-tee-super-oversized-02-back', 'Model wearing the Khor Fakkan Bay Tee, the bay printed across the back', 'T-shirts', 'For team days and welcome gifts.', [line(P.tee), 'The Shams Tee, with our mark embroidered on the chest: ' + line(P.shams), 'Unisex.'])}
       ${card('/hoodies/', 'pm-ras-al-khor-hoodie-02-back', 'Model wearing the Ras Al Khor Hoodie, flamingos printed on the lower back', 'Hoodies', 'For winter trips and year-end gifts.', [line(P.hoodie), 'Unisex.'])}
-    </div><p class="cg-note">Sizes S to XL. We hold small runs of each design, so for larger orders we may suggest a mix of designs. We confirm every design and size before you pay. <a href="/size-guide/">Sizes</a></p></section>
+    </div><p class="cg-note"><a href="/size-guide/">Sizes S to XL</a>. We hold small runs of each design, so for larger orders we may suggest a mix of designs. We confirm every design and size before you pay.</p></section>
     <section class="cg cg-n"><h2>How it works</h2><ol class="cg-steps"><li>Tell us what you need: how many pieces, the date and what it is for.</li><li>We reply with a written quote. For a custom design, we also send the artwork for you to approve.</li><li>We send an invoice, and you pay by bank transfer or a card payment link.</li><li>We deliver to one address, with a card carrying your message if you want one.</li></ol></section>
     <section class="cg cg-n" id="quote"><h2>Get a quote</h2>
       ${/* the fields have no name (the radios need one to act as a group) and the form never submits, so nothing typed can reach the address bar */''}<form class="cg-form" id="cgForm" novalidate onsubmit="return false">
