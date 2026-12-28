@@ -53,6 +53,7 @@ function group(prod, handle, opts) {
         availability: out || st[sz] === false ? 'https://schema.org/OutOfStock' : offer.availability
       });
       return { '@type': 'Product', name: p.name,   /* the size is in size; one name, so the Arabic mirror translates it too */
+        description: p.description,   /* 28 Dec 2026 (Search Console: 80 warnings): each size carries the piece's description */
          sku: `${p.sku}-${slug(sz)}`, mpn: p.mpn ? `${p.mpn}-${slug(sz)}` : undefined,
         size: sz, color: p.color, material: p.material, image: img, brand: p.brand, offers: o };
     })

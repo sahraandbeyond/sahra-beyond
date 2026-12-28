@@ -1,27 +1,27 @@
-# Sahel + Sahra Trail stages: redeploy the site just after each boundary.
+# Dated page switches: rebuild and publish the site just after each instant.
 #
-# WHY (22 Oct 2026, Faheem: pre-order opens Wed 28 Oct 08:00 UAE, 20% off until
-# Thu 29 Oct 23:59, full price from Fri 30 Oct 00:00). Visitors' browsers switch
-# the staged wording to the second by themselves (preorder-page.js stageHead, the
-# top bar, the menu). This job makes the page SOURCE match too: Vercel runs
-# `node build.js` on every deploy, and the build reads the clock, so a commit just
-# after each boundary rebuilds the pages (noindex comes off the pre-order pages,
-# they join the sitemap, and from Fri 30 Oct no "20%" or "off" wording is left in
-# the HTML at all).
+# WHY (28 Dec 2026, Faheem: the New Year gifts page and its redirect). Visitors'
+# browsers drop or swap the dated lines to the second by themselves (data-sb-until
+# and data-sb-from, assets/sahra-cart.js). This job makes the page SOURCE, the search
+# description, the sitemap and the redirect match: the build reads the clock
+# (gift-season.js holds the instants), and this commit deploys the result.
 #
-# GitHub may start a scheduled job some minutes late; that only delays the page
-# source, not what visitors see. "Run workflow" does the same by hand.
-# 3 Nov 2026 (r99): also rebuilds just after the 11.11 sale ends (sale.js END), so no sale
-# price, strike-through or "off" wording is left in the page source.
-# Safe to delete after 16 Nov 2026.
+# Before that (22 Oct to 16 Nov 2026) the same job ran the Sahel pre-order stages and
+# the end of the 11.11 sale.
+#
+# GitHub may start a scheduled job some minutes late; that only delays the page source
+# and the redirect. "Run workflow" does the same by hand. Cron has no year: the times
+# are safe to run again next year (nothing dated is left to switch), and can be
+# replaced when the next dated page is made.
 
-name: Sahel and Trail stage switch
+name: Dated page switches
 
 on:
   schedule:
-    - cron: '2 4 28 10 *'    # Wed 28 Oct 04:02 UTC = 08:02 UAE (pre-order opens)
-    - cron: '2 20 29 10 *'   # Thu 29 Oct 20:02 UTC = Fri 30 Oct 00:02 UAE (full price)
-    - cron: '3 20 15 11 *'   # Sun 15 Nov 20:03 UTC = Mon 16 Nov 00:03 UAE (11.11 sale over, full price; sale.js)
+    - cron: '2 10 30 12 *'   # Wed 30 Dec 10:02 UTC = 14:02 UAE (New Year's Eve order-by line over)
+    - cron: '2 20 30 12 *'   # Wed 30 Dec 20:02 UTC = Thu 31 Dec 00:02 UAE (card wording)
+    - cron: '2 20 1 1 *'     # Fri 1 Jan 20:02 UTC = Sat 2 Jan 00:02 UAE (/christmas-gifts/ redirects to /gifts/)
+    - cron: '7 5 2 1 *'      # Sat 2 Jan 05:07 UTC = 09:07 UAE (a second try, in case the night run was dropped)
   workflow_dispatch:
 
 permissions:
@@ -41,7 +41,7 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Rebuild for the current stage
+      - name: Rebuild for the current date
         run: node build.js
 
       - name: Run the repo's own gate before publishing
@@ -56,7 +56,7 @@ jobs:
           fi
           git config user.name  "sahra-reviews-bot"
           git config user.email "noreply@sahraandbeyond.ae"
-          git commit -m "Stage switch: Sahel and Sahra Trail
+          git commit -m "Dated page switch: gift pages
 
           Automated by .github/workflows/stage-switch.yml."
           git push

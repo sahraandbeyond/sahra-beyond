@@ -451,12 +451,11 @@ function snapOut(handle, g, z) {
 function allOut(handle) { const st = STOCK[handle]; return !!st && Object.keys(st).length > 0 && Object.keys(st).every(k => !st[k]); }
 /* a small standing figure, the size finder's mark (27 Nov 2026) */
 const SF_GLYPH = '<svg viewBox="0 0 16 22" width="14" height="19" focusable="false"><circle cx="8" cy="3.2" r="2.6" fill="currentColor"/><path d="M4.2 7.4h7.6l1.3 6.3-1.6.4-1.1-4.3v11.6H8.9l-.9-6.6-.9 6.6H5.6V9.8l-1.1 4.3-1.6-.4z" fill="currentColor"/></svg>';
-/* r198 (18 Dec 2026, claude/HANDOFF-Website-gift-card-18-Dec-2026.md): one quiet line under Add to bag for UAE visitors, until
-   midnight UAE on 31 Dec (data-sb-until, removed by assets/sahra-cart.js). Only orders marked as a gift get a card. */
-const CARD_UNTIL = '2026-12-31T20:00:00Z';
+/* r198 (18 Dec 2026, claude/HANDOFF-Website-gift-card-18-Dec-2026.md): one quiet line under Add to bag for UAE visitors.
+   28 Dec 2026 (Faheem): it stays after New Year. Only orders marked as a gift get a card. */
 function giftCardLine(s) {
-  if (PAUSED[s.handle] || allOut(s.handle) || Date.now() >= Date.parse(CARD_UNTIL)) return '';
-  return `<p class="ss-gcard sb-ship-uae" data-sb-until="${CARD_UNTIL}">Gift? Tick \u201cThis is a gift\u201d in your bag and we add a card with your message.</p>`;
+  if (PAUSED[s.handle] || allOut(s.handle)) return '';
+  return `<p class="ss-gcard sb-ship-uae">Gift? Tick \u201cThis is a gift\u201d in your bag and we add a card with your message.</p>`;
 }
 function sheet(s) {
   const btn = (z, g) => snapOut(s.handle, g, z) ? `<button type="button" data-size="${z}" aria-pressed="false" class="is-out" aria-disabled="true" aria-label="${z}, sold out">${z}</button>` : `<button type="button" data-size="${z}" aria-pressed="false">${z}</button>`;
@@ -515,7 +514,7 @@ function promise(s) {
   const gift = s.trailBag ? 'a free <a href="/products/trailhead-bag/">Trailhead Bag</a> and ' : s.gift ? 'a free <a href="/tote/">Sahra Tote</a> and ' : '';
   /* r197 (17 Dec 2026, UX panel; Faheem chose "Product page offer lines"): one line for everything that comes with the order, the pair price included */
   const freeLine = `<span class="ss-pl ss-free"><b>What comes with your order:</b> ${gift}AED 30 credit for your next order (AED 50 when you spend AED 359 or more), ${gift ? 'both ' : ''}shown in your bag as FREE.${s.pair ? '<span class="sb-aed-only"> Any two AED 199 tees: AED 359; each extra one AED 179.50.</span>' : ''}</span>`;
-  return `<p class="ss-promise1 ss-p3${allOut(s.handle) ? ' is-out' : ''}"><span class="sb-ship-uae"><span class="ss-pl"><span class="ss-instock">In stock. </span>Next working day to every emirate, Al Ain included, order by 2 pm</span><span class="ss-pl">Free delivery over AED 100 \u00b7 Free 30-day returns and size exchanges</span><span class="ss-pl">Gift message and hidden prices in the bag</span></span><span class="sb-ship-gcc"><span class="ss-instock">In stock. </span>GCC delivery in 3\u20135 working days, free over <span class="sb-thr" data-aed="229">AED 229</span> \u00b7 30-day returns</span><span class="sb-ship-intl"><span class="ss-instock">In stock. </span>Worldwide delivery in 7\u201314 working days \u00b7 30-day returns</span>${allOut(s.handle) ? '' : freeLine}</p>${allOut(s.handle) ? '' : require('./preorder-page.js').xmasLine('ss-xmas', 'pdp_christmas', 'sb-ship-uae')}`;
+  return `<p class="ss-promise1 ss-p3${allOut(s.handle) ? ' is-out' : ''}"><span class="sb-ship-uae"><span class="ss-pl"><span class="ss-instock">In stock. </span>Next working day to every emirate, Al Ain included, order by 2 pm</span><span class="ss-pl">Free delivery over AED 100 \u00b7 Free 30-day returns and size exchanges</span><span class="ss-pl">Gift message and hidden prices in the bag</span></span><span class="sb-ship-gcc"><span class="ss-instock">In stock. </span>GCC delivery in 3\u20135 working days, free over <span class="sb-thr" data-aed="229">AED 229</span> \u00b7 30-day returns</span><span class="sb-ship-intl"><span class="ss-instock">In stock. </span>Worldwide delivery in 7\u201314 working days \u00b7 30-day returns</span>${allOut(s.handle) ? '' : freeLine}</p>`;
 }
 function top(s, o = {}) {
   const altBase = s.name.replace(/&amp;/g, '&') + (s.colour ? ` in ${s.colour}` : '');

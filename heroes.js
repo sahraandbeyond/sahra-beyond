@@ -30,7 +30,7 @@ const HERO = {
   'hiking-t-shirts':          ['uploads/places/hajar-mountains.jpg', '50% 50%', '45% 50%', 'Shop · Hiking t-shirts'],
   'embroidered-t-shirts':     ['shirts/emptyquarter-model-sunset.jpg', '50% 40%', '50% 40%', 'Shop · Embroidered', 'split'],
   'matching-t-shirts':        ['shirts/hero-fits.webp', '50% 35%', '62% 35%', 'Shop · Any two for AED 359'],
-  'christmas-gifts':          ['journey/plates/alquaa-night.webp', '50% 45%', '35% 45%', 'Christmas · Gifts'],   /* 7 Dec 2026 */
+  'christmas-gifts':          ['journey/plates/alquaa-night.webp', '50% 45%', '35% 45%', 'New Year · Gifts'],   /* 7 Dec 2026 */
   'hatta-guide':              ['uploads/places/hatta.jpg', '50% 50%', '45% 50%', 'Guide · Hatta'],
   'hiking':                   ['uploads/places/hajar-mountains.jpg', '50% 50%', '45% 50%', 'Guide · Hiking'],
   'hoodies':                  ['uploads/places/ras-al-khor.jpg', '50% 55%', '50% 55%', 'Sahel · Hoodies'],
