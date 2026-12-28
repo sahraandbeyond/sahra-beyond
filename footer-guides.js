@@ -44,6 +44,7 @@ const SHOP_LINKS = [
   ['/national-day/', 'National Day t-shirts'],
   ['/christmas-gifts/', 'New Year gifts'],   /* until 1 Jan 2027 (gift-season.js) */
   ['/gifts/', 'Gift ideas'],
+  ['/corporate-gifts/', 'Company orders'],   /* r206 (28 Dec 2026) */
   ['/under-150/', 'Under AED 150'],
   ['/trail/', 'Sahra Trail'],
   ['/sahel/', 'Beach and coast t-shirts'],

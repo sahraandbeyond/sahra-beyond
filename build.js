@@ -1211,6 +1211,7 @@ function navKeyFor(slug) {
   return 'none';   // guides, gifts, fabric, size guide: nothing highlighted
 }
 const HEROES = require('./heroes.js');
+const CORP = require('./corporate-page.js');
 /* 10 Nov 2026 (site scorecard, navigation 5.6 of 10: on a phone nothing showed the range until the menu was opened;
    Faheem: "Phone category row"). A row of category links under the header, phones only, on the listing and guide pages
    (body class buy-page). Not on product pages, the question pages or the range pages, which have their own way in. */
@@ -2744,8 +2745,9 @@ if (SHOP_FROM_TEMPLATE && (LAUNCHED || REVEALED)) (function () {
    /contact/ and /contact both returned 404, and the only address for the
    company details was an anchor on policies.html labelled "Contact". Three of
    the eleven audit personas concluded the site had no contact details at all;
-   one of them spent her whole session looking. Details-only by Faheem's call -
-   no wholesale or bulk invitation on this page. Single source of truth for the
+   one of them spent her whole session looking. Details-only by Faheem's call.
+   r206 (28 Dec 2026, Faheem): one line to the company quote form, in place of the
+   September decision to have no bulk-order line here. Single source of truth for the
    figures below is policies.html#contact - keep them in step. */
 (function () {
   const canonical = `${SITE}/contact/`;
@@ -2782,6 +2784,8 @@ if (SHOP_FROM_TEMPLATE && (LAUNCHED || REVEALED)) (function () {
     </div>
 
     ${contactWays()}
+
+    <div class="content"><p>Company or team order? <a href="/corporate-gifts/#quote">Get a quote</a></p></div>
 
     <section class="guide-sec"><h2>Before you write</h2><div class="content">
       <p>Most answers are already on the site: <a href="/size-guide/">the size guide</a> has garment-flat measurements in inches and centimetres for both fits, <a href="/policies.html#shipping">shipping</a> covers delivery windows and duties, and <a href="/policies.html#returns">returns &amp; refunds</a> covers the 30-day window. If yours is not there, message us.</p>
@@ -3862,6 +3866,7 @@ CATEGORIES.forEach(C => {
     ${RV.homepageBand({ compact: true })}
     ${foldsBlock(C.sections, C.foldsTitle || 'Fabric, cut and make')}
     ${Array.isArray(C.related) ? `<nav class="catnav" aria-label="Related">${C.related.map(r => `<a href="${r[0]}"><b>${esc(r[1])}</b><span>${esc(r[2] || '')}</span></a>`).join('')}</nav>` : ''}
+    ${C.slug === 'polos' ? CORP.quiet : ''}
     ${C.places ? `<h2 class="places-h">${esc(C.placesH || 'The places behind these tees')}</h2><nav class="catnav" aria-label="${esc(C.placesH || 'The places behind these tees')}">${C.places.map(id => locations.find(l => l.id === id)).filter(Boolean).map(l => `<a href="/locations/${l.id}/"><b>${esc(l.name)}</b><span>${esc(l.emirate)} &middot; ${esc(l.category)}</span></a>`).join('')}</nav>` : ''}
     ${Array.isArray(C.faqs) && C.faqs.length ? `<section class="faq"><h2>Frequently asked questions</h2>${C.faqs.map(q => `<details><summary>${esc(q.q)}</summary><p>${esc(q.a)}</p></details>`).join('')}</section>` : ''}
     ${newsletterBlock()}
@@ -3883,6 +3888,8 @@ CATEGORIES.forEach(C => {
    your message"; the New Year's Eve order-by line leaves at 2 pm on 30 Dec (gift-season.js; data-sb-until, assets/sahra-cart.js). */
 const GIFT_CARD = `<section class="gcard" aria-labelledby="gcardH"><h2 id="gcardH">A card with every gift</h2><p>Tick \u201cThis is a gift\u201d in your bag and we add a card with your message. Only orders marked as a gift get a card.</p><p>${GS.past(GS.ORDER_BY) ? '' : `<span data-sb-until="${GS.ORDER_BY}">For New Year\u2019s Eve in the UAE, order by 2 pm on Wednesday 30 December. </span>`}Orders placed by 2 pm on a working day arrive the next working day.</p></section>
 <style>.gcard{max-width:1100px;margin:18px auto 6px;padding:16px 18px;background:#fff;border:1px solid rgba(17,26,31,.14);box-sizing:border-box}.gcard h2{margin:0 0 6px;font:600 22px/1.15 SB Display,SB Display Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:#111A1F}.gcard p{margin:0 0 6px;font-size:15.5px;line-height:1.55;color:#111A1F}.gcard p:last-child{margin:0;color:#444F52}@media(max-width:700px){main>.gcard{margin:14px 0 4px}}</style>`;
+/* r206 (28 Dec 2026, Faheem): company and team orders, corporate-page.js */
+write(`${CORP.SLUG}/index.html`, shell(CORP.page({ SITE, esc, HEROES, WA: WA_URL, founding: PRODUCTS_ALL, news: require('./preorder-page.js').products().filter(require('./preorder-page.js').onSale) })));
 COMMERCE.forEach(P => {
   const canonical = `${SITE}/${P.slug}/`;
   const jsonld = [
@@ -3945,6 +3952,7 @@ COMMERCE.forEach(P => {
     ${P.gsmTable ? `<section class="guide-sec" id="gsm-table"><h2>Every t-shirt weight, compared</h2><p class="sgintent">GSM is grams per square metre &mdash; how much a square metre of the cloth weighs. It is the single most useful number on a t-shirt spec, and almost nobody selling t-shirts in the UAE explains it. Here is the whole scale.</p>${gsmTableHtml()}</section>` : ''}
     ${sectionsHtml}
     ${P.related ? `<nav class="catnav" aria-label="Related">${P.related.map(r => `<a href="${r[0]}"><b>${esc(r[1])}</b><span>${esc(r[2])}</span></a>`).join('')}</nav>` : ''}
+    ${P.slug === 'gifts' ? CORP.gifts : P.slug === 't-shirts' ? CORP.quiet : ''}
     ${faqHtml}
     ${newsletterBlock()}
     <p class="back"><a href="/">Back to Sahra &amp; Beyond &rarr;</a></p>
@@ -4042,6 +4050,7 @@ COMMERCE.forEach(P => {
     <section class="guide-sec"><h2>The coastline on the back</h2><div class="content"><p>Across the upper back runs the whole UAE coastline in a single line of sand thread, with Sahel written beneath it in Arabic and English. On the lower back, each hoodie carries its own printed scene. The <a href="/products/barr-and-bahr-hoodie/">Barr &amp; Bahr Hoodie</a> carries the crossing between land and sea: contour-line dunes running down into a stream and a wave (in the Gulf, barr is the open land and bahr is the sea). The <a href="/products/ras-al-khor-hoodie/">Ras Al Khor Hoodie</a> has greater flamingos at dusk at <a href="/locations/ras-al-khor/">Ras Al Khor</a>, the wetland where Dubai Creek ends. The <a href="/products/khor-fakkan-hoodie-oversized/">Khor Fakkan Hoodie</a> carries <a href="/locations/khor-fakkan-beach/">Khor Fakkan</a> Bay, the mountains coming down to one sweep of sand, as on our Khor Fakkan Bay Tee.</p></div></section>
     <section class="guide-sec"><h2>For cool desert and mountain nights</h2><div class="content"><p>Winter nights in the desert and up in the mountains get properly cold: Jebel Jais has recorded temperatures below freezing. If you are camping this season, our <a href="/camping/">camping guide</a> covers the rules by emirate, and the <a href="/stargazing/">stargazing guide</a> the darkest nights; the <a href="/locations/jebel-jais/">Jebel Jais guide</a> has the month-by-month temperatures.</p></div></section>
     <section class="faq"><h2>Frequently asked questions</h2>${faqs.map(q => `<details><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join('')}</section>
+    ${CORP.quiet}
     ${newsletterBlock()}
     <p class="back"><a href="/new/">Everything new: Sahel and Sahra Trail &rarr;</a></p>
   </main>`;
@@ -4655,6 +4664,7 @@ const entries = [{ u: `${SITE}/`, m: buildDate, p: '1.0' }]
   .concat([{ u: `${SITE}/trail/running-in-the-uae/`, m: buildDate, p: '0.7' }])   /* 23 Nov 2026: the trail running guide */
   .concat([{ u: `${SITE}/passport/`, m: buildDate, p: '0.7' }])   /* The Sahra Passport (29 Nov 2026) */
   .concat([{ u: `${SITE}/sahel/`, m: buildDate, p: '0.8' }])   /* Sahel teaser page (6 Oct 2026) */
+  .concat([{ u: `${SITE}/corporate-gifts/`, m: buildDate, p: '0.8' }])   /* r206 */
   .concat([{ u: `${SITE}/hoodies/`, m: buildDate, p: '0.9' }])   /* /hoodies/ live from 23 Oct 2026 */
     .concat(['men', 'women', 'under-150', 'fit/regular', 'fit/oversized', 'fit/super-oversized'].map(x => ({ u: `${SITE}/${x}/`, m: buildDate, p: '0.8' })))   /* fit pages: 20 Nov 2026 */   /* 24 Oct 2026 */
   .concat(['accessories', 'activewear'].map(x => ({ u: `${SITE}/${x}/`, m: buildDate, p: '0.8' })))   /* 23 Oct 2026 */
@@ -6112,7 +6122,7 @@ applyOpenAIPixel();   /* 3 Dec 2026: the same second pass for the OpenAI Ads pix
   const PO = require('./preorder-page.js');
   PO.products().filter(PO.onSale).filter(p => !soldOut(p.handle)).forEach(p => add('p', p.plain || p.name, `/products/${p.handle}/`, [(p.place || [])[0], p.kind, p.fitLabel, p.colour, p.line === 'trail' ? 'sahra trail running activewear' : ''].filter(Boolean).join(' ')));
   locations.forEach(l => { add('l', l.name, `/locations/${l.id}/`, [l.emirate, l.category, l.area].filter(Boolean).join(' ')); if (l.nameAr) out[out.length - 1].a = l.nameAr; });
-  [['T-shirts', '/t-shirts/'], ['Hoodies', '/hoodies/'], ['Polos', '/polos/'], ['Activewear', '/activewear/', 'sahra trail running'], ['All products', '/shop/'], ['Sahel, the Coast Edition', '/sahel/'], ['Gifts', '/gifts/'], ...(GS.pageLive() ? [['New Year gifts', '/christmas-gifts/']] : []), ['All places', '/places/'], ['The Sahra Passport', '/passport/'], ['Size guide', '/size-guide/', 'sizes fit chart']]
+  [['T-shirts', '/t-shirts/'], ['Hoodies', '/hoodies/'], ['Polos', '/polos/'], ['Activewear', '/activewear/', 'sahra trail running'], ['All products', '/shop/'], ['Sahel, the Coast Edition', '/sahel/'], ['Gifts', '/gifts/'], ['Corporate gifts', '/corporate-gifts/', 'company team office business bulk orders quote شركات فرق طلبات عرض سعر'], ...(GS.pageLive() ? [['New Year gifts', '/christmas-gifts/']] : []), ['All places', '/places/'], ['The Sahra Passport', '/passport/'], ['Size guide', '/size-guide/', 'sizes fit chart']]
     .forEach(([t, u, kw]) => add('c', t, u, kw));
   fs.writeFileSync(path.join(ROOT, 'search-index.json'), JSON.stringify(out));
   console.log(`  ✓ search index: ${out.length} entries`);

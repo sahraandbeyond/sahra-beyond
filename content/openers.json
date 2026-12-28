@@ -169,5 +169,15 @@
     "words": "bottom",
     "kicker": "Sahra Trail",
     "alt": "Runner warming up in the Sahra Trail Tee and 2-in-1 Short"
+  },
+  "corporate-gifts": {
+    "src": "shirts/polo-dune-front.jpg",
+    "my": 0,
+    "dy": 0,
+    "mpos": "50% 0",
+    "dpos": "50% 0",
+    "words": "bottom",
+    "kicker": "Company orders",
+    "alt": "Model wearing the Sahra Polo in sand, the mark embroidered on the chest"
   }
 }
