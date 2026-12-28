@@ -3,10 +3,9 @@
    (assets/sahra-welcome.js) carry the same instants. All times are UTC; the UAE is UTC+4.
 
      ORDER_BY   Wed 30 Dec 2026, 2 pm UAE     the New Year's Eve order-by line leaves /christmas-gifts/ and /gifts/
-     CARD_SWAP  Thu 31 Dec 2026, 00:00 UAE    "a Christmas or New Year card" becomes "a card with your message"
      PAGE_END   Sat  2 Jan 2027, 00:00 UAE    /christmas-gifts/ (EN and AR) redirects 301 to /gifts/
 
-   The first two also happen in the visitor's browser, to the second (data-sb-until and data-sb-from, assets/sahra-cart.js).
+   The first also happens in the visitor's browser, to the second (data-sb-until, assets/sahra-cart.js).
    .github/workflows/stage-switch.yml rebuilds and publishes just after each instant, so the page source matches.
 
    The redirect lives in vercel.json, which Vercel reads from the commit, before the build. So retire() writes it when the
@@ -17,7 +16,7 @@
    /christmas-gifts redirects from vercel.json. */
 'use strict';
 const fs = require('fs'), path = require('path');
-const ORDER_BY = '2026-12-30T10:00:00Z', CARD_SWAP = '2026-12-30T20:00:00Z', PAGE_END = '2027-01-01T20:00:00Z';
+const ORDER_BY = '2026-12-30T10:00:00Z', PAGE_END = '2027-01-01T20:00:00Z';
 const past = t => Date.now() >= Date.parse(t);
 const SLUG = 'christmas-gifts', URL = '/' + SLUG + '/';
 const RULES = ['', '/ar'].flatMap(l => ['', '/'].map(s => ({ source: `${l}/${SLUG}${s}`, destination: `${l}/gifts/`, statusCode: 301 })));
@@ -38,4 +37,4 @@ function retire() {
 }
 /* a list of [url, label, ...] links without the page once it redirects */
 const links = list => pageLive() ? list : list.filter(x => x[0] !== URL);
-module.exports = { ORDER_BY, CARD_SWAP, PAGE_END, past, URL, RULES, redirected, pageLive, retire, links };
+module.exports = { ORDER_BY, PAGE_END, past, URL, RULES, redirected, pageLive, retire, links };

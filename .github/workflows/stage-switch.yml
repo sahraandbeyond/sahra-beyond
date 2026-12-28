@@ -1,8 +1,8 @@
 # Dated page switches: rebuild and publish the site just after each instant.
 #
 # WHY (28 Dec 2026, Faheem: the New Year gifts page and its redirect). Visitors'
-# browsers drop or swap the dated lines to the second by themselves (data-sb-until
-# and data-sb-from, assets/sahra-cart.js). This job makes the page SOURCE, the search
+# browsers drop the dated lines to the second by themselves (data-sb-until,
+# assets/sahra-cart.js). This job makes the page SOURCE, the search
 # description, the sitemap and the redirect match: the build reads the clock
 # (gift-season.js holds the instants), and this commit deploys the result.
 #
@@ -19,9 +19,8 @@ name: Dated page switches
 on:
   schedule:
     - cron: '2 10 30 12 *'   # Wed 30 Dec 10:02 UTC = 14:02 UAE (New Year's Eve order-by line over)
-    - cron: '2 20 30 12 *'   # Wed 30 Dec 20:02 UTC = Thu 31 Dec 00:02 UAE (card wording)
     - cron: '2 20 1 1 *'     # Fri 1 Jan 20:02 UTC = Sat 2 Jan 00:02 UAE (/christmas-gifts/ redirects to /gifts/)
-    - cron: '7 5 2 1 *'      # Sat 2 Jan 05:07 UTC = 09:07 UAE (a second try, in case the night run was dropped)
+    - cron: '7 5 2,3 1 *'    # Sat 2 and Sun 3 Jan 05:07 UTC = 09:07 UAE (more tries, in case the night run was dropped)
   workflow_dispatch:
 
 permissions:

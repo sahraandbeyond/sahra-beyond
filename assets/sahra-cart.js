@@ -511,12 +511,11 @@
     if (IN_APP) deAP.classList.add('sb-inapp');
   } catch (e) {}
   var AR = (function () { try { var d = document.documentElement; return !!(d && d.getAttribute && /^ar/i.test(d.getAttribute('lang') || '')); } catch (e) { return false; } })();
-  /* r198 (18 Dec 2026): dated lines (the gift card offer) carry data-sb-until; they leave the page at that instant (UTC),
-     whatever the build date, so no stale date is ever shown. 28 Dec 2026: data-sb-from shows a hidden line from its instant. */
+  /* r198 (18 Dec 2026): dated lines carry data-sb-until; they leave the page at that instant (UTC), whatever the build date,
+     so no stale date is ever shown. */
   (function () { function run() { [].forEach.call(document.querySelectorAll('[data-sb-until]'), function (e) { var t = Date.parse(e.getAttribute('data-sb-until')); if (t && Date.now() >= t && e.parentNode) e.parentNode.removeChild(e); });
-      [].forEach.call(document.querySelectorAll('[data-sb-from]'), function (e) { var t = Date.parse(e.getAttribute('data-sb-from')); if (t && Date.now() >= t) e.hidden = false; });
       /* a tab left open switches at the instant too */
-      var next = 0; [].forEach.call(document.querySelectorAll('[data-sb-until],[data-sb-from]'), function (e) { ['data-sb-until', 'data-sb-from'].forEach(function (a) { var t = Date.parse(e.getAttribute(a) || ''); if (t > Date.now() && (!next || t < next)) next = t; }); });
+      var next = 0; [].forEach.call(document.querySelectorAll('[data-sb-until]'), function (e) { var t = Date.parse(e.getAttribute('data-sb-until')); if (t > Date.now() && (!next || t < next)) next = t; });
       if (next && next - Date.now() < 864e5 * 20) setTimeout(run, next - Date.now() + 50); }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run(); })();
   /* "go on" arrows point the way the page reads (RTL QA S6) */
@@ -602,21 +601,12 @@
     return short ? t.replace(/\s+[\u2014-]\s+(Regular|Relaxed|Super Oversized|Oversized)$/, '') : t;
   }
   /* r198 (18 Dec 2026, claude/HANDOFF-Website-gift-card-18-Dec-2026.md; Faheem: "we need to highlight the same offer on the
-     site"): orders marked as a gift come with a Christmas or New Year card carrying the buyer's message. Only gift-ticked
-     orders get a card. 28 Dec 2026 (Faheem): until the end of 30 Dec (UAE) the gift row names the Christmas or New Year
-     card; from 31 Dec it says "a card with your message", for good (the same instant as gift-season.js CARD_SWAP). */
+     site"): orders marked as a gift come with a card carrying the buyer's message. Only gift-ticked
+     orders get a card. 28 Dec 2026 (Faheem): "a card with your message", all year. */
   STR.en.gift = 'This is a gift \u00b7 we add a card with your message';
   STR.en.giftNote = 'We write your message on a card and pack it with their piece.';
   STR.ar.gift = 'هذا الطلب هدية \u00b7 نضيف بطاقة برسالتك';
   STR.ar.giftNote = 'نكتب رسالتك على بطاقة ونضعها مع القطعة.';
-  var CARD_SEASON = Date.now() < Date.UTC(2026, 11, 30, 20, 0, 0);
-  if (CARD_SEASON) {
-    STR.en.gift = 'This is a gift \u00b7 we add a Christmas or New Year card';
-    STR.en.giftNote = 'We write your message on a Christmas or New Year card and pack it with their piece.';
-    STR.en.giftPh = 'Merry Christmas, from all of us';
-    STR.ar.gift = 'هذا الطلب هدية \u00b7 نضيف بطاقة لعيد الميلاد أو رأس السنة';
-    STR.ar.giftNote = 'نكتب رسالتك على بطاقة لعيد الميلاد أو رأس السنة ونضعها مع القطعة.';
-  }
   STR.en.pkGift = 'This is a gift \u00b7 add a card';
   STR.ar.pkGift = 'هذا الطلب هدية \u00b7 أضف بطاقة';
   function T(k, a) {
