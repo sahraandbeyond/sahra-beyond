@@ -13,6 +13,9 @@ const path = require('path');
 
 const ROOT = __dirname;
 const DATA = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'instagram.json'), 'utf8'));
+/* r203: posts that link to the seasonal gift page link to /gifts/ once it redirects (gift-season.js) */
+const GS = require('./gift-season.js');
+if (!GS.pageLive()) (DATA.posts || []).forEach(p => { if (p.wear && p.wear[0] === GS.URL) p.wear = ['/gifts/', 'Gift ideas']; });
 const IG_URL = 'https://www.instagram.com/';
 const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 

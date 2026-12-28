@@ -514,7 +514,10 @@
   /* r198 (18 Dec 2026): dated lines (the gift card offer) carry data-sb-until; they leave the page at that instant (UTC),
      whatever the build date, so no stale date is ever shown. 28 Dec 2026: data-sb-from shows a hidden line from its instant. */
   (function () { function run() { [].forEach.call(document.querySelectorAll('[data-sb-until]'), function (e) { var t = Date.parse(e.getAttribute('data-sb-until')); if (t && Date.now() >= t && e.parentNode) e.parentNode.removeChild(e); });
-      [].forEach.call(document.querySelectorAll('[data-sb-from]'), function (e) { var t = Date.parse(e.getAttribute('data-sb-from')); if (t && Date.now() >= t) e.hidden = false; }); }
+      [].forEach.call(document.querySelectorAll('[data-sb-from]'), function (e) { var t = Date.parse(e.getAttribute('data-sb-from')); if (t && Date.now() >= t) e.hidden = false; });
+      /* a tab left open switches at the instant too */
+      var next = 0; [].forEach.call(document.querySelectorAll('[data-sb-until],[data-sb-from]'), function (e) { ['data-sb-until', 'data-sb-from'].forEach(function (a) { var t = Date.parse(e.getAttribute(a) || ''); if (t > Date.now() && (!next || t < next)) next = t; }); });
+      if (next && next - Date.now() < 864e5 * 20) setTimeout(run, next - Date.now() + 50); }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run(); })();
   /* "go on" arrows point the way the page reads (RTL QA S6) */
   var ARR = AR ? '&larr;' : '&rarr;';
