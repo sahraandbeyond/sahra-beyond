@@ -12,7 +12,7 @@ for (let k = 0; k < log.length && left.length; k++) {
   const need = left.filter((i, n) => ids[n] && (!last[i] || last[i].id !== ids[n])), at = {}; left.forEach((i, n) => { at[i] = ids[n]; });
   const text = {}; if (need.length) { const b = git(['cat-file', '--batch'], { input: need.map(i => at[i]).join('\n') + '\n' }); let p = 0; need.forEach(i => { const e = b.indexOf(10, p), n = +b.slice(p, e).toString().split(' ')[2]; text[i] = b.slice(e + 1, e + 1 + n).toString('utf8'); p = e + n + 2; }); }
   left = left.filter(i => {
-    const u = urls[i], c = text[i] && L.content(text[i], /\/products\//.test(u));
+    const u = urls[i], c = text[i] && L.content(text[i], /\/products\//.test(u), false, L.isPlace(u));
     if (at[i] && !c) { last[i].date = log[k][1]; last[i].sha = log[k][0]; return true; }
     if (!c || (last[i] && L.sign(c) !== last[i].h)) {
       if (!last[i]) throw new Error('not in HEAD: ' + u);

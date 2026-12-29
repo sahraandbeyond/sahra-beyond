@@ -25,6 +25,10 @@ const SKIP_CLASS = new RegExp('^(' + [
   '.*sold-?out.*|pdp-stock|arp-stock|stock|stock-.*|wx'                                           /* stock and live weather */
 ].join('|') + ')$');
 const SKIP_ID = /^(pzoom|reviews|more|delivery|delivery-g|first-reviews|s-reviews|rail)$/;
+/* Faheem, 29 Dec 2026: a piece shown on a place page with its own text or photo is that page's content, so a new one moves
+   the date. These are the blocks marked data-match (the tee or hoodie drawn from the place); its price line, the other fits
+   and the short links to it at the top and foot of the page stay out. */
+const PIECE = /^(exact|kin|near|sahel|own)$/, PIECE_SKIP = /^(teecta-meta|teecta-alt|lg-kin-m|spb-p)$/, isPlace = u => /\/locations\//.test(u);
 const ENT = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', rsquo: '’', lsquo: '‘', ldquo: '“', rdquo: '”', middot: '·', mdash: '—', ndash: '–', hellip: '…', rarr: '→', larr: '←', rsaquo: '›', lsaquo: '‹', times: '×', eacute: 'é', copy: '©', deg: '°' };
 const plain = s => s.replace(/&(#x?[0-9a-f]+|[a-z]+);/gi, (m, e) => e[0] === '#' ? String.fromCodePoint(/x/i.test(e[1]) ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10)) : ENT[e.toLowerCase()] || m).replace(/[\s\u00a0\u200e\u200f]+/g, ' ').trim();
 const attr = (a, n) => { const m = new RegExp('(?:^|\\s)' + n + '="([^"]*)"').exec(a); return m ? m[1] : ''; };
@@ -45,7 +49,7 @@ function product(html, add) {
 }
 /* every line of copy, photo and product fact that belongs to the page, once each and sorted, so that moving a card or
    changing the markup around the words is not a change of content */
-function content(html, isProduct, noCards) {
+function content(html, isProduct, noCards, place) {
   const out = new Set(), add = s => { if (s) out.add(s); };
   const head = html.split(/<\/head>/i)[0];
   add('title: ' + plain((/<title>([\s\S]*?)<\/title>/i.exec(head) || [])[1] || ''));
@@ -65,7 +69,8 @@ function content(html, isProduct, noCards) {
     }
     if (tag === 'img' && !skip) add((p => p && 'photo: ' + p)(photo(attr(a, 'data-src') || attr(a, 'src'))));
     if (VOID.test(tag)) continue;
-    const no = SKIP_TAG.test(tag) || attr(a, 'class').split(/\s+/).some(c => SKIP_CLASS.test(c)) || SKIP_ID.test(attr(a, 'id')) || (noCards && /(^| )pcard( |$)/.test(attr(a, 'class'))) ||
+    const own = place && PIECE.test(attr(a, 'data-match'));
+    const no = SKIP_TAG.test(tag) || attr(a, 'class').split(/\s+/).some(c => (!own && SKIP_CLASS.test(c)) || (place && PIECE_SKIP.test(c))) || SKIP_ID.test(attr(a, 'id')) || (noCards && /(^| )pcard( |$)/.test(attr(a, 'class'))) ||
       (tag === 'section' && attr(a, 'class') === 'nb');   /* a short row of cards under a guide; a shop page's own grid is "nb hg" */
     if (no) skip++;
     stack.push([tag, no]);
@@ -75,7 +80,7 @@ function content(html, isProduct, noCards) {
 }
 const sign = lines => crypto.createHash('sha1').update(lines.join('\n')).digest('hex').slice(0, 12);
 const fileOf = u => { const r = u.replace(/^\//, ''); return /\.html$/.test(r) ? r : r + 'index.html'; };
-const linesOf = (root, u) => content(fs.readFileSync(path.join(root, fileOf(u)), 'utf8'), /\/products\//.test(u), /\/fit\//.test(u));
+const linesOf = (root, u) => content(fs.readFileSync(path.join(root, fileOf(u)), 'utf8'), /\/products\//.test(u), /\/fit\//.test(u), isPlace(u));
 /* a fit page leaves out sold-out pieces, so its cards come and go with stock. Its pieces are read from their own product
    pages instead: every piece in that fit, in stock or not, by name, colour, price and photos. */
 function signPage(root, u) {
@@ -106,4 +111,4 @@ function run(root) {
   if (!frozen) fs.writeFileSync(s, '{\n' + Object.keys(now).sort().map(u => `${JSON.stringify(u)}: ${JSON.stringify(now[u])}`).join(',\n') + '\n}\n');
   console.log(`  ✓ sitemap dates: ${Object.keys(now).length} page(s), ${moved} with a new date`);
 }
-module.exports = { content, linesOf, sign, signPage, dateFor, run, fileOf, STORE, SITE };
+module.exports = { isPlace, content, linesOf, sign, signPage, dateFor, run, fileOf, STORE, SITE };

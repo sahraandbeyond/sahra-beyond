@@ -1194,7 +1194,7 @@ console.log('\n\x1b[1mhomepage - the scroll journey\x1b[0m');
     const has = (u, re) => LM.linesOf(__dirname, u).some(x => re.test(x));
     check('r207: copy inside scroll-in blocks counts: the shop map and the Sahel intro, EN and AR', ['', '/ar'].every(l => { const h = rd(LM.fileOf(l + '/shop/')), s = rd(LM.fileOf(l + '/sahel/')); return LM.sign(LM.content(h.replace(/(<div class="pm rv"[^>]*>)/, '$1<p>Zz</p>'))) !== LM.sign(LM.content(h)) && LM.sign(LM.content(s.replace(/(<div class="sh-rv[^>]*>)/, '$1<p>Zz</p>'))) !== LM.sign(LM.content(s)); }) && has('/policies.html', /30 days/) && has('/hoodies/', /AED 229/));
     check('r207: the dates are not one build date', new Set(map.map(x => x.d)).size >= 5);
-    const code = (h, u) => LM.sign(LM.content(h, /\/products\//.test(u))), moved = [], stuck = [];
+    const code = (h, u) => LM.sign(LM.content(h, /\/products\//.test(u), false, LM.isPlace(u))), moved = [], stuck = [];
     const into = (h, x) => { const i = h.search(/<\/main>|<footer\b/i); return h.slice(0, i) + x + h.slice(i); };   /* the homepage has no <main> */
     ['/', '/shop/', '/t-shirts/', '/camping/', '/locations/liwa/', '/trail/hikes/wadi-shees/', '/corporate-gifts/', '/products/sand-polo/', '/products/liwa-falcon-hoodie-oversized/'].forEach(e => ['', '/ar'].forEach(l => {
       const u = l + e, h = rd(LM.fileOf(u)), c = code(h, u), same = {
@@ -1217,6 +1217,10 @@ console.log('\n\x1b[1mhomepage - the scroll journey\x1b[0m');
     }));
     check('r207: header, menu, footer, script, style, review, stock and shared-block changes leave the date alone, EN and AR', !moved.length, moved.slice(0, 6).join(', '));
     check('r207: a change of copy, price, photo, title or product data moves it, EN and AR', !stuck.length, stuck.slice(0, 6).join(', '));
+    /* a new piece on a place page (Faheem, 29 Dec 2026): its own text or photo counts, its price line and the short links to it do not */
+    const pp = ['', '/ar'].map(l => { const u = l + '/locations/liwa/', h = rd(LM.fileOf(u)), c = code(h, u), sec = (t, p) => `<section class="spb" id="piece-new" data-match="own"><a class="spb-f"><img src="/assets/preorder/${p}-720.webp" alt=""></a><div><h2>${t}</h2><p class="spb-p">AED 777</p></div></section>`;
+      return code(into(h, sec('Zz Hoodie', 'ph-lfal-09-worn-back-dune')), u) !== c && code(into(h, sec('Liwa Falcon Hoodie', 'ph-zz-01')), u) !== c && code(h.replace(/<section class="spb" id="piece-new"[\s\S]*?<\/section>/, ''), u) !== c && code(into(h, '<p class="spb-p">AED 777</p><aside class="minitee"><b>Zz piece</b></aside><section class="lg-wear"><p>Zz piece</p></section>'), u) === c; });
+    check('r207: a new piece with its own text or photo moves the date of a place page, EN and AR', pp.every(Boolean) && has('/locations/liwa/', /^Liwa Falcon Hoodie$/) && has('/ar/locations/liwa/', /photo: ph-lfal-09/), pp.join());
     const s = { h: 'a', d: '2026-10-01' };
     check('r207: same content keeps its date; new content gets today; undone before the commit goes back; Vercel uses the saved dates', LM.dateFor('a', s, s, '2027-01-01') === '2026-10-01' && LM.dateFor('b', s, s, '2027-01-01') === '2027-01-01' && LM.dateFor('b', undefined, undefined, '2027-01-01') === '2027-01-01' && LM.dateFor('a', { h: 'b', d: '2027-01-01' }, s, '2027-01-02') === '2026-10-01' && LM.dateFor('b', { h: 'b', d: '2027-01-01' }, s, '2027-01-02') === '2027-01-01' && LM.dateFor('b', s, null, '2027-01-01', true) === '2026-10-01');
     check('r207: the dates are set after every other step of the build', /require\('\.\/lastmod\.js'\)\.run\(ROOT\);\s*$/.test(rd('build.js')));
