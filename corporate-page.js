@@ -181,7 +181,7 @@ function customPage({ SITE, esc, HEROES, WA }) {
       ${card('/activewear/', 'pm2-sahra-trail-kit-01-lunge', 'Runner stretching in the Sahra Trail Tee and 2-in-1 Short', 'Running tees', 'A light, stretchy knit, for clubs and race days.')}
     </div><p class="cg-note">The photos show pieces from our own range.</p></section>
     <div class="cg cg-two">
-      <section class="cg-box"><h2>Print</h2><p class="cg-p">We print the artwork straight into the cotton, so it moves with the cloth. It suits large designs and many colours, such as a full back. Running tees are a light sports fabric, and the colour is printed through the whole cloth.</p></section>
+      <section class="cg-box"><h2>Print</h2><p class="cg-p">We print the artwork straight into the cotton, so it moves with the cloth. It suits large designs and many colours, such as a full back. On running tees, the pattern is dyed into the fabric rather than printed on top.</p></section>
       <section class="cg-box"><h2>Embroidery</h2><p class="cg-p">We stitch the design in thread, so it sits slightly raised on the cloth. It suits a logo on the chest, and it is what we use on our own polos.</p></section>
     </div>
     <p class="cg cg-note cg-few">Need fewer than 50? <a href="/${SLUG}/">Choose from stock, from 10 pieces, with 10% off each piece.</a></p>
