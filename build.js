@@ -1214,6 +1214,8 @@ function navKeyFor(slug) {
 const HEROES = require('./heroes.js');
 const CORP = require('./corporate-page.js');
 const SAFARI = require('./safari-wear.js'), RANGE = require('./range.js');   /* r208 */
+/* r210 (29 Dec 2026, Faheem): the /shop/ description; the price is the lowest T-shirt price in the product data */
+const shopDesc = () => `UAE-inspired graphic T-shirts, polos, hoodies and running wear, designed in the UAE. Tees from AED ${RANGE.prices(RANGE.tees())[0]}. Next-day UAE delivery; pay by card, Apple Pay or Tabby.`;
 /* 10 Nov 2026 (site scorecard, navigation 5.6 of 10: on a phone nothing showed the range until the menu was opened;
    Faheem: "Phone category row"). A row of category links under the header, phones only, on the listing and guide pages
    (body class buy-page). Not on product pages, the question pages or the range pages, which have their own way in. */
@@ -2601,7 +2603,7 @@ if (SHOP_FROM_TEMPLATE && (LAUNCHED || REVEALED)) (function () {
     // 71 chars truncated in SERPs; 57 keeps the brand visible.
     /* 23 Oct 2026 (site review): no scarcity in the title; hoodies and running wear named */
     const title = 'Shop UAE T-Shirts, Polos & Hoodies | Sahra & Beyond';
-    const desc = 'Graphic t-shirts, polos, hoodies and Sahra Trail running wear, designed in the UAE. Tees from AED 139. Next-day UAE delivery; pay by card, Apple Pay or Tabby.';
+    const desc = shopDesc();
     const PO = require('./preorder-page.js');
     // Driven off content/products/*.json — a hardcoded list here silently went stale
     // once the catalogue was restructured, and shipped the old AED 149 price to Google.
@@ -3314,6 +3316,7 @@ const COMMERCE = [
     related: [['/gifts/', 'Gifts from the UAE', 'Leaving gifts that are not touristy'], ['/matching-t-shirts/', 'Matching t-shirts', 'Any two for AED 359'], ['/embroidered-t-shirts/', 'Embroidered t-shirts', 'Stitched, not printed'], ['/hiking-t-shirts/', 'Hiking t-shirts', 'For the Hajar trails'], ['/sahel/', 'Beach and coast t-shirts', 'Sahel, the Coast Edition']],   /* r185: the new apparel pages */
     faqs: [
       ['Which local T-shirt brands are there in the UAE?', 'Sahra & Beyond is one. We are a UAE brand, and most designs are drawn from a place in the Emirates, such as Al Quaa, Liwa or Khor Fakkan.'],   /* r208 */
+      ['Where can I buy UAE-themed clothes?', 'Here, online. Our T-shirts, polos and hoodies are inspired by the UAE, and most designs are drawn from a real place, such as Liwa, Khor Fakkan or Al Qudra Lakes.'],   /* r210 */
       ['Are your T-shirts made in the UAE?', 'They are designed in the UAE and made in Pakistan.'],
       ['Where can I buy t-shirts in Dubai that are designed in the UAE?', 'Online, here. Sahra & Beyond is a homegrown UAE clothing brand: most designs are drawn from a real place in the Emirates, from Al Qudra and Ras Al Khor in Dubai to Liwa, Khor Fakkan and Jebel Jais. Orders placed by 2 pm on a working day arrive in Dubai the next working day, free over AED 100.'],
       ['Where can I buy UAE t-shirts online?', 'Here. Sahra & Beyond is a clothing brand designed in the UAE, and most of our t-shirts are drawn from a real place in the Emirates: the Al Quaa night sky, the Hajar peaks, the Liwa dunes and, in Sahel, the coast. They are cotton, sizes S to XL: the Founding Edition in Regular and Oversized fits, Sahel in Relaxed, Oversized and Super Oversized, from AED 139, with next-working-day delivery across the UAE when you order by 2 pm, free on orders over AED 100.'],
@@ -3644,7 +3647,7 @@ const CATEGORIES = [
      "Dubai t-shirt", "Abu Dhabi hoodie" and "Sharjah t-shirt" have a page to rank. Ajman and Umm Al Quwain get none until a
      piece comes from there. Facts only from the product stories (content/sahel-pieces.json, preorder-page.js). We serve Dubai;
      we never say we are based there. */
-  { slug:'dubai', ogImage:'uploads/og/love-lake.jpg', lede:'Al Qudra Lakes, Ras Al Khor and Dubai Creek at night, designed in the UAE', foldsTitle:'Gifts and delivery', emirate:'Dubai', cat:'theme-dubai', emoji:'◎', catBg:'Coast', crumb:true,
+  { slug:'dubai', ogImage:'uploads/og/love-lake.jpg', lede:'Dubai-inspired designs from Al Qudra Lakes, Ras Al Khor and Dubai Creek at night, designed in the UAE', foldsTitle:'Gifts and delivery', emirate:'Dubai', cat:'theme-dubai', emoji:'◎', catBg:'Coast', crumb:true,
     places: ['love-lake', 'ras-al-khor', 'hatta', 'crescent-moon-lake', 'half-desert', 'desert-camping-lake-view'],
     placesH: 'Places in Dubai we have written about',
     pick: () => false,
@@ -4337,7 +4340,7 @@ COMMERCE.forEach(P => {
   if (LAUNCHED || REVEALED) (function shopOneGrid() {
     const canonical = `${SITE}/shop/`;
     const title = 'Shop UAE T-Shirts, Polos & Hoodies | Sahra & Beyond';
-    const desc = 'Graphic t-shirts, polos, hoodies and Sahra Trail running wear, designed in the UAE. Tees from AED 139. Next-day UAE delivery; pay by card, Apple Pay or Tabby.';
+    const desc = shopDesc();
     const kindOf = p => /hoodie/i.test(p.kind || '') ? 'hoodie' : /polo/i.test(p.kind || '') ? 'polo' : p.oneSize ? 'bag' : p.kit ? 'kit' : /short/i.test(p.kind || '') ? 'short' : 'tee';
     /* r166 (27 Nov 2026, site audit #12): each cell carries its price, for the price chip and the sort */
     /* r167 (audit round 2): a search word in either language finds the piece (data-q carries the English and Arabic names) */
@@ -4479,7 +4482,7 @@ fromHash();addEventListener('hashchange',fromHash);
 /* the discount row (sale.js) hides cards with .sbf-off: recount after it has run, and when the sale ends */
 document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.sbf-c'))setTimeout(count,0);});document.addEventListener('sb:sale',function(){setTimeout(count,0);});document.addEventListener('DOMContentLoaded',function(){setTimeout(count,0);});addEventListener('load',function(){setTimeout(count,60);});})();</script>`;
     const body = `${css}
-  ${HEROES.house('shop', { h1: 'UAE graphic <span class="nw">t-shirts,</span> drawn from real places', line: 'T-shirts, polos, hoodies and running wear. Most designs carry a place.', id: 'sxH' })}
+  ${HEROES.house('shop', { h1: 'UAE graphic <span class="nw">t-shirts,</span> drawn from real places', line: 'UAE-inspired clothes: T-shirts, polos, hoodies and running wear. Most designs carry a place.', id: 'sxH' })}
   <main class="sx-wrap" id="products">
   <div class="sx-bar" id="shopBar"><div class="sx-in"><div class="sx-chips" role="group" aria-label="Show">${CHIPS.map(([k, t], i) => `<button type="button" data-f="${k}" aria-pressed="${i ? 'false' : 'true'}" data-track="shop_chip_${k.replace(/-/g, '_')}">${t}</button>`).join('')}</div><span class="sx-n" aria-live="polite">${total} pieces</span></div></div>
   <div class="sx-main">

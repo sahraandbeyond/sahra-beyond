@@ -22,6 +22,6 @@ const trail = () => group(news(p => p.line === 'trail' && !p.oneSize));
 const prices = list => { const x = list.map(d => d.price); return [Math.min(...x), Math.max(...x)]; };
 const and = l => l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' and ' + l[l.length - 1];
 /* the first lines of /t-shirts/ and its description */
-function teeLine() { const t = tees(), [a, b] = prices(t); return `Sahra & Beyond is a local T-shirt brand from the UAE. We make ${t.length} cotton T-shirt designs, each drawn from a real place or a mark of our own, from AED ${a} to AED ${b}. Sizes S to XL. Free delivery in the UAE on orders of AED 100 or more, the next working day if you order by 2 pm.`; }
+function teeLine() { const t = tees(), [a, b] = prices(t); return `Sahra & Beyond is a local T-shirt brand from the UAE. We make ${t.length} UAE-inspired cotton T-shirt designs, each drawn from a real place or a mark of our own, from AED ${a} to AED ${b}. Sizes S to XL. Free delivery in the UAE on orders of AED 100 or more, the next working day if you order by 2 pm.`; }
 function teeDesc() { const [a, b] = prices(tees()); return `Graphic t-shirts from a local UAE brand, drawn from real places in the Emirates. AED ${a} to AED ${b}, Regular to Super Oversized. Next-day delivery in Dubai.`; }
 module.exports = { tees, polos, hoodies, trail, prices, and, teeLine, teeDesc };
