@@ -16,7 +16,7 @@ Faheem (founder) approves every site change on a preview. The source of truth fo
 5. Test browsers must never send analytics: start every Playwright script with `require('./tools/notrack.js')` (or run with `NODE_OPTIONS="--require ./tools/notrack.js"`). It blocks GA4, Meta, TikTok, Clarity, OpenAI, Bing and our /api/meta-capi.
 6. Review your own work with a cheaper sonnet subagent (copy rules, EN and AR, 390 px phone screenshots).
 7. Commit on the branch and push the branch. Send Faheem the Vercel preview URL and phone screenshots (EN and AR). Ask with a plain question; wait.
-8. Only after he approves ("approve", "yes", "you do it"): `git fetch origin && git rebase origin/main`. If it conflicts only in generated files (HTML, sitemap.xml, content/stock.json), keep origin's content/reviews/*.json and content/stock.json, rebuild, rerun prepush. Push the branch, then `git checkout main && git pull --ff-only origin main && git merge --ff-only claude/<topic> && git push origin main`.
+8. Only after he approves ("approve", "yes", "you do it"): `git fetch origin && git rebase origin/main`. If it conflicts only in generated files (HTML, sitemap.xml, content/stock.json, content/lastmod.json), keep origin's content/reviews/*.json, content/stock.json and content/lastmod.json, rebuild, rerun prepush. Push the branch, then `git checkout main && git pull --ff-only origin main && git merge --ff-only claude/<topic> && git push origin main`.
 9. Confirm the Vercel production deployment is READY and spot-check the changed live URLs (EN and /ar/).
 10. End with one line Faheem can paste into the MASTER_BRIEF Changelog (this session cannot reach the claude.ai project).
 

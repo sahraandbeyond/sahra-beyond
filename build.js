@@ -6305,3 +6305,7 @@ applyOpenAIPixel();   /* 3 Dec 2026: the same second pass for the OpenAI Ads pix
   fs.writeFileSync(f, x);
   console.log('  \u2713 sitemap images: ' + n + ' page(s)');
 })();
+
+/* r207 (29 Dec 2026, Faheem): each sitemap date is the page's own last real change, lastmod.js. Runs last: it reads the
+   finished pages, English and Arabic. */
+require('./lastmod.js').run(ROOT);

@@ -1184,6 +1184,43 @@ console.log('\n\x1b[1mhomepage - the scroll journey\x1b[0m');
     check('r206: no banned words on the page or in its search details, EN and AR', [et, title(en), desc(en)].every(x => !/!|\u2014|\bGSM\b|\bVAT\b|based in Dubai|cash on delivery|\btote\b|gift box|\d+ (teams|companies|clients)|trusted by|our clients/i.test(x)) && [at, title(ar), desc(ar)].every(x => !/!|\u2014|غرام|ضريبة|الدفع عند الاستلام|حقيبة|صندوق/.test(x)) && [en, ar].every(h => !/<(em|i)[\s>]|font-style:\s*italic/.test(bit(h)) && !/class="ho-free"/.test(h) && !/data-waitlist-wrap/.test(bit(h))));
     check('r206: the welcome-code sheet never opens over the quote form', /SKIP_SHEET = [^\n]*corporate-gifts/.test(rd('assets/sahra-welcome.js')));
   })();
+  /* r207 (29 Dec 2026, Faheem): a sitemap date moves only when that page's own main content changes (lastmod.js) */
+  (function () {
+    const LM = require('./lastmod.js'), rd = f => fs.readFileSync(path.join(__dirname, f), 'utf8'), store = JSON.parse(rd(LM.STORE)), today = new Date().toISOString().slice(0, 10);
+    const map = [...rd('sitemap.xml').matchAll(/<url><loc>([^<]+)<\/loc><lastmod>([^<]*)<\/lastmod>/g)].map(m => ({ u: m[1].slice(LM.SITE.length), d: m[2] }));
+    const bad = map.filter(x => !store[x.u] || store[x.u].d !== x.d || !/^\d{4}-\d\d-\d\d$/.test(x.d) || x.d > today), old = map.filter(x => store[x.u] && LM.signPage(__dirname, x.u) !== store[x.u].h);
+    check('r207: every sitemap address, EN and AR, carries its saved date, and none is in the future', map.length === (rd('sitemap.xml').match(/<url>/g) || []).length && map.length === Object.keys(store).length && map.some(x => /^\/ar\//.test(x.u)) && map.some(x => !/^\/ar\//.test(x.u)) && !bad.length, bad.slice(0, 5).map(x => x.u).join(' '));
+    check('r207: the saved code of each page matches the page as built (build again, then commit content/lastmod.json)', !old.length, old.slice(0, 5).map(x => x.u).join(' '));
+    const has = (u, re) => LM.linesOf(__dirname, u).some(x => re.test(x));
+    check('r207: copy inside scroll-in blocks counts: the shop map and the Sahel intro, EN and AR', ['', '/ar'].every(l => { const h = rd(LM.fileOf(l + '/shop/')), s = rd(LM.fileOf(l + '/sahel/')); return LM.sign(LM.content(h.replace(/(<div class="pm rv"[^>]*>)/, '$1<p>Zz</p>'))) !== LM.sign(LM.content(h)) && LM.sign(LM.content(s.replace(/(<div class="sh-rv[^>]*>)/, '$1<p>Zz</p>'))) !== LM.sign(LM.content(s)); }) && has('/policies.html', /30 days/) && has('/hoodies/', /AED 229/));
+    check('r207: the dates are not one build date', new Set(map.map(x => x.d)).size >= 5);
+    const code = (h, u) => LM.sign(LM.content(h, /\/products\//.test(u))), moved = [], stuck = [];
+    const into = (h, x) => { const i = h.search(/<\/main>|<footer\b/i); return h.slice(0, i) + x + h.slice(i); };   /* the homepage has no <main> */
+    ['/', '/shop/', '/t-shirts/', '/camping/', '/locations/liwa/', '/trail/hikes/wadi-shees/', '/corporate-gifts/', '/products/sand-polo/', '/products/liwa-falcon-hoodie-oversized/'].forEach(e => ['', '/ar'].forEach(l => {
+      const u = l + e, h = rd(LM.fileOf(u)), c = code(h, u), same = {
+        header: h.replace(/<\/header>/i, '<p>Zz new header words</p></header>').replace(/(<nav\b[^>]*>)/i, '$1<a href="/zz/">Zz new menu words</a>'),
+        footer: h.replace(/<\/footer>/i, '<p>Zz new footer words</p></footer>'),
+        script: h.replace(/<\/body>/i, '<script>var zz="Zz new words"</script></body>').replace(/<\/head>/i, '<script src="/assets/zz.js"></script><style>.zz{color:#111A1F}</style></head>'),
+        markup: h.replace(/<main\b/i, '<main data-zz="1"').replace(/\.webp"/g, '.webp?v=99"'),
+        shared: into(h, '<section class="reviews"><p>Zz new review</p></section><section class="news"><p>Zz new offer</p></section><p class="ss-promise1">Zz delivery</p><span class="soldout">Zz sold out</span>'),
+        stock: h.replace(/schema\.org\/InStock/g, 'schema.org/OutOfStock').replace(/"reviewCount":\s*"?\d+"?/g, '"reviewCount":999')
+      }, other = {
+        copy: into(h, '<p>Zz new words</p>'),
+        price: into(h, '<p>AED 777</p>'),
+        photo: into(h, '<img src="/assets/zz-worn-720.webp" alt="">'),
+        title: h.replace(/<title>/i, '<title>Zz ')
+      };
+      if (/\/products\//.test(u)) other.data = h.replace(/"price":\s*"?[\d.]+"?/, '"price":"777"');
+      Object.keys(same).forEach(k => { if (same[k] !== h && code(same[k], u) !== c) moved.push(k + ' ' + u); });
+      ['header', 'footer', 'script', 'shared'].forEach(k => { if (same[k] === h) moved.push(k + ' not tried ' + u); });
+      Object.keys(other).forEach(k => { if (code(other[k], u) === c) stuck.push(k + ' ' + u); });
+    }));
+    check('r207: header, menu, footer, script, style, review, stock and shared-block changes leave the date alone, EN and AR', !moved.length, moved.slice(0, 6).join(', '));
+    check('r207: a change of copy, price, photo, title or product data moves it, EN and AR', !stuck.length, stuck.slice(0, 6).join(', '));
+    const s = { h: 'a', d: '2026-10-01' };
+    check('r207: same content keeps its date; new content gets today; undone before the commit goes back; Vercel uses the saved dates', LM.dateFor('a', s, s, '2027-01-01') === '2026-10-01' && LM.dateFor('b', s, s, '2027-01-01') === '2027-01-01' && LM.dateFor('b', undefined, undefined, '2027-01-01') === '2027-01-01' && LM.dateFor('a', { h: 'b', d: '2027-01-01' }, s, '2027-01-02') === '2026-10-01' && LM.dateFor('b', { h: 'b', d: '2027-01-01' }, s, '2027-01-02') === '2027-01-01' && LM.dateFor('b', s, null, '2027-01-01', true) === '2026-10-01');
+    check('r207: the dates are set after every other step of the build', /require\('\.\/lastmod\.js'\)\.run\(ROOT\);\s*$/.test(rd('build.js')));
+  })();
   /* r182 (7 Dec 2026, handoff checkout-event-and-advanced-matching): Meta InitiateCheckout comes only from Shopify's channel;
      manual advanced matching keeps SHA-256 hashes only; the privacy policy (EN and AR) says so */
   (function () {
