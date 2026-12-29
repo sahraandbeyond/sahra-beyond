@@ -91,6 +91,19 @@ html body.ls-page .cg-form .cg-err{color:#A8321F}
 .cg-send .cg-b{flex:1 1 200px}
 html body.ls-page main>.cg-end{margin-top:30px;font:500 var(--h-lead)/1.5 Archivo,SB Fallback,system-ui,sans-serif;color:var(--h-ink)}
 </style>`;
+/* shared with /custom-t-shirts/ (r208): the four steps and the quote form, with one of the three needs already chosen */
+const HOW = `<section class="cg cg-n"><h2>How it works</h2><ol class="cg-steps"><li>Tell us what you need: how many pieces, the date and what it is for.</li><li>We reply with a written quote. For a custom design, we also send the artwork for you to approve.</li><li>We send an invoice, and you pay by bank transfer or a card payment link.</li><li>We deliver to one address, with a card carrying your message if you want one.</li></ol></section>`;
+function form(esc, need = 'unsure') {
+  const opt = (v, t) => `<label><input type="radio" name="cgNeed" value="${v}"${v === need ? ' checked' : ''}><span>${t}</span></label>`;
+  return `${/* the fields have no name (the radios need one to act as a group) and the form never submits, so nothing typed can reach the address bar */''}<form class="cg-form" id="cgForm" novalidate onsubmit="return false">
+        <div class="cg-w"><label class="cg-l" for="cgOrg">Company or team <span>(required)</span></label><input type="text" id="cgOrg" maxlength="100" autocomplete="organization" required aria-describedby="cgErr"><p class="cg-hint cg-err" id="cgErr" role="alert" hidden>Please add your company or team name.</p></div>
+        <fieldset class="cg-w"><legend>What do you need</legend><div class="cg-opts">${opt('stock', 'From stock')}${opt('custom', 'Our own design')}${opt('unsure', 'Not sure yet')}</div></fieldset>
+        <div><label class="cg-l" for="cgQty">How many pieces <span>(optional)</span></label><input type="text" inputmode="numeric" id="cgQty" maxlength="12" autocomplete="off" aria-describedby="cgN50 cgN10"><p class="cg-hint" id="cgN50" hidden>Custom designs start at 50 pieces.</p><p class="cg-hint" id="cgN10" hidden>Company prices start at 10 pieces. For fewer, <a href="/shop/">order from the shop</a>.</p></div>
+        <div><label class="cg-l" for="cgDate">Needed by <span>(optional)</span></label><input type="date" id="cgDate"></div>
+        <div class="cg-w"><label class="cg-l" for="cgFor">What is it for <span>(optional)</span></label><input type="text" id="cgFor" maxlength="200" autocomplete="off"></div>
+        <div class="cg-w"><div class="cg-send"><button type="button" class="cg-b" data-cg="whatsapp">Send on WhatsApp</button><button type="button" class="cg-b cg-o" data-cg="email">Send by email</button></div><p class="cg-hint">This opens your own WhatsApp or email with the message ready to send.</p></div>
+      </form>`;
+}
 function page({ SITE, esc, HEROES, founding, news, WA }) {
   const P = prices(founding, news), canonical = `${SITE}/${SLUG}/`;
   const jsonld = [
@@ -100,29 +113,21 @@ function page({ SITE, esc, HEROES, founding, news, WA }) {
   ];
   const line = n => `<b>AED ${company(n)}</b> each from 10 pieces. Normal price AED ${n}.`;
   const card = (href, img, alt, h, use, rows) => `<a class="cg-card" href="${href}"><img src="/assets/preorder/${img}-720.webp" srcset="/assets/preorder/${img}-480.webp 480w, /assets/preorder/${img}-720.webp 720w" sizes="(min-width:700px) 350px, 100vw" width="720" height="900" alt="${esc(alt)}" loading="lazy" decoding="async"><span><h3>${h}</h3><span class="cg-p">${use}</span>${rows.map(r => `<span class="cg-p">${r}</span>`).join('')}</span></a>`;
-  const opt = (v, t, on) => `<label><input type="radio" name="cgNeed" value="${v}"${on ? ' checked' : ''}><span>${t}</span></label>`;
   const bodyHtml = `${CSS}${HEROES.house(SLUG, { h1: esc(T.h1), line: esc(T.lede), crumbs: `<a href="/">Home</a> &rsaquo; <span>${esc(T.h1)}</span>`, free: false,
     after: `<div class="cg-btns"><a class="cg-b" href="#quote">Get a quote</a><a class="cg-b cg-o" href="${WA}" target="_blank" rel="noopener" data-track="company_quote_open">Message us on WhatsApp</a></div>` })}
   <main>
     <div class="cg cg-two">
       <section class="cg-box"><h2>From stock</h2><ul><li>From 10 pieces in total. Mix designs, fits and sizes.</li><li>10% off each piece.</li><li>Free delivery in the UAE. If your payment reaches us by 2 pm, Monday to Saturday, it arrives the next working day.</li></ul></section>
-      <section class="cg-box"><h2>Your own design</h2><ul><li>From 50 pieces.</li><li>We design it with you, with your logo or an artwork made for your team.</li><li>Ready to send 3 weeks after you confirm the order: design and sizes approved, and payment made as agreed in the quote.</li><li>Priced for your order. We send a written quote first.</li></ul></section>
+      <section class="cg-box"><h2>Your own design</h2><ul><li>From 50 pieces.</li><li>We design it with you, with your logo or an artwork made for your team.</li><li>Ready to send 3 weeks after you confirm the order: design and sizes approved, and payment made as agreed in the quote.</li><li>Priced for your order. We send a written quote first.</li><li><a href="/custom-t-shirts/" style="color:#3B2F5C">More about custom T-shirts</a></li></ul></section>
     </div>
     <section class="cg"><h2>What teams can choose</h2><div class="cg-three">
       ${card('/polos/', 'pm-the-sahel-polo-01-front', 'Model wearing the Sahel Polo in Black, front view', 'Polos', 'For the office and client days.', [line(P.polo), 'A men&rsquo;s cut.'])}
       ${card('/t-shirts/', 'pm-khor-fakkan-bay-tee-super-oversized-02-back', 'Model wearing the Khor Fakkan Bay Tee, the bay printed across the back', 'T-shirts', 'For team days and welcome gifts.', [line(P.tee), 'The Shams Tee, with our mark embroidered on the chest: ' + line(P.shams), 'Unisex.'])}
       ${card('/hoodies/', 'pm-ras-al-khor-hoodie-02-back', 'Model wearing the Ras Al Khor Hoodie, flamingos printed on the lower back', 'Hoodies', 'For winter trips and year-end gifts.', [line(P.hoodie), 'Unisex.'])}
     </div><p class="cg-note"><a href="/size-guide/">Sizes S to XL</a>. We hold small runs of each design, so for larger orders we may suggest a mix of designs. We confirm every design and size before you pay.</p></section>
-    <section class="cg cg-n"><h2>How it works</h2><ol class="cg-steps"><li>Tell us what you need: how many pieces, the date and what it is for.</li><li>We reply with a written quote. For a custom design, we also send the artwork for you to approve.</li><li>We send an invoice, and you pay by bank transfer or a card payment link.</li><li>We deliver to one address, with a card carrying your message if you want one.</li></ol></section>
+    ${HOW}
     <section class="cg cg-n" id="quote"><h2>Get a quote</h2>
-      ${/* the fields have no name (the radios need one to act as a group) and the form never submits, so nothing typed can reach the address bar */''}<form class="cg-form" id="cgForm" novalidate onsubmit="return false">
-        <div class="cg-w"><label class="cg-l" for="cgOrg">Company or team <span>(required)</span></label><input type="text" id="cgOrg" maxlength="100" autocomplete="organization" required aria-describedby="cgErr"><p class="cg-hint cg-err" id="cgErr" role="alert" hidden>Please add your company or team name.</p></div>
-        <fieldset class="cg-w"><legend>What do you need</legend><div class="cg-opts">${opt('stock', 'From stock')}${opt('custom', 'Our own design')}${opt('unsure', 'Not sure yet', true)}</div></fieldset>
-        <div><label class="cg-l" for="cgQty">How many pieces <span>(optional)</span></label><input type="text" inputmode="numeric" id="cgQty" maxlength="12" autocomplete="off" aria-describedby="cgN50 cgN10"><p class="cg-hint" id="cgN50" hidden>Custom designs start at 50 pieces.</p><p class="cg-hint" id="cgN10" hidden>Company prices start at 10 pieces. For fewer, <a href="/shop/">order from the shop</a>.</p></div>
-        <div><label class="cg-l" for="cgDate">Needed by <span>(optional)</span></label><input type="date" id="cgDate"></div>
-        <div class="cg-w"><label class="cg-l" for="cgFor">What is it for <span>(optional)</span></label><input type="text" id="cgFor" maxlength="200" autocomplete="off"></div>
-        <div class="cg-w"><div class="cg-send"><button type="button" class="cg-b" data-cg="whatsapp">Send on WhatsApp</button><button type="button" class="cg-b cg-o" data-cg="email">Send by email</button></div><p class="cg-hint">This opens your own WhatsApp or email with the message ready to send.</p></div>
-      </form></section>
+      ${form(esc)}</section>
     <section class="faq"><h2>Questions</h2>${FAQS.map(q => `<details><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join('')}</section>
     <p class="cg-end">Designed in the UAE. Made in Pakistan.</p>
     <nav class="catnav" aria-label="Related"><a href="/gifts/"><b>Gifts</b></a><a href="/polos/"><b>Polos</b></a><a href="/hoodies/"><b>Hoodies</b></a><a href="/t-shirts/"><b>T-shirts</b></a></nav>
@@ -134,4 +139,60 @@ function page({ SITE, esc, HEROES, founding, news, WA }) {
 const LINK_CSS = 'style="margin:18px auto 0;font-size:15px;line-height:1.6"';
 const gifts = `<p class="co-line" ${LINK_CSS}>Buying for a team? <a href="/${SLUG}/" style="color:#3B2F5C">From 10 pieces, each one is 10% off.</a></p>`;
 const quiet = `<p class="co-line" ${LINK_CSS}><a href="/${SLUG}/" style="color:#3B2F5C">Company and team orders</a></p>`;
-module.exports = { SLUG, T, FAQS, page, prices, onePrice, company, gifts, quiet };
+/* /polos/ and /t-shirts/ name both pages (r208) */
+const both = quiet.replace('</p>', ` &middot; <a href="/custom-t-shirts/" style="color:#3B2F5C">Custom T-shirts from 50 pieces</a></p>`);
+/* ---- /custom-t-shirts/ (r208, 29 Dec 2026, Faheem): custom orders from 50 pieces. The same steps, form and event as above. ---- */
+const C = {
+  SLUG: 'custom-t-shirts',
+  title: 'Custom T-Shirts Dubai & UAE for Teams, from 50 Pieces',
+  desc: 'Custom t-shirts, polos and hoodies for teams, runs and events in the UAE. We design them with you, printed or embroidered. From 50 pieces, in about 3 weeks.',
+  h1: 'Custom T-shirts for your team, from 50 pieces',
+  first: 'We design and make custom T-shirts, polos and hoodies for companies, clubs and events in the UAE, from 50 pieces. They are ready to send 3 weeks after you confirm the order. We do not print single shirts.'
+};
+const C_FAQS = [
+  ['What is the minimum order?', '50 pieces for your own design. For fewer, you can choose pieces from stock, from 10 pieces.'],
+  ['How long does it take?', 'Your order is ready to send 3 weeks after you confirm it: design and sizes approved, and payment made as agreed in the quote.'],
+  ['Can you use our logo?', 'Yes. Send us your logo and we place it in the design with you. You approve the artwork before we make anything.'],
+  ['What sizes do you make?', 'S to XL. Tell us how many of each size you need, and we confirm them in the quote. Custom pieces are made for you, so we only replace them if something is wrong with them.'],
+  ['How much does it cost?', 'Priced for your order. We send a written quote first.']
+];
+const C_CSS = `<style>
+html body.ls-page main .cg-first{margin:18px auto 0;font:500 var(--h-lead)/1.6 Archivo,SB Fallback,system-ui,sans-serif;color:var(--h-ink)}
+.cg-four{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}@media(max-width:599px){html body.ls-page main .cg-four h3{font-size:15px!important;letter-spacing:.02em}.cg-four .cg-card>span{padding:12px 12px 14px}}
+@media(min-width:800px){.cg-four{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}}
+@media(max-width:599px){html body .ho[data-ho="custom-t-shirts"]{height:470px}}
+</style>`;
+function customPage({ SITE, esc, HEROES, WA }) {
+  const canonical = `${SITE}/${C.SLUG}/`;
+  const jsonld = [
+    { '@context': 'https://schema.org', '@type': 'WebPage', name: C.h1, description: C.desc, url: canonical },
+    { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: C.h1, item: canonical }] },
+    { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: C_FAQS.map(q => ({ '@type': 'Question', name: q[0], acceptedAnswer: { '@type': 'Answer', text: q[1] } })) }
+  ];
+  const card = (href, img, alt, h, use) => `<a class="cg-card" href="${href}"><img src="/assets/preorder/${img}-720.webp" srcset="/assets/preorder/${img}-480.webp 480w, /assets/preorder/${img}-720.webp 720w" sizes="(min-width:800px) 260px, 50vw" width="720" height="900" alt="${esc(alt)}" loading="lazy" decoding="async"><span><h3>${h}</h3><span class="cg-p">${use}</span></span></a>`;
+  const bodyHtml = `${CSS.split('data-ho="corporate-gifts"').join(`data-ho="${C.SLUG}"`)}${C_CSS}${HEROES.house(C.SLUG, { h1: esc(C.h1), crumbs: `<a href="/">Home</a> &rsaquo; <span>${esc(C.h1)}</span>`, free: false,
+    after: `<div class="cg-btns"><a class="cg-b" href="#quote">Get a quote</a><a class="cg-b cg-o" href="${WA}" target="_blank" rel="noopener" data-track="company_quote_open">Message us on WhatsApp</a></div>` })}
+  <main>
+    <p class="cg-first">${esc(C.first)}</p>
+    <section class="cg"><h2>What we can make</h2><div class="cg-four">
+      ${card('/t-shirts/', 'pm-khor-fakkan-bay-tee-super-oversized-02-back', 'Model wearing the Khor Fakkan Bay Tee, the bay printed across the back', 'T-shirts', 'Cotton, for team days and events.')}
+      ${card('/polos/', 'pm-the-sahel-polo-01-front', 'Model wearing the Sahel Polo in Black, front view', 'Polos', 'Cotton piqu&eacute;, for the office and client days.')}
+      ${card('/hoodies/', 'pm-ras-al-khor-hoodie-02-back', 'Model wearing the Ras Al Khor Hoodie, flamingos printed on the lower back', 'Hoodies', 'Cotton fleece, for winter trips and evenings.')}
+      ${card('/activewear/', 'pm2-sahra-trail-kit-01-lunge', 'Runner stretching in the Sahra Trail Tee and 2-in-1 Short', 'Running tees', 'A light, stretchy knit, for clubs and race days.')}
+    </div><p class="cg-note">The photos show pieces from our own range.</p></section>
+    <div class="cg cg-two">
+      <section class="cg-box"><h2>Print</h2><p class="cg-p">We print the artwork straight into the cotton, so it moves with the cloth. It suits large designs and many colours, such as a full back.</p></section>
+      <section class="cg-box"><h2>Embroidery</h2><p class="cg-p">We stitch the design in thread, so it sits slightly raised on the cloth. It suits a logo on the chest, and it is what we use on our own polos.</p></section>
+    </div>
+    <p class="cg cg-note cg-few">Need fewer than 50? <a href="/${SLUG}/">Choose from stock, from 10 pieces, with 10% off each piece.</a></p>
+    ${HOW}
+    <section class="cg cg-n" id="quote"><h2>Get a quote</h2>
+      ${form(esc, 'custom')}</section>
+    <section class="faq"><h2>Questions</h2>${C_FAQS.map(q => `<details><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join('')}</section>
+    <p class="cg-end">Designed in the UAE. Made in Pakistan.</p>
+    <nav class="catnav" aria-label="Related"><a href="/${SLUG}/"><b>Company orders</b></a><a href="/t-shirts/"><b>T-shirts</b></a><a href="/polos/"><b>Polos</b></a><a href="/hoodies/"><b>Hoodies</b></a></nav>
+  </main>
+  <script src="/assets/sahra-quote.js" defer></script>`;
+  return { title: C.title, desc: C.desc, canonical, jsonld, bodyHtml, image: `${SITE}/shirts/alquaa-dune-back.jpg`, bodyClass: 'buy-page ls-page' };
+}
+module.exports = { SLUG, T, FAQS, C, C_FAQS, both, customPage, page, prices, onePrice, company, gifts, quiet };

@@ -179,5 +179,7 @@
     "words": "bottom",
     "kicker": "Company orders",
     "alt": "Model wearing the Sahra Polo in sand, the mark embroidered on the chest"
-  }
+  },
+  "custom-t-shirts": {"src": "assets/preorder/pm-shams-tee-regular-06-front-1200.webp", "my": 0, "dy": 0.1, "mpos": "50% 0", "dpos": "50% 10%", "words": "bottom", "kicker": "Company orders", "alt": "Model wearing the Shams Tee, the mark embroidered on the chest"},
+  "what-to-wear-desert-safari": {"src": "shirts/emptyquarter-model-front.jpg", "my": 0.05, "dy": 0.05, "mpos": "50% 0", "dpos": "50% 20%", "words": "bottom", "kicker": "Guide · Desert", "alt": "Model wearing the Empty Quarter tee on the dunes, the dunes embroidered on the chest"}
 }

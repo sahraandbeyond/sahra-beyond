@@ -1,6 +1,6 @@
-/* sahra-quote.js: the quote form on /corporate-gifts/ (r206, 28 Dec 2026).
+/* sahra-quote.js: the quote form on /corporate-gifts/ (r206, 28 Dec 2026) and /custom-t-shirts/ (r208).
    It writes the answers into a WhatsApp message or an email and opens the visitor's own app. Nothing is sent or stored here.
-   Analytics gets one event, company_quote, with three fixed words (how, what, a quantity band): never the company, the date
+   Analytics gets one event, company_quote, with four fixed words (which page, how, what, a quantity band): never the company, the date
    or anything typed. The send controls are buttons and not links, because GA4 records the address of a clicked link, and
    that address holds the message. */
 (function () {
@@ -30,8 +30,10 @@
     var t = S[lang === 'ar' ? 'ar' : 'en'], m = message(a, lang);
     return via === 'email' ? 'mailto:' + MAIL + '?subject=' + encodeURIComponent(t.sub + ': ' + clean(a.org)) + '&body=' + encodeURIComponent(m.replace(/\n/g, '\r\n')) : WA + '?text=' + encodeURIComponent(m);
   }
-  function event(via, a) { return { via: via === 'email' ? 'email' : 'whatsapp', need: /^(stock|custom)$/.test(a.need) ? a.need : 'unsure', qty_band: band(a.qty), transport_type: 'beacon' }; }
-  if (typeof module !== 'undefined' && module.exports) { module.exports = { message: message, link: link, event: event, note: note, band: band }; return; }
+  /* which of the two pages: one of two fixed words, never the address itself */
+  function pageOf(p) { return /\/custom-t-shirts(\/|$)/.test(String(p || '')) ? 'custom-t-shirts' : 'corporate-gifts'; }
+  function event(via, a, p) { return { page: pageOf(p), via: via === 'email' ? 'email' : 'whatsapp', need: /^(stock|custom)$/.test(a.need) ? a.need : 'unsure', qty_band: band(a.qty), transport_type: 'beacon' }; }
+  if (typeof module !== 'undefined' && module.exports) { module.exports = { message: message, link: link, event: event, pageOf: pageOf, note: note, band: band }; return; }
 
   var form = document.getElementById('cgForm'); if (!form) return;
   var $ = function (id) { return document.getElementById(id); };
@@ -45,7 +47,7 @@
     var b = e.target.closest && e.target.closest('button[data-cg]'); if (!b) return;
     var a = answers(), via = b.getAttribute('data-cg');
     if (!clean(a.org)) { bad(true); org.focus(); return; }
-    try { if (window.track) window.track('company_quote', event(via, a)); } catch (x) {}
+    try { if (window.track) window.track('company_quote', event(via, a, location.pathname)); } catch (x) {}
     var url = link(via, a, lang);
     if (via === 'email') { location.href = url; return; }
     var w = window.open(url, '_blank'); if (w) { try { w.opener = null; } catch (x) {} } else location.href = url;   /* an app's own browser may refuse a new tab */

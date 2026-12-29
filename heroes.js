@@ -165,7 +165,7 @@ function freeStrip(slug) {
 /* the opener for one page: h1 is HTML, line and crumbs are optional HTML */
 /* kickerHtml: a kicker with markup of its own (the Two Ridges range mark beside "Sahra Trail") */
 /* after: HTML under the line; free: false leaves out the free-tote strip (r206, /corporate-gifts/) */
-function house(slug, { h1, line = '', crumbs = '', id = 'hoH', kickerHtml = '', after = '', free = true }) {
+function house(slug, { h1, line = '', crumbs = '', id = 'hoH', kickerHtml = '', after = '', under = '', free = true }) {
   const o = OPEN[slug]; if (!o) return '';
   const k = key(slug);
   return `${HOUSE_CSS}
@@ -173,7 +173,7 @@ function house(slug, { h1, line = '', crumbs = '', id = 'hoH', kickerHtml = '', 
     <picture><source media="(max-width:599px)" srcset="/assets/open/${k}-m-780.webp" width="780" height="936"><img src="/assets/open/${k}-720.webp" srcset="/assets/open/${k}-720.webp 720w, /assets/open/${k}-1076.webp 1076w" sizes="(min-width:600px) 62vw, 100vw" width="1076" height="1345" alt="${escA(o.alt)}" fetchpriority="high" decoding="async"></picture>
     <div class="ho-t">${crumbs ? `<nav class="ho-c" aria-label="Breadcrumb">${crumbs}</nav>` : ''}<p class="ho-k">${kickerHtml || escA(o.kicker)}</p><h1 id="${id}">${h1}</h1>${line ? `<p class="ho-d">${line}</p>` : ''}${after}</div>
   </section>
-  ${free ? freeStrip(slug) : ''}`;
+  ${under}${free ? freeStrip(slug) : ''}`;
 }
 /* a listing page built with the old .loc-hero block: lift its breadcrumb, title and line into the house opener */
 function applyHouse(slug, bodyHtml) {
@@ -182,7 +182,9 @@ function applyHouse(slug, bodyHtml) {
   const h1 = (/<h1[^>]*>([\s\S]*?)<\/h1>/.exec(sec) || [])[1]; if (!h1) return bodyHtml;
   const crumbs = (/<nav class="crumbs"[^>]*>([\s\S]*?)<\/nav>/.exec(sec) || [])[1] || '';
   const line = (/<p class="lede"[^>]*>([\s\S]*?)<\/p>/.exec(sec) || [])[1] || '';
-  return bodyHtml.replace(sec, house(slug, { h1: /</.test(h1) ? h1 : h1.replace(/\bT-Shirts\b/g, '<span style="white-space:nowrap">T-Shirts</span>'), line, crumbs }));
+  /* r208: text between <!--under--> marks sits directly under the opener, before the free-tote strip */
+  const u = /<!--under-->([\s\S]*?)<!--\/under-->/.exec(bodyHtml); if (u) bodyHtml = bodyHtml.replace(u[0], '');
+  return bodyHtml.replace(sec, () => house(slug, { under: u ? u[1] : '', h1: /</.test(h1) ? h1 : h1.replace(/\bT-Shirts\b/g, '<span style="white-space:nowrap">T-Shirts</span>'), line, crumbs }));
 }
 const applyOld = apply;
 module.exports = { HERO, OPEN, apply: (slug, bodyHtml) => OPEN[slug] ? applyHouse(slug, bodyHtml) : applyOld(slug, bodyHtml), house, key };

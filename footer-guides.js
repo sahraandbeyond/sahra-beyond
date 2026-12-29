@@ -18,6 +18,7 @@ const GUIDES = [
   ['/fujairah-beaches/', 'Fujairah beaches'],
   ['/snorkeling/', 'Snorkeling'],
   ['/desert-safari/', 'Desert safari'],
+  ['/what-to-wear-desert-safari/', 'What to wear on a desert safari'],   /* r208 (29 Dec 2026) */
   ['/family-friendly-outdoors/', 'Family-friendly'],
   ['/outdoor-things-to-do/', 'Things to do']
 ];
@@ -45,6 +46,7 @@ const SHOP_LINKS = [
   ['/christmas-gifts/', 'New Year gifts'],   /* until 1 Jan 2027 (gift-season.js) */
   ['/gifts/', 'Gift ideas'],
   ['/corporate-gifts/', 'Company orders'],   /* r206 (28 Dec 2026) */
+  ['/custom-t-shirts/', 'Custom T-shirts'],   /* r208 */
   ['/under-150/', 'Under AED 150'],
   ['/trail/', 'Sahra Trail'],
   ['/sahel/', 'Beach and coast t-shirts'],

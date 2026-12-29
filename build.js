@@ -531,6 +531,7 @@ const NOTOP_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" s
 function notOperator(kind, wrap) {
   const text = kind === 'hike'
     ? '<b>We make clothes, not trips.</b> Sahra Trail is the activewear line of Sahra &amp; Beyond, a UAE clothing brand. These route notes are free. We don&rsquo;t organise, guide or book hikes, tours or transport.'
+    : kind === 'safari' ? '<b>We make clothes, not trips.</b> Sahra &amp; Beyond is a UAE clothing brand, and this is a free guide. We don&rsquo;t run, sell or book safaris, tours or transport.'
     : '<b>We make clothes, not trips.</b> Sahra &amp; Beyond is a UAE clothing brand, and this is a free guide to places that inspire our designs. We don&rsquo;t run, sell or book tours, trips or transport; any prices here are charged by the sites and operators named.';
   const band = `${NOTOP_CSS}<aside class="sb-notop" role="note" aria-label="About Sahra &amp; Beyond">${NOTOP_ICON}<p>${text} <a href="/shop/" data-track="notop_shop">See the clothes &rarr;</a></p></aside>`;
   return wrap ? `<div class="sb-notop-w">${band}</div>` : band;
@@ -1212,6 +1213,7 @@ function navKeyFor(slug) {
 }
 const HEROES = require('./heroes.js');
 const CORP = require('./corporate-page.js');
+const SAFARI = require('./safari-wear.js'), RANGE = require('./range.js');   /* r208 */
 /* 10 Nov 2026 (site scorecard, navigation 5.6 of 10: on a phone nothing showed the range until the menu was opened;
    Faheem: "Phone category row"). A row of category links under the header, phones only, on the listing and guide pages
    (body class buy-page). Not on product pages, the question pages or the range pages, which have their own way in. */
@@ -1662,7 +1664,8 @@ const renderLocationPage = l => {
   /* r199 (21 Dec 2026, SEO plan): every guide links the shop page for its emirate, so the guides' search weight reaches it */
   const EM_PAGE = [['Dubai', 'dubai'], ['Abu Dhabi', 'abu-dhabi'], ['Sharjah', 'sharjah'], ['Ras Al Khaimah', 'ras-al-khaimah'], ['Fujairah', 'fujairah']].find(e => String(l.emirate || '').indexOf(e[0]) === 0);
   const emLink = EM_PAGE && !/&|,/.test(l.emirate) ? `<p class="em-shop" style="max-width:760px;margin:22px auto 8px;padding:0 20px;font:16px/1.5 Archivo,SB Fallback,system-ui,sans-serif">More from ${esc(EM_PAGE[0])}: <a href="/${EM_PAGE[1]}/">${esc(EM_PAGE[0])} t-shirts and hoodies</a></p>` : '';
-  const mainHtml = emLink && r.main.lastIndexOf('</main>') > 0 ? r.main.slice(0, r.main.lastIndexOf('</main>')) + emLink + r.main.slice(r.main.lastIndexOf('</main>')) : r.main + emLink;
+  const under = (/^(liwa|empty-quarter)$/.test(l.id) ? SAFARI.link.replace('margin:18px auto', 'margin:22px auto 8px;padding:0 20px') : '') + emLink;   /* r208 */
+  const mainHtml = under && r.main.lastIndexOf('</main>') > 0 ? r.main.slice(0, r.main.lastIndexOf('</main>')) + under + r.main.slice(r.main.lastIndexOf('</main>')) : r.main + under;
   const body = r.hero + notOperator('guide', true) + mainHtml + PLACES.clientScript(l, PLACE_CTX, packItems);
   const draft = !!l.draft;
   write(`${draft ? '_drafts/' : ''}locations/${l.id}/index.html`, shell({ activeNav: 'places', title, desc, canonical, jsonld, bodyHtml: body, image: ogImage, bodyClass: 'lg-page', noindex: draft }));
@@ -2426,6 +2429,7 @@ LANDINGS.forEach(L => {
     ${/* r197 (17 Dec 2026, 18 Dec handoff; Faheem chose "Trail on hubs"): the hiking, wadi and mountain hubs name the running
        and trail wear, as the mountain and wadi place guides do (names only, no claims: the Sahra Trail rule) */
       /^(hiking|wadis|mountain-escapes|hatta-guide)$/.test(L.slug) ? `<nav class="hub-tw" aria-label="Running and trail wear"><h2>What to wear on the trail</h2><p>Running and trail wear designed in the UAE, from Sahra Trail.</p><div><a href="/products/sahra-trail-tee/">Sahra Trail Tee &rarr;</a><a href="/products/sahra-trail-2-in-1-short/">2-in-1 Running Shorts &rarr;</a><a href="/products/sahra-trail-kit/">The Kit &rarr;</a><a href="/activewear/">All activewear &rarr;</a></div></nav><style>.hub-tw{margin:22px 0}.hub-tw p{margin:0 0 10px;font-size:15px;line-height:1.5;color:#444F52}.hub-tw div{display:flex;flex-wrap:wrap;gap:8px}.hub-tw a{display:inline-block;padding:9px 14px;border:1px solid rgba(17,26,31,.18);background:#fff;color:#111A1F;font-size:14px;text-decoration:none}.hub-tw a:hover{border-color:#3B2F5C}</style>` : ''}
+    ${/^(desert-safari|camping)$/.test(L.slug) ? SAFARI.link : ''}
     ${sectionsHtml}
     ${IG.railHtml(IG.forGuide('/' + L.slug + '/'), { title: 'From our Instagram' })}
     ${Array.isArray(L.related) && L.related.length ? `<section class="guide-sec"><h2>Related guides</h2><nav class="catnav" aria-label="Related guides">${L.related.map(r => `<a href="${r[0]}"><b>${esc(r[1])}</b><span>${esc(r[2] || '')}</span></a>`).join('')}</nav></section>` : ''}
@@ -2528,7 +2532,7 @@ function contactWays() {
       <div class="ab-mark">${markSvg}</div>
       <p class="ab-eyebrow ab-copy c1">Sahra &amp; Beyond</p>
       <h1 class="ab-copy c2">${CAMPAIGN}</h1>
-      <p class="lede ab-copy c3">Sahra means desert. Beyond is everything the Emirates hold once the tarmac ends &mdash; the dark-sky south, the first dunes of the Empty Quarter, the red rock of the Hajar. We put those places on heavyweight cotton &mdash; and tell you exactly where to find them.</p>
+      <p class="lede ab-copy c3">Sahra &amp; Beyond is a local, homegrown clothing brand from the UAE. Sahra means desert. Beyond is everything the Emirates hold once the tarmac ends &mdash; the dark-sky south, the first dunes of the Empty Quarter, the red rock of the Hajar. We put those places on heavyweight cotton &mdash; and tell you exactly where to find them.</p>
       <p class="ab-copy c4"><a class="ab-cta" href="/shop/">See the collection &rarr;</a></p>
     </div>
   </section>
@@ -2541,10 +2545,17 @@ function contactWays() {
     </div></section>
 
     <section class="guide-sec"><h2>The places</h2><div class="content">
-      <p>Three landscapes, three designs. Each one names its place, and every product page carries the coordinates &mdash; so the shirt is a pin on a map as much as a graphic.</p>
+      <p>The brand began with three places: Al Quaa, Liwa and Wadi Naqab.</p>
+      <p>The range now also draws on ${esc(RANGE.and([...new Set(RANGE.tees().concat(RANGE.hoodies()).map(d => d.place).filter(p => p && !['Al Quaa', 'Liwa', 'Wadi Naqab'].includes(p)))]))}.</p>
     </div>
       <div class="ab-places">
       ${placeCards}
+      </div>
+    </section>
+
+    ${/* r208 (29 Dec 2026, Faheem: "Update it to the current range: tees, polos, hoodies and Sahra Trail activewear, from the products data"): range.js */''}<section class="guide-sec"><h2>What we make</h2>
+      <div class="ab-facts">
+        ${[['T-shirts', '/t-shirts/', RANGE.tees()], ['Polos', '/polos/', RANGE.polos()], ['Hoodies', '/hoodies/', RANGE.hoodies()], ['Sahra Trail activewear', '/activewear/', RANGE.trail()]].map(([h, u, l]) => `<div class="ab-fact"><b><a href="${u}" style="color:inherit">${h}</a></b><p>${esc(RANGE.and(l.map(d => d.name)))}.</p></div>`).join('\n        ')}
       </div>
     </section>
 
@@ -2552,8 +2563,8 @@ function contactWays() {
       <p>Heavyweight cotton, because a shirt for the outdoors has to hold its shape through a long day and a lot of washes.</p>
     </div>
       <div class="ab-facts">
-        <div class="ab-fact"><b>The cloth</b><p>Heavyweight combed ring-spun cotton for the tees, cotton piqu&eacute; for the polo. Pre-washed, cut in two fits &mdash; Regular and Oversized.</p></div>
-        <div class="ab-fact"><b>The artwork</b><p>Al Quaa and the Hajar are printed direct-to-garment, so the graphic sits in the cotton rather than on top of it. The Empty Quarter and the polo are embroidered &mdash; thread, not ink.</p></div>
+        <div class="ab-fact"><b>The cloth</b><p>Combed ring-spun cotton for the tees, cotton piqu&eacute; for the polos, cotton fleece for the hoodies and a light, stretchy knit for Sahra Trail. The tees come in Regular, Relaxed, Oversized and Super Oversized fits, depending on the design.</p></div>
+        <div class="ab-fact"><b>The artwork</b><p>Al Quaa and the Hajar are printed direct-to-garment, so the graphic sits in the cotton rather than on top of it. The Empty Quarter tee, the Shams Tee and both polos are embroidered.</p></div>
         <div class="ab-fact"><b>The details</b><p>Collar labels are printed, not sewn in, so there is nothing to scratch. The mark on every chest is embroidered.</p></div>
         <div class="ab-fact"><b>Founding Edition</b><p>The three tees and the Sahra Polo the brand began with, each drawn from a real place.</p></div>
       </div>
@@ -3178,7 +3189,7 @@ body.tote-page main{max-width:1180px}
       Object.fromEntries(require('./preorder-page.js').products().filter(p => p.place && !p.own && require('./preorder-page.js').primary(p)).map(p => [p.place[1], { name: p.name.replace(/&amp;/g, '&'), url: '/products/' + p.handle + '/' }]))), hikes: fs.readdirSync(path.join(ROOT, 'content/hikes')).filter(f => f.endsWith('.json')).map(f => JSON.parse(fs.readFileSync(path.join(ROOT, 'content/hikes', f), 'utf8'))).map(h => ({ slug: h.slug, name: h.name, grade: h.grade, lat: h.trailhead.lat, lng: h.trailhead.lng })) })}
     ${secs}
     ${restHtml}
-    <section class="guide-sec" id="guides"><h2>Guides that pull these places together</h2><nav class="catnav" aria-label="Guides">${FG.GUIDES.filter(g => g[0] !== '/places/').map(g => `<a href="${g[0]}"><b>${esc(g[1])}</b><span>${esc((LANDINGS.find(L => '/' + L.slug + '/' === g[0]) || {}).desc ? (LANDINGS.find(L => '/' + L.slug + '/' === g[0]).pick || []).length + ' places' : '')}</span></a>`).join('')}</nav></section>
+    <section class="guide-sec" id="guides"><h2>Guides that pull these places together</h2><nav class="catnav" aria-label="Guides">${FG.GUIDES.filter(g => g[0] !== '/places/' && g[0] !== '/what-to-wear-desert-safari/').map(g => `<a href="${g[0]}"><b>${esc(g[1])}</b><span>${esc((LANDINGS.find(L => '/' + L.slug + '/' === g[0]) || {}).desc ? (LANDINGS.find(L => '/' + L.slug + '/' === g[0]).pick || []).length + ' places' : '')}</span></a>`).join('')}</nav></section>
     ${shopBlock(null)}
     <p class="back" style="margin-top:26px"><a href="/">&larr; Back to Sahra &amp; Beyond</a></p>
   </main>${PLACES.hubScript()}`;
@@ -3282,28 +3293,32 @@ GS.retire();   /* from 2 Jan 2027: the redirect in vercel.json, and no built /ch
 const COMMERCE = [
   {
     slug: 't-shirts', emoji: '◈', cat: 'Dunes',
-    lede: 'Graphic tees from real UAE places · Heavyweight cotton · Regular or Oversized',
+    lede: 'Graphic tees from real UAE places · Heavyweight cotton · Regular to Super Oversized',
+    under: () => RANGE.teeLine(),   /* r208 (29 Dec 2026, Faheem): the first lines, counted from the products (range.js) */
     /* 23 Oct 2026 (site review): the Sahel tees, as their own cards (preorder-page.js) */
     newList: () => require('./preorder-page.js').pickNew(p => require('./preorder-page.js').isTee(p), true), newFits: true,
     items: ["al-quaa-galaxy-regular", "al-quaa-galaxy-oversized", "hajar-mountains-regular", "hajar-mountains-oversized", "empty-quarter-regular", "empty-quarter-oversized"],
     /* 25 Oct 2026 (Faheem: be found for "UAE t shirts"): the phrase leads the title, H1 and description; Dubai stays in the title */
     /* 24 Nov 2026 (Faheem, search): retitled for the searches Search Console shows us on page 2 or 3 for */ 
-    h1: 'UAE Graphic T-Shirts, Drawn from Real Places',
-    title: 'Graphic Tees & T-Shirts in Dubai, UAE | Sahra & Beyond',
-    desc: 'UAE t-shirts drawn from real places: the desert, the mountains and the coast. Graphic tees in three fits, from AED 139. Free next-working-day UAE delivery over AED 100.',
+    /* r208: found for "local t shirt brand" */
+    h1: 'Graphic T-Shirts by a Local UAE Brand',
+    title: 'T-Shirts in Dubai by a Local UAE Brand | Sahra & Beyond',
+    desc: RANGE.teeDesc(),
     catNav: true,
-    intro: "Most UAE t-shirts fall into two camps: airport souvenirs with a camel and a skyline, or imported fast fashion with nothing to do with this country at all. We wanted a third option — a t-shirt that means something to someone who actually lives here.\n\nEvery Sahra & Beyond t-shirt starts at a real place in the Emirates. Not a landmark you have seen on a postcard, but the places people drive out to on a Friday: one of the darkest accessible skies in the country, the edge of the Empty Quarter, a wadi in the northern mountains. Each design is original artwork, printed or embroidered on heavyweight combed ring-spun cotton.\n\nThe Founding Edition is three designs in two fits. Al Quaa Galaxy and Hajar Mountains are printed direct to garment, so the ink sits in the cotton rather than on top of it; Empty Quarter is embroidered. Each comes in a straight Regular fit or a drop-shoulder Oversized, S to XL. If you are buying in Dubai, Abu Dhabi or anywhere in the UAE, delivery is free on orders over AED 100 and arrives the next working day on orders placed by 2 pm.\n\nSahel, the Coast Edition, adds four tees, in stock now: Khor Fakkan Bay, Al Hamra Pearl Diver and Al Aqah Reef, drawn from the east coast and the Ras Al Khaimah shore, and the Shams Tee, with our mark embroidered in sand thread on the chest. Each comes in Regular and Oversized.",
+    intro: "Most UAE t-shirts fall into two camps: airport souvenirs with a camel and a skyline, or imported fast fashion with nothing to do with this country at all. We wanted a third option — a t-shirt that means something to someone who actually lives here.\n\nEvery Sahra & Beyond t-shirt starts at a real place in the Emirates. Not a landmark you have seen on a postcard, but the places people drive out to on a Friday: one of the darkest accessible skies in the country, the edge of the Empty Quarter, a wadi in the northern mountains. Each design is original artwork, printed or embroidered on heavyweight combed ring-spun cotton.\n\nThe Founding Edition is three designs in two fits. Al Quaa Galaxy and Hajar Mountains are printed direct to garment, so the ink sits in the cotton rather than on top of it; Empty Quarter is embroidered. Each comes in a straight Regular fit or a drop-shoulder Oversized, S to XL. If you are buying in Dubai, Abu Dhabi or anywhere in the UAE, delivery is free on orders over AED 100 and arrives the next working day on orders placed by 2 pm.\n\nSahel, the Coast Edition, adds five tees, in stock now: Khor Fakkan Bay, Al Hamra Pearl Diver and Al Aqah Reef, drawn from the east coast and the Ras Al Khaimah shore, the Al Qudra Lakes Tee, drawn from the lakes in the Dubai desert, and the Shams Tee, with our mark embroidered in sand thread on the chest. Khor Fakkan Bay and Al Hamra Pearl Diver come in Relaxed, Oversized and Super Oversized, Al Aqah Reef and the Shams Tee in Relaxed and Super Oversized, and Al Qudra Lakes in Oversized.",
     sections: [
       { h2: 'What makes these different from a souvenir t-shirt', body: "A souvenir shirt is designed to be recognised by a tourist. Ours are designed to be recognised by someone who has been there.\n\nThe Al Quaa design maps the Milky Way as it actually rises over one of the darkest accessible skies in the Emirates, far enough south that no city glow reaches it. The Empty Quarter design is a tonal embroidered sun over the dune ridges of Liwa. The Hajar design reduces the peaks above Wadi Naqab to contour lines. If you know the place, the design reads instantly. If you do not, it still works as a graphic." },
       { h2: 'The fabric, plainly', body: "Our cotton t-shirts are all 100% combed ring-spun cotton in a heavyweight cloth, noticeably more substantial than a standard high-street shirt, which is what gives it structure so it hangs properly instead of clinging.\n\nEvery piece has a ribbed crew neck that holds its shape, and taped collar and shoulder seams so the shirt survives washing. Printed graphics are direct-to-garment, which sits the ink into the cotton rather than laying a plastic panel across your back, so the fabric still breathes. The Al Quaa and Hajar designs pair that print with an embroidered logo, and the Empty Quarter design is embroidered throughout, with no print at all — so every piece in the range carries stitching somewhere." },
-      { h2: 'Regular and oversized fits', body: "The t-shirts are cut unisex — one cut worn by everyone, no separate men's and women's versions — in sizes S to XL, and each design comes in both a Regular and an Oversized fit. The polo is a men's cut, S to XL, in one fit. Regular is a classic straight cut that layers cleanly under a shacket or jacket. Oversized is a relaxed, wider cut with a dropped shoulder, designed to be worn on its own.\n\nFull flat-lay measurements for both fits are on our size guide." }
+      { h2: 'Four fits, from Regular to Super Oversized', body: "The t-shirts are cut unisex, with no separate men's and women's versions, in sizes S to XL. There are four fits: Regular, Relaxed, Oversized and Super Oversized. Not every design has every fit, so the name on each card says which one it is.\n\nRegular is a classic straight cut that layers cleanly under a jacket. Relaxed is a straight cut, roomy through the body. Oversized is wider, with a dropped shoulder. Super Oversized is the roomiest.\n\nThe measurements for every fit are on our size guide." }
     ],
-    related: [['/christmas-gifts/', 'New Year gifts', 'For him, for her, for the office'], ['/gifts/', 'Gifts from the UAE', 'Leaving gifts that are not touristy'], ['/matching-t-shirts/', 'Matching t-shirts', 'Any two for AED 359'], ['/embroidered-t-shirts/', 'Embroidered t-shirts', 'Stitched, not printed'], ['/hiking-t-shirts/', 'Hiking t-shirts', 'For the Hajar trails'], ['/sahel/', 'Beach and coast t-shirts', 'Sahel, the Coast Edition']],   /* r185: the new apparel pages */
+    related: [['/gifts/', 'Gifts from the UAE', 'Leaving gifts that are not touristy'], ['/matching-t-shirts/', 'Matching t-shirts', 'Any two for AED 359'], ['/embroidered-t-shirts/', 'Embroidered t-shirts', 'Stitched, not printed'], ['/hiking-t-shirts/', 'Hiking t-shirts', 'For the Hajar trails'], ['/sahel/', 'Beach and coast t-shirts', 'Sahel, the Coast Edition']],   /* r185: the new apparel pages */
     faqs: [
+      ['Which local T-shirt brands are there in the UAE?', 'Sahra & Beyond is one. We are a UAE brand, and each design is drawn from a place in the Emirates, such as Al Quaa, Liwa or Khor Fakkan.'],   /* r208 */
+      ['Are your T-shirts made in the UAE?', 'They are designed in the UAE and made in Pakistan.'],
       ['Where can I buy t-shirts in Dubai that are designed in the UAE?', 'Online, here. Sahra & Beyond is a homegrown UAE clothing brand: every design is drawn from a real place in the Emirates, from Al Qudra and Ras Al Khor in Dubai to Liwa, Khor Fakkan and Jebel Jais. Orders placed by 2 pm on a working day arrive in Dubai the next working day, free over AED 100.'],
-      ['Where can I buy UAE t-shirts online?', 'Here. Sahra & Beyond is a clothing brand designed in the UAE, and every t-shirt is drawn from a real place in the Emirates: the Al Quaa night sky, the Hajar peaks, the Liwa dunes and, in Sahel, the coast. They are cotton, sizes S to XL: the Founding Edition in Regular and Oversized fits, Sahel in Relaxed and Super Oversized, from AED 139, with next-working-day delivery across the UAE when you order by 2 pm, free on orders over AED 100.'],
+      ['Where can I buy UAE t-shirts online?', 'Here. Sahra & Beyond is a clothing brand designed in the UAE, and every t-shirt is drawn from a real place in the Emirates: the Al Quaa night sky, the Hajar peaks, the Liwa dunes and, in Sahel, the coast. They are cotton, sizes S to XL: the Founding Edition in Regular and Oversized fits, Sahel in Relaxed, Oversized and Super Oversized, from AED 139, with next-working-day delivery across the UAE when you order by 2 pm, free on orders over AED 100.'],
       ['Where do you ship?', 'We ship worldwide from the UAE. In the UAE: next-working-day delivery to all seven emirates, free on orders over AED 100 and AED 15 below that — order by 2 pm and it arrives the next working day. GCC (Saudi Arabia, Qatar, Oman, Bahrain, Kuwait): 3–5 working days, AED 50, free over AED 229. Everywhere else: 7–14 working days, AED 80. Any import duties on international orders are payable on arrival. Exact cost always appears at checkout before you pay.'],
-      ['What size should I order?', 'The tees come in S to XL, in Regular and Oversized, Relaxed and Super Oversized depending on the design; the polos come in one fit. Each piece has its own size chart and a size finder on its page, and the size guide has every chart. Returns and size exchanges within the UAE are free within 30 days.'],   /* r170 (29 Nov 2026): no line-difference note on listings */
+      ['What size should I order?', 'The tees come in S to XL, in Regular, Relaxed, Oversized or Super Oversized, depending on the design; the polos come in one fit. Each piece has its own size chart and a size finder on its page, and the size guide has every chart. Returns and size exchanges within the UAE are free within 30 days.'],   /* r170 (29 Nov 2026): no line-difference note on listings */
       ['What is the cotton, exactly?', '100% combed ring-spun cotton, with no polyester. Combing strips out the short fibres and ring-spinning twists what remains into a smoother, stronger yarn — that is where the weight and the hand come from. We describe the yarn we actually buy and make no certification claims we cannot show you.']
     ]
   },
@@ -3366,7 +3381,10 @@ const COMMERCE = [
       { h2: 'For UAE National Day', body: "For Eid Al Etihad, UAE National Day on 2 December each year, a shirt drawn from a real place in the Emirates says more than a flag print: the Al Quaa night sky, the Hajar peaks or the Liwa dunes. UAE delivery runs on working days, so order a few days before the holiday. Our National Day page has the designs side by side." }
     ],
     related: [['/christmas-gifts/', 'New Year gifts', 'For him, for her, for the office'], ['/dubai/', 'Dubai', 'Al Qudra, Ras Al Khor, the Creek'], ['/abu-dhabi/', 'Abu Dhabi', 'Liwa, Al Quaa, the Empty Quarter'], ['/sharjah/', 'Sharjah', 'Khor Fakkan Bay'], ['/gcc-delivery/', 'GCC delivery', 'Saudi Arabia, Qatar, Oman, Kuwait, Bahrain'], ['/national-day/', 'UAE National Day t-shirts', 'Eid Al Etihad, 2 December']],
+    birthday: true,   /* r208: the section with links to pieces in stock (birthdayBlock) */
     faqs: [
+      ['Is there a souvenir shop in Dubai that isn\'t touristy?', 'We are online only. Every piece is drawn from a real UAE place and arrives the next working day if you order by 2 pm.'],
+      ['What is a good pasalubong from Dubai?', `A tee from a place you visited packs flat and gets worn. Tees start at AED ${RANGE.prices(RANGE.tees())[0]}.`],
       ['What is a good leaving gift for an expat in the UAE?', 'Something tied to a specific place they know rather than a generic city souvenir. Our t-shirts are each based on a real location in the Emirates (the dark sky at Al Quaa, the dunes at Liwa, the Hajar mountains), so the gift is a memory of somewhere they have actually been.'],
       ['Can you add a card?', "Yes, for orders marked as a gift. Tick 'This is a gift' in your bag and write your message, and we write it on a card and pack it with their piece."],
       ['Can I exchange it if the size is wrong?', 'Yes. Returns and size exchanges within the UAE are free within 30 days of delivery, subject to stock, as long as the item is unworn, unwashed and still has its tags.'],
@@ -3866,7 +3884,7 @@ CATEGORIES.forEach(C => {
     ${RV.homepageBand({ compact: true })}
     ${foldsBlock(C.sections, C.foldsTitle || 'Fabric, cut and make')}
     ${Array.isArray(C.related) ? `<nav class="catnav" aria-label="Related">${C.related.map(r => `<a href="${r[0]}"><b>${esc(r[1])}</b><span>${esc(r[2] || '')}</span></a>`).join('')}</nav>` : ''}
-    ${C.slug === 'polos' ? CORP.quiet : ''}
+    ${C.slug === 'polos' ? CORP.both : ''}
     ${C.places ? `<h2 class="places-h">${esc(C.placesH || 'The places behind these tees')}</h2><nav class="catnav" aria-label="${esc(C.placesH || 'The places behind these tees')}">${C.places.map(id => locations.find(l => l.id === id)).filter(Boolean).map(l => `<a href="/locations/${l.id}/"><b>${esc(l.name)}</b><span>${esc(l.emirate)} &middot; ${esc(l.category)}</span></a>`).join('')}</nav>` : ''}
     ${Array.isArray(C.faqs) && C.faqs.length ? `<section class="faq"><h2>Frequently asked questions</h2>${C.faqs.map(q => `<details><summary>${esc(q.q)}</summary><p>${esc(q.a)}</p></details>`).join('')}</section>` : ''}
     ${newsletterBlock()}
@@ -3890,6 +3908,18 @@ const GIFT_CARD = `<section class="gcard" aria-labelledby="gcardH"><h2 id="gcard
 <style>.gcard{max-width:1100px;margin:18px auto 6px;padding:16px 18px;background:#fff;border:1px solid rgba(17,26,31,.14);box-sizing:border-box}.gcard h2{margin:0 0 6px;font:600 22px/1.15 SB Display,SB Display Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:#111A1F}.gcard p{margin:0 0 6px;font-size:15.5px;line-height:1.55;color:#111A1F}.gcard p:last-child{margin:0;color:#444F52}@media(max-width:700px){main>.gcard{margin:14px 0 4px}}</style>`;
 /* r206 (28 Dec 2026, Faheem): company and team orders, corporate-page.js */
 write(`${CORP.SLUG}/index.html`, shell(CORP.page({ SITE, esc, HEROES, WA: WA_URL, founding: PRODUCTS_ALL, news: require('./preorder-page.js').products().filter(require('./preorder-page.js').onSale) })));
+/* r208 (29 Dec 2026, Faheem): /custom-t-shirts/ (corporate-page.js) and /what-to-wear-desert-safari/ (safari-wear.js) */
+write(`${CORP.C.SLUG}/index.html`, shell(CORP.customPage({ SITE, esc, HEROES, WA: WA_URL })));
+write(`${SAFARI.SLUG}/index.html`, shell(SAFARI.page({ SITE, esc, HEROES, houseGrid, founding: PRODUCTS_ALL, hoodie: require('./preorder-page.js').products().find(p => p.handle === SAFARI.HOODIE && require('./preorder-page.js').onSale(p)), inStock: h => sizesIn(h) > 0, notOperator, newsletterBlock })));
+/* r208: "Birthday gifts for him and her" on /gifts/. One line per piece, each its own line for the Arabic mirror; a piece with no
+   size in stock (content/stock.json) leaves the list, and every name and price comes from the product. */
+const BIRTHDAY = [['For him', ['the-sahel-polo', 'liwa-falcon-hoodie-oversized', 'sahra-trail-kit']], ['For her', ['al-qudra-lakes-tee-oversized', 'al-aqah-reef-tee-super-oversized', 'ras-al-khor-hoodie-oversized']]];
+function birthdayBlock() {
+  const PO = require('./preorder-page.js'), all = PO.products().filter(PO.onSale);
+  const cols = BIRTHDAY.map(([h, l]) => [h, l.map(x => all.find(p => p.handle === x)).filter(p => p && sizesIn(p.handle) > 0)]).filter(c => c[1].length);
+  return cols.length ? `<section class="bday" aria-labelledby="bdayH"><h2 id="bdayH">Birthday gifts for him and her</h2><p>Choose a piece drawn from a place they know. Mark the order as a gift and we add a card with your message.</p><div class="bday-c">${cols.map(([h, l]) => `<div><h3>${h}</h3><ul>${l.map(p => `<li><a href="/products/${p.handle}/">${esc(String(p.plain || p.name).replace(/&amp;/g, '&').replace(/ \u2014 /, ', '))}</a> <span class="sb-price" data-handle="${p.handle}" data-aed="${p.price}">AED ${p.price}</span></li>`).join('')}</ul></div>`).join('')}</div></section>
+<style>.bday{margin:26px auto 8px}html body.ls-page .bday h2{margin:0 0 8px;font-family:SB Display,SB Display Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.04em;font-size-adjust:.44;font-weight:500;font-size:var(--h-h2)!important;line-height:1.2!important;color:var(--h-ink)}html body.ls-page .bday h3{margin:14px 0 4px;font:600 var(--h-lead)/1.3 Archivo,SB Fallback,system-ui,sans-serif;color:var(--h-ink)}html body.ls-page .bday :is(p,li){font:400 var(--h-body)/1.6 Archivo,SB Fallback,system-ui,sans-serif;color:var(--h-ink)}html body.ls-page .bday p{margin:0}.bday ul{margin:0;padding:0;list-style:none}.bday li{padding:8px 0;border-top:1px solid rgba(17,26,31,.14)}.bday li a{color:#3B2F5C;text-underline-offset:3px}.bday li .sb-price{white-space:nowrap}@media(min-width:700px){.bday-c{display:grid;grid-template-columns:1fr 1fr;gap:28px}}</style>` : '';
+}
 COMMERCE.forEach(P => {
   const canonical = `${SITE}/${P.slug}/`;
   const jsonld = [
@@ -3920,6 +3950,7 @@ COMMERCE.forEach(P => {
       <p class="lede">${P.lede ? esc(P.lede) : DESCRIPTOR.replace(/\.$/, '') + ', inspired by the landscapes of the UAE'}</p>
     </div>
   </section>
+  ${P.under ? `<!--under--><p class="ho-u">${esc(P.under())}</p><style>html body.ls-page .ho-u{max-width:820px;margin:0 auto;padding:18px 16px;font:500 17px/1.6 Archivo,SB Fallback,system-ui,sans-serif;color:#111A1F}</style><!--/under-->` : ''}
   <main>
     ${''/* 10 Nov 2026 (Stage 3): the 'Pick your place' strip on /t-shirts/ showed the three Founding tees a second time, above the grid; the grid is now the first thing under the opener */}
     ${P.catNav || Array.isArray(P.items) ? '' : `<div class="content">${paras(P.intro)}</div>`}
@@ -3929,7 +3960,7 @@ COMMERCE.forEach(P => {
       <a href="/t-shirts/regular/"><b>Regular fit</b><span>Straight cut, set shoulder</span></a>
       <a href="/t-shirts/oversized/"><b>Oversized fit</b><span>True drop shoulder</span></a>
       <a href="/polos/"><b>Polos</b><span>The Sahra Polo &middot; The Sahel Polo</span></a>
-      <a href="/hoodies/"><b>Hoodies</b><span>Two from Sahel, the Coast Edition</span></a>
+      <a href="/hoodies/"><b>Hoodies</b><span>Falcon, flamingo and coast designs</span></a>
       <a href="/activewear/"><b>Activewear</b><span>Sahra Trail</span></a>
       <a href="/mountain-t-shirts/"><b>Mountain t-shirts</b><span>The Hajar range, printed</span></a>
       <a href="/desert-t-shirts/"><b>Desert t-shirts</b><span>Liwa dunes &middot; Al Quaa night sky</span></a>
@@ -3940,6 +3971,7 @@ COMMERCE.forEach(P => {
       <a href="/ras-al-khaimah/"><b>Ras Al Khaimah</b><span>Al Hamra and the Hajar</span></a>
       <a href="/fujairah/"><b>Fujairah</b><span>Al Aqah Reef</span></a>
     </nav>` : ''}
+    ${P.birthday ? birthdayBlock() : ''}
     ${P.catNav || Array.isArray(P.items) ? `<div class="content">${paras(P.intro)}</div>` : ''}
     ${P.slug === 't-shirts' ? RV.homepageBand({ compact: true }) : ''}
     ${P.sizeTable ? sizeFinderTop() : ''}
@@ -3952,7 +3984,7 @@ COMMERCE.forEach(P => {
     ${P.gsmTable ? `<section class="guide-sec" id="gsm-table"><h2>Every t-shirt weight, compared</h2><p class="sgintent">GSM is grams per square metre &mdash; how much a square metre of the cloth weighs. It is the single most useful number on a t-shirt spec, and almost nobody selling t-shirts in the UAE explains it. Here is the whole scale.</p>${gsmTableHtml()}</section>` : ''}
     ${sectionsHtml}
     ${P.related ? `<nav class="catnav" aria-label="Related">${P.related.map(r => `<a href="${r[0]}"><b>${esc(r[1])}</b><span>${esc(r[2])}</span></a>`).join('')}</nav>` : ''}
-    ${P.slug === 'gifts' ? CORP.gifts : P.slug === 't-shirts' ? CORP.quiet : ''}
+    ${P.slug === 'gifts' ? CORP.gifts : P.slug === 't-shirts' ? CORP.both : ''}
     ${faqHtml}
     ${newsletterBlock()}
     <p class="back"><a href="/">Back to Sahra &amp; Beyond &rarr;</a></p>
@@ -4049,6 +4081,7 @@ COMMERCE.forEach(P => {
     <section class="guide-sec"><h2>The cut</h2><div class="content"><p>Two fits. Super Oversized: a roomy pullover with a dropped shoulder and a long, loose body; most people take one size down from their usual size. Oversized: our original hoodie cut, relaxed but closer; take your usual size. The Ras Al Khor Hoodie comes in both, the Barr &amp; Bahr in Super Oversized, and the Khor Fakkan, Liwa Falcon and Al Hamra Pearl Diver in Oversized. There is no drawcord and no hardware anywhere on it, so nothing crosses the mark embroidered at the centre of the chest. The neck label is printed rather than sewn in, so there is no tag to scratch.</p><p>Super Oversized runs from 24.5&Prime; across the chest (S) to 28&Prime; (XL), measured flat, and Oversized from 23&Prime; to 26.5&Prime;. <a href="/size-guide/#sahel">See the Sahel size chart</a>. If you are still unsure of your size, <a href="https://wa.me/971585449946?text=${encodeURIComponent('Hi, a size question about the Sahel hoodies before I order.')}" target="_blank" rel="noopener">message us before you order</a>.</p></div></section>
     <section class="guide-sec"><h2>The coastline on the back</h2><div class="content"><p>Across the upper back runs the whole UAE coastline in a single line of sand thread, with Sahel written beneath it in Arabic and English. On the lower back, each hoodie carries its own printed scene. The <a href="/products/barr-and-bahr-hoodie/">Barr &amp; Bahr Hoodie</a> carries the crossing between land and sea: contour-line dunes running down into a stream and a wave (in the Gulf, barr is the open land and bahr is the sea). The <a href="/products/ras-al-khor-hoodie/">Ras Al Khor Hoodie</a> has greater flamingos at dusk at <a href="/locations/ras-al-khor/">Ras Al Khor</a>, the wetland where Dubai Creek ends. The <a href="/products/khor-fakkan-hoodie-oversized/">Khor Fakkan Hoodie</a> carries <a href="/locations/khor-fakkan-beach/">Khor Fakkan</a> Bay, the mountains coming down to one sweep of sand, as on our Khor Fakkan Bay Tee.</p></div></section>
     <section class="guide-sec"><h2>For cool desert and mountain nights</h2><div class="content"><p>Winter nights in the desert and up in the mountains get properly cold: Jebel Jais has recorded temperatures below freezing. If you are camping this season, our <a href="/camping/">camping guide</a> covers the rules by emirate, and the <a href="/stargazing/">stargazing guide</a> the darkest nights; the <a href="/locations/jebel-jais/">Jebel Jais guide</a> has the month-by-month temperatures.</p></div></section>
+    ${SAFARI.link}
     <section class="faq"><h2>Frequently asked questions</h2>${faqs.map(q => `<details><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join('')}</section>
     ${CORP.quiet}
     ${newsletterBlock()}
@@ -4664,7 +4697,7 @@ const entries = [{ u: `${SITE}/`, m: buildDate, p: '1.0' }]
   .concat([{ u: `${SITE}/trail/running-in-the-uae/`, m: buildDate, p: '0.7' }])   /* 23 Nov 2026: the trail running guide */
   .concat([{ u: `${SITE}/passport/`, m: buildDate, p: '0.7' }])   /* The Sahra Passport (29 Nov 2026) */
   .concat([{ u: `${SITE}/sahel/`, m: buildDate, p: '0.8' }])   /* Sahel teaser page (6 Oct 2026) */
-  .concat([{ u: `${SITE}/corporate-gifts/`, m: buildDate, p: '0.8' }])   /* r206 */
+  .concat(['corporate-gifts', 'custom-t-shirts', 'what-to-wear-desert-safari'].map(x => ({ u: `${SITE}/${x}/`, m: buildDate, p: '0.8' })))   /* r206, r208 */
   .concat([{ u: `${SITE}/hoodies/`, m: buildDate, p: '0.9' }])   /* /hoodies/ live from 23 Oct 2026 */
     .concat(['men', 'women', 'under-150', 'fit/regular', 'fit/oversized', 'fit/super-oversized'].map(x => ({ u: `${SITE}/${x}/`, m: buildDate, p: '0.8' })))   /* fit pages: 20 Nov 2026 */   /* 24 Oct 2026 */
   .concat(['accessories', 'activewear'].map(x => ({ u: `${SITE}/${x}/`, m: buildDate, p: '0.8' })))   /* 23 Oct 2026 */
@@ -6122,7 +6155,7 @@ applyOpenAIPixel();   /* 3 Dec 2026: the same second pass for the OpenAI Ads pix
   const PO = require('./preorder-page.js');
   PO.products().filter(PO.onSale).filter(p => !soldOut(p.handle)).forEach(p => add('p', p.plain || p.name, `/products/${p.handle}/`, [(p.place || [])[0], p.kind, p.fitLabel, p.colour, p.line === 'trail' ? 'sahra trail running activewear' : ''].filter(Boolean).join(' ')));
   locations.forEach(l => { add('l', l.name, `/locations/${l.id}/`, [l.emirate, l.category, l.area].filter(Boolean).join(' ')); if (l.nameAr) out[out.length - 1].a = l.nameAr; });
-  [['T-shirts', '/t-shirts/'], ['Hoodies', '/hoodies/'], ['Polos', '/polos/'], ['Activewear', '/activewear/', 'sahra trail running'], ['All products', '/shop/'], ['Sahel, the Coast Edition', '/sahel/'], ['Gifts', '/gifts/'], ['Corporate gifts', '/corporate-gifts/', 'company team office business bulk orders quote شركات فرق طلبات عرض سعر'], ...(GS.pageLive() ? [['New Year gifts', '/christmas-gifts/']] : []), ['All places', '/places/'], ['The Sahra Passport', '/passport/'], ['Size guide', '/size-guide/', 'sizes fit chart']]
+  [['T-shirts', '/t-shirts/'], ['Hoodies', '/hoodies/'], ['Polos', '/polos/'], ['Activewear', '/activewear/', 'sahra trail running'], ['All products', '/shop/'], ['Sahel, the Coast Edition', '/sahel/'], ['Gifts', '/gifts/'], ['Corporate gifts', '/corporate-gifts/', 'company team office business bulk orders quote شركات فرق طلبات عرض سعر'], ['Custom T-shirts', '/custom-t-shirts/', 'own design logo print embroidery team club event polo hoodie طباعة تطريز تصميم شعار'], ['What to wear on a desert safari', '/what-to-wear-desert-safari/', 'clothes shoes men women children winter ملابس سفاري الصحراء'], ...(GS.pageLive() ? [['New Year gifts', '/christmas-gifts/']] : []), ['All places', '/places/'], ['The Sahra Passport', '/passport/'], ['Size guide', '/size-guide/', 'sizes fit chart']]
     .forEach(([t, u, kw]) => add('c', t, u, kw));
   fs.writeFileSync(path.join(ROOT, 'search-index.json'), JSON.stringify(out));
   console.log(`  ✓ search index: ${out.length} entries`);

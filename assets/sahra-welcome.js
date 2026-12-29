@@ -420,7 +420,7 @@
     var s0 = sheet; setTimeout(function () { s0.hidden = true; }, 260);
     if (why) ev('signup_sheet', { action: why, trigger: sheetFrom, page: location.pathname });
   }
-  var SKIP_SHEET = /^\/(ar\/)?(admin|h|whatsapp)(\/|$)|^\/(ar\/)?corporate-gifts(\/|$)/;   /* r206: nor over the company quote form, whose price takes no code */   /* r188: never over the WhatsApp sign-up (the stall QR lands there) */
+  var SKIP_SHEET = /^\/(ar\/)?(admin|h|whatsapp)(\/|$)|^\/(ar\/)?(corporate-gifts|custom-t-shirts)(\/|$)/;   /* r206: nor over the company quote form, whose price takes no code */   /* r188: never over the WhatsApp sign-up (the stall QR lands there) */
   function busy() {
     var d = document.getElementById('sbDrawer'); if (d && d.classList.contains('on')) return true;
     var pk = document.getElementById('sbPeek'); if (pk && !pk.hidden) return true;
