@@ -490,8 +490,8 @@ function placeRow() {
 function collectionBlock(ctxName, allFits) {
   if (!PRODUCTS_ALL.length) return shopBlock(null);
   const lead = ctxName
-    ? `Heading to ${esc(ctxName)}? Our tees are drawn from real places in the Emirates.`
-    : 'Our tees are drawn from real places in the Emirates \u2014 heavyweight combed cotton.';
+    ? `Heading to ${esc(ctxName)}? Most of our tees are drawn from real places in the Emirates.`
+    : 'Most of our tees are drawn from real places in the Emirates. Heavyweight combed cotton.';
   // Tees only. The polo is a different garment and this block's copy says
   // "every t-shirt we make" — listing it here was simply wrong.
   // allFits: the t-shirts page lists Regular AND Oversized (6 cards). Content
@@ -3353,7 +3353,7 @@ const COMMERCE = [
       ['/polos/', 'The Sahra Polo', 'piqué, embroidered']
     ],
     faqs: [
-      ['Do you sell UAE National Day t-shirts?', "Yes, though not flag prints. Our tees are drawn from real places in the Emirates: the Al Quaa night sky, the Hajar peaks at Wadi Naqab and the Liwa dunes. The Founding Edition tees are AED 199 in Regular or Oversized, sizes S to XL; the Sahel tees are AED 199 and the Shams Tee AED 139."],
+      ['Do you sell UAE National Day t-shirts?', "Yes, though not flag prints. Most of our tees are drawn from real places in the Emirates: the Al Quaa night sky, the Hajar peaks at Wadi Naqab and the Liwa dunes. The Founding Edition tees are AED 199 in Regular or Oversized, sizes S to XL; the Sahel tees are AED 199 and the Shams Tee AED 139."],
       ['Will my order arrive before 2 December?', "In the UAE, orders placed by 2 pm on a working day are delivered the next working day. Public holidays are not working days, so order a few days ahead of the National Day holiday. GCC orders take 3 to 5 working days."],
       ['Can I send it as a gift?', "Yes. Tick 'This is a gift' in your bag and add a message, and we include it with the order. Every order also comes with the Sahra Tote free, or the Trailhead Bag if it includes Sahra Trail."],
       ['How much do they cost?', "The Founding Edition and Sahel tees are AED 199, and any two of them are AED 359. The Shams Tee is AED 139, the polos and hoodies AED 229 and the Sahra Trail Kit AED 279. UAE delivery is free on orders over AED 100."],
@@ -3496,7 +3496,7 @@ const COMMERCE = [
     desc: 'We deliver t-shirts, polos and hoodies from the UAE to Saudi Arabia, Qatar, Oman, Kuwait and Bahrain in 3 to 5 working days. AED 50, free over AED 229.',
     intro: "Every Sahra & Beyond piece ships to the GCC: Saudi Arabia, Qatar, Oman, Kuwait and Bahrain.\n\nDelivery takes 3 to 5 working days and costs AED 50. It is free on orders over AED 229, which is any polo or hoodie on its own, or two tees.\n\nDuties, if any, are payable on arrival. You can pay by Apple Pay, Google Pay or card. Tabby is for UAE orders only, and there is no cash on delivery.\n\nReturns are accepted within 30 days, unworn and with tags. Outside the UAE you cover the return postage, and refunds are issued within 5 to 7 working days of the return arriving.",
     sections: [
-      { h2: 'What we send', body: "Tees, polos and hoodies drawn from real places in the UAE, from the Liwa dunes to the reef at Al Aqah, and Sahra Trail running wear. Every piece is designed in the UAE and made in Pakistan, and every order comes with the Sahra Tote free, or the Trailhead Bag when it includes Sahra Trail." },
+      { h2: 'What we send', body: "Tees, polos and hoodies, most drawn from real places in the UAE, from the Liwa dunes to the reef at Al Aqah, and Sahra Trail running wear. Every piece is designed in the UAE and made in Pakistan, and every order comes with the Sahra Tote free, or the Trailhead Bag when it includes Sahra Trail." },
       { h2: 'Sizes', body: "Each piece has its own size chart and a size finder on its page. The tees are cut unisex in S to XL, in Regular and Oversized fits." },
       { h2: 'Sending a gift', body: "Tick \u201cThis is a gift\u201d in your bag to write a message and leave the prices off the order. Allow 3 to 5 working days for the GCC." }
     ],
@@ -4206,7 +4206,7 @@ COMMERCE.forEach(P => {
     const facts = [
       ['Brand', 'Sahra &amp; Beyond (<span lang="ar">صحراء وما بعدها</span>), also written Sahra and Beyond, with Sahra Trail, its activewear line'],
       ['Website', '<a href="/" dir="ltr">sahraandbeyond.ae</a>'],
-      ['What it makes', 'T-shirts, polos and hoodies drawn from real places in the UAE, and running and hiking wear'],
+      ['What it makes', 'T-shirts, polos and hoodies, most drawn from real places in the UAE, and running and hiking wear'],
       ['Ranges', 'The Founding Edition (three tees and the Sahra Polo); Sahel, the Coast Edition (nine pieces); Sahra Trail'],
       ['Prices', `Tees from AED ${minTee}; any two AED 199 tees for AED 359; hoodies AED ${hoodie ? hoodie.price : 229}`],
       ['Where it is made', 'Designed in the UAE. Made in Pakistan.'],
