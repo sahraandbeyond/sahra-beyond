@@ -453,8 +453,8 @@ function topTee(l) {
 }
 function shopBlock(l) {
   const place = (l && l.name)
-    ? `Original tees inspired by real places like ${esc(l.name)} — every design carries a place.`
-    : 'Original tees inspired by the real deserts, wadis and dark-sky nights of the Emirates — every design carries a place.';
+    ? `Original tees inspired by real places like ${esc(l.name)}. Most of our designs carry a place.`
+    : 'Original tees inspired by the real deserts, wadis and dark-sky nights of the Emirates. Most of our designs carry a place.';
   const line = LAUNCHED ? place : `The first drop is coming. ${place}`;
   const eyebrow = LAUNCHED ? 'Sahra &amp; Beyond · Original Tees' : 'Sahra &amp; Beyond · First drop coming';
   const cta = LAUNCHED
@@ -462,7 +462,7 @@ function shopBlock(l) {
     : `<a class="btn" href="/#join">Join the waitlist &rarr;</a>`;
   return `<section class="shopcta"><div class="stars"></div><div class="stars2"></div><div class="shoot"></div>
     <div class="shopcta-eyebrow">${eyebrow}</div>
-    <h2>Every design has a place</h2>
+    <h2>Designs drawn from real places</h2>
     <p>${line}</p>
     ${cta}</section>`;
 }
@@ -549,7 +549,7 @@ function askBlock(name, category) {
   const generic = /^the /.test(name);
   const an = /^[aeiou]/i.test(name) ? 'an' : 'a';   /* 16 Oct 2026: "an Al Rams Beach tee", not "a Al" */
   const msg = encodeURIComponent(generic ? `I'd wear a tee drawn from ${name}` : `I'd wear ${an} ${name} tee`);
-  return `<section class="askcta"><span class="teecta-eyebrow">Not drawn yet</span><h2>Which place should be next?</h2><p>Every Sahra &amp; Beyond tee is drawn from one real place in the Emirates. ${generic ? 'Nothing from ' + esc(name) + ' yet.' : esc(name) + ' is not one of them yet.'} If it should be, say so: one tap, no form.</p><p class="askcta-row"><a class="btn" href="https://wa.me/971585449946?text=${msg}" target="_blank" rel="noopener">${generic ? 'Draw ' + esc(name) + ' next' : `I'd wear ${an} ${esc(name)} tee`}</a><a class="btn ghost" href="/t-shirts/">See the places we have drawn &rarr;</a></p></section>`;
+  return `<section class="askcta"><span class="teecta-eyebrow">Not drawn yet</span><h2>Which place should be next?</h2><p>Most Sahra &amp; Beyond tees are drawn from a real place in the Emirates. ${generic ? 'Nothing from ' + esc(name) + ' yet.' : esc(name) + ' is not one of them yet.'} If it should be, say so: one tap, no form.</p><p class="askcta-row"><a class="btn" href="https://wa.me/971585449946?text=${msg}" target="_blank" rel="noopener">${generic ? 'Draw ' + esc(name) + ' next' : `I'd wear ${an} ${esc(name)} tee`}</a><a class="btn ghost" href="/t-shirts/">See the places we have drawn &rarr;</a></p></section>`;
 }
 /* 4 Oct 2026 (CRO panel, idea 2): a slim buy bar for guides and place pages. It appears
    once the top product strip has scrolled away, and a tap opens a size sheet that adds
@@ -2537,7 +2537,7 @@ function contactWays() {
     </div>
   </section>
   <main>
-    <p class="ab-intro">Every design starts <em>somewhere you can stand.</em> A real place, drawn from its real landscape &mdash; and each shirt carries that place with it.</p>
+    <p class="ab-intro">Most of our designs start <em>somewhere you can stand.</em> A real place, drawn from its real landscape, and the shirt carries that place with it.</p>
 
     <section class="guide-sec"><h2>How it started</h2><div class="content">
       <p>It started with a camping trip. One night under a sky thick with stars was enough &mdash; that trip lit something, and every journey after it went further: dunes at first light, wadis running after the rains, mountain roads with nobody on them.</p>
@@ -2566,7 +2566,7 @@ function contactWays() {
         <div class="ab-fact"><b>The cloth</b><p>Combed ring-spun cotton for the tees, cotton piqu&eacute; for the polos, cotton fleece for the hoodies and a light, stretchy knit for Sahra Trail. The tees come in Regular, Relaxed, Oversized and Super Oversized fits, depending on the design.</p></div>
         <div class="ab-fact"><b>The artwork</b><p>Al Quaa and the Hajar are printed direct-to-garment, so the graphic sits in the cotton rather than on top of it. The Empty Quarter tee, the Shams Tee and both polos are embroidered.</p></div>
         <div class="ab-fact"><b>The details</b><p>Collar labels are printed, not sewn in, so there is nothing to scratch. On the Founding Edition, the mark on the chest is embroidered.</p></div>
-        <div class="ab-fact"><b>Founding Edition</b><p>The three tees and the Sahra Polo the brand began with, each drawn from a real place.</p></div>
+        <div class="ab-fact"><b>Founding Edition</b><p>The three tees the brand began with, each drawn from a real place, and the Sahra Polo.</p></div>
       </div>
     </section>
 
@@ -3305,7 +3305,7 @@ const COMMERCE = [
     title: 'T-Shirts in Dubai by a Local UAE Brand | Sahra & Beyond',
     desc: RANGE.teeDesc(),
     catNav: true,
-    intro: "Most UAE t-shirts fall into two camps: airport souvenirs with a camel and a skyline, or imported fast fashion with nothing to do with this country at all. We wanted a third option — a t-shirt that means something to someone who actually lives here.\n\nEvery Sahra & Beyond t-shirt starts at a real place in the Emirates. Not a landmark you have seen on a postcard, but the places people drive out to on a Friday: one of the darkest accessible skies in the country, the edge of the Empty Quarter, a wadi in the northern mountains. Each design is original artwork, printed or embroidered on heavyweight combed ring-spun cotton.\n\nThe Founding Edition is three designs in two fits. Al Quaa Galaxy and Hajar Mountains are printed direct to garment, so the ink sits in the cotton rather than on top of it; Empty Quarter is embroidered. Each comes in a straight Regular fit or a drop-shoulder Oversized, S to XL. If you are buying in Dubai, Abu Dhabi or anywhere in the UAE, delivery is free on orders over AED 100 and arrives the next working day on orders placed by 2 pm.\n\nSahel, the Coast Edition, adds five tees, in stock now: Khor Fakkan Bay, Al Hamra Pearl Diver and Al Aqah Reef, drawn from the east coast and the Ras Al Khaimah shore, the Al Qudra Lakes Tee, drawn from the lakes in the Dubai desert, and the Shams Tee, with our mark embroidered in sand thread on the chest. Khor Fakkan Bay and Al Hamra Pearl Diver come in Relaxed, Oversized and Super Oversized, Al Aqah Reef and the Shams Tee in Relaxed and Super Oversized, and Al Qudra Lakes in Oversized.",
+    intro: "Most UAE t-shirts fall into two camps: airport souvenirs with a camel and a skyline, or imported fast fashion with nothing to do with this country at all. We wanted a third option — a t-shirt that means something to someone who actually lives here.\n\nMost Sahra & Beyond t-shirts start at a real place in the Emirates. Not a landmark you have seen on a postcard, but the places people drive out to on a Friday: one of the darkest accessible skies in the country, the edge of the Empty Quarter, a wadi in the northern mountains. Each design is original artwork, printed or embroidered on heavyweight combed ring-spun cotton.\n\nThe Founding Edition is three designs in two fits. Al Quaa Galaxy and Hajar Mountains are printed direct to garment, so the ink sits in the cotton rather than on top of it; Empty Quarter is embroidered. Each comes in a straight Regular fit or a drop-shoulder Oversized, S to XL. If you are buying in Dubai, Abu Dhabi or anywhere in the UAE, delivery is free on orders over AED 100 and arrives the next working day on orders placed by 2 pm.\n\nSahel, the Coast Edition, adds five tees, in stock now: Khor Fakkan Bay, Al Hamra Pearl Diver and Al Aqah Reef, drawn from the east coast and the Ras Al Khaimah shore, the Al Qudra Lakes Tee, drawn from the lakes in the Dubai desert, and the Shams Tee, with our mark embroidered in sand thread on the chest. Khor Fakkan Bay and Al Hamra Pearl Diver come in Relaxed, Oversized and Super Oversized, Al Aqah Reef and the Shams Tee in Relaxed and Super Oversized, and Al Qudra Lakes in Oversized.",
     sections: [
       { h2: 'What makes these different from a souvenir t-shirt', body: "A souvenir shirt is designed to be recognised by a tourist. Ours are designed to be recognised by someone who has been there.\n\nThe Al Quaa design maps the Milky Way as it actually rises over one of the darkest accessible skies in the Emirates, far enough south that no city glow reaches it. The Empty Quarter design is a tonal embroidered sun over the dune ridges of Liwa. The Hajar design reduces the peaks above Wadi Naqab to contour lines. If you know the place, the design reads instantly. If you do not, it still works as a graphic." },
       { h2: 'The fabric, plainly', body: "Our cotton t-shirts are all 100% combed ring-spun cotton in a heavyweight cloth, noticeably more substantial than a standard high-street shirt, which is what gives it structure so it hangs properly instead of clinging.\n\nEvery piece has a ribbed crew neck that holds its shape, and taped collar and shoulder seams so the shirt survives washing. Printed graphics are direct-to-garment, which sits the ink into the cotton rather than laying a plastic panel across your back, so the fabric still breathes. The Al Quaa and Hajar designs pair that print with an embroidered logo, and the Empty Quarter design is embroidered throughout, with no print at all." },
@@ -3313,10 +3313,10 @@ const COMMERCE = [
     ],
     related: [['/gifts/', 'Gifts from the UAE', 'Leaving gifts that are not touristy'], ['/matching-t-shirts/', 'Matching t-shirts', 'Any two for AED 359'], ['/embroidered-t-shirts/', 'Embroidered t-shirts', 'Stitched, not printed'], ['/hiking-t-shirts/', 'Hiking t-shirts', 'For the Hajar trails'], ['/sahel/', 'Beach and coast t-shirts', 'Sahel, the Coast Edition']],   /* r185: the new apparel pages */
     faqs: [
-      ['Which local T-shirt brands are there in the UAE?', 'Sahra & Beyond is one. We are a UAE brand, and each design is drawn from a place in the Emirates, such as Al Quaa, Liwa or Khor Fakkan.'],   /* r208 */
+      ['Which local T-shirt brands are there in the UAE?', 'Sahra & Beyond is one. We are a UAE brand, and most designs are drawn from a place in the Emirates, such as Al Quaa, Liwa or Khor Fakkan.'],   /* r208 */
       ['Are your T-shirts made in the UAE?', 'They are designed in the UAE and made in Pakistan.'],
-      ['Where can I buy t-shirts in Dubai that are designed in the UAE?', 'Online, here. Sahra & Beyond is a homegrown UAE clothing brand: every design is drawn from a real place in the Emirates, from Al Qudra and Ras Al Khor in Dubai to Liwa, Khor Fakkan and Jebel Jais. Orders placed by 2 pm on a working day arrive in Dubai the next working day, free over AED 100.'],
-      ['Where can I buy UAE t-shirts online?', 'Here. Sahra & Beyond is a clothing brand designed in the UAE, and every t-shirt is drawn from a real place in the Emirates: the Al Quaa night sky, the Hajar peaks, the Liwa dunes and, in Sahel, the coast. They are cotton, sizes S to XL: the Founding Edition in Regular and Oversized fits, Sahel in Relaxed, Oversized and Super Oversized, from AED 139, with next-working-day delivery across the UAE when you order by 2 pm, free on orders over AED 100.'],
+      ['Where can I buy t-shirts in Dubai that are designed in the UAE?', 'Online, here. Sahra & Beyond is a homegrown UAE clothing brand: most designs are drawn from a real place in the Emirates, from Al Qudra and Ras Al Khor in Dubai to Liwa, Khor Fakkan and Jebel Jais. Orders placed by 2 pm on a working day arrive in Dubai the next working day, free over AED 100.'],
+      ['Where can I buy UAE t-shirts online?', 'Here. Sahra & Beyond is a clothing brand designed in the UAE, and most of our t-shirts are drawn from a real place in the Emirates: the Al Quaa night sky, the Hajar peaks, the Liwa dunes and, in Sahel, the coast. They are cotton, sizes S to XL: the Founding Edition in Regular and Oversized fits, Sahel in Relaxed, Oversized and Super Oversized, from AED 139, with next-working-day delivery across the UAE when you order by 2 pm, free on orders over AED 100.'],
       ['Where do you ship?', 'We ship worldwide from the UAE. In the UAE: next-working-day delivery to all seven emirates, free on orders over AED 100 and AED 15 below that — order by 2 pm and it arrives the next working day. GCC (Saudi Arabia, Qatar, Oman, Bahrain, Kuwait): 3–5 working days, AED 50, free over AED 229. Everywhere else: 7–14 working days, AED 80. Any import duties on international orders are payable on arrival. Exact cost always appears at checkout before you pay.'],
       ['What size should I order?', 'The tees come in S to XL, in Regular, Relaxed, Oversized or Super Oversized, depending on the design; the polos come in one fit. Each piece has its own size chart and a size finder on its page, and the size guide has every chart. Returns and size exchanges within the UAE are free within 30 days.'],   /* r170 (29 Nov 2026): no line-difference note on listings */
       ['What is the cotton, exactly?', '100% combed ring-spun cotton, with no polyester. Combing strips out the short fibres and ring-spinning twists what remains into a smoother, stronger yarn — that is where the weight and the hand come from. We describe the yarn we actually buy and make no certification claims we cannot show you.']
@@ -3337,7 +3337,7 @@ const COMMERCE = [
     desc: 'UAE National Day t-shirts for Eid Al Etihad on 2 December, drawn from real UAE places. Order by 2 pm for next-working-day delivery in Dubai and across the UAE.',
     lede: 'For Eid Al Etihad on 2 December: shirts drawn from the land itself',
     foldsTitle: 'Choosing, timing and gifting',
-    intro: "A t-shirt drawn from a real place in the Emirates, to give or wear for Eid Al Etihad, UAE National Day, on Wednesday 2 December 2026.\n\nOn 2 December the UAE marks Eid Al Etihad, its National Day: the anniversary of the union of 1971, when six emirates came together as one country, with Ras Al Khaimah joining in February 1972. This year is the 55th.\n\nMost National Day t-shirts carry a slogan. Ours carry a place. Each design is drawn from somewhere real in the Emirates: the Milky Way rising over the desert at Al Quaa in Abu Dhabi, the Hajar peaks above Wadi Naqab in Ras Al Khaimah, and the dune ridges of Liwa at the edge of the Empty Quarter. They are shirts to wear on the day, and every weekend after it.",
+    intro: "A t-shirt drawn from a real place in the Emirates, to give or wear for Eid Al Etihad, UAE National Day, on Wednesday 2 December 2026.\n\nOn 2 December the UAE marks Eid Al Etihad, its National Day: the anniversary of the union of 1971, when six emirates came together as one country, with Ras Al Khaimah joining in February 1972. This year is the 55th.\n\nMost National Day t-shirts carry a slogan. Most of ours carry a place, somewhere real in the Emirates: the Milky Way rising over the desert at Al Quaa in Abu Dhabi, the Hajar peaks above Wadi Naqab in Ras Al Khaimah, and the dune ridges of Liwa at the edge of the Empty Quarter. They are shirts to wear on the day, and every weekend after it.",
     sections: [
       { h2: 'Which design for which person', body: "Al Quaa Galaxy is the Milky Way over Al Quaa, one of the darkest accessible skies in the Emirates, printed across the back of a black tee. It suits the person who drives out of the city to look at the stars.\n\nHajar Mountains is a topographic line drawing of the Hajar peaks, printed on grey. It is the one for hikers and anyone who heads for Ras Al Khaimah when the weather turns.\n\nEmpty Quarter is a tonal sun setting over the dunes of Liwa, embroidered on beige with no print at all. It suits desert drivers and anyone who prefers a quieter shirt.\n\nThe Sahra Polo is piqué with an embroidered mark, for someone who would rather wear a collar.\n\nEvery tee is combed cotton, in Regular or Oversized, sizes S to XL: AED 199, or AED 139 for the Shams Tee. Any two AED 199 tees are AED 359." },
       { h2: 'Getting it in time for 2 December', body: "In the UAE, orders placed by 2 pm on a working day are dispatched the same day and delivered the next working day, free on orders over AED 100 and AED 15 below that. Public holidays are not working days, so order a few days before the National Day holiday rather than on the eve.\n\nGCC orders (Saudi Arabia, Qatar, Oman, Bahrain, Kuwait) take 3 to 5 working days, at AED 50 or free over AED 229. The rest of the world takes 7 to 14 working days, at AED 80." },
@@ -3370,22 +3370,22 @@ const COMMERCE = [
     /* 28 Dec 2026 (Faheem): souvenirs and gifts for him lead the title and the sections; Christmas is off the page */
     title: "Dubai & UAE Souvenirs and Gifts That Aren't Touristy",
     desc: 'Dubai and UAE souvenirs that are not fridge magnets: tees, polos and hoodies drawn from real Emirati places. Gifts for him, for her and for someone leaving.',
-    intro: "Buying a gift from the UAE usually means choosing between a fridge magnet, a camel keyring, or a t-shirt with the Dubai skyline printed across the front. All of them say the same thing: I went to a shop at the airport.\n\nA Sahra & Beyond t-shirt says something more specific. Each one is tied to a real place in the Emirates, somewhere the person you are buying for has probably actually been. That is a very different gift from a souvenir.",
+    intro: "Buying a gift from the UAE usually means choosing between a fridge magnet, a camel keyring, or a t-shirt with the Dubai skyline printed across the front. All of them say the same thing: I went to a shop at the airport.\n\nA Sahra & Beyond t-shirt says something more specific. Most are tied to a real place in the Emirates, somewhere the person you are buying for has probably actually been. That is a very different gift from a souvenir.",
     sections: [
       { h2: 'For a visitor who wants something real', body: "Visitors often want something from the UAE that is not obviously made for visitors. A t-shirt from a small UAE brand, tied to a place beyond the city, is a better answer than anything in the departures hall, and it packs flat." },
       { h2: 'Gifts for him', body: "For a man who spends his weekends outdoors, a tee drawn from a place he knows: the Hajar Mountains for a hiker, the Al Quaa night sky for someone who camps, Khor Fakkan Bay for the beach. The polos are a men's cut, the Sahra Polo in sand piqu\u00e9 and the Sahel Polo in black, AED 229 each. The Sahra Trail Kit, a running tee and 2-in-1 shorts, is AED 279." },
       { h2: 'Gifts for her', body: "Every tee and hoodie is cut unisex, so the Oversized and Super Oversized fits give a relaxed shape. The Ras Al Khor Flamingo Hoodie and the Al Qudra Lakes Tee carry flamingos from Dubai, and the Al Aqah Reef Tee a turtle from the Fujairah coast. Our women's page has every piece with its fit notes." },
       { h2: 'A leaving gift for someone moving away', body: "This is the one we hear about most. Someone has spent five, ten, twenty years here, and they are going home. What do you give them?\n\nA skyline t-shirt is a joke gift. But a shirt carrying the night sky over Al Quaa, or the dune ridges of Liwa, is a specific memory of a specific place, the kind of thing that gets kept and worn rather than put in a drawer. If they camped in the desert, drove out to see the stars, or hiked the wadis, they will recognise it immediately." },
-      { h2: 'For someone who loves the outdoors here', body: "If the person you are buying for spends their weekends camping, dune driving, stargazing or hiking, the design will land. Each of our t-shirts comes from a place they can drive to, and every product page tells the story of that place, including the coordinates.\n\nHeavyweight combed cotton means it is a shirt they will actually keep wearing, not a novelty they wear once." },
+      { h2: 'For someone who loves the outdoors here', body: "If the person you are buying for spends their weekends camping, dune driving, stargazing or hiking, the design will land. Most of our t-shirts come from a place they can drive to, and their product pages tell the story of that place, including the coordinates.\n\nHeavyweight combed cotton means it is a shirt they will actually keep wearing, not a novelty they wear once." },
       { h2: 'Practical things', body: "By budget: the Sahra Tote is AED 50, the Shams Tee and the Sahra Trail Tee AED 139, the other tees AED 199 (any two AED 199 tees for AED 359), the polos and hoodies AED 229, and the Sahra Trail Kit AED 279. Every order comes with the Sahra Tote free, or the Trailhead Bag if it includes Sahra Trail. The tees come in Regular, Relaxed, Oversized and Super Oversized fits, depending on the design, cut unisex; the polos are a men's cut; everything is S to XL. In the UAE, delivery is next working day to all seven emirates for orders placed by 2 pm, and free on orders over AED 100 (AED 15 below that), and we now ship worldwide too. Exact delivery cost is always shown at checkout before you pay.\n\nIf you are unsure about size, returns and size exchanges within the UAE are free within 30 days of delivery, as long as the piece is unworn with tags attached. If you are buying as a gift and want to be certain, email us and we will help you choose." },
       { h2: 'For UAE National Day', body: "For Eid Al Etihad, UAE National Day on 2 December each year, a shirt drawn from a real place in the Emirates says more than a flag print: the Al Quaa night sky, the Hajar peaks or the Liwa dunes. UAE delivery runs on working days, so order a few days before the holiday. Our National Day page has the designs side by side." }
     ],
     related: [['/christmas-gifts/', 'New Year gifts', 'For him, for her, for the office'], ['/dubai/', 'Dubai', 'Al Qudra, Ras Al Khor, the Creek'], ['/abu-dhabi/', 'Abu Dhabi', 'Liwa, Al Quaa, the Empty Quarter'], ['/sharjah/', 'Sharjah', 'Khor Fakkan Bay'], ['/gcc-delivery/', 'GCC delivery', 'Saudi Arabia, Qatar, Oman, Kuwait, Bahrain'], ['/national-day/', 'UAE National Day t-shirts', 'Eid Al Etihad, 2 December']],
     birthday: true,   /* r208: the section with links to pieces in stock (birthdayBlock) */
     faqs: [
-      ['Is there a souvenir shop in Dubai that isn\'t touristy?', 'We are online only. Every piece is drawn from a real UAE place and arrives the next working day if you order by 2 pm.'],
+      ['Is there a souvenir shop in Dubai that isn\'t touristy?', 'We are online only. Most of our designs are drawn from a real UAE place, and orders placed by 2 pm arrive the next working day.'],
       ['What is a good pasalubong from Dubai?', `A tee from a place you visited packs flat and gets worn. Tees start at AED ${RANGE.prices(RANGE.tees())[0]}.`],
-      ['What is a good leaving gift for an expat in the UAE?', 'Something tied to a specific place they know rather than a generic city souvenir. Our t-shirts are each based on a real location in the Emirates (the dark sky at Al Quaa, the dunes at Liwa, the Hajar mountains), so the gift is a memory of somewhere they have actually been.'],
+      ['What is a good leaving gift for an expat in the UAE?', 'Something tied to a specific place they know rather than a generic city souvenir. Most of our T-shirts are based on a real location in the Emirates (the dark sky at Al Quaa, the dunes at Liwa, the Hajar mountains), so the gift is a memory of somewhere they have actually been.'],
       ['Can you add a card?', "Yes, for orders marked as a gift. Tick 'This is a gift' in your bag and write your message, and we write it on a card and pack it with their piece."],
       ['Can I exchange it if the size is wrong?', 'Yes. Returns and size exchanges within the UAE are free within 30 days of delivery, subject to stock, as long as the item is unworn, unwashed and still has its tags.'],
       ['How much do they cost?', 'The tees are AED 199, apart from the Shams Tee and the Sahra Trail Tee at AED 139, and any two AED 199 tees are AED 359. The polos and hoodies are AED 229 and the Sahra Trail Kit is AED 279. UAE delivery is free on orders over AED 100 and every order includes a free Sahra Tote, or the Trailhead Bag when it includes Sahra Trail.'],
@@ -4003,7 +4003,7 @@ COMMERCE.forEach(P => {
   if (posts.length) {
     const canonical = `${SITE}/feed/`;
     const title = 'From our Instagram: every post, and where it lives | Sahra & Beyond';
-    const desc = 'Every Sahra & Beyond Instagram post in one place: the fit guide, the places behind each tee, Sahra Trail and Sahel, each linked to its page on the site.';
+    const desc = 'Every Sahra & Beyond Instagram post in one place: the fit guide, the places behind the tees, Sahra Trail and Sahel, each linked to its page on the site.';
     const jsonld = [
       { "@context": "https://schema.org", "@type": "CollectionPage", "name": "From our Instagram", "description": desc, "url": canonical, "isPartOf": { "@id": SITE + '/#website' } },
       { "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
@@ -4202,7 +4202,7 @@ COMMERCE.forEach(P => {
        name as people spell it, best sellers (the homepage eight) and the Passport */
     const PRESS_BEST = ['liwa-falcon-hoodie-oversized', 'ras-al-khor-hoodie', 'sahra-trail-kit', 'khor-fakkan-bay-tee-regular', 'barr-and-bahr-hoodie', 'hajar-mountains-regular', 'empty-quarter-regular', 'al-aqah-reef-tee-regular'];
     const h1 = 'Press', title = 'Press and Media | Sahra & Beyond, a Clothing Brand from the UAE';
-    const desc = 'Press information for Sahra & Beyond, a clothing brand designed in the UAE: the brand in brief, the place behind each design, prices, photographs and the press contact.';
+    const desc = 'Press information for Sahra & Beyond, a clothing brand designed in the UAE: the brand in brief, the places behind the designs, prices, photographs and the press contact.';
     const facts = [
       ['Brand', 'Sahra &amp; Beyond (<span lang="ar">صحراء وما بعدها</span>), also written Sahra and Beyond, with Sahra Trail, its activewear line'],
       ['Website', '<a href="/" dir="ltr">sahraandbeyond.ae</a>'],
@@ -4224,22 +4224,22 @@ COMMERCE.forEach(P => {
     <div class="loc-hero-inner">
       <nav class="crumbs"><a href="/">Home</a> &rsaquo; <span>${h1}</span></nav>
       <h1>${h1}</h1>
-      <p class="lede">The brand in brief, the place behind each design, and who to contact</p>
+      <p class="lede">The brand in brief, the places behind the designs, and who to contact</p>
     </div>
   </section>
   <main>
     <div class="content press">
       <p class="press-lock"><img src="/logo/mark-full-dark.png" alt="Sahra &amp; Beyond" width="375" height="160"></p>
-      <p>Sahra &amp; Beyond is a clothing brand from the UAE. Every design starts at a real place in the Emirates, the kind people drive out to on a weekend, and each one has a free guide on this site to getting there. This page is for journalists, editors and creators. Everything on it may be quoted.</p>
+      <p>Sahra &amp; Beyond is a clothing brand from the UAE. Most designs start at a real place in the Emirates, the kind people drive out to on a weekend, and each of those places has a free guide on this site to getting there. This page is for journalists, editors and creators. Everything on it may be quoted.</p>
       <h2>In one line</h2>
       <p class="press-bp">Sahra &amp; Beyond: Wear a place, not a logo. Designed in the UAE for everyone who loves it.</p>
       <h2>In brief</h2>
       <dl class="press-facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
-      <h2>The place behind each design</h2>
+      <h2>The places behind the designs</h2>
       <div class="press-tw"><table class="press-t"><thead><tr><th scope="col">Place</th><th scope="col">Piece</th><th scope="col">What it shows</th></tr></thead><tbody>${PLACES.map(([pl, pc, w, u]) => `<tr><td><a href="${u}">${pl}</a></td><td>${pc}</td><td>${w}</td></tr>`).join('')}</tbody></table></div>
       <h2>Story ideas</h2>
       <p><b>Gifts that are not souvenirs.</b> ${GS.pageLive() ? 'For New Year, a leaving gift or a visitor' : 'For a leaving gift or a visitor'}: a tee drawn from a place they have been, rather than a skyline and a camel. See our ${GS.pageLive() ? '<a href="/christmas-gifts/">New Year gifts</a> and ' : ''}<a href="/gifts/">gifts from the UAE</a>.</p>
-      <p><b>A t-shirt you can visit.</b> Each design comes with a guide to its place: how to get there, when to go and what to pack. <a href="/places/">All places</a>.</p>
+      <p><b>A t-shirt you can visit.</b> Each place we have drawn has its own guide: how to get there, when to go and what to pack. <a href="/places/">All places</a>.</p>
       <p><b>Running and hiking in the UAE.</b> Sahra Trail makes a running tee and 2-in-1 shorts for the Hajar trails, with <a href="/trail/hikes/">eleven UAE hikes, graded</a>.</p>
       <p><b>A passport for the places.</b> The <a href="/passport/">Sahra Passport</a> gives a stamp, and store credit, for each place a customer visits.</p>
       <h2>Best sellers</h2>
@@ -4479,7 +4479,7 @@ fromHash();addEventListener('hashchange',fromHash);
 /* the discount row (sale.js) hides cards with .sbf-off: recount after it has run, and when the sale ends */
 document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.sbf-c'))setTimeout(count,0);});document.addEventListener('sb:sale',function(){setTimeout(count,0);});document.addEventListener('DOMContentLoaded',function(){setTimeout(count,0);});addEventListener('load',function(){setTimeout(count,60);});})();</script>`;
     const body = `${css}
-  ${HEROES.house('shop', { h1: 'UAE graphic <span class="nw">t-shirts,</span> drawn from real places', line: 'T-shirts, polos, hoodies and running wear. Every design carries a place.', id: 'sxH' })}
+  ${HEROES.house('shop', { h1: 'UAE graphic <span class="nw">t-shirts,</span> drawn from real places', line: 'T-shirts, polos, hoodies and running wear. Most designs carry a place.', id: 'sxH' })}
   <main class="sx-wrap" id="products">
   <div class="sx-bar" id="shopBar"><div class="sx-in"><div class="sx-chips" role="group" aria-label="Show">${CHIPS.map(([k, t], i) => `<button type="button" data-f="${k}" aria-pressed="${i ? 'false' : 'true'}" data-track="shop_chip_${k.replace(/-/g, '_')}">${t}</button>`).join('')}</div><span class="sx-n" aria-live="polite">${total} pieces</span></div></div>
   <div class="sx-main">
@@ -4491,7 +4491,7 @@ document.addEventListener('click',function(e){if(e.target.closest&&e.target.clos
  </div>
   </main>
   ${/* 13 Nov 2026: the sign-up moved up, into the grid (capture.js tile) */''}
-  <section class="sx-map" id="s-places" aria-labelledby="sxMapH"><div class="sx-mw"><p class="sx-mk">The places</p><h2 id="sxMapH">Every piece has a pin on the map</h2>${require('./place-map.js').homeBlock(ROOT)}</div></section>
+  <section class="sx-map" id="s-places" aria-labelledby="sxMapH"><div class="sx-mw"><p class="sx-mk">The places</p><h2 id="sxMapH">Find our designs on the map</h2>${require('./place-map.js').homeBlock(ROOT)}</div></section>
   ${js}`;
     write('shop/index.html', shell({ title, desc, canonical, jsonld, bodyHtml: body, activeNav: navKeyFor('shop'), bodyClass: 'buy-page ls-page shop-page', image: `${SITE}/assets/open/open-1080.webp` }));
   })();
@@ -4574,7 +4574,7 @@ function fmtDate(s) {
   const canonical = `${SITE}/journal/`;
   const h1 = 'The Journal';
   const title = 'The Journal — Fabric, Fit and Places | Sahra & Beyond';
-  const desc = 'How we make what we make, and the places it comes from. Fabric weight, fit, construction and the corners of the Emirates behind each design.';
+  const desc = 'How we make what we make, and the places it comes from. Fabric weight, fit, construction and the corners of the Emirates behind the designs.';
   const jsonld = [
     { "@context": "https://schema.org", "@type": "CollectionPage", "name": h1, "description": desc, "url": canonical },
     { "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
@@ -4605,7 +4605,7 @@ function fmtDate(s) {
     </div>
   </section>
   <main>
-    <div class="content">${paras("We would rather explain something properly once than repeat an adjective. Most of what gets written about t-shirts in this region is either a spec sheet with no explanation or a page of words like premium and buttery that you cannot check.\n\nSo this is the other thing: what the numbers on a label actually mean, how a garment is put together and why those choices were made, and the places in the Emirates each design comes from. Written to be useful whether or not you buy anything.")}</div>
+    <div class="content">${paras("We would rather explain something properly once than repeat an adjective. Most of what gets written about t-shirts in this region is either a spec sheet with no explanation or a page of words like premium and buttery that you cannot check.\n\nSo this is the other thing: what the numbers on a label actually mean, how a garment is put together and why those choices were made, and the places in the Emirates our designs come from. Written to be useful whether or not you buy anything.")}</div>
     ${latest}
     ${guides}
     ${newsletterBlock()}
@@ -6338,3 +6338,7 @@ applyOpenAIPixel();   /* 3 Dec 2026: the same second pass for the OpenAI Ads pix
   fs.writeFileSync(f, x);
   console.log('  \u2713 sitemap images: ' + n + ' page(s)');
 })();
+
+/* r207 (29 Dec 2026, Faheem): each sitemap date is the page's own last real change, lastmod.js. Runs last: it reads the
+   finished pages, English and Arabic. */
+require('./lastmod.js').run(ROOT);

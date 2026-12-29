@@ -522,7 +522,7 @@
   var ARR = AR ? '&larr;' : '&rarr;';
   var STR = {
     en: {
-      bag: 'Bag', yourBag: 'Your bag', close: 'Close bag', empty: 'Your bag is empty.', emptySub: 'Every piece is drawn from a real place in the UAE.', shop: 'Shop all pieces',
+      bag: 'Bag', yourBag: 'Your bag', close: 'Close bag', empty: 'Your bag is empty.', emptySub: 'Most of our designs are drawn from a real place in the UAE.', shop: 'Shop all pieces',
       piece1: '1 piece', pieces: '{n} pieces', plusTote: ' + free tote', plusBag: ' + free bag', plusCredit: ' + AED {a} credit', creditT: 'AED {a} credit for your next order', creditFree: 'FREE', creditSub: 'Added to your account when you pay', freeBagT: 'The Trailhead Bag', freeBagSub: 'Free with Sahra Trail', going: 'Taking you to secure checkout\u2026', size: 'Size {s}', changeSize: 'Change size, now {s}', loadingSizes: 'Loading sizes…', soldOut: 'sold out',
       teeShort: 'Tee {a} · Short {b}', oneSize: 'One size', remove: 'Remove', removeA: 'Remove {t}', removed: 'Removed {t}', undo: 'Undo',
       dec: 'One fewer', inc: 'One more', qty: 'Quantity', capped: 'No more in this size',
@@ -548,7 +548,7 @@
       waBag: 'Questions? Send your bag to us on WhatsApp', waHi: 'Hi Sahra & Beyond, I have a question about my bag:', waSize: 'size {s}', waTotal: 'Total: {t}', waQty: '\u00d7 {q}'
     },
     ar: {
-      bag: 'السلة', yourBag: 'سلّتك', close: 'إغلاق السلة', empty: 'سلّتك فارغة.', emptySub: 'كل قطعة مستوحاة من مكان حقيقي في الإمارات.', shop: 'تسوّق كل القطع',
+      bag: 'السلة', yourBag: 'سلّتك', close: 'إغلاق السلة', empty: 'سلّتك فارغة.', emptySub: 'معظم تصاميمنا مستوحاة من مكان حقيقي في الإمارات.', shop: 'تسوّق كل القطع',
       piece1: 'قطعة واحدة', piece2: 'قطعتان', plusTote: ' + حقيبة هدية مجانية', plusBag: ' + حقيبة ترايلهيد مجانية', plusCredit: ' + رصيد {a} درهمًا', creditT: 'رصيد {a} درهمًا لطلبك القادم', creditFree: 'مجانًا', creditSub: 'يُضاف إلى حسابك عند الدفع', freeBagT: 'حقيبة ترايلهيد', freeBagSub: 'مجانًا مع صحراء تريل', going: 'جارٍ نقلك إلى صفحة الدفع الآمن\u2026', pieces: '{n} قطع', piecesMany: '{n} قطعة',
       size: 'المقاس {s}', changeSize: 'تغيير المقاس، الآن {s}', loadingSizes: 'جارٍ تحميل المقاسات…', soldOut: 'نفد',
       teeShort: 'التيشيرت {a} · الشورت {b}', oneSize: 'مقاس واحد', remove: 'إزالة', removeA: 'إزالة {t}', removed: 'أُزيل: {t}', undo: 'تراجع',
