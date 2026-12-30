@@ -9,6 +9,8 @@ let n = 0, bad = 0; const ok = (c, m, x) => { n++; if (!c) { bad++; console.log(
 const rd = p => fs.readFileSync(path.join(ROOT, p, 'index.html'), 'utf8');
 /* every page with the plain opener; the safari page is a guide whose pieces come after its answer */
 const LIST = fs.readdirSync(ROOT).concat(['t-shirts/regular', 't-shirts/oversized']).filter(d => { try { return d !== 'ar' && /class="ho ho-p/.test(rd(d)); } catch (e) { return false; } });
+/* the emirate shopping pages: the dark band on computers, the plain opener on phones */
+const EMI = fs.readdirSync(ROOT).filter(d => { try { return d !== 'ar' && /class="loc-hero lh-em"/.test(rd(d)); } catch (e) { return false; } });
 const PDP = fs.readdirSync(path.join(ROOT, 'products')).filter(h => fs.existsSync(path.join(ROOT, 'products', h, 'index.html')));
 (async () => {
   const base = 'http://127.0.0.1:' + srv.address().port, b = await chromium.launch();
@@ -49,6 +51,16 @@ const PDP = fs.readdirSync(path.join(ROOT, 'products')).filter(h => fs.existsSyn
           await g.locator('#shopQ').fill(l ? 'فلامنجو zzz' : 'zzz'); ok(await g.evaluate(() => document.querySelectorAll('#shopGrid .sg-i:not(.sg-off)').length) === 0, at + 'search filters'); await g.evaluate(() => document.activeElement.blur()); o = await box(); ok(o[0][1] >= 200, at + 'and stays open while it holds words', o); }
         await g.context().close(); }
     });
+    for (const p of EMI) jobs.push(async () => {
+      const at = `/${l}${p}/: `, look = g => g.evaluate(() => { const R = e => { const r = e.getBoundingClientRect(); return [Math.round(r.top), Math.round(r.bottom)]; }, h = document.querySelector('.lh-em h1') || document.querySelector('.ho h1'), c = getComputedStyle(h), em = document.querySelector('.lh-em'), cr = document.querySelector('.crumbs'), le = document.querySelector('.lede'), grid = document.querySelector('.pcards');
+        return { type: [c.fontFamily, c.fontSize, c.lineHeight, c.letterSpacing, c.fontWeight, c.color, c.textTransform, c.textShadow].join('|'), h: R(h), bg: em && getComputedStyle(em).backgroundImage + getComputedStyle(em).backgroundColor, cr: cr && [cr.scrollWidth <= cr.clientWidth + 1, ...R(cr), parseFloat(getComputedStyle(cr).fontSize)], le: le && [le.offsetHeight > 0, ...R(le)], grid: R(grid), ph: [...grid.querySelectorAll('.pcard-img')].slice(0, 2).map(R), img: [...grid.querySelectorAll('.pcard-img')].slice(0, 2).every(e => { const i = e.querySelector('img'); return i.complete && i.naturalWidth > 0; }), dark: cr && [cr, ...cr.children].every(e => getComputedStyle(e).color === 'rgb(68, 79, 82)'), nw: [...h.querySelectorAll('span')].every(s => s.getClientRects().length <= 1 && getComputedStyle(s).fontWeight === c.fontWeight && getComputedStyle(s).fontFamily === c.fontFamily), n: grid.querySelectorAll('.pcard').length, sw: document.documentElement.scrollWidth, vh: innerHeight }; });
+      let g = await page(l + p + '/'); const d = await look(g), errs = g.errs; await g.context().close(); g = await page(l + 'hoodies/'); const o = await look(g); await g.context().close();
+      ok(d.type === o.type && /nonergba\(0, 0, 0, 0\)/.test(d.bg), at + 'the H1 on the plain ground, set as on /hoodies/', [d.type, o.type, d.bg]);
+      ok(d.ph.length === Math.min(2, d.n) && d.ph.every(x => x[0] >= d.h[1] && x[1] <= d.vh) && d.img, at + 'the first two product photos are whole on the first screen', d.ph);
+      ok(d.le[0] && d.le[1] >= d.grid[1] - 1, at + 'the line under the H1 shows below the products', d.le); ok(d.nw, at + '"T-Shirts" stays on one line, in the same type'); ok(d.cr[0] && d.dark && d.cr[2] <= d.h[0] && d.cr[3] <= 13, at + 'the breadcrumb: small, dark, whole, above the H1', [d.cr, d.dark]);
+      ok(d.sw <= 360 && !errs.length, at + 'no sideways scroll, no script errors', [d.sw, errs]);
+      g = await page(l + p + '/', { w: 1280, h: 900 }); const c = await look(g); await g.context().close(); ok(/\|52px\|/.test(c.type) && /gradient/.test(c.bg) && c.le[0] && c.le[2] <= c.grid[0], at + 'on a computer: the band and its line, above the products', c);
+    });
     for (const h of PDP) jobs.push(async () => {
       const at = `/${l}products/${h}/: `, one = h === 'trailhead-bag', kit = h === 'sahra-trail-kit', g = await page(l + 'products/' + h + '/', { out: kit || one ? [] : ['S'] });
       await g.evaluate(() => scrollTo(0, document.querySelector('.ssb-ph-m').getBoundingClientRect().top + scrollY - 160)); await g.waitForTimeout(250);
@@ -75,5 +87,5 @@ const PDP = fs.readdirSync(path.join(ROOT, 'products')).filter(h => fs.existsSyn
     jobs.push(async () => { const g = await page(l + 'products/empty-quarter-regular/', { w: 1280, h: 900, out: ['L'] }), d = await g.evaluate(() => { const R = q => document.querySelector(q).getBoundingClientRect(); return [R('.ssb-sz').bottom, R('.ssb-mw').top, R('.ssb-so').top, R('#ssAdd').top, R('.ssb-so').height]; }); ok(d[0] <= d[1] && d[1] < d[2] && d[2] < d[3] && d[4] > 0, `/${l} product page on a computer: sizes, model line, sold-out link, Add to bag`, d); await g.context().close(); });
   }
   let i = 0; await Promise.all(Array.from({ length: Math.min(6, require('os').cpus().length + 1) }, async () => { while (i < jobs.length) await jobs[i++]().catch(e => { bad++; console.log('  FAIL could not run: ' + e.message.split('\n').slice(0, 9).join(' | ')); }); }));
-  await b.close(); srv.close(); console.log(bad ? `\n${bad} of ${n} shorter path checks FAILED` : `ok ${n}/${n} shorter path checks (${LIST.length} listing pages, ${PDP.length} product pages, EN and AR)`); process.exit(bad ? 1 : 0);
+  await b.close(); srv.close(); console.log(bad ? `\n${bad} of ${n} shorter path checks FAILED` : `ok ${n}/${n} shorter path checks (${LIST.length} listing pages, ${EMI.length} emirate pages, ${PDP.length} product pages, EN and AR)`); process.exit(bad ? 1 : 0);
 })();

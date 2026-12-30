@@ -1,5 +1,5 @@
 {
-  "buildCommand": "node build.js",
+  "buildCommand": "node build.js && node tools/hide-internal.js --deploy",
   "outputDirectory": ".",
   "headers": [
     {
@@ -302,11 +302,6 @@
     {
       "source": "/locations/maleiha-desert-drive/",
       "destination": "/locations/mleiha-desert/",
-      "permanent": true
-    },
-    {
-      "source": "/_backup/:path*",
-      "destination": "/",
       "permanent": true
     },
     {

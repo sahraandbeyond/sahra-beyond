@@ -18,6 +18,8 @@ const CARDS = `<div class="shipcards">
 /* 2 Dec 2026 (product page panel): "No cash on delivery" left the line under the price and is said here, with the ways to pay */
 const FOOT = 'Pay by Apple Pay, Google Pay, card or Tabby; no cash on delivery. Returns must be unworn with tags; outside the UAE you cover return postage. Refunds are issued within 5–7 working days of the return arriving.';
 /* r218 (30 Dec 2026, Faheem): the buy block names the tote and AED 30 only; the rest of what comes with an order is said here */
-const EXTRA = cls => `<p class="${cls}">Every order comes with AED 30 credit for your next order (AED 50 when you spend AED 359 or more), shown in your bag as FREE.<span class="sb-aed-only"> Any two AED 199 tees: AED 359; each extra one AED 179.50.</span></p>
+/* gift: 'tote', 'bag' (Sahra Trail pieces) or '' (the Trailhead Bag on its own earns the credit only). As the bag does it: giftEarningQty and syncBag, assets/sahra-cart.js */
+const GIFT = { tote: '<a href="/tote/">Sahra Tote</a>', bag: '<a href="/products/trailhead-bag/">Trailhead Bag</a>' };
+const EXTRA = (cls, gift) => `<p class="${cls}">Every order comes with ${gift ? `a free ${GIFT[gift]}, shown in your bag as FREE, and ` : ''}AED 30 credit for your next order (AED 50 when you spend AED 359 or more).<span class="sb-aed-only"> Any two AED 199 tees: AED 359; each extra one AED 179.50.</span></p>
   <p class="${cls} sb-ship-uae">Gift? Tick \u201cThis is a gift\u201d in your bag and we add a card with your message. You can also hide the prices on the packing slip.</p>`;
 module.exports = { CARDS, FOOT, EXTRA };

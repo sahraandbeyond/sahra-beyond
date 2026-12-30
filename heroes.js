@@ -164,10 +164,24 @@ html body .ho .ho-c a:hover{text-decoration:underline}
 </style>`;
 /* phones: the opener's texts move to just below the first product grid, and back if the screen grows past 599px */
 const LOW_JS = `<noscript><style>.ho-p~.ho-u,.ho-p~.ho-free,.ho-p~main .gcard{display:block!important}</style></noscript><script>(function(){var q=window.matchMedia&&matchMedia('(max-width:599px)');if(!q)return;var L;
-function go(){if(!L)L=[].map.call(document.querySelectorAll('.ho[data-ho="shop"] .ho-d,.ho-p~.ho-u,.ho-p~.ho-free,.ho-p~main .gcard'),function(e){var c=document.createComment('');e.parentNode.insertBefore(c,e);return[e,c]});
+function go(){if(!L)L=[].map.call(document.querySelectorAll('.ho[data-ho="shop"] .ho-d,.ho-p~.ho-u,.ho-p~.ho-free,.ho-p~main .gcard,.lh-em .lede'),function(e){var c=document.createComment('');e.parentNode.insertBefore(c,e);return[e,c]});
 var g=document.querySelector('main .pcards'),at=g&&(g.closest('.nb')||g);
 L.forEach(function(x){var on=q.matches&&at;x[0].classList.toggle('is-low',!!on);if(on){at.parentNode.insertBefore(x[0],at.nextSibling);at=x[0]}else x[1].parentNode.insertBefore(x[0],x[1])})}
 document.addEventListener('DOMContentLoaded',go);if(q.addEventListener)q.addEventListener('change',function(){if(document.readyState!=='loading')go()})})()</script>`;
+/* r218 (30 Dec 2026, Faheem): the five emirate shopping pages keep their dark band from 600px; phones get the same plain opener
+   as the pages above, and the line under the H1 moves below the products (LOW_JS). The breadcrumb stays, small. */
+const EM_HEAD = `<style>html body .loc-hero.lh-em h1 .nw{all:unset!important}
+@media(max-width:599px){
+  html body.buy-page .loc-hero.lh-em{padding:8px 16px 10px!important;min-height:0;overflow:visible;background:none!important;color:#111A1F}
+  html body .loc-hero.lh-em::before,html body .loc-hero.lh-em::after,html body .loc-hero.lh-em h1::after,.lh-em>:not(.loc-hero-inner),html body.buy-page .lh-em .loc-emoji{display:none!important}
+  html body.buy-page .loc-hero.lh-em .crumbs,html body.buy-page .loc-hero.lh-em .crumbs a,html body.buy-page .loc-hero.lh-em .crumbs span{display:inline;min-height:0;padding:0;font-size:13px!important;color:#444F52!important;text-shadow:none}
+  html body.buy-page .loc-hero.lh-em .crumbs{display:block;margin:0 0 4px;padding:0!important;font-size:13px!important;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  html body.buy-page .loc-hero.lh-em h1{margin:0;max-width:none;font-family:SB Display,SB Display Fallback,system-ui,sans-serif;font-size-adjust:.44;font-weight:500;text-transform:uppercase;letter-spacing:.2px;font-size:20px!important;line-height:1.25!important;color:#111A1F;text-shadow:none;text-wrap:balance}
+  html body .loc-hero.lh-em h1 .nw{white-space:nowrap!important}
+  html body.buy-page .loc-hero.lh-em h1 span{font:inherit!important;letter-spacing:inherit}   /* the Arabic font rule set the first word lighter */
+  .lh-em .lede{display:none}
+  html body.buy-page .lede.is-low{margin:0;padding:18px 0;max-width:none;font:500 17px/1.6 Archivo,SB Fallback,system-ui,sans-serif!important;color:#111A1F;text-shadow:none}
+}</style><noscript><style>.lh-em .lede{display:block!important;color:#111A1F!important;text-shadow:none!important}</style></noscript>${LOW_JS}`;
 const NO_IMG = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
 const escA = s => String(s).replace(/&(?![a-z]+;|#\d+;)/gi, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 /* r190 (9 Dec 2026, Faheem: "shouldn't we have something on our site saying tote and store credit come free to keep people
@@ -206,7 +220,7 @@ function applyHouse(slug, bodyHtml) {
 }
 const applyOld = apply;
 /* r218: with no photo above them on phones, the first two product photos are the first thing to paint, so they do not wait */
-const eager = h => { const i = /class="ho ho-p/.test(h) ? h.indexOf('class="pcards') : -1; if (i < 0) return h; let n = 0;
+const eager = h => { const i = /class="(ho ho-p|loc-hero lh-em)/.test(h) ? h.indexOf('class="pcards') : -1; if (i < 0) return h; let n = 0;
   return h.slice(0, i) + h.slice(i).replace(/<article class="pcard[\s\S]*?<\/article>/g, a => n++ < 2 ? a.replace('loading="lazy"', 'loading="eager" fetchpriority="high"') : a); };
-module.exports = { eager, HERO, OPEN, apply: (slug, bodyHtml) => OPEN[slug] ? applyHouse(slug, bodyHtml) : applyOld(slug, bodyHtml), house, key };
+module.exports = { eager, EM_HEAD, HERO, OPEN, apply: (slug, bodyHtml) => OPEN[slug] ? applyHouse(slug, bodyHtml) : applyOld(slug, bodyHtml), house, key };
 

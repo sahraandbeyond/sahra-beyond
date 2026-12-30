@@ -3876,11 +3876,11 @@ CATEGORIES.forEach(C => {
       { "@type":"ListItem","position":3,"name":C.h1,"item":canonical } ] }
   ];
   const body = `
-  <section class="loc-hero" style="--hero-grad:${CAT_BG[C.catBg]}">
+  ${C.emirate ? HEROES.EM_HEAD : ''}<section class="loc-hero${C.emirate ? ' lh-em' : ''}" style="--hero-grad:${CAT_BG[C.catBg]}">
     <div class="glow"></div><svg class="dune-far" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true"><path fill="#111A1F" d="M0,220 C300,150 560,250 820,200 C1080,150 1300,220 1440,190 L1440,320 L0,320 Z"/></svg><svg class="dune-near" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true"><path fill="#111A1F" d="M0,270 C320,210 620,290 940,250 C1180,220 1330,270 1440,255 L1440,320 L0,320 Z"/></svg><div class="grain"></div><div class="loc-hero-inner">
       <nav class="crumbs"><a href="/">Home</a> &rsaquo; ${C.crumb ? '<a href="/shop/">Shop</a>' : '<a href="/t-shirts/">T-Shirts</a>'} &rsaquo; <span>${esc(C.h1)}</span></nav>
       <div class="loc-emoji">${C.emoji}</div>
-      <h1${C.h1.split(/\s+/).some(w => w.length > 10) ? ' class="h1-long"' : ''}>${C.h1Whole ? esc(C.h1).replace(C.h1Whole, '<span style="white-space:nowrap">$&</span>') : esc(C.h1)}</h1>${C.h1.split(/\s+/).some(w => w.length > 10) ? '<style>@media (max-width:440px){html body .loc-hero.lh-ph.lh-ph h1.h1-long,html body .loc-hero h1.h1-long{font-size:9.2vw !important}}</style>' : ''}${''/* r185: a word as long as Embroidered broke mid-word at phone width */}
+      <h1${C.h1.split(/\s+/).some(w => w.length > 10) ? ' class="h1-long"' : ''}>${C.h1Whole ? esc(C.h1).replace(C.h1Whole, '<span style="white-space:nowrap">$&</span>') : C.emirate ? esc(C.h1).replace(/T-Shirts(?= )/, '<span class="nw">$&</span>') : esc(C.h1)}</h1>${C.h1.split(/\s+/).some(w => w.length > 10) ? '<style>@media (max-width:440px){html body .loc-hero.lh-ph.lh-ph h1.h1-long,html body .loc-hero h1.h1-long{font-size:9.2vw !important}}</style>' : ''}${''/* r185: a word as long as Embroidered broke mid-word at phone width */}
       <p class="lede">${C.lede ? esc(C.lede) : DESCRIPTOR.replace(/\.$/, '') + ', inspired by the landscapes of the UAE'}</p>
     </div>
   </section>

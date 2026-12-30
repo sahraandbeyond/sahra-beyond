@@ -1151,7 +1151,7 @@ ${/* 14 Nov 2026 (review panel: proof belongs next to the decision): the reviews
           <summary>Delivery &amp; returns <span class="pdp-ans-hint"><span class="sb-ship-uae">next working day &middot; free over AED 100</span><span class="sb-ship-gcc">GCC 3–5 days · free over <span class="sb-thr" data-aed="229">AED 229</span></span><span class="sb-ship-intl">worldwide 7–14 days</span></span></summary>
           ${/* r167 (audit round 2): the same delivery block as every other product page (delivery-block.js) */ require('./delivery-block.js').CARDS}
           <p class="pdp-ans-foot">${require('./delivery-block.js').FOOT} <a href="/policies.html#shipping">Full policy &rarr;</a></p>
-          ${require('./delivery-block.js').EXTRA('pdp-ans-foot')}
+          ${require('./delivery-block.js').EXTRA('pdp-ans-foot', 'tote')}
         </details>
         <details class="pdp-ans">
           <summary>Fit at a glance</summary>
