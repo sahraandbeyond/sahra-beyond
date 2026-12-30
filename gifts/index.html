@@ -657,6 +657,8 @@ main,.ftr{position:relative;z-index:1}
 @media(min-width:761px){.ig-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
 @media(min-width:1100px){.ig-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .ig-grid .ig-card{flex:none;max-width:none;width:100%}
+/* r214 (30 Dec 2026, Faheem): on phones long caption words split mid-word ("EVERYTHIN / G"). A caption is 50vw - 48px wide and the longest word, "embroidered,", is 9.85 times the font size, so the size follows the width. Arabic words fit at 17px. */
+@media(max-width:440px){html:not([dir="rtl"]) .ig-grid .ig-label{font-size:min(17px,calc(5vw - 4.8px))}}
 .ig-empty{text-align:center;color:var(--ig-soft);margin:30px 0}
 /* /q/ pages */
 .ig-big{max-width:420px;margin:0 auto}
@@ -1584,7 +1586,7 @@ html body .ho .ho-c a:hover{text-decoration:underline}
   <main id="sb-main">
     
     
-    <section class="gcard" aria-labelledby="gcardH"><h2 id="gcardH">A card with every gift</h2><p>Tick “This is a gift” in your bag and we add a card with your message. Only orders marked as a gift get a card.</p><p><span data-sb-until="2026-12-30T10:00:00Z">For New Year’s Eve in the UAE, order by 2 pm on Wednesday 30 December. </span>Orders placed by 2 pm on a working day arrive the next working day.</p></section>
+    <section class="gcard" aria-labelledby="gcardH"><h2 id="gcardH">A card with every gift</h2><p>Tick “This is a gift” in your bag and we add a card with your message. Only orders marked as a gift get a card.</p><p>Orders placed by 2 pm on a working day arrive the next working day.</p></section>
 <style>.gcard{max-width:1100px;margin:18px auto 6px;padding:16px 18px;background:#fff;border:1px solid rgba(17,26,31,.14);box-sizing:border-box}.gcard h2{margin:0 0 6px;font:600 22px/1.15 SB Display,SB Display Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:#111A1F}.gcard p{margin:0 0 6px;font-size:15.5px;line-height:1.55;color:#111A1F}.gcard p:last-child{margin:0;color:#444F52}@media(max-width:700px){main>.gcard{margin:14px 0 4px}}</style><div class="gift-chips" role="group" aria-label="Gift ideas"><button type="button" data-g="all" aria-pressed="true">All</button><button type="button" data-g="him" aria-pressed="false">For him</button><button type="button" data-g="hiker" aria-pressed="false">For a hiker</button><button type="button" data-g="teen" aria-pressed="false">For a teen</button><button type="button" data-g="u200" aria-pressed="false">Under AED 200</button></div>
 <style>.gift-chips{display:flex;gap:8px;overflow-x:auto;padding:4px 16px 12px;margin:0 auto;max-width:1240px;scrollbar-width:none}.gift-chips::-webkit-scrollbar{display:none}.gift-chips button{flex:0 0 auto;min-height:40px;padding:0 16px;border:1px solid rgba(17,26,31,.25);border-radius:0;background:#fff;color:#111A1F;font:500 14px/1 Archivo,SB Fallback,system-ui,sans-serif;cursor:pointer}.gift-chips button[aria-pressed="true"]{background:#111A1F;color:#E9ECE6;border-color:#111A1F}.gift-chips button:focus-visible{outline:2px solid #3B2F5C;outline-offset:2px}.nb-pc>.gift-off{display:none!important}</style>
 <script>(function(){var G={him:/^(sand-polo|the-sahel-polo|.*hoodie|hajar-mountains|al-quaa-galaxy|khor-fakkan-bay-tee|sahra-trail-kit)/,hiker:/^(hajar-mountains|empty-quarter|al-quaa-galaxy|al-qudra-lakes-tee|sahra-trail)/,teen:/(-oversized$|-super-oversized$|hoodie|^shams-tee)/,u200:/(-tee-|^(al-quaa-galaxy|hajar-mountains|empty-quarter)-|^shams-tee|^sahra-trail-tee)/};
