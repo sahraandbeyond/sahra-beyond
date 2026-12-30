@@ -229,3 +229,12 @@ html.sbs-on{overflow:hidden}
 /* r197: the search icon takes 40px of the desktop header, so the menu links tighten a little on mid-size screens
    rather than the last one (العربية) being cut off */
 @media(min-width:1093px){html body .hdr-nav a{padding-left:7px!important;padding-right:7px!important}}
+/* r215 (30 Dec 2026, Faheem): the header cut off the last letter of SAHRA on phones 401 to 427px wide (where the account icon
+   appears) and 341 to 359px wide. The name uses its small-phone size there, closer to the mark; every icon stays. Arabic
+   headers were short by a pixel or two at the narrow end of each range only, so there just the mark steps down. */
+@media(min-width:341px) and (max-width:359px),(min-width:401px) and (max-width:427px){
+  html:not([dir="rtl"]) body :is(.logo,.brand){gap:5px!important}
+  html:not([dir="rtl"]) body :is(.logo-a,.brand-sahra){font-size:13px!important;letter-spacing:2px!important}
+  html:not([dir="rtl"]) body :is(.logo-b,.brand-beyond){font-size:6.5px!important;letter-spacing:1.5px!important}}
+@media(min-width:341px) and (max-width:359px){html body :is(.logo,.brand) img[src^="/logo/mark-full-"]{height:36px!important}}
+@media(min-width:401px) and (max-width:407px){html body :is(.logo,.brand) img[src^="/logo/mark-full-"]{height:40px!important}}
