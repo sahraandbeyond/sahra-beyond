@@ -87,6 +87,8 @@ function kindLabel(p) {
 }
 
 /* one card. opts: {sizes, wear:true, big:true, eager:false} */
+/* r212 (30 Dec 2026, Faheem): "T-shirt" in a caption never breaks at its hyphen */
+const whole = t => esc(t).replace(/\bT-shirts?\b/gi, '<span style="white-space:nowrap">$&</span>');
 function card(p, opts = {}) {
   const url = postUrl(p);
   const slides = p.slides;
@@ -106,7 +108,7 @@ function card(p, opts = {}) {
   </div>
   <div class="ig-txt">
     ${p.date ? `<span class="ig-ago" data-date="${p.date.toISOString()}">${esc(ago(p.date))}</span>` : ''}
-    <h3 class="ig-label">${url ? `<a href="${esc(url)}" target="_blank" rel="noopener" aria-label="${esc(alt)}, opens on Instagram">${esc(p.label)}</a>` : esc(p.label)}</h3>
+    <h3 class="ig-label">${url ? `<a href="${esc(url)}" target="_blank" rel="noopener" aria-label="${esc(alt)}, opens on Instagram">${whole(p.label)}</a>` : whole(p.label)}</h3>
     ${wear}
   </div>
 </article>`;
