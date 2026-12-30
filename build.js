@@ -3652,7 +3652,7 @@ const CATEGORIES = [
     placesH: 'Places in Dubai we have written about',
     pick: () => false,
     newList: () => require('./preorder-page.js').pickNew(p => /^(al-qudra-lakes-tee|ras-al-khor-hoodie|the-sahel-polo)/.test(p.handle), true), newHeading: 'Drawn from Dubai',
-    h1:'Dubai T-Shirts & Hoodies',
+    h1:'Dubai T-Shirts & Hoodies', h1Whole:'T-Shirts',   /* r211 (30 Dec 2026, Faheem): at 360 px it broke as "DUBAI T-" / "SHIRTS" */
     title:'Dubai T-Shirts, Hoodies & Polos: Designs from Real Places',
     desc:'Dubai t-shirts, hoodies and a polo drawn from real places: the Al Qudra flamingos, Ras Al Khor and Dubai Creek at night. Next-day UAE delivery.',
     intro:"Most Dubai t-shirts show the same skyline. Ours come from the places people who live here actually go: the lakes in the desert south of the city, the wetland where the creek ends, and the creek itself after dark.\n\nThe Al Qudra Lakes Tee carries the far shore of the lakes at the end of the day, ghaf trees and the low sun, with the flamingos wading out into the light. AED 199, Oversized fit.\n\nThe Ras Al Khor Flamingo Hoodie has greater flamingos at dusk in the Ras Al Khor Wildlife Sanctuary, with the mangroves behind them, and one line of sand thread tracing the whole UAE coast above. AED 229, in Oversized and Super Oversized.\n\nThe Sahel Polo is cut from Dubai Creek at night, when the lights of the abras and dhows spill gold onto black water: black mercerised piqu\u00e9 with our mark in antique-gold thread. AED 229.",
@@ -3877,7 +3877,7 @@ CATEGORIES.forEach(C => {
     <div class="glow"></div><svg class="dune-far" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true"><path fill="#111A1F" d="M0,220 C300,150 560,250 820,200 C1080,150 1300,220 1440,190 L1440,320 L0,320 Z"/></svg><svg class="dune-near" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true"><path fill="#111A1F" d="M0,270 C320,210 620,290 940,250 C1180,220 1330,270 1440,255 L1440,320 L0,320 Z"/></svg><div class="grain"></div><div class="loc-hero-inner">
       <nav class="crumbs"><a href="/">Home</a> &rsaquo; ${C.crumb ? '<a href="/shop/">Shop</a>' : '<a href="/t-shirts/">T-Shirts</a>'} &rsaquo; <span>${esc(C.h1)}</span></nav>
       <div class="loc-emoji">${C.emoji}</div>
-      <h1${C.h1.split(/\s+/).some(w => w.length > 10) ? ' class="h1-long"' : ''}>${esc(C.h1)}</h1>${C.h1.split(/\s+/).some(w => w.length > 10) ? '<style>@media (max-width:440px){html body .loc-hero.lh-ph.lh-ph h1.h1-long,html body .loc-hero h1.h1-long{font-size:9.2vw !important}}</style>' : ''}${''/* r185: a word as long as Embroidered broke mid-word at phone width */}
+      <h1${C.h1.split(/\s+/).some(w => w.length > 10) ? ' class="h1-long"' : ''}>${C.h1Whole ? esc(C.h1).replace(C.h1Whole, '<span style="white-space:nowrap">$&</span>') : esc(C.h1)}</h1>${C.h1.split(/\s+/).some(w => w.length > 10) ? '<style>@media (max-width:440px){html body .loc-hero.lh-ph.lh-ph h1.h1-long,html body .loc-hero h1.h1-long{font-size:9.2vw !important}}</style>' : ''}${''/* r185: a word as long as Embroidered broke mid-word at phone width */}
       <p class="lede">${C.lede ? esc(C.lede) : DESCRIPTOR.replace(/\.$/, '') + ', inspired by the landscapes of the UAE'}</p>
     </div>
   </section>
