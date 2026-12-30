@@ -494,7 +494,7 @@
      total, delivery, returns, a gift row (message, hide prices on the packing slip; no
      postcard) and ONE Checkout button that never scrolls away. The cross-sell is one
      compact row. An add from a page folds the product photo into the bag icon and a
-     short peek sheet rises with the item, the total and Checkout.
+     short panel rises with the item, View bag and Checkout with the total (r217).
      DOM contract kept for cart-test.js: #sbBody (lines, .sb-qn, .sb-gift last),
      #sbFoot (hidden when empty), #sbSub (total), #sbFree (delivery), #sbGo.
      ========================================================================== */
@@ -539,7 +539,7 @@
       inapp: 'Apple Pay is not offered inside Instagram or Facebook. <a id="sbInappGo" href="#">Open checkout in Safari</a> to use it.',
       wcLine: '\u2713 Your AED 50 welcome code is in. It comes off at checkout on a first order of AED 199 or more.',
       wcAdd: 'Add {x} more to use your AED 50 code.', wcMin: 'Your AED 50 welcome code applies to a first order of AED 199 or more.',
-      added: 'Added to your bag', viewBag: 'View bag', closePeek: 'Close', pkFreeTote: 'Your free Sahra Tote and AED {a} credit for your next order are added to your bag too.', pkFreeBag: 'Your free Trailhead Bag and AED {a} credit for your next order are added to your bag too.', pkFreeCredit: 'AED {a} credit for your next order is added to your bag too, free.',
+      added: 'Added to your bag', viewBag: 'View bag', closePeek: 'Close',
       second: 'Add a second: the pair is AED 359', secondIn: '{n} in {s}, {f}', addBtn: 'Add', adding: 'Adding…', other: 'Other sizes', regular: 'regular', oversized: 'oversized',
       bagT: 'Add the Trailhead Bag, AED 50', bagSub: 'Canvas drawstring bag, one size', sahelMore: 'Six more Sahel designs: tees, hoodies and a polo.', seeAll: 'See them all', secondX: 'Add a second tee for the two-tee price, applied automatically.', shopTees: 'Shop tees',
       errUpdate: 'We could not update your bag. ', errAdd: 'We could not add that to your bag. Please try again, or message us on WhatsApp.', errSwap: 'We could not change the size. Your bag is unchanged.',
@@ -566,7 +566,7 @@
       inapp: 'لا يتوفر Apple Pay داخل إنستغرام أو فيسبوك. <a id="sbInappGo" href="#">افتح صفحة الدفع في Safari</a> لاستخدامه.',
       wcLine: '\u2713 أضفنا رمز الترحيب بخصم 50 درهمًا، ويُخصم عند إتمام الشراء على طلبك الأول بقيمة 199 درهمًا أو أكثر.',
       wcAdd: 'أضف {x} لاستخدام رمز خصم 50 درهمًا.', wcMin: 'رمز الترحيب بخصم 50 درهمًا يُطبَّق على الطلب الأول بقيمة 199 درهمًا أو أكثر.',
-      added: 'أُضيفت إلى سلّتك', viewBag: 'عرض السلة', closePeek: 'إغلاق', pkFreeTote: 'نضيف إلى سلّتك أيضًا حقيبة صحراء ورصيد {a} درهمًا لطلبك القادم، مجانًا.', pkFreeBag: 'نضيف إلى سلّتك أيضًا حقيبة ترايلهيد ورصيد {a} درهمًا لطلبك القادم، مجانًا.', pkFreeCredit: 'نضيف إلى سلّتك أيضًا رصيد {a} درهمًا لطلبك القادم، مجانًا.',
+      added: 'أُضيفت إلى سلّتك', viewBag: 'عرض السلة', closePeek: 'إغلاق',
       second: 'أضف تيشيرتًا ثانيًا: القطعتان بـ 359 درهمًا', secondIn: '{n}، المقاس {s}، {f}', addBtn: 'أضف', adding: 'جارٍ الإضافة…', other: 'مقاسات أخرى', regular: 'ريجولر', oversized: 'أوفرسايز',
       bagT: 'أضف حقيبة ترايلهيد، 50 درهمًا', bagSub: 'حقيبة قماشية برباط، مقاس واحد', sahelMore: 'ستة تصاميم أخرى من ساحل: تيشيرتات وهودي وبولو.', seeAll: 'شاهدها كلها', secondX: 'أضف تيشيرتًا ثانيًا بسعر القطعتين، يُطبّق تلقائيًا.', shopTees: 'تسوّق التيشيرتات',
       errUpdate: 'تعذّر تحديث سلّتك. ', errAdd: 'تعذّرت الإضافة إلى سلّتك. حاول مرة أخرى أو راسلنا على واتساب.', errSwap: 'تعذّر تغيير المقاس. سلّتك كما هي.',
@@ -607,8 +607,6 @@
   STR.en.giftNote = 'We write your message on a card and pack it with their piece.';
   STR.ar.gift = 'هذا الطلب هدية \u00b7 نضيف بطاقة برسالتك';
   STR.ar.giftNote = 'نكتب رسالتك على بطاقة ونضعها مع القطعة.';
-  STR.en.pkGift = 'This is a gift \u00b7 add a card';
-  STR.ar.pkGift = 'هذا الطلب هدية \u00b7 أضف بطاقة';
   function T(k, a) {
     var s = (AR && STR.ar[k] != null) ? STR.ar[k] : (STR.en[k] != null ? STR.en[k] : k);
     if (a) for (var x in a) s = s.split('{' + x + '}').join(a[x]);
@@ -702,19 +700,13 @@
             '<span>' + T('waBag') + '</span></a>' +
         '</div>' +
       '</aside>' +
-      /* the peek: rises after an add from a page; a tap opens the whole bag */
+      /* the peek: rises after an add from a page. r217 (31 Dec 2026, Faheem: "too wordy"): the piece, its fit and size, View bag
+         and Checkout with the total. The free tote, the credit and the gift box are said in the bag itself. */
       '<div class="sb-peek" id="sbPeek" role="region" aria-label="' + T('added') + '" hidden' + (AR ? ' dir="rtl" lang="ar"' : '') + '>' +
-        '<button type="button" class="sb-pk-main" id="sbPkOpen"><span class="sb-pk-i"><img id="sbPkImg" alt="" width="48" height="60"></span>' +
-          '<span class="sb-pk-t"><small>\u2713 ' + T('added') + '</small><b id="sbPkName" dir="auto"></b><span id="sbPkMeta"></span></span>' +
-          '<span class="sb-pk-view">' + T('viewBag') + '</span></button>' +
+        '<div class="sb-pk-main"><span class="sb-pk-i"><img id="sbPkImg" alt="" width="48" height="60"></span>' +
+          '<span class="sb-pk-t"><small>\u2713 ' + T('added') + '</small><b id="sbPkName" dir="auto"></b><span id="sbPkMeta"></span></span></div>' +
         '<button type="button" class="sb-pk-x" id="sbPkX" aria-label="' + T('closePeek') + '">&#10005;</button>' +
-        /* r190 (9 Dec 2026, Faheem: "shouldn't we have something on our site saying tote and store credit come free"): the peek
-           says the free tote (or Trailhead Bag) and the next-order credit went in with the piece, so the extra lines are no surprise */
-        '<p class="sb-pk-free" id="sbPkFree" hidden></p>' +
-        /* r198 (18 Dec 2026, gift-card handoff): the peek's Checkout skipped the gift box in the bag, so a gift buyer could not
-           add a message. This link opens the bag with "This is a gift" ticked and the message box focused. */
-        '<button type="button" class="sb-pk-gift" id="sbPkGift">' + T('pkGift') + '</button>' +
-        '<div class="sb-pk-f"><span class="sb-pk-tot"><small>' + T('total') + '</small><b id="sbPkTot"></b></span><a class="sb-pk-go" id="sbPkGo" href="#">' + T('checkout') + '</a></div>' +
+        '<div class="sb-pk-f"><button type="button" class="sb-pk-view" id="sbPkOpen">' + T('viewBag') + '</button><a class="sb-pk-go" id="sbPkGo" href="#">' + T('checkout') + '</a></div>' +
       '</div>';
     while (wrap.firstChild) document.body.appendChild(wrap.firstChild);
     try { tickClocks(); } catch (e) {}
@@ -723,7 +715,7 @@
     $('sbOv').addEventListener('click', close);
     addEventListener('keydown', function (e) {
       /* r167 (audit round 2): Escape on the peek alone closes the peek and gives focus back to Add to bag; the drawer's own close only when it is open */
-      if (e.key === 'Escape') { var dd = $('sbDrawer'); hidePeek(); if (dd && dd.classList.contains('on')) close(); return; }
+      if (e.key === 'Escape') { var dd = $('sbDrawer'); hidePeek('close'); if (dd && dd.classList.contains('on')) close(); return; }
       if (e.key !== 'Tab') return;
       var d = $('sbDrawer');
       if (!d || !d.classList.contains('on')) return;
@@ -761,24 +753,29 @@
     $('sbUndoB').addEventListener('click', undo);
     $('sbBagWa').addEventListener('click', function () { try { if (window.track && CART && CART.lines) { var its = CART.lines.edges.map(function (e) { return e.node; }).filter(function (l) { return !isGift(l) && !isFreeBag(l) && !isCredit(l); }).map(function (l) { return gaItem(l); }); track('bag_whatsapp', { items: its, via: 'bag' }); track('whatsapp_click', { placement: 'bag', items: its }); } if (window.sbMeta) window.sbMeta('Contact', { content_type: 'product', contact_reason: 'bag' }); } catch (e) {} });   /* r171: also whatsapp_click (placement bag), as every other WhatsApp link */
     /* the peek */
-    $('sbPkOpen').addEventListener('click', function () { hidePeek(); open(); });
-    $('sbPkGift').addEventListener('click', function () {
-      hidePeek(); open();
-      var chk = $('sbGiftChk'), ta = $('sbGiftMsg'), box = $('sbGiftBox');
-      if (chk && !chk.checked) chk.click();   /* the change handler opens the box and saves the Gift flag to the cart */
-      setTimeout(function () { try { var row = $('sbGiftRow') || box; if (row) row.scrollIntoView({ block: 'start' }); if (ta) ta.focus({ preventScroll: true }); } catch (e) {} }, 160);   /* the label (with the card) and the box both in view */
-      try { if (window.track) window.track('gift_link', { via: 'peek' }); } catch (e) {}
-    });
-    $('sbPkX').addEventListener('click', hidePeek);
+    $('sbPkOpen').addEventListener('click', function () { hidePeek('view_bag'); open(); });
+    $('sbPkX').addEventListener('click', function () { hidePeek('close'); });
     $('sbPkGo').addEventListener('click', function (e) {
       if (!CART || !CART.checkoutUrl) return;
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.button === 1) return;
-      e.preventDefault(); metaInit(); goCheckout(CART.checkoutUrl);   /* goCheckout sends begin_checkout once (QA S1) */
+      e.preventDefault(); panelAction('checkout'); metaInit(); goCheckout(CART.checkoutUrl);   /* goCheckout sends begin_checkout once (QA S1) */
     });
-    var pk = $('sbPeek');
-    pk.addEventListener('mouseenter', function () { clearTimeout(peekT); });
-    pk.addEventListener('focusin', function () { clearTimeout(peekT); });
-    pk.addEventListener('mouseleave', function () { clearTimeout(peekT); peekT = setTimeout(hidePeek, 3000); });
+    /* r217: no timer. The panel stays until the X, a tap outside it, a swipe down, Escape, or a scroll of more than 150px. */
+    (function () {
+      var pk = $('sbPeek'), out = null, y0 = null, dy = 0, swiped = 0;
+      /* A tap outside: pointer events, not click (iOS sends no click for plain page areas). Nothing is stopped or covered, so
+         the tap still does its own job. A finger that moves is a scroll, not a tap. */
+      document.addEventListener('pointerdown', function (e) { out = peekOpen() && e.isPrimary !== false && !pk.contains(e.target) ? { id: e.pointerId, x: e.clientX, y: e.clientY } : null; }, true);
+      document.addEventListener('pointerup', function (e) { var o = out; out = null; if (o && o.id === e.pointerId && Math.abs(e.clientX - o.x) < 10 && Math.abs(e.clientY - o.y) < 10) hidePeek('close', true); }, true);
+      document.addEventListener('pointercancel', function () { out = null; }, true);
+      addEventListener('scroll', function () { if (peekOpen() && Math.abs((window.pageYOffset || 0) - peekY) > 150) hidePeek('close'); }, { passive: true });
+      /* swipe down (touch and pen) */
+      pk.addEventListener('pointerdown', function (e) { if (e.pointerType === 'mouse' || e.isPrimary === false) return; y0 = e.clientY; dy = 0; });
+      pk.addEventListener('pointermove', function (e) { if (y0 == null || e.isPrimary === false) return; dy = Math.max(0, e.clientY - y0); if (dy > 12) { pk.classList.add('drag'); pk.style.transform = 'translateY(' + dy + 'px)'; } });
+      var up = function (e) { if (y0 == null) return; y0 = null; pk.classList.remove('drag'); pk.style.transform = ''; if (dy > 12) swiped = Date.now(); if (e.type === 'pointerup' && dy > 40) hidePeek('close'); };
+      pk.addEventListener('pointerup', up); pk.addEventListener('pointercancel', up);
+      pk.addEventListener('click', function (e) { if (Date.now() - swiped < 400) { e.preventDefault(); e.stopPropagation(); } }, true);   /* a swipe that began on a button is not a tap on it */
+    })();
     /* drag the sheet down to close it (phones) */
     (function () {
       var d = $('sbDrawer'), y0 = null, dy = 0;
@@ -794,7 +791,7 @@
     document.addEventListener('pointerdown', function (e) { lastTap = e.target; }, true);
   }
 
-  var lastFocus = null, lastTap = null, editLine = null, sizeCache = {}, undoT = null, undoInfo = null, peekT = null;
+  var lastFocus = null, lastTap = null, editLine = null, sizeCache = {}, undoT = null, undoInfo = null, peekY = 0, peekOff = null;
   /* 29 Oct 2026 (site speed): the tap on Checkout goes checkout.sahraandbeyond.ae -> shop.app (Shop Pay's
      check) -> back, and the checkout page pulls fonts and photos from cdn.shopify.com. The drawer opening
      is the moment a checkout becomes likely, so the connections to the other two are opened then. */
@@ -955,6 +952,21 @@
     if (t === 'Default Title') return T('oneSize');
     return T('size', { s: '<span dir="ltr">' + esc(t) + '</span>' });
   }
+  /* the fit at the end of a name, as nameOf writes it: "Liwa Falcon Hoodie \u2014 Oversized" */
+  var FIT_END = /(?:\s+[\u2014-]\s+|\u060c\s+)(Regular|Relaxed|Super Oversized|Oversized|ريجولر|ريلاكسد|سوبر أوفرسايز|أوفرسايز)$/;
+  function peekOpen() { var pk = $('sbPeek'); return !!(pk && !pk.hidden && pk.classList.contains('on')); }
+  /* Checkout carries the bag's total; draw() calls this too, so a panel left open never shows an old amount */
+  /* Arabic: the noun follows the number (458 درهمًا, 200 درهم, 5 دراهم), as Faheem wrote it for this button */
+  function peekMoney(m) {
+    var t = money(m.amount, m.currencyCode), n = Math.floor(parseFloat(m.amount) || 0) % 100;
+    return AR ? t.replace(/ درهم$/, n > 10 ? ' درهمًا' : n > 2 ? ' دراهم' : ' درهم') : t;
+  }
+  function peekTotal() {
+    var go = $('sbPkGo'); if (!go || !CART || !CART.cost) return;
+    var t = T('checkout') + ' \u00b7 <bdi class="sb-nw">' + esc(peekMoney(CART.cost.subtotalAmount)) + '</bdi>';
+    if (go.classList.contains('is-going')) go.__t = t; else { go.__t = null; go.innerHTML = t; }
+  }
+  function panelAction(a) { try { if (window.track) window.track('bag_panel_action', { action: a }); } catch (e) {} }
   function showPeek(vid) {
     try {
       ensureUI();
@@ -962,25 +974,22 @@
       var l = lineFor(vid); if (!l) return;
       var m = l.merchandise, h = m.product && m.product.handle;
       var im = $('sbPkImg'), src = thumbOf(h, m); if (im) { if (src) im.setAttribute('src', src); else im.removeAttribute('src'); }
-      $('sbPkName').textContent = nameOf(h, (m.product && m.product.title) || '');
+      var full = nameOf(h, (m.product && m.product.title) || ''), fit = FIT_END.exec(full);
+      $('sbPkName').textContent = fit ? full.slice(0, fit.index) : full;
       var pki = pk.querySelector('.sb-pk-i'), mt = pki && pki.querySelector('i');
       if (pki) { if (MOCKS[h] && !mt) { mt = document.createElement('i'); mt.textContent = MOCK_T; pki.appendChild(mt); } else if (!MOCKS[h] && mt) mt.parentNode.removeChild(mt); }
-      $('sbPkMeta').innerHTML = sizeText(m);
-      $('sbPkTot').textContent = money(CART.cost.subtotalAmount.amount, CART.cost.subtotalAmount.currencyCode);
-      try {
-        var pf = $('sbPkFree'), ca = creditWanted(), k = trailQty() > 0 ? 'pkFreeBag' : giftEarningQty() > 0 ? 'pkFreeTote' : 'pkFreeCredit';
-        if (pf) { pf.textContent = ca ? T(k).replace('{a}', ca) : ''; pf.hidden = !ca; }
-      } catch (e) {}
+      $('sbPkMeta').innerHTML = (h === 'sahra-trail-kit' || m.title === 'Default Title') ? sizeText(m) : (fit ? esc(fit[1]) + ' \u00b7 ' : '') + '<bdi dir="ltr">' + esc(m.title || '') + '</bdi>';
+      peekTotal();
       $('sbPkGo').href = coUrl(CART.checkoutUrl);
-      pk.hidden = false; pk.classList.remove('on');
+      clearTimeout(peekOff);   /* a panel still sliding away must not hide the new one */
+      pk.hidden = false; pk.classList.remove('on'); peekY = window.pageYOffset || 0;
       raf(function () { raf(function () { pk.classList.add('on'); }); });
       warmCheckout();
       /* 27 Nov 2026 (site audit, keyboard and screen-reader shopper): the add is announced, and a keyboard shopper's focus
-         moves to Checkout in the peek (it was lost to the page body, with Checkout the 38th Tab stop); the peek stays
-         while focus is inside it */
-      announce(T('added') + ': ' + $('sbPkName').textContent + ', ' + ($('sbPkMeta').textContent || '') + (($('sbPkFree') && !$('sbPkFree').hidden) ? '. ' + $('sbPkFree').textContent : ''));
+         moves to Checkout in the peek (it was lost to the page body, with Checkout the 38th Tab stop) */
+      announce(T('added') + ': ' + $('sbPkName').textContent + ', ' + ($('sbPkMeta').textContent || '').replace(/ \u00b7 /g, AR ? '\u060c ' : ', '));
       if (KEYED) { peekFrom = (document.activeElement && document.activeElement !== document.body) ? document.activeElement : lastReal; setTimeout(function () { try { $('sbPkGo').focus({ preventScroll: true }); } catch (e) {} }, 60); }
-      clearTimeout(peekT); peekT = setTimeout(function wait() { if (pk.contains(document.activeElement)) { peekT = setTimeout(wait, 2000); return; } hidePeek(); }, 6000);
+      try { if (window.track) window.track('bag_panel_shown', {}); } catch (e) {}
     } catch (e) {}
   }
   var KEYED = false, liveEl = null, peekFrom = null, lastReal = null;
@@ -994,17 +1003,18 @@
       liveEl.textContent = ''; setTimeout(function () { liveEl.textContent = msg; }, 30);
     } catch (e) {}
   }
-  function hidePeek() {
-    clearTimeout(peekT);
+  /* action: what the shopper did (view_bag or close), measured once; stay: a tap elsewhere keeps the focus where it lands */
+  function hidePeek(action, stay) {
     var pk = $('sbPeek'); if (!pk || pk.hidden) return;
+    if (action && pk.classList.contains('on')) panelAction(action);
     /* r166 review: a keyboard shopper's focus goes back to where the add came from, not to the page body */
-    if (pk.contains(document.activeElement) || document.activeElement === document.body) {
+    if (!stay && (pk.contains(document.activeElement) || document.activeElement === document.body)) {
       var back = (peekFrom && document.contains(peekFrom) && !peekFrom.disabled) ? peekFrom : document.querySelector('.ssb-add:not([disabled]),#ssBuy,.sb-add:not([disabled])');
       if (back && (peekFrom || pk.contains(document.activeElement))) { try { back.focus({ preventScroll: true }); } catch (e) {} }
     }
     peekFrom = null;
     pk.classList.remove('on');
-    setTimeout(function () { if (!pk.classList.contains('on')) pk.hidden = true; }, reducedMotion() ? 0 : 320);
+    clearTimeout(peekOff); peekOff = setTimeout(function () { if (!pk.classList.contains('on')) pk.hidden = true; }, reducedMotion() ? 0 : 320);
   }
 
   /* ---- Remove with Undo: the line goes at once; Undo puts the same variant back ---- */
@@ -1094,6 +1104,7 @@
     /* the gift is not something the customer chose - it must not inflate
        the badge, or "2" shirts would read as 3 */
     badge(CART ? realQty() : 0);
+    if (peekOpen()) { if (CART && realQty()) peekTotal(); else hidePeek(); }
 
     var err = lastError
       ? '<p class="sb-err" role="alert">' + esc(lastError) + '</p>' : '';

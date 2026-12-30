@@ -222,7 +222,7 @@ try {
 // may touch a Shopify cart mutation.
 // Built from parts so this checker does not match its own source.
 const CART_MUTATION = new RegExp('cart' + ['Create', 'LinesAdd', 'LinesUpdate', 'LinesRemove'].join('|cart'));
-const CART_TOOLING = ['prepush.js', 'cart-test.js'];   // allowed to name the mutations
+const CART_TOOLING = ['prepush.js', 'cart-test.js', 'tools/bag-panel-test.js'];   // allowed to name the mutations
 const cartOwners = files.filter(f => /\.(html|js)$/.test(f))
   .filter(f => !/[\\/](_backup|node_modules)[\\/]/.test(f))
   .filter(f => CART_MUTATION.test(fs.readFileSync(f, 'utf8')))
@@ -298,6 +298,13 @@ try {
 } catch (e) {
   firstScreenOk = false;
   console.log(`\n${C.bad}${String(e.stdout || e.message).trimEnd()}${C.off}\n    ${C.dim}run: node tools/first-screen-test.js${C.off}`);
+}
+// r217: the "Added to your bag" panel: its words, its size, every way of closing it, one begin_checkout.
+try {
+  console.log('  ' + require('child_process').execSync('node tools/bag-panel-test.js', { cwd: __dirname, encoding: 'utf8' }).trimEnd());
+} catch (e) {
+  firstScreenOk = false;
+  console.log(`\n${C.bad}${String(e.stdout || e.message).trimEnd()}${C.off}\n    ${C.dim}run: node tools/bag-panel-test.js${C.off}`);
 }
 
 // ---- 2g. Arabic parity (hard rule, Faheem 31 Oct 2026) ----------------
