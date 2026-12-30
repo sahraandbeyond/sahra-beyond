@@ -753,11 +753,12 @@ function bigCard(p, i, design) {
     ? inc('st0', `<span class="pcard-st st0">On sale from Wed 28 Oct</span>`) + `<span class="pcard-st st12">In stock, ships next working day</span>`
     : inc('st0', `<span class="pcard-st st0">Pre-order opens Wed 28 Oct</span>`) + inc('st1', `<span class="pcard-st st1">Pre-order, ships from Fri 30 Oct</span>`) + (IN_HAND ? '' : `<span class="pcard-st st2">Pre-order, ships from Fri 30 Oct</span>`);
   const noqa = p.oneSize || /kit/i.test(p.handle) ? ' data-noqa' : '';   /* quick add would offer "Default Title", or 16 tee/short pairs */
-  return `<article class="pcard${i != null ? (i ? '' : ' on') : ''}" data-handle="${p.handle}"${i != null ? ` data-i="${i}"` : ''}${noqa}${design ? ONE.data(design) : ''}>${img}<span class="pcard-b"><a class="pcard-t" href="${href}">${design ? p.name : p.fit && p.title ? p.title : cardName(p)}</a>${design ? ONE.line(design.map(f => f.fit)) + RV.cardRatingDesign(design.map(f => f.handle), p.handle) : RV.cardRating(p.handle)}<span class="pcard-place">${place}</span><span class="pcard-spec">${chips}</span>${colour}${Number(p.price) === 199 && /T-shirt/i.test(p.kind || '') ? '<span class="pcard-bundle sb-aed-only">Any 2 tees &middot; AED 359</span>' : ''}${stock}<span class="pcard-foot"><span class="pcard-p">${price}</span><a class="pcard-cta" href="${href}">Full details &rarr;</a></span></span></article>`;
+  return `<article class="pcard${i != null ? (i ? '' : ' on') : ''}" data-handle="${p.handle}"${i != null ? ` data-i="${i}"` : ''}${noqa}${design ? ONE.data(design) : ''}>${img}<span class="pcard-b"><a class="pcard-t" href="${href}">${design ? p.name : p.fit && p.title ? p.title : cardName(p)}</a>${design ? ONE.line(design.map(f => f.fit)) + RV.cardRatingDesign(designFits(p).map(f => f.handle), p.handle) : RV.cardRating(p.handle)}<span class="pcard-place">${place}</span><span class="pcard-spec">${chips}</span>${colour}${Number(p.price) === 199 && /T-shirt/i.test(p.kind || '') ? '<span class="pcard-bundle sb-aed-only">Any 2 tees &middot; AED 359</span>' : ''}${stock}<span class="pcard-foot"><span class="pcard-p">${price}</span><a class="pcard-cta" href="${href}">Full details &rarr;</a></span></span></article>`;
 }
 /* r221 (31 Dec 2026, Faheem: "One design shows as two or three cards"): a design with several fits on sale is ONE card. It
    replaces his 22 Nov decision (one card per fit). one-card.js picks the fit the card shows and opens; the fits keep the
-   size order. fitsLabel false: a page about one fit, the piece's own card. */
+   size order. fitsLabel false: a page about one fit, the piece's own card. fitsLabel a list of fits: a page about those fits
+   (/t-shirts/oversized/), so the card, its line and Quick add offer only them. */
 const FIT_ORD = ['Regular', 'Oversized', 'Super Oversized'];
 function designFits(p) {
   if (!p.fitsList) return [];
@@ -768,7 +769,7 @@ function designFits(p) {
   });
 }
 function designCards(p, fitsLabel) {
-  const fits = fitsLabel ? designFits(p) : [];
+  const fits = fitsLabel ? designFits(p).filter(f => !Array.isArray(fitsLabel) || fitsLabel.includes(f.p.fit)) : [];
   return fits.length < 2 ? bigCard(p) : bigCard(ONE.pick(fits).p, null, fits);
 }
 const BIG_CSS = `<style>

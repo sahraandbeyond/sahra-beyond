@@ -1607,6 +1607,9 @@ html[dir="rtl"] body .sx-sort select{padding:0 12px 0 30px;background-position:l
 .sx-main .pcards.nb-pc{margin:0}
 .sg-i{display:contents}
 .sg-i.sg-off{display:none}
+/* r221 fixes: the code band comes after full rows only: six cards at two and three across, eight at four across (the cards after the
+   eighth step behind it). It is the same rule before and after the script moves the band in the page (placeTile). */
+@media(min-width:1000px){#shopGrid>.sbc-tile{order:1}#shopGrid>:nth-child(n+10)>.pcard{order:2}}
 .sx-note{max-width:70ch;margin:22px 0 0;font:400 14.5px/1.6 Archivo,SB Fallback,system-ui,sans-serif;color:#444F52}
 .sx-note a{color:#3B2F5C;text-underline-offset:3px}
 .sx-map{background:#111A1F;color:#E9ECE6;padding:clamp(44px,7vh,84px) 16px clamp(40px,6vh,72px);margin-top:36px}
@@ -1909,7 +1912,11 @@ function apply(){items.forEach(function(e){e.classList.toggle('sg-off',!(ok(e,cu
 /* r167 (audit round 2): the welcome card steps aside while a chip or a search is on, so the results come first */
 if(tile)tile.style.display=(cur!=='all'||(qIn&&qIn.value.trim()))?'none':'';if(none){var q=qIn&&qIn.value.trim();none.textContent=q?(AR?'لا توجد قطعة تطابق هذا البحث.':'Nothing matches that search. Try a place, a colour or a piece.'):noneBase;}fits();count();}
 function resort(){var v=sortSel?sortSel.value:'';var arr=items.slice().sort(function(a,b){if(!v)return a.__o-b.__o;var d=(+(a.getAttribute('data-aed')||0))-(+(b.getAttribute('data-aed')||0));return (v==='price-desc'?-d:d)||a.__o-b.__o;});
-arr.forEach(function(e){grid.appendChild(e);});if(tile){var at=arr[6];if(at)grid.insertBefore(tile,at);else grid.appendChild(tile);}}
+arr.forEach(function(e){grid.appendChild(e);});placeTile();}
+/* r221 fixes: the band's place in the page follows its place on the screen (reading and Tab order): after eight cards at four across, else six */
+var wide=matchMedia('(min-width:1000px)');
+function placeTile(){if(!tile)return;var c=[].slice.call(grid.querySelectorAll('.sg-i')),at=c[wide.matches?8:6]||null;if(tile.nextElementSibling!==at||!at)grid.insertBefore(tile,at);}
+placeTile();if(wide.addEventListener)wide.addEventListener('change',placeTile);else if(wide.addListener)wide.addListener(placeTile);
 if(qIn)qIn.addEventListener('input',function(){qIn.parentNode.classList.toggle('on',!!qIn.value);apply();});
 if(sortSel)sortSel.addEventListener('change',function(){resort();});
 /* the top of the list (the discount row included) under the header and the chips */

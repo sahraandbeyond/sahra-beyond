@@ -50,6 +50,29 @@ const AR = { Regular: 'ريجولر', Relaxed: 'ريلاكسد', Oversized: 'أ�
       ok(!g.errs.length, l + 'no script errors (filters)', g.errs); await g.done();
       const u = await F.page(b, `/${l}shop/?fit=oversized`, {}); const r2 = await u.evaluate(() => [document.getElementById('shopQ').value, [...document.querySelectorAll('.sg-i:not(.sg-off) .pcard')].map(c => c.dataset.handle)]); ok(r2[0] === 'oversized' && r2[1].includes('khor-fakkan-bay-tee-oversized') && !r2[1].includes('sand-polo'), l + '/shop/?fit=oversized', r2); await u.done();
     });
+    jobs.push(async () => {   /* r221 fixes: the code band comes after full rows only, at every column count, on load, after a sort and after a resize */
+      for (const [w, cols, before] of [[360, 2, 6], [600, 2, 6], [768, 3, 6], [999, 3, 6], [1000, 4, 8], [1280, 4, 8]]) {
+        const g = await F.page(b, `/${l}shop/`, { w, h: 800, desktop: w > 760 });
+        const look = () => g.evaluate(() => { const t = document.querySelector('.sbc-tile'), y = t.getBoundingClientRect().top, c = [...document.querySelectorAll('#shopGrid .pcard')].map(x => x.getBoundingClientRect()), up = c.filter(r => r.top < y), first = up.filter(r => Math.abs(r.top - up[0].top) < 2).length;
+          return { cols: first, up: up.length, dom: [...document.querySelectorAll('#shopGrid .sg-i')].filter(x => x.compareDocumentPosition(t) & 4).length, order: c.every((r, i) => !i || r.top > c[i - 1].top + 2 || Math.abs(r.top - c[i - 1].top) <= 2) }; });
+        const good = o => o.cols === cols && o.up === before && o.dom === before && o.order;
+        let o = await look(); ok(good(o), `${l}${w} px: the band after ${before} cards, ${cols} across`, o);
+        await g.evaluate(() => { const s = document.getElementById('shopSort'); s.value = 'price-asc'; s.dispatchEvent(new Event('change', { bubbles: true })); }); o = await look(); ok(good(o), `${l}${w} px: the same after a sort`, o);
+        if (w === 1280) { await g.setViewportSize({ width: 800, height: 800 }); await g.waitForTimeout(150); o = await look(); ok(o.cols === 3 && o.up === 6 && o.dom === 6, l + 'and after the window gets narrower', o); }
+        ok(!g.errs.length, l + w + ' no script errors (band)', g.errs); await g.done();
+      }
+    });
+    jobs.push(async () => {   /* r221 fixes: /t-shirts/oversized/: only its two fits in Quick add, no badge */
+      const g = await F.page(b, `/${l}t-shirts/oversized/`, { h: 616 });
+      ok(await g.evaluate(() => document.querySelectorAll('main .pcard').length === 8 && !document.querySelector('main .pcard .cyc-worn')), l + 'oversized page: eight cards, no badge');
+      for (const d of ['khor-fakkan-bay-tee', 'al-hamra-pearl-diver-tee']) for (const f of ['oversized', 'super-oversized']) {
+        await g.evaluate(h => document.querySelector(`.pcard[data-handle="${h}"] .qa-open`).click(), d + '-super-oversized'); await g.waitForTimeout(200);
+        const q = await g.evaluate(() => [...document.querySelectorAll('.sb-qa-f button')].map(x => [x.dataset.h, x.getAttribute('aria-pressed')].join())); ok(q.join(' ') === `${d}-oversized,false ${d}-super-oversized,true`, l + d + ': two fits, the one in the photo chosen', q);
+        await g.evaluate(h => { document.querySelector(`.sb-qa-f [data-h="${h}"]`).click(); [...document.querySelectorAll('.sb-qa-s button')].find(x => x.textContent === 'M').click(); document.querySelector('.sb-qa-go').click(); }, `${d}-${f}`);
+        await g.waitForFunction(() => !document.getElementById('sbQa'), null, { timeout: 5000 }).catch(() => {}); await g.waitForTimeout(250); ok(g.bag().join() === `${d}-${f}:M:1`, l + d + ' ' + f + ': the right piece is in the bag', g.bag()); g.st.lines = [];
+      }
+      ok(!g.errs.length, l + 'no script errors (oversized page)', g.errs); await g.done();
+    });
     jobs.push(async () => {   /* the gift chips, sold out live, one-fit pieces, keyboard */
       const g = await F.page(b, `/${l}gifts/`, {}); const vis = () => g.evaluate(() => [...document.querySelectorAll('.nb-pc>.pcard:not(.gift-off)')].map(c => c.dataset.handle || 'tote'));
       const h0 = (await vis()).join(); await g.evaluate(() => document.querySelector('.gift-chips [data-g="teen"]').click()); const t = await vis();
