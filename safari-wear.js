@@ -1,22 +1,23 @@
 /* ------------------------------------------------------------------------
    /what-to-wear-desert-safari/ (r208, 29 Dec 2026, Faheem): a practical list, the answer first. It is a guide that sells
    three pieces in the middle, so it wears the house look with one grid, and carries the "we make clothes, not trips" line.
-   Copy rules for this page: no temperatures, laws or dress-code claims (there is no source on the page); shoulders and knees
+   Copy rules for this page: no temperatures, laws or dress-code claims (there is no source on the page), apart from Faheem's own answer on the dress code (r216); shoulders and knees
    are common sense, not a rule; no photo is said to be taken at a named place.
    ------------------------------------------------------------------------ */
 'use strict';
 const SLUG = 'what-to-wear-desert-safari', URL = '/' + SLUG + '/';
 const T = {
-  title: 'What to Wear on a Desert Safari in Dubai: Men & Women',
+  title: 'What to Wear on a Desert Safari in Dubai: Outfit Ideas',
   h1: 'What to wear on a desert safari in Dubai',
-  desc: 'What to wear on a desert safari in Dubai: light layers, closed shoes and a hoodie for after sunset. A simple list for men, women and children, by season.',
+  desc: 'Desert safari outfits for men, women and children: light layers, closed shoes and a hoodie for after sunset. What to wear in Dubai\'s desert, by season.',
   answer: 'Wear light, loose clothes you can move in, shoes you do not mind filling with sand, and bring a layer for after sunset. From November to March, make that layer a hoodie. The desert cools quickly once the sun is down.'
 };
 const FAQS = [
   ['Can I wear shorts?', 'Yes. Knee-length shorts are fine for the day. Long trousers are more comfortable on a camel or a quad bike, and after sunset.'],
   ['Do I need a jacket?', 'From November to March, bring a hoodie or a light jacket and keep it within reach for after sunset. In the warmer months, one light layer is enough.'],
   ['What shoes are best?', 'Closed shoes you can shake the sand out of, such as old trainers or light boots. Leave new white shoes at home.'],
-  ['What should women wear?', 'A loose top with light trousers, closed shoes, a scarf for blowing sand and a layer for after sunset. Covered shoulders and knees help with sun and sand. That is common sense, not a rule.']
+  ['What should women wear?', 'A loose top with light trousers, closed shoes, a scarf for blowing sand and a layer for after sunset. Covered shoulders and knees help with sun and sand. That is common sense, not a rule.'],
+  ['Is there a dress code for a desert safari?', 'Usually not, but check with your tour company. The best attire is light and loose. Covered shoulders and knees help with sun and sand.']   /* r216 (30 Dec 2026), Faheem's wording */
 ];
 /* the row: four cards (Faheem, 29 Dec 2026). A piece with no size in stock gives its place to the next tee in SPARE that has one,
    so the row stays even; the hoodie, when in stock, always closes it. */
@@ -52,9 +53,9 @@ function page({ SITE, esc, HEROES, houseGrid, founding, hoodie, inStock, notOper
   <main>
     <p class="sw-a">${esc(T.answer)}</p>
     <p class="sw-p">Covered shoulders and knees are common sense, not a rule: they help with sun and sand.</p>
-    ${sec('For men', 'A loose cotton tee with light trousers or knee-length shorts. Trousers are easier on a camel saddle and on warm sand.')}
-    ${sec('For women', 'A loose tee or shirt with light trousers. Trousers are easier than a skirt for climbing dunes, riding a camel or getting in and out of a 4x4. If you prefer a dress, wear shorts or leggings under it. Tie long hair back.', `<figure class="sw-one">${img('alquaa-lake-back-her', 'Model wearing the Al Quaa Galaxy tee by a lake, the Milky Way printed across the back', 1080, 1350)}</figure>`)}
-    ${sec('For children', 'The same idea with one more layer: soft trousers, a long-sleeved top, a hat that stays on and closed shoes. Pack a full change of clothes, because the sand gets everywhere.')}
+    ${sec('Outfits for men', 'A loose cotton tee with light trousers or knee-length shorts. Trousers are easier on a camel saddle and on warm sand.')}
+    ${sec('Outfits for women', 'A loose tee or shirt with light trousers. Trousers are easier than a skirt for climbing dunes, riding a camel or getting in and out of a 4x4. If you prefer a dress, wear shorts or leggings under it. Tie long hair back.', `<figure class="sw-one">${img('alquaa-lake-back-her', 'Model wearing the Al Quaa Galaxy tee by a lake, the Milky Way printed across the back', 1080, 1350)}</figure>`)}
+    ${sec('Outfits for children', 'The same idea with one more layer: soft trousers, a long-sleeved top, a hat that stays on and closed shoes. Pack a full change of clothes, because the sand gets everywhere.')}
     <figure class="sw-two">${img('emptyquarter-model-sunset', 'Model wearing the Empty Quarter tee on the dunes at sunset, back view', 1234, 1275)}${img('alquaa-model-front', 'Model wearing the Al Quaa Galaxy tee on the dunes at sunset, front view', 1067, 1600)}</figure>
     ${grid ? `<h2>From our range</h2>${grid}` : ''}
     ${notOperator('safari')}

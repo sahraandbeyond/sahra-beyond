@@ -8,10 +8,10 @@
 'use strict';
 const SLUG = 'corporate-gifts';
 const T = {
-  title: 'Corporate Gifts Dubai & UAE: Tees, Polos and Hoodies',
+  title: 'Corporate Gifts & Giveaways Dubai, UAE: Tees, Polos, Hoodies',
   desc: 'Corporate gifts from a UAE brand: tees, polos and hoodies drawn from real UAE places. 10% off from 10 pieces, or your own design from 50.',
   h1: 'Corporate gifts from real UAE places',
-  lede: 'Tees, polos and hoodies your team will wear after the event. Choose from stock, or have us design one for you.'
+  lede: 'Corporate gifts and giveaways your team will wear after the event: tees, polos and hoodies. Choose from stock, or have us design one for you.'
 };
 const FAQS = [
   ['What is the minimum order?', '10 pieces from stock, in any mix of designs and sizes. Custom designs start at 50 pieces.'],
@@ -19,7 +19,8 @@ const FAQS = [
   ['Can you add our logo?', 'Yes, on custom orders from 50 pieces. Pieces from stock come as they are.'],
   ['Can we exchange sizes?', 'Pieces from stock can be returned or exchanged within 30 days of delivery, unworn and with their tags, subject to stock. Returns and exchanges are free in the UAE. Custom pieces are made for you, so we only replace them if something is wrong with them.'],
   ['Can we use another offer or code as well?', 'No. The company price is not combined with other offers or codes.'],
-  ['Do you deliver outside the UAE?', 'Yes. Tell us the country and we will include delivery in the quote.']
+  ['Do you deliver outside the UAE?', 'Yes. Tell us the country and we will include delivery in the quote.'],
+  ['Do you make promotional gifts and event giveaways?', 'Yes. Choose tees, polos or hoodies from stock, from 10 pieces, or have your own design with your logo, from 50 pieces.']   /* r216 */
 ];
 /* one price per line of pieces: [{ id, price }] in, the shared price out */
 function onePrice(name, list) {
@@ -147,14 +148,15 @@ const C = {
   title: 'Custom T-Shirts Dubai & UAE for Teams, from 50 Pieces',
   desc: 'Custom t-shirts, polos and hoodies for teams, runs and events in the UAE. We design them with you, printed or embroidered. From 50 pieces, in about 3 weeks.',
   h1: 'Custom T-shirts for your team, from 50 pieces',
-  first: 'We design and make custom T-shirts, polos and hoodies for companies, clubs and events in the UAE, from 50 pieces. They are ready to send 3 weeks after you confirm the order. We do not print single shirts.'
+  first: 'We design and make custom T-shirts, polos and hoodies, personalised with your logo or artwork, for companies, clubs and events in the UAE, from 50 pieces. They are ready to send 3 weeks after you confirm the order. We do not print single shirts.'
 };
 const C_FAQS = [
   ['What is the minimum order?', '50 pieces for your own design. For fewer, you can choose pieces from stock, from 10 pieces.'],
   ['How long does it take?', 'Your order is ready to send 3 weeks after you confirm it: design and sizes approved, and payment made as agreed in the quote.'],
   ['Can you use our logo?', 'Yes. Send us your logo and we place it in the design with you. You approve the artwork before we make anything.'],
   ['What sizes do you make?', 'S to XL. Tell us how many of each size you need, and we confirm them in the quote. Custom pieces are made for you, so we only replace them if something is wrong with them.'],
-  ['How much does it cost?', 'Priced for your order. We send a written quote first.']
+  ['How much does it cost?', 'Priced for your order. We send a written quote first.'],
+  ['Do you do T-shirt printing for companies in Dubai?', 'Yes, as part of a full order. We design, make and print the T-shirts for you, from 50 pieces, and deliver anywhere in the UAE. We do not print single shirts.']   /* r216 */
 ];
 const C_CSS = `<style>
 html body.ls-page main .cg-first{margin:18px auto 0;font:500 var(--h-lead)/1.6 Archivo,SB Fallback,system-ui,sans-serif;color:var(--h-ink)}
@@ -181,7 +183,7 @@ function customPage({ SITE, esc, HEROES, WA }) {
       ${card('/activewear/', 'pm2-sahra-trail-kit-01-lunge', 'Runner stretching in the Sahra Trail Tee and 2-in-1 Short', 'Running tees', 'A light, stretchy knit, for clubs and race days.')}
     </div><p class="cg-note">The photos show pieces from our own range.</p></section>
     <div class="cg cg-two">
-      <section class="cg-box"><h2>Print</h2><p class="cg-p">We print the artwork straight into the cotton, so it moves with the cloth. It suits large designs and many colours, such as a full back. On running tees, the pattern is dyed into the fabric rather than printed on top.</p></section>
+      <section class="cg-box"><h2>T-shirt printing</h2><p class="cg-p">We print the artwork straight into the cotton, so it moves with the cloth. It suits large designs and many colours, such as a full back. On running tees, the pattern is dyed into the fabric rather than printed on top.</p></section>
       <section class="cg-box"><h2>Embroidery</h2><p class="cg-p">We stitch the design in thread, so it sits slightly raised on the cloth. It suits a logo on the chest, and it is what we use on our own polos.</p></section>
     </div>
     <p class="cg cg-note cg-few">Need fewer than 50? <a href="/${SLUG}/">Choose from stock, from 10 pieces, with 10% off each piece.</a></p>
