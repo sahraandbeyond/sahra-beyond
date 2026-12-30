@@ -536,7 +536,7 @@ console.log('\n\x1b[1mshop page - the free tote is never listed\x1b[0m');
   }
   { /* r171 (29 Nov 2026): send the bag on WhatsApp (Faheem chose it to reach shoppers who leave in the bag) */
     const CT = fs.readFileSync(path.join(__dirname, 'assets', 'sahra-cart.js'), 'utf8');
-    check('r171: the bag offers "Send your bag to us on WhatsApp" with the pieces, sizes and total written, EN and AR, and tracks the tap', /id="sbBagWa" href="https:\/\/wa\.me\/971585449946"/.test(CT) && /waBag: 'Questions\? Send your bag to us on WhatsApp'/.test(CT) && /waBag: 'هل لديك سؤال؟ أرسل لنا سلّتك عبر واتساب'/.test(CT) && /track\('bag_whatsapp'/.test(CT) && /T\('waTotal'\)/.test(CT));
+    check('r171, r221: the bag offers "Ask about your bag on WhatsApp" with the pieces, sizes and total written, EN and AR, and tracks the tap', /id="sbBagWa" href="https:\/\/wa\.me\/971585449946"/.test(CT) && /waBag: 'Ask about your bag on WhatsApp'/.test(CT) && /waBag: 'اسألنا عن سلّتك عبر واتساب'/.test(CT) && /track\('bag_whatsapp'/.test(CT) && /T\('waTotal'\)/.test(CT));
   }
   { /* r170 (29 Nov 2026): text panel (Faheem chose A, B, C, D and the homepage trims; the line difference nowhere on product pages) */
     const rp = f => { try { return fs.readFileSync(path.join(__dirname, f), 'utf8'); } catch (e) { return ''; } };
@@ -1682,7 +1682,7 @@ console.log('\n\x1b[1mStage 3 - the house look on every listing page\x1b[0m');
     }
     check('r190 listing pages: a line under the opener names the tote and credit (Trail listings the Trailhead Bag)', ['t-shirts', 'shop', 'hoodies', 'ar/t-shirts'].every(f => /<p class="ho-free">/.test(r(f + '/index.html'))) && /<p class="ho-free">Every Sahra Trail order comes with a free <a href="\/products\/trailhead-bag\/">Trailhead Bag<\/a>/.test(r('activewear/index.html')));
     const cj = r('assets/sahra-cart.js');
-    check('r190 bag: the UAE payment line names the Tabby instalment from AED 100', /T\('payTabby', \{ p: money\(/.test(cj) && cj.includes('4 interest-free payments of <span class="sb-nw">{p}</span> with') && cj.includes("cur === 'AED' && amt >= 100"));
+    check('r190 bag: the UAE payment line names the Tabby instalment from AED 100', /T\('payTabby', \{ p: peekMoney\(/.test(cj) && cj.includes('Or 4 \\u00d7 <span class="sb-nw">{p}</span> with') && cj.includes("market() === 'uae' && cur === 'AED' && amt >= 100"));
   }
   /* r191 (11 Dec 2026, Faheem: "send IP, user agent, fbp/fbc, external_id and the matching event_id on every server event") */
   {
@@ -1729,7 +1729,8 @@ console.log('\n\x1b[1mStage 3 - the house look on every listing page\x1b[0m');
     const home = rf('index.html'), lf = rf('products/liwa-falcon-hoodie-oversized/index.html'), lfAr = rf('ar/products/liwa-falcon-hoodie-oversized/index.html'), cj = rf('assets/sahra-cart.js'), wj = rf('assets/sahra-welcome.js');
     const txt = h => h.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, '').replace(/<[^>]+>/g, ' ');
     check('r194 offer: hero and every offer link say the AED 199 minimum and the 14 days', /data-sbc-open="hero">AED 50 off your first order of AED 199 or more\. Get your code, valid 14 days\.<\/a>/.test(home) && /AED 50 off your first order of AED 199 or more\. <span>Get your code, valid 14 days\.<\/span>/.test(rf('products/sand-polo/index.html')));
-    check('r194 bag: under AED 199 with the code in, the bag says how much more', /wcAdd: 'Add \{x\} more to use your AED 50 code\.'/.test(cj) && /wcD\.applicable === false/.test(cj));
+    check('r221 bag: the code line above the total, then Checkout, then delivery, Tabby and WhatsApp; no list of cards and wallets; the 30 days and size exchanges stay on the product pages and in the policies', (o => o.every((p, i) => p > 0 && (!i || p > o[i - 1])))(['id="sbWc"', 'id="sbSub"', 'id="sbGo"', 'id="sbFree"', 'id="sbTab"', 'id="sbInapp"', 'id="sbBagWa"'].map(x => cj.indexOf(x))) && !/Shop Pay, card|payUae|payX/.test(cj) && ['khor-fakkan-bay-tee-regular', 'al-quaa-galaxy-regular', 'the-sahel-polo'].every(h => /Free returns and size exchanges within 30 days/.test(fs.readFileSync(path.join(__dirname, 'products', h, 'index.html'), 'utf8'))) && /within 30 days of receiving it/.test(fs.readFileSync(path.join(__dirname, 'policies.html'), 'utf8')) && /[Ee]xchange/.test(fs.readFileSync(path.join(__dirname, 'policies.html'), 'utf8')));
+    check('r194 bag: under AED 199 with the code in, the bag says how much more', /wcAdd: 'Add \{x\} to use your AED 50 code'/.test(cj) && /wcD\.applicable === false/.test(cj));
     check('r194 combining: the sign-up small print states only what a cart showed', /does not combine with Any 2 tees for AED 359; the free tote still comes with your order/.test(wj) && !/Passport credit can still be used/.test(wj + rf('capture.js')));
     check('r194 trust line under the hero button, and the AED 15 fee in the FAQ', /<p class="op-tr"><span class="sb-ship-uae">Free next-working-day UAE delivery on orders of AED 100 or more &middot; Free 30-day returns &middot; Cards, /.test(home) && /AED 15 below that/.test(home));
     check('r194 ambient sound button carries a visible label', /<button id="ambient" class="ambient-btn" aria-label="Desert sound, off"[^>]*>.*<span class="amb-l">Desert sound<\/span><\/button>/.test(home));

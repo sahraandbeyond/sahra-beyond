@@ -501,7 +501,8 @@
   /* r192 (12 Dec 2026, outside checkout audit: "Apple Pay shows in the cart but not in checkout express options"; Faheem chose
      "Honest Apple Pay"). Most visits come from Instagram ads and open in its own browser, which offers no Apple Pay (nor
      Google Pay). Apple Pay and Google Pay are named only where they can work: html.sb-ap when this browser can pay with
-     Apple Pay, html.sb-inapp inside Instagram or Facebook (CSS in sahra-cart.css hides .sb-apw and .sb-gpw). */
+     Apple Pay, html.sb-inapp inside Instagram or Facebook (CSS in sahra-cart.css hides .sb-apw and .sb-gpw). r221: the bag no longer lists
+     them (checkout does); the product pages still do. */
   var IN_APP = false, IN_APP_IOS = false;
   try {
     var deAP = document.documentElement, uaAP = navigator.userAgent || '';
@@ -531,21 +532,21 @@
       applied: 'Pair price applied: any two AED 199 tees for AED 359', appliedX: 'Pair price applied: the two-tee price',
       sahelFit: 'Sahel runs larger than the Founding Edition.', sahelChart: 'Sahel size chart', trailFit: 'Sahra Trail is its own pattern.', trailChart: 'Sahra Trail size chart',
       total: 'Total', delivery: 'Delivery', returns: 'Returns', tabby: 'Tabby',
-      dUae: 'Free, next working day', dUae15: 'AED 15, next working day', dGcc: 'AED 50, free over AED 229', dGccFree: 'Free', dGccX: '<span class="sb-amt" data-aed="50">AED 50</span>, free over <span class="sb-thr" data-aed="229">AED 229</span>, 3–5 working days', dIntl: '<span class="sb-amt" data-aed="80">AED 80</span>, 7–14 working days',
-      away: 'AED {n} away from free delivery', unlocked: 'Free delivery unlocked',
-      rUae: 'Free for 30 days', rX: 'Within 30 days', rX14: '30-day returns', dUaeLine: 'Free delivery, next working day \u00b7 free 30-day returns and size exchanges', appliedN: 'Pair price applied: {n} AED 199 tees at AED 179.50 each', tabbyRow: '4 payments of {p}, no interest',
-      checkout: 'Checkout', payUae: '<span class="sb-apw">Apple Pay, </span><span class="sb-gpw">Google Pay, </span>Shop Pay, card or <img class="sb-tlogo" src="/assets/tabby-badge.svg" alt="Tabby" width="41" height="16" decoding="async"> at checkout', payTabby: 'Card<span class="sb-apw">, Apple Pay</span><span class="sb-gpw">, Google Pay</span>, or 4 interest-free payments of <span class="sb-nw">{p}</span> with <img class="sb-tlogo" src="/assets/tabby-badge.svg" alt="Tabby" width="41" height="16" decoding="async">', payX: '<span class="sb-apw">Apple Pay, </span><span class="sb-gpw">Google Pay, </span>Shop Pay or card at checkout',
+      /* r221: under Checkout, at most three short lines, each on one line at 360px */
+      dUae15: 'AED 15 delivery. Add AED {n} for free delivery', dGcc: 'AED 50 delivery. Add AED {n} for free delivery', dGccFree: '\u2713 Free delivery', dGccX: '<span class="sb-amt" data-aed="50">AED 50</span> delivery, free over <span class="sb-thr" data-aed="229">AED 229</span>', dGcc2: '3–5 working days \u00b7 30-day returns', dIntl: '<span class="sb-amt" data-aed="80">AED 80</span> delivery \u00b7 7–14 working days \u00b7 30-day returns',
+      dUaeLine: 'Free next-working-day delivery \u00b7 free returns', appliedN: 'Pair price applied: {n} AED 199 tees at AED 179.50 each', tabbyRow: '4 payments of {p}, no interest',
+      checkout: 'Checkout', payTabby: 'Or 4 \u00d7 <span class="sb-nw">{p}</span> with <img class="sb-tlogo" src="/assets/tabby-badge.svg" alt="Tabby" width="41" height="16" decoding="async">, no interest',
       gift: 'This is a gift', giftMsg: 'Gift message (optional)', giftPh: 'Happy birthday, from all of us', giftHide: 'Hide prices on the packing slip', giftNote: 'We’ll include your message with the order.',
-      inapp: 'Apple Pay is not offered inside Instagram or Facebook. <a id="sbInappGo" href="#">Open checkout in Safari</a> to use it.',
-      wcLine: '\u2713 Your AED 50 welcome code is in. It comes off at checkout on a first order of AED 199 or more.',
-      wcAdd: 'Add {x} more to use your AED 50 code.', wcMin: 'Your AED 50 welcome code applies to a first order of AED 199 or more.',
+      inapp: 'For Apple Pay, <a id="sbInappGo" href="#">open checkout in Safari</a>',
+      wcLine: 'AED 50 code, first order: comes off at checkout',
+      wcAdd: 'Add {x} to use your AED 50 code', wcMin: 'AED 50 code: first order of AED 199 or more',
       added: 'Added to your bag', viewBag: 'View bag', closePeek: 'Close',
       second: 'Add a second: the pair is AED 359', secondIn: '{n} in {s}, {f}', addBtn: 'Add', adding: 'Adding…', other: 'Other sizes', regular: 'regular', oversized: 'oversized',
       bagT: 'Add the Trailhead Bag, AED 50', bagSub: 'Canvas drawstring bag, one size', sahelMore: 'Six more Sahel designs: tees, hoodies and a polo.', seeAll: 'See them all', secondX: 'Add a second tee for the two-tee price, applied automatically.', shopTees: 'Shop tees',
       errUpdate: 'We could not update your bag. ', errAdd: 'We could not add that to your bag. Please try again, or message us on WhatsApp.', errSwap: 'We could not change the size. Your bag is unchanged.',
       expired: 'Your previous bag expired, so we started a new one. Please check the items below.', capMsg: 'That is as many of {t} as we can take in {s} for now, so it stays at {q}.',
       errCur: 'We could not switch your bag’s currency. Your bag is unchanged. Please try again.',
-      waBag: 'Questions? Send your bag to us on WhatsApp', waHi: 'Hi Sahra & Beyond, I have a question about my bag:', waSize: 'size {s}', waTotal: 'Total: {t}', waQty: '\u00d7 {q}'
+      waBag: 'Ask about your bag on WhatsApp', waHi: 'Hi Sahra & Beyond, I have a question about my bag:', waSize: 'size {s}', waTotal: 'Total: {t}', waQty: '\u00d7 {q}'
     },
     ar: {
       bag: 'السلة', yourBag: 'سلّتك', close: 'إغلاق السلة', empty: 'سلّتك فارغة.', emptySub: 'معظم تصاميمنا مستوحاة من مكان حقيقي في الإمارات.', shop: 'تسوّق كل القطع',
@@ -558,21 +559,20 @@
       applied: 'طُبّق سعر القطعتين: أي تيشيرتين بسعر 199 درهمًا مقابل 359 درهمًا', appliedX: 'طُبّق سعر القطعتين',
       sahelFit: 'مقاسات ساحل أوسع من الإصدار التأسيسي.', sahelChart: 'جدول مقاسات ساحل', trailFit: 'لصحراء تريل نمط قصّ خاص بها.', trailChart: 'جدول مقاسات صحراء تريل',
       total: 'المجموع', delivery: 'التوصيل', returns: 'الإرجاع', tabby: 'تابي',
-      dUae: 'مجاني، في يوم العمل التالي', dUae15: '15 درهمًا، في يوم العمل التالي', dGcc: '50 درهمًا، ومجاني فوق 229 درهمًا', dGccFree: 'مجاني', dGccX: '<span class="sb-amt" data-aed="50">50 درهمًا</span>، ومجاني فوق <span class="sb-thr" data-aed="229">229 درهمًا</span>، من 3 إلى 5 أيام عمل', dIntl: '<span class="sb-amt" data-aed="80">80 درهمًا</span>، من 7 إلى 14 يوم عمل',
-      away: 'يبقى {n} درهمًا للتوصيل المجاني', unlocked: 'التوصيل مجاني لهذا الطلب',
-      rUae: 'مجانًا خلال 30 يومًا', rX: 'خلال 30 يومًا', rX14: 'إرجاع خلال 30 يومًا', dUaeLine: 'توصيل مجاني في يوم العمل التالي · إرجاع واستبدال مقاسات مجاني خلال 30 يومًا', appliedN: 'طُبّق سعر القطعتين: {n} تيشيرتات بسعر 199 درهمًا، كلٌّ منها بـ 179.50 درهمًا', tabbyRow: '4 دفعات بدون فوائد، كل دفعة {p}',
-      checkout: 'إتمام الشراء', payUae: 'الدفع عند إتمام الشراء: <span class="sb-apw">Apple Pay، </span><span class="sb-gpw">Google Pay، </span>Shop Pay، البطاقة أو <img class="sb-tlogo" src="/assets/tabby-badge.svg" alt="تابي" width="41" height="16" decoding="async">', payTabby: 'البطاقة<span class="sb-apw">، Apple Pay</span><span class="sb-gpw">، Google Pay</span>، أو 4 دفعات بلا فوائد، كلٌّ منها <span class="sb-nw">{p}</span>، مع <img class="sb-tlogo" src="/assets/tabby-badge.svg" alt="تابي" width="41" height="16" decoding="async">', payX: 'الدفع عند إتمام الشراء: <span class="sb-apw">Apple Pay، </span><span class="sb-gpw">Google Pay، </span>Shop Pay أو البطاقة',
+      dUae15: 'التوصيل 15 درهمًا. أضف {n} درهمًا ليصبح مجانيًا', dGcc: 'التوصيل 50 درهمًا. أضف {n} درهمًا ليصبح مجانيًا', dGccFree: '\u2713 توصيل مجاني', dGccX: 'التوصيل <span class="sb-amt" data-aed="50">50 درهمًا</span>، ومجاني فوق <span class="sb-thr" data-aed="229">229 درهمًا</span>', dGcc2: 'من 3 إلى 5 أيام عمل \u00b7 إرجاع خلال 30 يومًا', dIntl: 'التوصيل <span class="sb-amt" data-aed="80">80 درهمًا</span> \u00b7 من 7 إلى 14 يوم عمل<span class="sb-free-2">إرجاع خلال 30 يومًا</span>',
+      dUaeLine: 'توصيل مجاني في يوم العمل التالي \u00b7 إرجاع مجاني', appliedN: 'طُبّق سعر القطعتين: {n} تيشيرتات بسعر 199 درهمًا، كلٌّ منها بـ 179.50 درهمًا', tabbyRow: '4 دفعات بدون فوائد، كل دفعة {p}',
+      checkout: 'إتمام الشراء', payTabby: 'أو 4 \u00d7 <span class="sb-nw">{p}</span> مع <img class="sb-tlogo" src="/assets/tabby-badge.svg" alt="تابي" width="41" height="16" decoding="async">، بلا فوائد',
       gift: 'هذا الطلب هدية', giftMsg: 'رسالة الهدية (اختياري)', giftPh: 'كل عام وأنتم بخير', giftHide: 'إخفاء الأسعار في قسيمة التغليف', giftNote: 'سنرفق رسالتك مع الطلب.',
-      inapp: 'لا يتوفر Apple Pay داخل إنستغرام أو فيسبوك. <a id="sbInappGo" href="#">افتح صفحة الدفع في Safari</a> لاستخدامه.',
-      wcLine: '\u2713 أضفنا رمز الترحيب بخصم 50 درهمًا، ويُخصم عند إتمام الشراء على طلبك الأول بقيمة 199 درهمًا أو أكثر.',
-      wcAdd: 'أضف {x} لاستخدام رمز خصم 50 درهمًا.', wcMin: 'رمز الترحيب بخصم 50 درهمًا يُطبَّق على الطلب الأول بقيمة 199 درهمًا أو أكثر.',
+      inapp: 'للدفع بـ Apple Pay، <a id="sbInappGo" href="#">افتح صفحة الدفع في Safari</a>',
+      wcLine: 'رمز 50 درهمًا للطلب الأول: يُخصم عند إتمام الشراء',
+      wcAdd: 'أضف {x} لاستخدام رمز 50 درهمًا', wcMin: 'رمز 50 درهمًا: للطلب الأول بقيمة 199 درهمًا أو أكثر',
       added: 'أُضيفت إلى سلّتك', viewBag: 'عرض السلة', closePeek: 'إغلاق',
       second: 'أضف تيشيرتًا ثانيًا: القطعتان بـ 359 درهمًا', secondIn: '{n}، المقاس {s}، {f}', addBtn: 'أضف', adding: 'جارٍ الإضافة…', other: 'مقاسات أخرى', regular: 'ريجولر', oversized: 'أوفرسايز',
       bagT: 'أضف حقيبة ترايلهيد، 50 درهمًا', bagSub: 'حقيبة قماشية برباط، مقاس واحد', sahelMore: 'ستة تصاميم أخرى من ساحل: تيشيرتات وهودي وبولو.', seeAll: 'شاهدها كلها', secondX: 'أضف تيشيرتًا ثانيًا بسعر القطعتين، يُطبّق تلقائيًا.', shopTees: 'تسوّق التيشيرتات',
       errUpdate: 'تعذّر تحديث سلّتك. ', errAdd: 'تعذّرت الإضافة إلى سلّتك. حاول مرة أخرى أو راسلنا على واتساب.', errSwap: 'تعذّر تغيير المقاس. سلّتك كما هي.',
       expired: 'انتهت صلاحية سلّتك السابقة، فبدأنا سلة جديدة. تحقق من القطع أدناه.', capMsg: 'هذا أقصى ما يمكننا توفيره من {t} بمقاس {s} حاليًا، فتبقى الكمية {q}.',
       errCur: 'تعذّر تغيير عملة سلّتك. سلّتك كما هي، حاول مرة أخرى.',
-      waBag: 'هل لديك سؤال؟ أرسل لنا سلّتك عبر واتساب', waHi: 'مرحبًا صحراء وما بعدها، لدي سؤال عن سلّتي:', waSize: 'المقاس {s}', waTotal: 'المجموع: {t}', waQty: 'الكمية {q}'
+      waBag: 'اسألنا عن سلّتك عبر واتساب', waHi: 'مرحبًا صحراء وما بعدها، لدي سؤال عن سلّتي:', waSize: 'المقاس {s}', waTotal: 'المجموع: {t}', waQty: 'الكمية {q}'
     }
   };
   /* QA S4 (30 Oct 2026): Arabic names for the bag, the peek and the cross-sell, reusing the names already on the site
@@ -683,6 +683,8 @@
         '</div>' +
         '<div class="sb-undo" id="sbUndo" role="status" aria-live="polite" hidden><span id="sbUndoT"></span><button type="button" id="sbUndoB">' + T('undo') + '</button></div>' +
         '<div class="sb-df" id="sbFoot" hidden>' +
+          /* r221 (31 Dec 2026, Faheem: "The bag has too much text under Checkout"): the welcome code line sits above the total */
+          '<p class="sb-wc" id="sbWc" hidden>' + T('wcLine') + '</p>' +
           '<div class="sb-sum">' +
             '<div class="sb-row sb-tot"><span>' + T('total') + '</span><b id="sbSub">AED 0</b></div>' +
           '</div>' +
@@ -690,9 +692,9 @@
              delivery and returns line just below it */
           '<a class="sb-go" id="sbGo" href="#">' + T('checkout') + '</a>' +
           '<div class="sb-free" id="sbFree"></div>' +
-          '<p class="sb-wc" id="sbWc" hidden>' + T('wcLine') + '</p>' +
-          '<p class="sb-iabl" id="sbInapp" hidden>' + T('inapp') + '</p>' +
-          '<p class="sb-pay"><span class="sb-pay-uae">' + T('payUae') + '</span><span class="sb-pay-x">' + T('payX') + '</span></p>' +
+          /* r221: the list of cards and wallets is gone (checkout shows them); Tabby's instalment stays, from AED 100 in the UAE */
+          '<p class="sb-pay" id="sbTab" hidden></p>' +
+          '<p class="sb-pay sb-iabl" id="sbInapp" hidden>' + T('inapp') + '</p>' +
           /* r171 (29 Nov 2026, Faheem chose "Send my bag on WhatsApp"): shoppers leave in the bag before Shopify has any contact
              details, so the bag offers a WhatsApp message with the pieces, sizes and total already written. The shopper sends it. */
           '<a class="sb-bwa" id="sbBagWa" href="https://wa.me/971585449946" target="_blank" rel="noopener noreferrer">' +
@@ -1208,7 +1210,7 @@
         var wcShort = wcD && wcD.applicable === false && amt > 0;
         if (!wcShort) wcEl.textContent = T('wcLine');
         else if (cur !== 'AED') wcEl.textContent = T('wcMin');
-        else if (amt < 199) wcEl.textContent = T('wcAdd').replace('{x}', money(Math.ceil((199 - amt) * 100) / 100, 'AED'));
+        else if (amt < 199) wcEl.textContent = T('wcAdd').replace('{x}', peekMoney({ amount: Math.ceil((199 - amt) * 100) / 100, currencyCode: 'AED' }));
         else wcEl.hidden = true;   /* at AED 199 or more and still not applicable: not this code's minimum, so say nothing */ } } } catch (e) {}
     /* r192: inside Instagram or Facebook on an iPhone there is no Apple Pay; Safari opens the same checkout (x-safari-, iOS 17+) */
     try { var ia = $('sbInapp'), iaGo = $('sbInappGo'); if (ia) { ia.hidden = !IN_APP_IOS; if (IN_APP_IOS && iaGo) iaGo.href = 'x-safari-' + coUrl(CART.checkoutUrl); } } catch (e) {}
@@ -1216,8 +1218,8 @@
        payment line now names the instalment, worked out from the bag total (Tabby splits it into 4, no interest). From AED 100 only: below that the AED 15 delivery joins the
        amount Tabby splits, so the bag would understate the instalment. */
     try {
-      var pu = document.querySelector('#sbFoot .sb-pay-uae') || document.querySelector('.sb-pay-uae');
-      if (pu) pu.innerHTML = (cur === 'AED' && amt >= 100) ? T('payTabby', { p: money((Math.round(amt * 25) / 100).toFixed(2), 'AED') }) : T('payUae');
+      var tb = $('sbTab'), tbOn = market() === 'uae' && cur === 'AED' && amt >= 100;
+      if (tb) { tb.hidden = !tbOn; tb.innerHTML = tbOn ? T('payTabby', { p: peekMoney({ amount: (Math.round(amt * 25) / 100).toFixed(2), currencyCode: 'AED' }) }) : ''; }
     } catch (e) {}
     /* r171: the WhatsApp message lists what is in the bag (not the free tote or bag) and the total */
     try {
@@ -1286,18 +1288,17 @@
 
     /* Delivery and returns, by market. Honest maths only: the thresholds (UAE AED 100 from 5 Nov 2026, GCC AED 229 from 18 Nov 2026)
        are in AED, so they are only counted down on a bag priced in AED. */
-    var UAE_FREE = 100;
+    var UAE_FREE = 100, BAR = function (r) { return '<span class="sb-free-bar"><span style="width:' + Math.max(6, Math.round(r * 100)) + '%"></span></span>'; };
     (function () {
       var el = $('sbFree'); if (!el) return;
       var x = '';
       if (mkt === 'gcc') {
         if (cur !== 'AED') x = T('dGccX');
-        else if (amt >= 229) x = T('dGccFree') + ' \u00b7 ' + T('unlocked');
-        else { var left = 229 - amt, lt = left % 1 === 0 ? left.toFixed(0) : left.toFixed(2);
-          x = T('dGcc') + '<span class="sb-free-t">' + T('away', { n: lt }) + '</span><span class="sb-free-bar"><span style="width:' + Math.max(6, Math.round(amt / 229 * 100)) + '%"></span></span>'; }
+        else if (amt >= 229) x = T('dGccFree');
+        else { var left = 229 - amt; x = T('dGcc', { n: left % 1 === 0 ? left.toFixed(0) : left.toFixed(2) }) + BAR(amt / 229); }
         el.className = 'sb-free sb-x-mkt';
-        el.innerHTML = T('delivery') + ': ' + x.replace(/(<span class="sb-free-t">)/, ' \u00b7 ' + T('rX14') + '$1') + (x.indexOf('sb-free-t') < 0 ? ' \u00b7 ' + T('rX14') : '');
-      } else if (mkt === 'intl') { el.className = 'sb-free sb-x-mkt'; el.innerHTML = T('delivery') + ': ' + T('dIntl') + ' \u00b7 ' + T('rX14'); }
+        el.innerHTML = x + '<span class="sb-free-2">' + T('dGcc2') + '</span>';
+      } else if (mkt === 'intl') { el.className = 'sb-free sb-x-mkt'; el.innerHTML = T('dIntl'); }
       /* r167 (audit round 2): the GCC and worldwide fee and threshold in the bag's currency (assets/sahra-market.js) */
       if (mkt === 'gcc' || mkt === 'intl') try { if (window.SBMoney) window.SBMoney.paint(el); } catch (e) {}
       else {
@@ -1309,7 +1310,7 @@
         if (!anyPre && cur === 'AED' && amt < UAE_FREE) {
           var uLeft = UAE_FREE - amt, uLt = uLeft % 1 === 0 ? uLeft.toFixed(0) : uLeft.toFixed(2);
           el.className = 'sb-free sb-x-mkt';
-          el.innerHTML = T('delivery') + ': ' + T('dUae15') + ' \u00b7 ' + T('rX14') + '<span class="sb-free-t">' + T('away', { n: uLt }) + '</span><span class="sb-free-bar"><span style="width:' + Math.max(6, Math.round(amt / UAE_FREE * 100)) + '%"></span></span>';
+          el.innerHTML = T('dUae15', { n: uLt }) + BAR(amt / UAE_FREE);
         } else el.innerHTML = '\u2713 ' + (anyPre ? 'Free UAE delivery, pre-order pieces ship from Fri 30 Oct' : T('dUaeLine'));
       }
       el.hidden = false;

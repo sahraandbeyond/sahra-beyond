@@ -451,9 +451,9 @@ console.log('\ncart-test — driving the real assets/sahra-cart.js\n');
     await env.api.add('gid://variant/Z');            // 149.50: over AED 100
     const html = String(env.byId.sbFree.innerHTML);
     check('UAE cart over AED 100 shows no distance to free delivery',
-      !/away from free delivery/.test(html), 'meter: ' + html.slice(0, 160));
+      !/for free delivery/.test(html), 'meter: ' + html.slice(0, 160));
     /* 30 Oct 2026 (Fold and Drop bag, QA round): one line, "Free delivery, next working day · free 14-day returns" */
-    check('UAE cart over AED 100 states delivery is free', /Free delivery, next working day/.test(html),
+    check('UAE cart over AED 100 states delivery is free', /Free next-working-day delivery · free returns/.test(html),
       'meter: ' + html.slice(0, 160));
   }
   {
@@ -461,7 +461,7 @@ console.log('\ncart-test — driving the real assets/sahra-cart.js\n');
     await env.api.add(CHEAP);                        // 68.70: under AED 100
     const html = String(env.byId.sbFree.innerHTML);
     check('UAE cart under AED 100 says AED 15 and counts down to AED 100',
-      /AED 15, next working day/.test(html) && /AED 31\.30 away from free delivery/.test(html) && !/Free delivery, next working day/.test(html), 'meter: ' + html.slice(0, 200));
+      /AED 15 delivery\. Add AED 31\.30 for free delivery/.test(html) && !/Free next-working-day delivery/.test(html), 'meter: ' + html.slice(0, 200));
   }
 
   /* 29 — the GCC AED 390 threshold is untouched and still counts down ---- */
@@ -469,8 +469,8 @@ console.log('\ncart-test — driving the real assets/sahra-cart.js\n');
     const env = boot({ market: { market: () => 'gcc', currency: () => 'AED' } });
     await env.api.add('gid://variant/Z');            // 149.50 of 390
     const html = String(env.byId.sbFree.innerHTML);
-    check('GCC cart still counts toward AED 390',
-      /away from free delivery/.test(html), 'meter: ' + html.slice(0, 160));
+    check('GCC cart still counts toward its threshold, with the days and the returns',
+      /Add AED 79\.50 for free delivery/.test(html) && /3–5 working days · 30-day returns/.test(html), 'meter: ' + html.slice(0, 160));
   }
 
   /* 30 — the free tote rides along with any real item ------------------- */

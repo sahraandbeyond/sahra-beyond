@@ -312,9 +312,6 @@ html body .sb-drawer .sb-go{display:flex;align-items:center;justify-content:cent
 html body .sb-drawer .sb-go:hover{background:#3B2F5C}
 .sb-drawer .sb-go:focus-visible{outline:2px solid #3B2F5C;outline-offset:3px}
 .sb-drawer .sb-pay{margin:7px 0 0;font-size:12px;line-height:1.4;color:var(--ink3);text-align:center}
-.sb-pay-x{display:none}
-html[data-market="gcc"] .sb-pay-uae,html[data-market="intl"] .sb-pay-uae{display:none}
-html[data-market="gcc"] .sb-pay-x,html[data-market="intl"] .sb-pay-x{display:inline}
 .sb-drawer .sb-err{margin:12px 0 0}
 @media(max-width:700px){
   /* a bottom sheet: the handle drags it closed */
@@ -445,3 +442,15 @@ html body .sb-qa .sb-qa-m{margin:6px 0 0;font-size:13.5px!important;line-height:
 .sb-qa-d{display:flex;align-items:center;justify-content:center;min-height:40px;margin-top:4px;color:#3B2F5C;font-size:14.5px;text-underline-offset:3px}
 .sb-qa :is(button,a):focus-visible{outline:2px solid #3B2F5C;outline-offset:2px}
 html[lang^="ar"] .sb-qa,html[lang^="ar"] .sb-qa :is(b,small,i,button,a,p){font-family:var(--sb-text,Archivo),system-ui,sans-serif!important}
+
+/* r221 (31 Dec 2026, Faheem: "The bag has too much text under Checkout"): up to three short lines, centred, one line each at 360px;
+   the welcome code above the total */
+.sb-drawer .sb-go+.sb-free{margin:9px 0 0;text-align:center}
+.sb-drawer .sb-free .sb-free-bar{margin:5px 0 2px}
+.sb-free-2{display:block;margin-top:3px}
+html body .sb-drawer p.sb-pay{margin:4px 0 0;font-size:12.5px!important;color:#444F52}
+.sb-pay[hidden]{display:none!important}
+html body .sb-drawer p.sb-wc{margin:0 0 4px;font-size:12.5px!important;line-height:1.4!important;text-align:start}
+.sb-drawer .sb-bwa{min-height:40px;margin:0;font-size:13.5px}
+.sb-drawer .sb-bwa svg{width:16px;height:16px}
+@media(max-width:700px){.sb-drawer .sb-df{padding-bottom:calc(4px + env(safe-area-inset-bottom,0px))}}
