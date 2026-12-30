@@ -38,7 +38,7 @@ server.listen(0, '127.0.0.1', async () => {
       if (d.sw > w) bad.push('page scrolls sideways');
       if (bad.length) fails.push(`/${l} ${w}x${h}${st === 6 ? ' (long top bar)' : ''}: ${bad.join('; ')}`);
       await c.close(); } }));
-    /* r215: the header never cuts off a letter of the name, on the three header types (homepage, listing pages, product pages) */
+    /* r215: the header never cuts off a letter of the name (the letter-space after its last letter does not count), on the three header types (homepage, listing pages, product pages) */
     await Promise.all(['', 'shop/', 'products/empty-quarter-oversized/'].flatMap(p => ['', 'ar/'].map(async l => {
       const c = await b.newContext({ viewport: { width: 412, height: 700 }, isMobile: true, hasTouch: true });
       await c.route('**/*', r => r.request().url().startsWith(base) ? r.continue() : r.abort());
@@ -46,7 +46,7 @@ server.listen(0, '127.0.0.1', async () => {
       for (const w of [320, 341, 344, 359, 360, 375, 390, 400, 401, 403, 407, 408, 412, 414, 420, 427, 428, 430, 440, 480]) {
         await g.setViewportSize({ width: w, height: 700 }); await g.waitForTimeout(60);
         const x = await g.evaluate(() => { const L = document.querySelector('.logo,.brand'), a = L.getBoundingClientRect(); let seen = 0, bad = 0;
-          for (const e of L.querySelectorAll('.logo-a,.logo-b,.brand-sahra,.brand-beyond')) { if (!e.offsetWidth) continue; seen++; const r = document.createRange(); r.selectNodeContents(e); const q = r.getBoundingClientRect(); if (q.right > a.right + 1 || q.left < a.left - 1) bad = 1; }
+          for (const e of L.querySelectorAll('.logo-a,.logo-b,.brand-sahra,.brand-beyond')) { if (!e.offsetWidth) continue; seen++; const r = document.createRange(); r.selectNodeContents(e); const q = r.getBoundingClientRect(), sp = parseFloat(getComputedStyle(e).letterSpacing) || 0;   if (q.right - sp > a.right + .5 || q.left < a.left - 1) bad = 1; }
           return { seen, bad }; });
         if (x.bad || (w > 340 && !x.seen)) cut.push(w); }
       n++; if (cut.length) fails.push(`/${l}${p}: the header cuts off the name at ${cut.join(', ')} px`); await c.close(); })));

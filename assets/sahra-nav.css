@@ -238,3 +238,6 @@ html.sbs-on{overflow:hidden}
   html:not([dir="rtl"]) body :is(.logo-b,.brand-beyond){font-size:6.5px!important;letter-spacing:1.5px!important}}
 @media(min-width:341px) and (max-width:359px){html body :is(.logo,.brand) img[src^="/logo/mark-full-"]{height:36px!important}}
 @media(min-width:401px) and (max-width:407px){html body :is(.logo,.brand) img[src^="/logo/mark-full-"]{height:40px!important}}
+/* product pages: their bar is nav.sb-top with no #nav id, so it missed the tighter phone gaps above and cut the name at almost every phone width */
+@media(max-width:560px){html body>nav.sb-top{column-gap:4px!important}}
+@media(max-width:400px){html body>nav.sb-top{column-gap:2px!important}}
