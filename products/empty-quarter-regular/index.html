@@ -2200,7 +2200,9 @@ var TOUCH=matchMedia('(hover: none), (pointer: coarse)').matches;
   var dlv=null; if(ans){ var sc=ans.querySelector('.shipcards'); if(sc){ dlv=document.createElement('div'); dlv.className='pdp-acc-x'; dlv.appendChild(sc); } }
   var dsec=q('#delivery'); if(dlv&&dsec){ var h2=dsec.querySelector('h2'); (h2&&h2.nextSibling)?dsec.insertBefore(dlv,h2.nextSibling):dsec.appendChild(dlv); dlv=null; }
   /* r219 (30 Dec 2026): what comes with the order (delivery-block.js) moves with the cards; it was left behind in the hidden answers block */
-  var wo=ans&&dsec&&ans.querySelector('.pdp-ans-foot a[href$="/tote/"]'); if(wo){ wo=wo.closest('p'); wo.className='dl-foot'; dsec.appendChild(wo); }
+  var wo=ans&&dsec&&ans.querySelector('.pdp-ans-foot a[href$="/tote/"]'); if(wo){ wo=wo.closest('p'); wo.className='dl-foot'; dsec.appendChild(wo);
+    /* r220 (30 Dec 2026, Faheem): and the gift line under it, for visitors in the UAE as on the newer pages */
+    var gl=ans.querySelector('.pdp-ans-foot.sb-ship-uae'); if(gl){ gl.className='dl-foot sb-ship-uae'; dsec.appendChild(gl); } }
   if(ans) ans.hidden=true;
   var place=q('.place-band'), groups=[
     ['The story and the design',[story,place,q('#design')]],

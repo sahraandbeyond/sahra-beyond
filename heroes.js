@@ -196,8 +196,9 @@ const escA = s => String(s).replace(/&(?![a-z]+;|#\d+;)/gi, '&amp;').replace(/"/
 const FREE_CSS = '<style>.ho-free{margin:0;padding:11px 16px;text-align:center;font:400 14px/1.45 Archivo,SB Fallback,system-ui,sans-serif;color:#111A1F;background:#CFDAD5;border-bottom:1px solid rgba(17,26,31,.08)}.ho-free a{color:inherit;text-decoration:underline;text-underline-offset:3px}</style>';
 function freeStrip(slug) {
   const trail = slug === 'trail' || slug === 'activewear';
-  const gift = trail ? 'a free <a href="/products/trailhead-bag/">Trailhead Bag</a>' : 'a free <a href="/tote/">Sahra Tote</a>';
-  return `${FREE_CSS}<p class="ho-free">Every ${trail ? 'Sahra Trail ' : ''}order comes with ${gift} and AED 30 credit for your next order (AED 50 when you spend AED 359 or more).</p>`;
+  const bag = '<a href="/products/trailhead-bag/">Trailhead Bag</a>';
+  /* r220 (30 Dec 2026, Faheem): an order that includes Sahra Trail gets the Trailhead Bag in place of the tote, so the other listings name both, as the delivery section does */
+  return `${trail ? FREE_CSS : FREE_CSS.replace('</style>', '@media(min-width:600px){.ho-free{text-wrap:balance}}</style>')}<p class="ho-free">${trail ? `Every Sahra Trail order comes with a free ${bag}` : `Your order comes with a free <a href="/tote/">Sahra Tote</a>, or the ${bag} if it includes Sahra Trail,`} and AED 30 credit for your next order (AED 50 when you spend AED 359 or more).</p>`;
 }
 /* the opener for one page: h1 is HTML, line and crumbs are optional HTML */
 /* kickerHtml: a kicker with markup of its own (the Two Ridges range mark beside "Sahra Trail") */

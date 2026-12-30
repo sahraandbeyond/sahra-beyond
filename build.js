@@ -3641,7 +3641,7 @@ const CATEGORIES = [
       {"q": "Do you have matching t-shirts for couples?", "a": "Yes. Any two AED 199 tees are AED 359 together, and you can choose the same design in two sizes or two different places. The tees are cut unisex, S to XL."},
       {"q": "Do I need a code for the pair price?", "a": "No. Add any two AED 199 tees to your bag and the price comes off on its own."},
       {"q": "Which tees are in the offer?", "a": "Every AED 199 tee: the Founding Edition tees and the Sahel tees. The Shams Tee and the Sahra Trail Tee are AED 139 and are not part of it."},
-      {"q": "Can I send them as a gift?", "a": "Yes. Tick 'This is a gift' in your bag to add a message and leave the prices off. Every order comes with the Sahra Tote free."}
+      {"q": "Can I send them as a gift?", "a": "Yes. Tick 'This is a gift' in your bag to add a message and leave the prices off. Your order comes with a free Sahra Tote, or the Trailhead Bag if it includes Sahra Trail."}
     ]
   },
   /* r199 (21 Dec 2026, SEO plan "SEO plan: be found for every UAE place we wear"; Faheem: "when I search Dubai shirts or shirts
