@@ -1889,8 +1889,8 @@ html body #s-collection .j-wrap>h2.rv{font-size:clamp(28px,3.1vw,48px);line-heig
    640px; its floor also leaves room under the print on wide, short screens. Tablets and desktop are unchanged. */
 @media(max-width:599px){
   .op{--op-hd:max(52px,var(--op-nav,52px));--op-m:14px;--op-bh:48px;display:grid;grid-template-columns:minmax(0,1fr);height:auto;min-height:0;max-height:none;padding-top:var(--op-hd);background:#E9ECE6;color:#111A1F;
-    grid-template-rows:clamp(max(440px,80.6vw + 134px),100vh - var(--op-top,40px) - var(--op-hd),640px);
-    grid-template-rows:clamp(max(440px,80.6vw + 134px),100svh - var(--op-top,40px) - var(--op-hd),640px)}
+    grid-template-rows:clamp(max(440px,min(97.9vw + 74px,80.6vw + 152px)),100vh - var(--op-top,40px) - var(--op-hd),640px);
+    grid-template-rows:clamp(max(440px,min(97.9vw + 74px,80.6vw + 152px)),100svh - var(--op-top,40px) - var(--op-hd),640px)}
   .op picture{position:relative;inset:auto;grid-area:1/1;min-height:0;background:#111A1F}
   .op-img{object-position:14% 0}
   .op::after{position:relative;inset:auto;grid-area:1/1;background:linear-gradient(to top,rgba(17,26,31,.74) 0,rgba(17,26,31,.56) 14%,rgba(17,26,31,.3) 25%,rgba(17,26,31,0) 33.3%)}
