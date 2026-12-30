@@ -1813,6 +1813,109 @@
     var most = Math.max.apply(null, extra);
     row.forEach(function (c, i) { var q = c.querySelector('.qa') || c.querySelector('.pcard-cta'); if (q) q.style.marginBottom = most > extra[i] ? (most - extra[i]) + 'px' : ''; });
   }
+  /* ---- r221 (31 Dec 2026, Faheem: "One design shows as two or three cards"): one card per design --------------------
+     The card carries its design's fits (data-fits, one-card.js): [handle, fit, chest of an M in inches, in cm, first photo,
+     the fit in that photo when it is another one]. Two things use them:
+     - openFits(): Quick add opens a small panel: the fits with the chest of a size M, the card's fit chosen; that fit's sizes,
+       sold-out sizes marked; one button that names the fit and the size it adds.
+     - SBFit.show(card, fit): while a fit is being looked for (the shop search "oversized", the gift chip "For a teen") the card
+       shows and opens that fit; show(card, '') puts the card back. */
+  var AR = false; try { AR = /^ar/i.test(document.documentElement.getAttribute('lang') || ''); } catch (e) {}
+  var AR_FIT = { Regular: 'ريجولر', Relaxed: 'ريلاكسد', Oversized: 'أوفرسايز', 'Super Oversized': 'سوبر أوفرسايز' };
+  var W = AR ? { fit: 'القصّة', size: 'المقاس', m: 'المقاس M بعرض {c} سم ({i}\u2033)', load: 'جارٍ تحميل المقاسات…', pick: 'اختر المقاس', add: 'أضف {f}، المقاس {s}', adding: 'جارٍ الإضافة…', out: 'نفد', close: 'إغلاق', more: 'التفاصيل الكاملة', fail: 'تعذّرت الإضافة. حاول مرة أخرى.', none: 'تعذّر تحميل المقاسات. افتح صفحة القطعة.', shown: 'الصورة بقصّة {f}' }
+    : { fit: 'Fit', size: 'Size', m: 'M is {c} cm ({i}\u2033) across', load: 'Loading sizes\u2026', pick: 'Choose a size', add: 'Add {f}, size {s}', adding: 'Adding\u2026', out: 'Sold out', close: 'Close', more: 'Full details', fail: 'Could not add. Please try again.', none: 'The sizes did not load. Open the product page.', shown: 'Shown in {f}' };
+  function fitName(f) { return AR ? (AR_FIT[f] || f) : f; }
+  function fitsOf(card) { if (!card.__fits) { try { card.__fits = JSON.parse(card.getAttribute('data-fits') || '[]'); } catch (e) { card.__fits = []; } } return card.__fits; }
+  function el(tag, cls, text) { var x = document.createElement(tag); if (cls) x.className = cls; if (text != null) x.textContent = text; return x; }
+  function gaOf(card) { return function (n, handle, extra) { try { if (!window.track) return; var o = { item_id: handle, via: 'card' }, pos = window.SB_POS ? window.SB_POS(card) : 0; if (pos) o.position = pos; for (var k in (extra || {})) o[k] = extra[k]; window.track(n, o); } catch (e) {} }; }
+  function hrefFor(card, handle) { var a = card.querySelector('.pcard-t'), h = (a && a.getAttribute('href')) || '/products/' + handle + '/'; return h.replace(/\/products\/[a-z0-9-]+\//, '/products/' + handle + '/'); }
+
+  function openFits(card, from) {
+    var fits = fitsOf(card), ga = gaOf(card), cur = card.getAttribute('data-handle'), size = null, touched = false, busy = false, stock = {};
+    var old = document.getElementById('sbQa'); if (old) old.parentNode.removeChild(old);
+    var ov = el('div', 'sb-qa'); ov.id = 'sbQa';
+    var box = el('div', 'sb-qa-in'); box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true');
+    var name = ((card.querySelector('.pcard-t') || {}).textContent || '').trim(); box.setAttribute('aria-label', name);
+    var head = el('div', 'sb-qa-h'), title = el('b', '', name), x = el('button', 'sb-qa-x', '\u2715'); x.type = 'button'; x.setAttribute('aria-label', W.close); head.appendChild(title); head.appendChild(x);
+    var price = el('p', 'sb-qa-p'); price.innerHTML = (card.querySelector('.pcard-p') || {}).innerHTML || '';
+    var fl = el('p', 'sb-qa-l', W.fit), fg = el('div', 'sb-qa-f'); fg.setAttribute('role', 'group'); fg.setAttribute('aria-label', W.fit);
+    var sl = el('p', 'sb-qa-l', W.size), sg = el('div', 'sb-qa-s'); sg.setAttribute('role', 'group'); sg.setAttribute('aria-label', W.size);
+    var go = el('button', 'sb-qa-go'); go.type = 'button';
+    var msg = el('p', 'sb-qa-m'); msg.setAttribute('role', 'status');
+    var more = el('a', 'sb-qa-d', W.more);
+    [head, price, fl, fg, sl, sg, go, msg, more].forEach(function (n) { box.appendChild(n); }); ov.appendChild(box);
+    function fitOf(h) { return fits.filter(function (f) { return f[0] === h; })[0] || fits[0]; }
+    function anyIn(h) { return !stock[h] || !stock[h].length || stock[h].some(function (v) { return v.availableForSale; }); }
+    function button() { var v = size && (stock[cur] || []).filter(function (y) { return y.title === size && y.availableForSale; })[0];
+      go.textContent = busy ? W.adding : v ? W.add.replace('{f}', fitName(fitOf(cur)[1])).replace('{s}', v.title) : W.pick; go.disabled = busy || !v; return v; }
+    function draw() {
+      [].forEach.call(fg.children, function (b) { var h = b.getAttribute('data-h'), on = h === cur; b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.classList.toggle('out', !anyIn(h)); var o = b.querySelector('i'); if (o) o.hidden = anyIn(h); });
+      more.setAttribute('href', hrefFor(card, cur));
+      var vs = stock[cur]; sg.textContent = '';
+      if (!vs) { sg.appendChild(el('span', 'sb-qa-w', W.load)); button(); return; }
+      if (!vs.length) { sg.appendChild(el('span', 'sb-qa-w', W.none)); button(); return; }
+      vs.forEach(function (v) { var b = el('button', '', v.title); b.type = 'button'; b.dir = 'ltr'; b.setAttribute('aria-pressed', v.title === size && v.availableForSale ? 'true' : 'false');
+        if (!v.availableForSale) { b.disabled = true; b.setAttribute('aria-label', v.title + ', ' + W.out); b.title = W.out; }
+        b.addEventListener('click', function () { if (busy) return; size = v.title; ga('size_select', cur, { size: size }); [].forEach.call(sg.children, function (c) { c.setAttribute('aria-pressed', c === b ? 'true' : 'false'); }); msg.textContent = ''; button(); });
+        sg.appendChild(b); });
+      button();
+    }
+    fits.forEach(function (f) { var b = el('button'); b.type = 'button'; b.setAttribute('data-h', f[0]); b.appendChild(el('b', '', fitName(f[1])));
+      if (f[3]) b.appendChild(el('small', '', W.m.replace('{c}', f[3]).replace('{i}', f[2])));
+      var o = el('i', '', W.out); o.hidden = true; b.appendChild(o);
+      b.addEventListener('click', function () { if (busy || cur === f[0]) return; touched = true; cur = f[0]; ga('fit_switch', cur); msg.textContent = ''; draw(); });
+      fg.appendChild(b);
+      window.SahraCart.variants(f[0]).then(function (vs) { stock[f[0]] = vs || []; }, function () { stock[f[0]] = []; }).then(function () {
+        /* the card's fit sold out since the page was built: the first fit in stock is chosen instead, until the shopper chooses */
+        if (!touched && stock[cur] && !anyIn(cur)) { var live = fits.filter(function (y) { return stock[y[0]] && stock[y[0]].some(function (v) { return v.availableForSale; }); })[0]; if (live) cur = live[0]; }
+        draw(); }); });
+    function close(quiet) { document.removeEventListener('keydown', key, true); document.body.classList.remove('sb-qa-open'); document.body.style.overflow = ''; if (ov.parentNode) ov.parentNode.removeChild(ov); if (from && !quiet) try { from.focus({ preventScroll: true }); } catch (e) {} }
+    function key(e) {
+      if (e.key === 'Escape') { e.stopPropagation(); close(); return; }
+      if (e.key !== 'Tab') return;
+      var f = box.querySelectorAll('button:not([disabled]),a[href]'), a = f[0], z = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
+    }
+    go.addEventListener('click', function () {
+      var v = button(); if (!v || busy) return; var h = cur; busy = true; button();
+      window.SahraCart.add(v.id, 1, { from: card.querySelector('.pcard-img img.on') || card.querySelector('.pcard-img img'), at: from }).then(function () { ga('add_to_cart', h, { size: v.title }); close(); })
+        .catch(function () { busy = false; button(); msg.textContent = W.fail; });
+    });
+    x.addEventListener('click', function () { close(); }); ov.addEventListener('click', function (e) { if (e.target === ov) close(); });
+    document.addEventListener('keydown', key, true);
+    document.body.appendChild(ov); document.body.classList.add('sb-qa-open'); document.body.style.overflow = 'hidden';
+    draw(); ga('quick_add_open', cur);
+    var on = fg.querySelector('[aria-pressed="true"]'); if (on) try { on.focus({ preventScroll: true }); } catch (e) {}
+  }
+
+  window.SBFit = {
+    fits: fitsOf,
+    /* want: a fit name, or a list in order of preference; '' puts the card back. Answers whether the card has it. */
+    show: function (card, want) {
+      var fits = fitsOf(card); if (fits.length < 2) return false;
+      if (!card.__home) card.__home = card.getAttribute('data-handle');
+      /* a fit in stock first (y[6]), so a word that names two fits never lands on the sold-out one */
+      var f = null, hit = []; [].concat(want || []).forEach(function (w) { hit = hit.concat(fits.filter(function (y) { return y[1] === w; })); });
+      f = hit.filter(function (y) { return y[6] !== 0; })[0] || hit[0] || null;
+      var home = !f || f[0] === card.__home, to = f ? f[0] : card.__home, line = card.querySelector('.pcard-fits'), ph = card.querySelector('.pcard-imglink');
+      if (line) { if (card.__line == null) card.__line = line.textContent; line.textContent = f ? fitName(f[1]) : card.__line; }
+      if (card.getAttribute('data-handle') !== to) {
+        card.setAttribute('data-handle', to);
+        [].forEach.call(card.querySelectorAll('a[href*="/products/"]'), function (a) { a.setAttribute('href', hrefFor({ querySelector: function () { return a; } }, to)); });
+        var p = card.querySelector('.pcard-p .sb-price'); if (p) p.setAttribute('data-handle', to);
+        var z = card.querySelector('.pcard-zoom');
+        if (ph) {
+          if (!card.__ph) { card.__ph = [].slice.call(ph.childNodes); card.__zoom = z && z.getAttribute('data-zoom'); }
+          while (ph.firstChild) ph.removeChild(ph.firstChild);
+          if (home) card.__ph.forEach(function (n) { ph.appendChild(n); });
+          else { var im = el('img', 'on'); im.width = 720; im.height = 900; im.decoding = 'async'; im.alt = ((card.querySelector('.pcard-t') || {}).textContent || '').trim() + ', ' + fitName(f[5] || f[1]); im.src = f[4]; ph.appendChild(im);
+            if (f[5]) ph.appendChild(el('i', 'cyc-worn', W.shown.replace('{f}', fitName(f[5])))); }
+          if (z) z.setAttribute('data-zoom', home ? card.__zoom : f[4]);
+        }
+      }
+      return !!f;
+    }
+  };
   function init() {
     var cards = document.querySelectorAll('.pcard[data-handle], .card[data-handle]');
     if (!cards.length) return;
@@ -1838,6 +1941,8 @@
         } catch (e) {}
       }
       openBtn.addEventListener('click', function () {
+        /* r221: a card that stands for a design with several fits asks for the fit first, so the wrong one never goes in the bag */
+        if (fitsOf(card).length > 1) { openFits(card, openBtn); return; }
         if (loaded) { sizes.hidden = !sizes.hidden; level(card); if (!sizes.hidden) ga('quick_add_open'); return; }
         if (!loading) ga('quick_add_open');   /* a second tap while the sizes load is the same open */
         loading = true;

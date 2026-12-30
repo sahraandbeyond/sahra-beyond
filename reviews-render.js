@@ -178,6 +178,15 @@ function cardRating(handle) {
          `<span class="pcard-rv-n">${d.average.toFixed(1)} · ${d.count} review${d.count === 1 ? '' : 's'}</span></span>`;
 }
 
+/* r221 (31 Dec 2026): a card that stands for a design counts the design's own reviews, across its fits (the 23 Sep rule: a pooled
+   number is always labelled as pooled). When every review belongs to the fit the card opens, it is that piece's own count. */
+function cardRatingDesign(handles, own) {
+  const d = merge(handles); if (!d) return '';
+  const o = load(own); if (o && o.count === d.count) return cardRating(own);
+  return `<span class="pcard-rv pcard-rv-d" data-ar-rule="rv-cardd|${d.average.toFixed(1)}|${d.count}">${stars(d.average)}` +
+         `<span class="pcard-rv-n">${d.average.toFixed(1)} · ${d.count} review${d.count === 1 ? '' : 's'} of this design</span></span>`;
+}
+
 /** Full reviews section for a product page. Empty string when there are none. */
 /* ---- design- and store-level pooling (23 Sep 2026) ------------------------
    The 15 Sep rule was "this product's own count, never a pooled number", which
@@ -536,4 +545,4 @@ html[lang=ar] .rv-text[lang=en]{direction:ltr;text-align:left}
 .pdp-quotes span{display:block;font-family:SB Label,SB Fallback,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.16em;font-size:10.5px;letter-spacing:.6px;color:#5A6568;margin-top:4px;text-transform:uppercase}
 `;
 
-module.exports = { quality, proofQuote, productName, load, loadAll, stars, starCount, arg, cardRating, productSection, homepageBand, CSS, HOMEPAGE_MIN, merge, pooled, ratingLine, storeStats, storeLine, quotes, fitVerdict, FIT_MIN };
+module.exports = { quality, proofQuote, productName, load, loadAll, stars, starCount, arg, cardRating, cardRatingDesign, productSection, homepageBand, CSS, HOMEPAGE_MIN, merge, pooled, ratingLine, storeStats, storeLine, quotes, fitVerdict, FIT_MIN };

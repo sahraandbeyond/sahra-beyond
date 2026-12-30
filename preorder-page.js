@@ -168,7 +168,7 @@ const mockTag = (im, cls) => im && im.mock ? `<i${cls ? ` class="${cls}"` : ''}>
    shows only photos of the piece being worn: the approved model photos (content/sahel-photos.json onModel: the stage
    shots, then the rest in their approved order) and any on-body product photo. Flat-lays and studio images
    (FLAT_CARD) stay on the product page gallery only. A fit with no model photos borrows the same print's Super Oversized
-   (else Relaxed) model photos, with a "Model wears Super Oversized" note on the card so the fit is never misread. A
+   (else Relaxed) model photos, with a "Shown in Super Oversized" note on the card so the fit is never misread (r221: was "Model wears"). A
    piece with no model photo of its own print at all (Al Qudra Lakes Tee, Khor Fakkan Hoodie, the bag) keeps its studio
    images until the model shots arrive. */
 /* r201 (22 Dec 2026): the Al Hamra Pearl Diver Hoodie's artwork images (ph-apdh-03 to 05) are not photos of the piece, so its cards
@@ -195,7 +195,7 @@ function cardSet(p) {
   }
   return im.length ? im.filter(x => !!x.mock === !!im[0].mock && !!x.studio === !!im[0].studio) : [];   /* r202: a studio cover never cycles with the print artwork */
 }
-const cycleImgs = (p, o = {}) => { const set = cardSet(p); return set.map((im, i) => imgTag(im, Object.assign({}, o, { cls: i ? '' : 'on' }))).join('') + (set[0] && set[0].worn ? `<i class="cyc-worn">Model wears ${set[0].worn}</i>` : ''); };
+const cycleImgs = (p, o = {}) => { const set = cardSet(p); return set.map((im, i) => imgTag(im, Object.assign({}, o, { cls: i ? '' : 'on' }))).join('') + (set[0] && set[0].worn ? `<i class="cyc-worn">Shown in ${set[0].worn}</i>` : ''); };
 const CYCLE_CSS = `[data-cycle]{position:relative}
 [data-cycle] img{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .6s ease-in-out;z-index:1;object-fit:cover;object-position:center 30%;padding:0}
 [data-cycle] img.on{opacity:1;z-index:3;will-change:opacity}
@@ -713,8 +713,9 @@ function newCard(p, fitsLabel) {
    choosing a Founding fit never changes a Sahel card. newCard() stays for the designed line pages (/sahel/, /trail/, the
    home Lines band). Colour swatches: the Pantone TCX colours of the Sahel cloth (Lagoon as in content/sahel-pieces.json). */
 const RV = require('./reviews-render.js');
+const ONE = require('./one-card.js');
 const SWATCH = { 'Black (Jet Set)': '#111A1F', 'Navy (Estate Blue)': '#111A1F', 'Turquoise (Lagoon)': '#111A1F', 'Black (Salute)': '#111A1F', 'Black': '#111A1F', 'Dark Brown (Demitasse)': '#111A1F' };
-function specChips(p) {
+function specChips(p, noFit) {
   const det = (p.details || []).filter(x => !/neck label/i.test(x)).join(' | ');
   const c = [];
   if (/(^| \| )Cotton( \| |$)/.test(det)) c.push('Cotton');
@@ -722,7 +723,7 @@ function specChips(p) {
   else if (/canvas/i.test(det)) c.push('Natural canvas');
   else if (/mesh/i.test(det)) c.push('Mesh side panels');
   else if (/liner/i.test(p.md || '')) c.push('Inner liner');
-  if (p.fit) c.push(`${fitLab(p)} fit`);
+  if (p.fit && !noFit) c.push(`${fitLab(p)} fit`);
   const dtg = /DTG/i.test(det), emb = /embroider|thread/i.test(det);
   if (dtg || emb) c.push(dtg && emb ? 'DTG + embroidery' : dtg ? 'DTG print' : 'Embroidered');
   else if (/printed/i.test(det)) c.push('Printed');
@@ -737,38 +738,38 @@ const cardName = p => p.fitsList && p.fitsList.length === 1 && p.title ? p.title
 /* 21 Nov 2026 (Faheem: "Ras Al Khor Hoodie names don't include oversized and super oversized"): every product card names its fit
    ("Ras Al Khor Hoodie — Oversized"), as the Founding Edition cards always have, also inside the fit switch, where each fit's
    card carries its own title */
-function bigCard(p, i) {
+/* r221: `design` = the design's fits (one-card.js) when the card stands for all of them: the design's name alone, the line of fits
+   in the place of the Unisex tag, its reviews across the fits, and the fits as data for Quick add */
+function bigCard(p, i, design) {
   const im = p.images[0], href = `/products/${p.handle}/`;
   const zoom = `<button type="button" class="pcard-zoom" data-zoom="/assets/preorder/${im ? (cardSet(p)[0] || im).k : ''}-1200.webp" aria-label="Zoom ${esc(p.plain || p.name)}"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.2 15.2 20 20M10.5 7.8v5.4M7.8 10.5h5.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>`;
-  const img = im ? `<span class="pcard-img" style="background:#CFDAD5"><a class="pcard-imglink" href="${href}" tabindex="-1" data-cycle>${cycleImgs(p, { sizes: '(max-width: 560px) 50vw, 300px' })}</a>${mockTag(im)}<em class="cut-b">${cut(p).replace('\u2019', '&rsquo;')}</em>${p.own === 'New' ? '<em class="new-b">New</em>' : ''}${zoom}</span>` : '';
+  const img = im ? `<span class="pcard-img" style="background:#CFDAD5"><a class="pcard-imglink" href="${href}" tabindex="-1" data-cycle>${cycleImgs(p, { sizes: '(max-width: 560px) 50vw, 300px' })}</a>${mockTag(im)}${design ? '' : `<em class="cut-b">${cut(p).replace('\u2019', '&rsquo;')}</em>`}${p.own === 'New' ? '<em class="new-b">New</em>' : ''}${zoom}</span>` : '';
   const place = p.place ? `Inspired by ${p.place[0]}` : p.line === 'trail' ? 'Sahra Trail' : 'Sahel &middot; the Coast Edition';
   const hex = SWATCH[p.colour];
   const colour = p.colour ? `<span class="pcard-col">${hex ? `<span class="pcard-sw" style="background:${hex}"></span>` : ''}${p.colour}</span>` : '';
-  const chips = specChips(p).map(c => `<span${/^(Cotton|Unisex S&ndash;XL)$/.test(c) ? ' class="pc-same"' : ''}>${c}</span>`).join('');
+  const chips = specChips(p, !!design).map(c => `<span${/^(Cotton|Unisex S&ndash;XL)$/.test(c) ? ' class="pc-same"' : ''}>${c}</span>`).join('');
   const price = onSale(p) ? cardPrice(p.price, 'span', !!p.inHand, p.handle) : 'Back soon';
   const stock = !onSale(p) ? '' : p.inHand
     ? inc('st0', `<span class="pcard-st st0">On sale from Wed 28 Oct</span>`) + `<span class="pcard-st st12">In stock, ships next working day</span>`
     : inc('st0', `<span class="pcard-st st0">Pre-order opens Wed 28 Oct</span>`) + inc('st1', `<span class="pcard-st st1">Pre-order, ships from Fri 30 Oct</span>`) + (IN_HAND ? '' : `<span class="pcard-st st2">Pre-order, ships from Fri 30 Oct</span>`);
   const noqa = p.oneSize || /kit/i.test(p.handle) ? ' data-noqa' : '';   /* quick add would offer "Default Title", or 16 tee/short pairs */
-  return `<article class="pcard${i != null ? (i ? '' : ' on') : ''}" data-handle="${p.handle}"${i != null ? ` data-i="${i}"` : ''}${noqa}>${img}<span class="pcard-b"><a class="pcard-t" href="${href}">${p.fit && p.title ? p.title : cardName(p)}</a>${RV.cardRating(p.handle)}<span class="pcard-place">${place}</span><span class="pcard-spec">${chips}</span>${colour}${Number(p.price) === 199 && /T-shirt/i.test(p.kind || '') ? '<span class="pcard-bundle sb-aed-only">Any 2 tees &middot; AED 359</span>' : ''}${stock}<span class="pcard-foot"><span class="pcard-p">${price}</span><a class="pcard-cta" href="${href}">Full details &rarr;</a></span></span></article>`;
+  return `<article class="pcard${i != null ? (i ? '' : ' on') : ''}" data-handle="${p.handle}"${i != null ? ` data-i="${i}"` : ''}${noqa}${design ? ONE.data(design) : ''}>${img}<span class="pcard-b"><a class="pcard-t" href="${href}">${design ? p.name : p.fit && p.title ? p.title : cardName(p)}</a>${design ? ONE.line(design.map(f => f.fit)) + RV.cardRatingDesign(design.map(f => f.handle), p.handle) : RV.cardRating(p.handle)}<span class="pcard-place">${place}</span><span class="pcard-spec">${chips}</span>${colour}${Number(p.price) === 199 && /T-shirt/i.test(p.kind || '') ? '<span class="pcard-bundle sb-aed-only">Any 2 tees &middot; AED 359</span>' : ''}${stock}<span class="pcard-foot"><span class="pcard-p">${price}</span><a class="pcard-cta" href="${href}">Full details &rarr;</a></span></span></article>`;
 }
-/* one design: its fits on sale behind a switch, or the one card */
-function designCards(p, fitsLabel) {
-  if (!fitsLabel || !p.fitsList) return bigCard(p);
+/* r221 (31 Dec 2026, Faheem: "One design shows as two or three cards"): a design with several fits on sale is ONE card. It
+   replaces his 22 Nov decision (one card per fit). one-card.js picks the fit the card shows and opens; the fits keep the
+   size order. fitsLabel false: a page about one fit, the piece's own card. */
+const FIT_ORD = ['Regular', 'Oversized', 'Super Oversized'];
+function designFits(p) {
+  if (!p.fitsList) return [];
   const all = products();
-  const ORD = ['Regular', 'Oversized', 'Super Oversized'];   /* 14 Nov 2026: the fits read in size order on the card's tabs */
-  const fits = p.fitsList.filter(f => f.onSale).map(f => all.find(x => x.handle === f.handle)).filter(Boolean).sort((x, y) => ORD.indexOf(x.fit) - ORD.indexOf(y.fit));
-  if (fits.length < 2) return bigCard(p);
-  /* 22 Nov 2026 (Faheem, fit panel: "Grid: one card per fit"): every fit on sale is its own card, named with its fit, side by
-     side in size order; no switch on the card (the product page keeps its fit buttons, with the chest of each fit) */
-  return fits.map(f => bigCard(f)).join('');
+  return p.fitsList.filter(f => f.onSale).map(f => all.find(x => x.handle === f.handle)).filter(Boolean).sort((x, y) => FIT_ORD.indexOf(x.fit) - FIT_ORD.indexOf(y.fit)).map(f => {
+    const own = onModelImgs(f.handle, f.name).length > 0, im = cardSet(f)[0], chest = (SP.CHEST_M[/hoodie/i.test(f.kind || '') ? 'hoodie' : 'sahel'] || {})[f.fit];
+    return { handle: f.handle, fit: fitLab(f), worn: own, chest, img: im ? `/assets/preorder/${im.k}-720.webp` : '', wornIn: im && im.worn || '', p: f };
+  });
 }
-/* the same cards as a list, one per fit on sale (the /shop/ grid wraps each in its own cell) */
-function designCardList(p) {
-  if (!p.fitsList) return [bigCard(p)];
-  const all = products(), ORD = ['Regular', 'Oversized', 'Super Oversized'];
-  const fits = p.fitsList.filter(f => f.onSale).map(f => all.find(x => x.handle === f.handle)).filter(Boolean).sort((x, y) => ORD.indexOf(x.fit) - ORD.indexOf(y.fit));
-  return fits.length ? fits.map(f => bigCard(f)) : [bigCard(p)];
+function designCards(p, fitsLabel) {
+  const fits = fitsLabel ? designFits(p) : [];
+  return fits.length < 2 ? bigCard(p) : bigCard(ONE.pick(fits).p, null, fits);
 }
 const BIG_CSS = `<style>
 .nb .pcards.nb-pc{margin:6px 0 4px}
@@ -1320,7 +1321,6 @@ module.exports = function buildPreorder({ shell, write, SITE }) {
   console.log(`  ✓ pre-order: ${all.length} product pages + /new/ (stage ${stage}${IN_HAND ? ', in hand' : ''})`);
 };
 module.exports.stageNow = stageNow;
-module.exports.designCardList = designCardList;
 module.exports.stageHead = stageHead;
 module.exports.inc = inc;
 module.exports.homeBand = homeBand;
@@ -1350,6 +1350,7 @@ module.exports.trailLede = trailLede;
 module.exports.newCard = newCard;
 module.exports.bigCard = bigCard;
 module.exports.designCards = designCards;
+module.exports.designFits = designFits;
 module.exports.BIG_CSS = () => BIG_CSS;
 module.exports.NB_CSS = () => NB_CSS;
 module.exports.cut = cut;

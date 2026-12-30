@@ -34,7 +34,7 @@ const PDP = fs.readdirSync(path.join(ROOT, 'products')).filter(h => fs.existsSyn
           low: ['.ho-u', '.ho-free', '.ho-d.is-low', '.gcard'].map(q => document.querySelector(q)).filter(Boolean).map(e => e.offsetHeight > 0 && R(e).top >= R(grid).bottom - 1), sw: document.documentElement.scrollWidth, vh: innerHeight }; });
       ok(d.size === 20 && d.lines <= 3 && d.pic === 'none' && /nonergba\(0, 0, 0, 0\)/.test(d.bg), at + 'the H1 on the plain ground, 20px, up to three lines', d);
       ok(!g.imgs.length, at + 'the opener photo is not fetched on a phone', g.imgs);
-      if (!guide) ok(d.photos.length === (p === 'accessories' || d.photos.length === 2 ? d.photos.length : 2) && d.photos.every(x => x[0] > 0 && x[1] <= d.vh) && d.img.every(Boolean), at + 'the first two product photos are whole on the first screen', d.photos);
+      if (!guide) ok(d.photos.length === (p === 'accessories' ? d.photos.length : p === 'mountain-t-shirts' ? 1 : 2) && d.photos.every(x => x[0] > 0 && x[1] <= d.vh) && d.img.every(Boolean), at + 'the first two product photos are whole on the first screen', d.photos);   /* r221: /mountain-t-shirts/ has one design, so one card */
       ok(d.low.every(Boolean) && (guide || d.low.length > 0), at + 'the moved texts show below the products', d.low); ok(d.sw <= 360, at + 'no sideways scroll', d.sw);
       const src = rd(l + p); if (!guide) ok(/class="ho-free">[^<]+</.test(src) && src.indexOf('class="ho-free"') < src.indexOf('class="pcards'), at + 'the text is in the HTML, once', 0);
       ok(!g.errs.length, at + 'no script errors', g.errs); await g.context().close();

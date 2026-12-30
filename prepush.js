@@ -222,7 +222,7 @@ try {
 // may touch a Shopify cart mutation.
 // Built from parts so this checker does not match its own source.
 const CART_MUTATION = new RegExp('cart' + ['Create', 'LinesAdd', 'LinesUpdate', 'LinesRemove'].join('|cart'));
-const CART_TOOLING = ['prepush.js', 'cart-test.js', 'tools/bag-panel-test.js'];   // allowed to name the mutations
+const CART_TOOLING = ['prepush.js', 'cart-test.js', 'tools/bag-panel-test.js', 'tools/fake-shop.js'];   // allowed to name the mutations
 const cartOwners = files.filter(f => /\.(html|js)$/.test(f))
   .filter(f => !/[\\/](_backup|node_modules)[\\/]/.test(f))
   .filter(f => CART_MUTATION.test(fs.readFileSync(f, 'utf8')))

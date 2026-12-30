@@ -19,9 +19,10 @@ const FAQS = [
   ['What should women wear?', 'A loose top with light trousers, closed shoes, a scarf for blowing sand and a layer for after sunset. Covered shoulders and knees help with sun and sand. That is common sense, not a rule.'],
   ['Is there a dress code for a desert safari?', 'Usually not, but check with your tour company. The best attire is light and loose. Covered shoulders and knees help with sun and sand.']   /* r216 (30 Dec 2026), Faheem's wording */
 ];
-/* the row: four cards (Faheem, 29 Dec 2026). A piece with no size in stock gives its place to the next tee in SPARE that has one,
-   so the row stays even; the hoodie, when in stock, always closes it. */
-const FOUNDING = ['empty-quarter-regular', 'empty-quarter-oversized', 'al-quaa-galaxy-regular'], SPARE = ['al-quaa-galaxy-oversized', 'hajar-mountains-regular', 'hajar-mountains-oversized'], HOODIE = 'liwa-falcon-hoodie-oversized';
+/* the row: four cards (Faheem, 29 Dec 2026), each a different design (r221, 31 Dec 2026: one card per design). A design is named by
+   its Regular fit; its card opens whichever fit one-card.js picks. A design with no size in stock in either fit leaves, the polo
+   takes its place, and the row stays even; the hoodie, when in stock, always closes it. */
+const FOUNDING = ['empty-quarter-regular', 'al-quaa-galaxy-regular', 'hajar-mountains-regular'], SPARE = ['sand-polo'], HOODIE = 'liwa-falcon-hoodie-oversized';
 const CSS = `<style>
 html body.ls-page main .sw-a{margin:18px auto 0;font:500 var(--h-lead)/1.6 Archivo,SB Fallback,system-ui,sans-serif;color:var(--h-ink)}
 html body.ls-page main .sw-a+.sw-p{margin-top:10px}
@@ -33,7 +34,7 @@ html body.ls-page main .sw-two img,html body.ls-page main .sw-one img{display:bl
 html body.ls-page main .sw-one{max-width:420px;margin:14px 0 4px}
 </style>`;
 function row(inStock, hoodieOn) {
-  const has = h => inStock(h), four = FOUNDING.concat(HOODIE).filter(h => has(h) && (h !== HOODIE || hoodieOn)), spare = SPARE.filter(has);
+  const has = h => inStock(h) || (/-regular$/.test(h) && inStock(h.replace(/-regular$/, '-oversized'))), four = FOUNDING.concat(HOODIE).filter(h => has(h) && (h !== HOODIE || hoodieOn)), spare = SPARE.filter(has);
   while (four.length < 4 && spare.length) { const x = spare.shift(), i = four.indexOf(HOODIE); four.splice(i < 0 ? four.length : i, 0, x); }
   return four.length % 2 ? four.filter((h, i) => i !== four.length - (four.includes(HOODIE) ? 2 : 1)) : four;
 }
@@ -48,7 +49,7 @@ function page({ SITE, esc, HEROES, houseGrid, founding, hoodie, inStock, notOper
   const sec = (h, ...ps) => `<section class="guide-sec"><h2>${h}</h2><div class="content">${ps.map(p => /^<(ul|figure)/.test(p) ? p : `<p>${p}</p>`).join('')}</div></section>`;
   const ul = l => `<ul>${l.map(x => `<li>${x}</li>`).join('')}</ul>`;
   const img = (b, alt, w, h) => `<img src="/shirts/${b}.webp" alt="${esc(alt)}" width="${w}" height="${h}" loading="lazy" decoding="async">`;
-  const grid = houseGrid({ founding: f, news: n, fits: false, label: 'Our pieces for the desert', note: 'Not sure of your size? <a href="/size-guide/">See the size guide</a>.' });
+  const grid = houseGrid({ founding: f, news: n, label: 'Our pieces for the desert', note: 'Not sure of your size? <a href="/size-guide/">See the size guide</a>.' });
   const bodyHtml = `${CSS}${HEROES.house(SLUG, { h1: esc(T.h1), crumbs: `<a href="/">Home</a> &rsaquo; <span>${esc(T.h1)}</span>`, free: false })}
   <main>
     <p class="sw-a">${esc(T.answer)}</p>

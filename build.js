@@ -217,6 +217,7 @@ const FITPAIR_CSS = `.fitpair{position:relative;display:flex;flex-direction:colu
   .fitpair-sw{top:8px!important;left:8px!important}
   .fitpair-sw button{font-size:11px!important;padding:5px 9px!important}
 }`;
+const ONE = require('./one-card.js');
 const FITPAIR_JS = `(function(){var pairs=[].slice.call(document.querySelectorAll('.fitpair'));if(!pairs.length)return;var saved=null;try{saved=localStorage.getItem('sb_fit');}catch(e){}
 function set(fit,remember){pairs.forEach(function(w){w.setAttribute('data-fit',fit);[].forEach.call(w.querySelectorAll('.fitpair-sw button'),function(b){var on=b.getAttribute('data-fit')===fit;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');});});if(remember){try{localStorage.setItem('sb_fit',fit);}catch(e){}}}
 /* 14 Nov 2026 (Faheem: fit tabs under the name): each card gets the pair's switch as text tabs under its name; the pill over the photo is hidden */
@@ -498,7 +499,7 @@ function collectionBlock(ctxName, allFits) {
   // pages keep the deduped one-per-design list so they don't repeat themselves.
   const SRC = allFits ? PRODUCTS_ALL : DESIGNS;
   const TEES = SRC.filter(p => p.garment !== 'polo').sort((a,b)=>(a.order||0)-(b.order||0));
-  const cards = TEES.map(productCard).join('');   /* 22 Nov 2026 (Faheem, fit panel): one card per fit, no switch */
+  const cards = TEES.filter((p, i, a) => a.findIndex(x => (x.siblingOf || x.id) === (p.siblingOf || p.id)) === i).map(p => designCard(p)).join('');   /* r221: one card per design */
   return `<section class="pcta">
     <div class="pcta-head">
       <span class="pcta-eyebrow">Sahra &amp; Beyond &middot; UAE t-shirts</span>
@@ -2367,7 +2368,7 @@ const COAST_KEYS = ['khor-fakkan-bay-tee', 'al-aqah-reef-tee', 'al-hamra-pearl-d
 function coastGrid(placeId) {
   const PO = require('./preorder-page.js'), lead = PO.pieceFor(placeId);
   const list = PO.pickNew(p => p.line === 'sahel', true).filter(p => COAST_KEYS.some(k => p.key === k || String(p.handle).indexOf(k) === 0) && !(lead && p.key === lead.key));
-  return list.length ? PO.newBlock({ list, heading: 'More from the coast', kicker: 'Sahel, the Coast Edition', more: '/sahel/', moreText: 'See all of Sahel', fitsLabel: false }) : collectionBlock(null);
+  return list.length ? PO.newBlock({ list, heading: 'More from the coast', kicker: 'Sahel, the Coast Edition', more: '/sahel/', moreText: 'See all of Sahel', fitsLabel: true }) : collectionBlock(null);
 }
 /* the closer's first words, by guide (CRO panel, idea 3) */
 const GUIDE_LEAD = { stargazing: 'Back from the dark?', camping: 'Back from camp?', 'camping-near-dubai': 'Back from camp?', 'secluded-camping': 'Back from camp?', 'desert-camping-beginners': 'Back from the dunes?', 'desert-safari': 'Back from the dunes?', wadis: 'Back from the wadi?', 'mountain-escapes': 'Back from the mountains?', 'hatta-guide': 'Back from Hatta?', hiking: 'After the hike?', 'family-friendly-outdoors': 'Back from the dunes?' };
@@ -3747,12 +3748,25 @@ const CATEGORIES = [
 ];
 
 
+/* r221 (31 Dec 2026): a Founding Edition design as ONE card (one-card.js): its fits, Regular first, with the fit the card opens.
+   `have`: product objects the page changed itself (/women/ puts a woman's photo first and marks it herFirst). */
+function foundingFits(p, have = []) {
+  const k = x => String(x.id).replace(/-(regular|oversized)$/, '');
+  return p.garment === 'polo' ? [] : PRODUCTS_ALL.filter(x => k(x) === k(p)).map(x => have.find(h => h.id === x.id) || x)
+    .sort((a, b) => (a.fit === 'oversized') - (b.fit === 'oversized')).map(x => { const F = x.fit === 'oversized' ? 'Oversized' : 'Regular', b = path.basename(String(cardShots(x)[0][0])).replace(/\.(jpe?g|png)$/i, '.webp');
+      return { handle: x.id, fit: F, worn: (x.modelShots || []).length > 0, first: !!x.herFirst, chest: (require('./specimen.js').CHEST_M.founding || {})[F], img: '/shirts/card/' + b, p: x }; });
+}
+function designCard(p, have) {
+  const fits = foundingFits(p, have);
+  return fits.length < 2 ? productCard(p) : productCard(ONE.pick(fits).p, fits);
+}
 // One product card, with the information a buyer actually needs: fit, colour,
 // decoration, weight and price — not just a photograph.
-function productCard(p) {
+function productCard(p, design) {
+  if (!Array.isArray(design)) design = null;   /* list.map(productCard) passes an index */
   const chips = [];
   if (p.garment === 'polo') chips.push('Cotton piqu&eacute;'); else chips.push('Cotton');
-  if (p.fit) chips.push(esc(p.fit === 'oversized' ? 'Oversized' : 'Regular') + ' fit');
+  if (p.fit && !design) chips.push(esc(p.fit === 'oversized' ? 'Oversized' : 'Regular') + ' fit');
   // Decoration is per placement: two designs carry both techniques on one shirt.
   if (p.decoration) {
     const d = String(p.decoration);
@@ -3761,17 +3775,17 @@ function productCard(p) {
   chips.push(p.garment === 'polo' ? 'Men&rsquo;s S&ndash;XL' : 'Unisex S&ndash;XL');
   const colour = p.colourHex ? `<span class="pcard-col"><span class="pcard-sw" style="background:${esc(p.colourHex)}"></span>${esc(p.colourName || '')}</span>` : ''; /* 15 Sep audit: the Pantone code stays on the product page's spec panel, not the card */
   return `
-    <article class="pcard" data-handle="${esc(p.id)}">
+    <article class="pcard" data-handle="${esc(p.id)}"${design ? ONE.data(design) : ''}>
       <span class="pcard-img" style="background:${p.theme || '#E9ECE6'}">
         <a class="pcard-imglink" href="/products/${p.id}/" tabindex="-1" data-cycle>
           ${cycleImgs(p)}
         </a>
-        <em class="cut-b">${p.garment === 'polo' ? 'Men&rsquo;s cut' : 'Unisex'}</em>
+        ${design ? '' : `<em class="cut-b">${p.garment === 'polo' ? 'Men&rsquo;s cut' : 'Unisex'}</em>`}
         <button type="button" class="pcard-zoom" data-zoom="${esc(p.imgMain)}" aria-label="Zoom ${esc(p.name)}"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.2 15.2 20 20M10.5 7.8v5.4M7.8 10.5h5.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
       </span>
       <span class="pcard-b">
-        <a class="pcard-t" href="/products/${p.id}/">${esc(p.name)}</a>
-        ${RV.cardRating(p.id)}
+        <a class="pcard-t" href="/products/${p.id}/">${esc(design ? p.name.replace(/ — (Regular|Oversized)$/, '') : p.name)}</a>${design ? ONE.line(design.map(f => f.fit)) : ''}
+        ${design ? RV.cardRatingDesign(design.map(f => f.handle), p.id) : RV.cardRating(p.id)}
         ${p.placeName ? `<span class="pcard-place">Inspired by ${esc(p.placeName)}</span>` : '<span class="pcard-place">Sahra &amp; Beyond</span>'}
         <span class="pcard-spec">${chips.map(c => `<span${/^(Cotton|Unisex S&ndash;XL)$/.test(c) ? ' class="pc-same"' : ''}>${c}</span>`).join('')}</span>
         ${colour}
@@ -3799,17 +3813,15 @@ var bar=document.currentScript&&document.currentScript.previousElementSibling&&d
 bar.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button[data-g]');if(!b)return;var g=b.getAttribute('data-g'),re=G[g];
 [].forEach.call(bar.querySelectorAll('button'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
 var grid=document.querySelector('.nb-pc');if(!grid)return;[].forEach.call(grid.children,function(c){var hs=[].map.call(c.querySelectorAll('[data-handle]'),function(x){return x.getAttribute('data-handle');});if(c.getAttribute('data-handle'))hs.push(c.getAttribute('data-handle'));
+/* r221: a card stands for a design: its other fits count too, and "For a teen" shows and opens the oversized fit */
+var F=window.SBFit;if(F&&c.getAttribute('data-fits')){F.fits(c).forEach(function(f){hs.push(f[0]);});F.show(c,g==='teen'?['Oversized','Super Oversized']:'');}
 var ok=!re||hs.some(function(h){return re.test(h);});c.classList.toggle('gift-off',!ok);});
 try{if(window.track)track('gift_filter',{filter:g});}catch(x){}});})();</script>`;
 function houseGrid({ founding = [], news = [], pre = '', post = '', note = '', label = 'Products', fits = true }) {
   const PO = require('./preorder-page.js'), SALE = require('./sale.js');
-  const designs = [];
-  founding.forEach(p => { const k = String(p.id).replace(/-(regular|oversized)$/, ''); let d = designs.find(x => x.k === k); if (!d) designs.push(d = { k, fits: [] }); d.fits.push(p); });
-  const fitName = p => /-oversized$/.test(p.id) ? 'Oversized' : 'Regular';
-  const fCard = (p, i, n) => productCard(p).replace('<article class="pcard" ', `<article class="pcard${n > 1 && i === 0 ? ' on' : ''}"${n > 1 ? ` data-i="${i}"` : ''} `);
-  const fHtml = designs.map(d => { const fl = d.fits.slice().sort((a, b) => fitName(b).localeCompare(fitName(a))), n = fl.length;   /* Regular first */
-    /* 22 Nov 2026 (Faheem, fit panel): one card per fit, no switch */
-    return n > 1 ? fl.map(f => productCard(f)).join('') : fCard(fl[0], 0, 1); }).join('');
+  /* r221 (31 Dec 2026): one card per design (replaces 22 Nov: one card per fit); fits: false is a page about one fit */
+  const one = founding.filter((p, i, a) => !fits || a.findIndex(x => (x.siblingOf || x.id) === (p.siblingOf || p.id)) === i);
+  const fHtml = one.map(p => fits ? designCard(p, founding) : productCard(p)).join('');
   const nHtml = news.map(p => PO.designCards(p, fits)).join('');
   if (!fHtml && !nHtml && !pre && !post) return '';
   /* hg-sale: at least one piece here is in the 11.11 sale, so the Discount row will arrive; its place is held (house.js) */
@@ -3885,7 +3897,7 @@ CATEGORIES.forEach(C => {
     </div>
   </section>
   <main>
-    ${houseGrid({ founding: items, news: C.newList ? C.newList() : [], fits: false, label: C.h1, note: C.newList ? require('./preorder-page.js').newLede() : HOUSE_SIZE_NOTE })}
+    ${houseGrid({ founding: items, news: C.newList ? C.newList() : [], fits: !/^t-shirts\/(regular|oversized)$/.test(C.slug), label: C.h1, note: C.newList ? require('./preorder-page.js').newLede() : HOUSE_SIZE_NOTE })}
     <div class="content">${paras(C.intro)}</div>
     ${RV.homepageBand({ compact: true })}
     ${foldsBlock(C.sections, C.foldsTitle || 'Fabric, cut and make')}
@@ -4053,7 +4065,7 @@ COMMERCE.forEach(P => {
 (function buildHoodies() {
   const PO = require('./preorder-page.js');
   /* 31 Oct 2026: the two Super Oversized hoodies, on sale again; the Oversized hoodie fit is being re-cut (specimen.js PAUSED) */
-  const list = PO.pickNew(p => /hoodie/.test(p.handle), false, false, true).sort((a, b) => (b.own ? 1 : 0) - (a.own ? 1 : 0));   /* 16 Dec 2026: the Liwa Falcon Hoodie first */
+  const list = PO.pickNew(p => /hoodie/.test(p.handle), true, false, true).sort((a, b) => (b.own ? 1 : 0) - (a.own ? 1 : 0));   /* 16 Dec 2026: the Liwa Falcon Hoodie first */
   const HPAUSED = !list.length;
   const canonical = `${SITE}/hoodies/`;
   const H = { h1: 'Hoodies in Dubai & the UAE',
@@ -4081,7 +4093,7 @@ COMMERCE.forEach(P => {
     </div>
   </section>
   <main>
-    ${houseGrid({ news: list, fits: false, label: H.h1, note: HPAUSED ? 'We are adjusting the fit of both hoodies, so they are not on sale just now. They will be back soon.' : PO.newLede() })}
+    ${houseGrid({ news: list, label: H.h1, note: HPAUSED ? 'We are adjusting the fit of both hoodies, so they are not on sale just now. They will be back soon.' : PO.newLede() })}
     <div class="content"><p><strong>New: the <a href="/products/liwa-falcon-hoodie-oversized/">Liwa Falcon Hoodie</a>.</strong> A saker falcon carries Liwa across the back, with Moreeb Dune, the palms and Suhail over the dunes, and the Sahra mark is embroidered on the chest. Black (Jet Set), AED 229, Oversized in sizes S to XL.</p><p><strong>New: the <a href="/products/al-hamra-pearl-diver-hoodie-oversized/">Al Hamra Pearl Diver Hoodie</a>.</strong> Across the back, a dhow waits on the surface while a pearl diver follows the rope down to the oyster beds, and the Sahra mark is embroidered on the chest. Navy (Estate Blue), AED 229, Oversized in sizes S to XL.</p></div>
     <div class="content"><p>The first hoodies from Sahra &amp; Beyond are part of Sahel, the Coast Edition, designed in the UAE. There are three: the Barr &amp; Bahr Hoodie and the Khor Fakkan Hoodie in Black (Salute), and the Ras Al Khor Hoodie in Navy (Estate Blue), each AED 229 in sizes S to XL. All three carry the UAE coastline embroidered across the back in sand thread, and each has its own scene printed on the lower back.</p></div>
     <section class="guide-sec"><h2>The cut</h2><div class="content"><p>Two fits. Super Oversized: a roomy pullover with a dropped shoulder and a long, loose body; most people take one size down from their usual size. Oversized: our original hoodie cut, relaxed but closer; take your usual size. The Ras Al Khor Hoodie comes in both, the Barr &amp; Bahr in Super Oversized, and the Khor Fakkan, Liwa Falcon and Al Hamra Pearl Diver in Oversized. There is no drawcord and no hardware anywhere on it, so nothing crosses the mark embroidered at the centre of the chest. The neck label is printed rather than sewn in, so there is no tag to scratch.</p><p>Super Oversized runs from 24.5&Prime; across the chest (S) to 28&Prime; (XL), measured flat, and Oversized from 23&Prime; to 26.5&Prime;. <a href="/size-guide/#sahel">See the Sahel size chart</a>. If you are still unsure of your size, <a href="https://wa.me/971585449946?text=${encodeURIComponent('Hi, a size question about the Sahel hoodies before I order.')}" target="_blank" rel="noopener">message us before you order</a>.</p></div></section>
@@ -4283,7 +4295,7 @@ COMMERCE.forEach(P => {
     items: fItems(founding).concat(nItems(ownAll), nItems(sahelAll), nItems(trailWear), [['The Sahra Tote', '/tote/']], nItems(bag)) });
   /* the Women page leads each card with a photo of a woman wearing the tee where the shoot has one */
   const herFirst = p => { const ms = p.modelShots || [], h = ms.find(m => /front-her/.test(m.src)) || ms.find(m => /-her\./.test(m.src));
-    return h ? Object.assign({}, p, { imgMain: h.src, altMain: h.alt || p.altMain }) : p; };
+    return h ? Object.assign({}, p, { herFirst: true, imgMain: h.src, altMain: h.alt || p.altMain }) : p; };
   const wFounding = founding.filter(p => p.garment !== 'polo').map(herFirst);
   const wSahel = PO.pickNew(p => p.line === 'sahel' && PO.forWomen(p), true);
   page({ slug: 'women', h1: 'Women\u2019s T-Shirts & Hoodies', grad: 'Dunes',
@@ -4350,22 +4362,20 @@ COMMERCE.forEach(P => {
     const ARD = (() => { const d = {}; try { for (const f of fs.readdirSync(path.join(ROOT, 'content', 'ar-mirror'))) if (/^t\d+\.json$/.test(f)) Object.assign(d, JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'ar-mirror', f), 'utf8'))); } catch (e) {} return d; })();
     const KIND_W = { tee: 't-shirt tee تيشيرت', hoodie: 'hoodie هودي', polo: 'polo بولو', short: 'shorts short شورت', kit: 'kit طقم', bag: 'bag حقيبة' };
     const qOf = (kind, html) => { const t = ((html.match(/class="pcard-t"[^>]*>([^<]*)</) || [])[1] || '').split(/\s*&mdash;\s*|\s+—\s+/)[0].trim();
-      const ar = ARD[t] || ARD[t.replace(/^The /, '')] || ARD['The ' + t] || ''; return `${t} ${ar} ${KIND_W[kind] || ''}`.replace(/&amp;/g, '&').replace(/"/g, '').replace(/\s+/g, ' ').trim(); };
+      const ar = ARD[t] || ARD[t.replace(/^The /, '')] || ARD['The ' + t] || ''; /* r221: the fits a design comes in are search words too ("oversized" finds every design that has it) */
+      const FIT_W = { Regular: 'regular fit ريجولر', Relaxed: 'relaxed fit ريلاكسد', Oversized: 'oversized fit أوفرسايز', 'Super Oversized': 'super oversized fit سوبر أوفرسايز' };
+      const oneFit = (h => /-super-oversized$|^barr-and-bahr-hoodie$/.test(h) ? 'Super Oversized' : /-oversized$/.test(h) ? 'Oversized' : '')((html.match(/<article[^>]*data-handle="([^"]+)"/) || [])[1] || '');
+      const fw = ((html.match(/data-ar-rule="fits\|([^"]+)"/) || [])[1] || oneFit).split('|').map(f => FIT_W[f] || '').join(' ');
+      return `${t} ${ar} ${KIND_W[kind] || ''} ${fw}`.replace(/&amp;/g, '&').replace(/"/g, '').replace(/\s+/g, ' ').trim(); };
     const LINE_W = { sahel: 'sahel ساحل', founding: 'founding edition الإصدار التأسيسي', trail: 'sahra trail activewear صحراء تريل ملابس رياضية', own: 'new جديد', extra: '' };
     const wrap = (line, kind, html) => { const m = html.match(/class="[^"]*\bsb-price" data-handle="[^"]+" data-aed="([\d.]+)"/); return `<div class="sg-i" data-line="${line}" data-kind="${kind}"${m ? ` data-aed="${m[1]}"` : ''} data-q="${qOf(kind, html)} ${LINE_W[line] || ''}">${html}</div>`; };
-    /* Founding Edition: one card per design, Regular and Oversized on the card's own switch (the Sahel pattern) */
-    const designs = [];
-    founding.forEach(p => { const k = String(p.id).replace(/-(regular|oversized)$/, ''); let d = designs.find(x => x.k === k); if (!d) designs.push(d = { k, fits: [] }); d.fits.push(p); });
-    const fitName = p => /-oversized$/.test(p.id) ? 'Oversized' : 'Regular';
-    const fCard = (p, i, n) => productCard(p).replace('<article class="pcard" ', `<article class="pcard${n > 1 && i === 0 ? ' on' : ''}"${n > 1 ? ` data-i="${i}"` : ''} `);
-    const foundingCards = designs.map(d => { const fits = d.fits.slice().sort((a, b) => fitName(b).localeCompare(fitName(a)));   /* Regular first */
-      /* 22 Nov 2026 (Faheem, fit panel): one card per fit, each in its own cell */
-      return fits.map(f => wrap('founding', f.garment === 'polo' ? 'polo' : 'tee', productCard(f))).join(''); }).join('');
-    const sahelCards = sahelAll.map(p => PO.designCardList(p).map(c => wrap('sahel', kindOf(p), c)).join('')).join('');
+    /* r221 (31 Dec 2026, Faheem: "One design shows as two or three cards"): every design once (replaces 22 Nov: one card per fit) */
+    const foundingCards = founding.filter((p, i, a) => a.findIndex(x => (x.siblingOf || x.id) === (p.siblingOf || p.id)) === i).map(p => wrap('founding', p.garment === 'polo' ? 'polo' : 'tee', designCard(p))).join('');
+    const sahelCards = sahelAll.map(p => wrap('sahel', kindOf(p), PO.designCards(p, true))).join('');
     const trailAll = PO.pickNew(p => p.line === 'trail');
     const trailCards = trailAll.map(p => wrap('trail', kindOf(p), PO.designCards(p, false))).join('');
     /* 16 Dec 2026 (Faheem: the Liwa Falcon Hoodie "to the hoodies row on /shop/ with a New tag"): pieces with their own label lead the grid, under All and Hoodies */
-    const ownCards = PO.pickNew(p => !!p.own, true, false, true).map(p => PO.designCardList(p).map(c => wrap('own', kindOf(p), c)).join('')).join('');
+    const ownCards = PO.pickNew(p => !!p.own, true, false, true).map(p => wrap('own', kindOf(p), PO.designCards(p, true))).join('');
     /* the paid Sahra Tote closes the grid (16 pieces: no empty slot at two or four across); it shows under All only.
        The free gift tote is a different Shopify product and is never listed. */
     const extraCards = wrap('extra', 'bag', toteCard);
@@ -4479,13 +4489,17 @@ var KINDS={tee:1,hoodie:1,polo:1};
 function ok(e,f){var k=e.getAttribute('data-kind');if(f==='all')return true;if(f==='polos-hoodies')return /^(polo|hoodie)$/.test(k);if(KINDS[f])return k===f;if(f==='under-150')return +(e.getAttribute('data-aed')||0)<150;return e.getAttribute('data-line')===f;}
 /* r166 (site audit #12): a search box and a price sort, on top of the chips */
 var qIn=document.getElementById('shopQ'),sortSel=document.getElementById('shopSort'),tile=grid.querySelector('.sbc-tile'),cur='all';
-function norm(t){return String(t||'').toLowerCase().replace(/[\u064B-\u065F\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/\s+/g,' ').trim();}
+function norm(t){return String(t||'').toLowerCase().replace(/[\u064B-\u065F\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/\\s+/g,' ').trim();}
 items.forEach(function(e,i){e.__o=i;e.__t=null;});var noneBase=none?none.textContent:'';
 function txt(e){if(e.__t===null){var c=e.querySelector('.pcard');e.__t=norm((c?c.textContent:e.textContent)+' '+(e.getAttribute('data-q')||'')+' '+(e.getAttribute('data-kind')||'')+' '+(e.getAttribute('data-line')||''));}return e.__t;}
 function qOk(e){var q=norm(qIn&&qIn.value);if(!q)return true;var t=txt(e);return q.split(' ').every(function(w){return t.indexOf(w)>-1;});}
+/* r221: words for a fit in the search act as the fit filter: each card shows and opens that fit; clear them and the card goes back.
+   An old /shop/?fit=oversized link fills the search box, so what is on is visible and can be cleared. */
+function fitWant(){var q=norm(qIn&&qIn.value);if(/super|سوبر/.test(q))return ['Super Oversized'];if(/oversi|اوفرسا/.test(q))return ['Oversized','Super Oversized'];if(/relax|ريلاكس/.test(q))return ['Relaxed'];if(/regular|ريجولر/.test(q))return ['Regular'];return '';}
+function fits(){if(!window.SBFit)return;var w=fitWant();items.forEach(function(e){var c=e.querySelector('.pcard[data-fits]');if(c)window.SBFit.show(c,w);});}
 function apply(){items.forEach(function(e){e.classList.toggle('sg-off',!(ok(e,cur)&&qOk(e)));});
 /* r167 (audit round 2): the welcome card steps aside while a chip or a search is on, so the results come first */
-if(tile)tile.style.display=(cur!=='all'||(qIn&&qIn.value.trim()))?'none':'';if(none){var q=qIn&&qIn.value.trim();none.textContent=q?(AR?'لا توجد قطعة تطابق هذا البحث.':'Nothing matches that search. Try a place, a colour or a piece.'):noneBase;}count();}
+if(tile)tile.style.display=(cur!=='all'||(qIn&&qIn.value.trim()))?'none':'';if(none){var q=qIn&&qIn.value.trim();none.textContent=q?(AR?'لا توجد قطعة تطابق هذا البحث.':'Nothing matches that search. Try a place, a colour or a piece.'):noneBase;}fits();count();}
 function resort(){var v=sortSel?sortSel.value:'';var arr=items.slice().sort(function(a,b){if(!v)return a.__o-b.__o;var d=(+(a.getAttribute('data-aed')||0))-(+(b.getAttribute('data-aed')||0));return (v==='price-desc'?-d:d)||a.__o-b.__o;});
 arr.forEach(function(e){grid.appendChild(e);});if(tile){var at=arr[6];if(at)grid.insertBefore(tile,at);else grid.appendChild(tile);}}
 if(qIn)qIn.addEventListener('input',function(){qIn.parentNode.classList.toggle('on',!!qIn.value);apply();});
@@ -4504,6 +4518,7 @@ chips.forEach(function(c){c.addEventListener('click',function(){set(c.getAttribu
 var MAP={'shop-sahel':'sahel','shop-trail':'trail','polos-hoodies':'polos-hoodies','activewear':'trail','hoodies':'hoodie','polos':'polo','t-shirts':'tee','gifts':'under-150'};chips.forEach(function(c){var k=c.getAttribute('data-f');if(k!=='all')MAP[k]=k;});
 function fromHash(){var h=(location.hash||'').replace('#','');if(h==='search'&&qIn){goGrid();setTimeout(function(){try{qIn.focus({preventScroll:true});}catch(e){qIn.focus();}},250);return;}if(MAP[h]){set(MAP[h],0);goGrid();}}
 fromHash();addEventListener('hashchange',fromHash);
+var fq=/[?&]fit=(super-oversized|oversized|relaxed|regular)(?=&|$)/.exec(location.search);if(fq&&qIn){var fill=function(){qIn.value=fq[1].replace('-',' ');qIn.parentNode.classList.add('on');apply();};if(document.readyState==='complete')fill();else addEventListener('load',fill);}
 /* the discount row (sale.js) hides cards with .sbf-off: recount after it has run, and when the sale ends */
 document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.sbf-c'))setTimeout(count,0);});document.addEventListener('sb:sale',function(){setTimeout(count,0);});document.addEventListener('DOMContentLoaded',function(){setTimeout(count,0);});addEventListener('load',function(){setTimeout(count,60);});})();</script>`;
     const body = `${css}
@@ -5819,6 +5834,40 @@ require('./trail-hikes.js')({ shell, write, SITE, esc, root: __dirname, notOpera
     if (html !== before) { fs.writeFileSync(f, html); pages++; }
   }
   console.log(`  ✓ paused Oversized fits (Sahel tees and hoodies, being re-cut): ${removed} card(s) removed, ${moved} pointed at Super Oversized, ${lists} ItemList(s) trimmed, on ${pages} page(s)`);
+})();
+/* r221 (31 Dec 2026): on a page with product cards, the ItemList in its structured data names exactly the cards it shows, in the
+   same order (one entry per design where the grid has one card per design). Entries already written for a product keep their
+   details. Only a list made of products is touched. The homepage keeps its own list. Runs before the Arabic mirror. */
+(function itemListsMatchCards() {
+  let n = 0;
+  const dec = t => t.replace(/&mdash;/g, '\u2014').replace(/&amp;/g, '&').replace(/&rsquo;/g, '\u2019').replace(/\s+/g, ' ').trim();
+  (function walk(d) {
+    for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+      if (/^(\.|node_modules$|_backup$|_drafts$|admin$|assets$|products$)/.test(e.name) || (d === ROOT && e.name === 'ar')) continue;
+      const f = path.join(d, e.name);
+      if (e.isDirectory()) { walk(f); continue; }
+      if (e.name !== 'index.html' || d === ROOT) continue;
+      const h = fs.readFileSync(f, 'utf8'); if (h.indexOf('<article') < 0 || h.indexOf('ItemList') < 0) continue;
+      const seen = new Set(), cards = [...h.matchAll(/<article[^>]*class="pcard\b[\s\S]*?<\/article>/g)].map(m => /class="pcard-t"[^>]*href="([^"]+)"[^>]*>([^<]*)</.exec(m[0])).filter(m => m && !seen.has(m[1]) && seen.add(m[1])).map(m => [SITE + m[1], dec(m[2])]);
+      if (!cards.length) continue;
+      const out = h.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g, (tag, body) => {
+        if (body.indexOf('ItemList') < 0) return tag;
+        let j; try { j = JSON.parse(body); } catch (x) { return tag; }
+        let hit = false; const url = it => it.url || (it.item && it.item.url) || '';
+        (Array.isArray(j) ? j : j['@graph'] || [j]).forEach(o => {
+          const L = o && o['@type'] === 'ItemList' && o.itemListElement; if (!Array.isArray(L) || !L.length || !L.every(it => /\/(products\/[a-z0-9-]+|tote)\/$/.test(url(it)))) return;
+          const had = {}; L.forEach(it => { had[url(it)] = it; });
+          o.itemListElement = cards.map(([u, name], i) => had[u] ? Object.assign({}, had[u], { position: i + 1 }, had[u].item ? {} : { name }) : { '@type': 'ListItem', position: i + 1, name, url: u });
+          if (o.numberOfItems != null) o.numberOfItems = cards.length;
+          hit = true;
+        });
+        if (!hit) return tag; n++;
+        return '<script type="application/ld+json">' + JSON.stringify(j) + '</script>';
+      });
+      if (out !== h) fs.writeFileSync(f, out);
+    }
+  })(ROOT);
+  console.log(`  \u2713 ItemList matches the cards on ${n} page(s)`);
 })();
 
 /* Arabic mirror of every other indexable page (30 Oct 2026, Faheem: "create Arabic pages for all

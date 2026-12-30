@@ -225,6 +225,11 @@ html body :is(.card-img,.pcard-img){border-radius:0!important;aspect-ratio:4/5}
 html body .card.card .card-name,html body .pcard.pcard .pcard-t{order:1!important;font-family:var(--sb-text)!important;font-weight:500!important;font-size:15px!important;line-height:1.35!important;text-transform:none!important;letter-spacing:0!important;color:var(--sb-ink)!important;border:0!important;padding-bottom:0!important}
 html body .pcard.pcard .pcard-b>*{order:6!important}
 html body .pcard.pcard .pcard-b>.pcard-t{order:1!important}
+/* r221: the fits of the design, one plain line under the name, in the place of the Unisex tag */
+html body .pcard.pcard .pcard-b>.pcard-fits{order:1!important;margin:0;font:400 13px/1.35 Archivo,SB Fallback,system-ui,sans-serif;color:#444F52}
+html body .pcard.pcard[data-fits] .pcard-t{min-height:0!important}   /* the fits sit right under the name, whatever its length */
+html[lang="ar"] body .pcard.pcard .pcard-b>.pcard-fits{font-family:var(--sb-text)}
+html body .pcard.pcard .pcard-rv-d .pcard-rv-n{white-space:normal}
 html body .pcard.pcard .pcard-b>:is(.pcard-rv,.rv-card,.pcard-rating,[class*="rating"]){order:2!important}
 html body .card.card .card-price,html body .pcard.pcard .pcard-b>.pcard-foot,html body .pcard.pcard .pcard-b>.pcard-p{order:3!important;border:0!important;padding-top:0!important;margin-top:2px!important}
 html body .card.card .card-place,html body .pcard.pcard .pcard-place{order:4!important;display:block!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;font-family:var(--sb-label)!important;font-weight:500!important;font-size:11px!important;letter-spacing:.16em!important;text-transform:uppercase!important;color:var(--sb-ink-3)!important;line-height:1.45!important;margin:0!important}

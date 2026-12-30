@@ -42,6 +42,7 @@ const BUYER = { one: 'مشترٍ موثّق واحد', two: 'مشتريان مو
 const reviews = (n, gen) => counted(n, REVIEW, gen);
 const buyers = n => counted(n, BUYER, false);
 const VERIFIED = 'مشترٍ موثّق';
+const FIT_AR = { Regular: 'ريجولر', Relaxed: 'ريلاكسد', Oversized: 'أوفرسايز', 'Super Oversized': 'سوبر أوفرسايز' };   /* the fit names of the product pages */
 
 function month(ym) {
   const m = /^(\d{4})-(\d{2})/.exec(String(ym || ''));
@@ -95,6 +96,14 @@ const RULES = {
     return { inner: el.inner.replace(/(<span class="pcard-rv-n">)[^<]*(<\/span>)/, `$1${a[0]} · ${reviews(a[1])}$2`) };
   },
   /* r193: "5.0 from 24 reviews." in the homepage hero's line */
+  /* r221: the card that stands for a design: its reviews across the fits, and the line of fits under its name */
+  'rv-cardd'(a, el) {
+    return { inner: el.inner.replace(/(<span class="pcard-rv-n">)[^<]*(<\/span>)/, `$1${a[0]} · ${reviews(a[1])} لهذا التصميم$2`) };
+  },
+  'fits'(a) {
+    const n = a.map(x => FIT_AR[x] || x);
+    return { inner: n.length === 2 ? `${n[0]} أو ${n[1]}` : `${n.length} قصّات، من ${n[0]} إلى ${n[n.length - 1]}` };
+  },
   'rv-hero'(a) { return { inner: `${a[0]} من ${reviews(a[1], true)}.` }; },
   /* "from 20 reviews · 18 verified buyers" */
   'rv-from'(a) {
