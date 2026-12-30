@@ -93,9 +93,10 @@ function apply(slug, bodyHtml) {
   const k = key(slug);
   const W = SIZES[k] || [1920, 960];
   const img = `<img class="lh-img" src="/assets/heroes/${k}-1920.webp" srcset="/assets/heroes/${k}-960.webp ${W[1]}w, /assets/heroes/${k}-1920.webp ${W[0]}w" sizes="100vw" alt="" fetchpriority="high" decoding="async">`;
+  const plain = PLAIN.includes(slug);
   return bodyHtml.replace(/<section class="loc-hero"( style="[^"]*")?>/, (m, st) => {
     const style = (st ? st.slice(8, -1) + ';' : '') + `--lh-pos:${h[1]};--lh-pos-m:${h[2]}`;
-    return `<style>${CSS}</style><section class="loc-hero lh-ph${h[4] === 'split' ? ' lh-split' : ''}" style="${style}">${img}`;
+    return `${plain ? '<style media="(min-width:600px)">' : '<style>'}${CSS}</style>${plain ? EM_HEAD : ''}<section class="loc-hero lh-ph${h[4] === 'split' ? ' lh-split' : ''}${plain ? ' lh-em' : ''}" style="${style}">${plain ? `<picture><source media="(max-width:599px)" srcset="${NO_IMG}">${img}</picture>` : img}`;
   }).replace(/(<h1[^>]*>)([^<]*)<\/h1>/, (m, o, t) => o + t.replace(/\bT-Shirts\b/g, '<span style="white-space:nowrap">T-Shirts</span>') + '</h1>')
     .replace(/(<section class="loc-hero lh-ph[^"]*"[^>]*>(?:(?!<\/section>)[\s\S])*?)(<h1[ >])/, `$1<span class="lh-k">${h[3].replace(/&/g, '&amp;')}</span>$2`);
 }
@@ -164,7 +165,7 @@ html body .ho .ho-c a:hover{text-decoration:underline}
 </style>`;
 /* phones: the opener's texts move to just below the first product grid, and back if the screen grows past 599px */
 const LOW_JS = `<noscript><style>.ho-p~.ho-u,.ho-p~.ho-free,.ho-p~main .gcard{display:block!important}</style></noscript><script>(function(){var q=window.matchMedia&&matchMedia('(max-width:599px)');if(!q)return;var L;
-function go(){if(!L)L=[].map.call(document.querySelectorAll('.ho[data-ho="shop"] .ho-d,.ho-p~.ho-u,.ho-p~.ho-free,.ho-p~main .gcard,.lh-em .lede'),function(e){var c=document.createComment('');e.parentNode.insertBefore(c,e);return[e,c]});
+function go(){if(!L)L=[].map.call(document.querySelectorAll('.ho[data-ho="shop"] .ho-d,.ho-p~.ho-u,.ho-p~.ho-free,.ho-p~main .gcard,.lh-em .lede,.lh-em~main .gcard,.lh-em~main .pcta-head'),function(e){var c=document.createComment('');e.parentNode.insertBefore(c,e);return[e,c]});
 var g=document.querySelector('main .pcards'),at=g&&(g.closest('.nb')||g);
 L.forEach(function(x){var on=q.matches&&at;x[0].classList.toggle('is-low',!!on);if(on){at.parentNode.insertBefore(x[0],at.nextSibling);at=x[0]}else x[1].parentNode.insertBefore(x[0],x[1])})}
 document.addEventListener('DOMContentLoaded',go);if(q.addEventListener)q.addEventListener('change',function(){if(document.readyState!=='loading')go()})})()</script>`;
@@ -173,15 +174,20 @@ document.addEventListener('DOMContentLoaded',go);if(q.addEventListener)q.addEven
 const EM_HEAD = `<style>html body .loc-hero.lh-em h1 .nw{all:unset!important}
 @media(max-width:599px){
   html body.buy-page .loc-hero.lh-em{padding:8px 16px 10px!important;min-height:0;overflow:visible;background:none!important;color:#111A1F}
-  html body .loc-hero.lh-em::before,html body .loc-hero.lh-em::after,html body .loc-hero.lh-em h1::after,.lh-em>:not(.loc-hero-inner),html body.buy-page .lh-em .loc-emoji{display:none!important}
+  html body .loc-hero.lh-em::before,html body .loc-hero.lh-em::after,html body .loc-hero.lh-em h1::after,.lh-em>:not(.loc-hero-inner),html body.buy-page .lh-em .loc-emoji,.lh-em .lh-k{display:none!important}
   html body.buy-page .loc-hero.lh-em .crumbs,html body.buy-page .loc-hero.lh-em .crumbs a,html body.buy-page .loc-hero.lh-em .crumbs span{display:inline;min-height:0;padding:0;font-size:13px!important;color:#444F52!important;text-shadow:none}
   html body.buy-page .loc-hero.lh-em .crumbs{display:block;margin:0 0 4px;padding:0!important;font-size:13px!important;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   html body.buy-page .loc-hero.lh-em h1{margin:0;max-width:none;font-family:SB Display,SB Display Fallback,system-ui,sans-serif;font-size-adjust:.44;font-weight:500;text-transform:uppercase;letter-spacing:.2px;font-size:20px!important;line-height:1.25!important;color:#111A1F;text-shadow:none;text-wrap:balance}
   html body .loc-hero.lh-em h1 .nw{white-space:nowrap!important}
   html body.buy-page .loc-hero.lh-em h1 span{font:inherit!important;letter-spacing:inherit}   /* the Arabic font rule set the first word lighter */
-  .lh-em .lede{display:none}
+  html body.buy-page .loc-hero.lh-em.lh-em h1.h1-long{font-size:20px!important}   /* its own rule sizes a long word for the photo hero */
+  .lh-em~main>.gift-chips{padding-inline:0}
+  .lh-em .lede,.lh-em~main :is(.gcard,.pcta-head):not(.is-low){display:none}
   html body.buy-page .lede.is-low{margin:0;padding:18px 0;max-width:none;font:500 17px/1.6 Archivo,SB Fallback,system-ui,sans-serif!important;color:#111A1F;text-shadow:none}
-}</style><noscript><style>.lh-em .lede{display:block!important;color:#111A1F!important;text-shadow:none!important}</style></noscript>${LOW_JS}`;
+}</style><noscript><style>.lh-em .lede{display:block!important;color:#111A1F!important;text-shadow:none!important}.lh-em~main :is(.gcard,.pcta-head){display:block!important}</style></noscript>${LOW_JS}`;
+/* r219 (30 Dec 2026, Faheem): the last four shopping pages with the photo hero above open the same way on phones. From 600px the
+   photo hero stays as it was: its own styles, and its photo, are left out below that width. */
+const PLAIN = ['embroidered-t-shirts', 'hiking-t-shirts', 'matching-t-shirts', 'christmas-gifts'];
 const NO_IMG = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
 const escA = s => String(s).replace(/&(?![a-z]+;|#\d+;)/gi, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 /* r190 (9 Dec 2026, Faheem: "shouldn't we have something on our site saying tote and store credit come free to keep people
@@ -220,7 +226,7 @@ function applyHouse(slug, bodyHtml) {
 }
 const applyOld = apply;
 /* r218: with no photo above them on phones, the first two product photos are the first thing to paint, so they do not wait */
-const eager = h => { const i = /class="(ho ho-p|loc-hero lh-em)/.test(h) ? h.indexOf('class="pcards') : -1; if (i < 0) return h; let n = 0;
+const eager = h => { const i = /class="(ho ho-p|loc-hero (lh-ph (lh-split )?)?lh-em)/.test(h) ? h.indexOf('class="pcards') : -1; if (i < 0) return h; let n = 0;
   return h.slice(0, i) + h.slice(i).replace(/<article class="pcard[\s\S]*?<\/article>/g, a => n++ < 2 ? a.replace('loading="lazy"', 'loading="eager" fetchpriority="high"') : a); };
-module.exports = { eager, EM_HEAD, HERO, OPEN, apply: (slug, bodyHtml) => OPEN[slug] ? applyHouse(slug, bodyHtml) : applyOld(slug, bodyHtml), house, key };
+module.exports = { eager, PLAIN, EM_HEAD, HERO, OPEN, apply: (slug, bodyHtml) => OPEN[slug] ? applyHouse(slug, bodyHtml) : applyOld(slug, bodyHtml), house, key };
 

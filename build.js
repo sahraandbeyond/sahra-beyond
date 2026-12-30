@@ -5664,7 +5664,7 @@ ${lang === 'ar' ? `  ${chapters}
        - the reveal film, the dark glass panels and the small tiles on a photo.
      What stays: the range name, the Two Ridges as a small range mark beside the name, "Choose the climb." as the
      range line, the prices, the hikes. /ar/trail/ is the automatic mirror of this page (ar-mirror.js), like every
-     other Arabic page; the range line stays in English there (his decision of 6 Oct).
+     other Arabic page; the range line is in Arabic there since r219 (30 Dec 2026).
      The scene page above (page(), T) is kept in the file, switched off.
      ====================================================================== */
   const TRAIL_FROM_SCENE = false;

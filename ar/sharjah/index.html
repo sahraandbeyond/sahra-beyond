@@ -1539,16 +1539,18 @@ html body.ls-page .news .news-eyebrow{font-size:var(--h-label)!important}
   <style>html body .loc-hero.lh-em h1 .nw{all:unset!important}
 @media(max-width:599px){
   html body.buy-page .loc-hero.lh-em{padding:8px 16px 10px!important;min-height:0;overflow:visible;background:none!important;color:#111A1F}
-  html body .loc-hero.lh-em::before,html body .loc-hero.lh-em::after,html body .loc-hero.lh-em h1::after,.lh-em>:not(.loc-hero-inner),html body.buy-page .lh-em .loc-emoji{display:none!important}
+  html body .loc-hero.lh-em::before,html body .loc-hero.lh-em::after,html body .loc-hero.lh-em h1::after,.lh-em>:not(.loc-hero-inner),html body.buy-page .lh-em .loc-emoji,.lh-em .lh-k{display:none!important}
   html body.buy-page .loc-hero.lh-em .crumbs,html body.buy-page .loc-hero.lh-em .crumbs a,html body.buy-page .loc-hero.lh-em .crumbs span{display:inline;min-height:0;padding:0;font-size:13px!important;color:#444F52!important;text-shadow:none}
   html body.buy-page .loc-hero.lh-em .crumbs{display:block;margin:0 0 4px;padding:0!important;font-size:13px!important;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   html body.buy-page .loc-hero.lh-em h1{margin:0;max-width:none;font-family:SB Display,SB Display Fallback,system-ui,sans-serif;font-size-adjust:.44;font-weight:500;text-transform:uppercase;letter-spacing:.2px;font-size:20px!important;line-height:1.25!important;color:#111A1F;text-shadow:none;text-wrap:balance}
   html body .loc-hero.lh-em h1 .nw{white-space:nowrap!important}
   html body.buy-page .loc-hero.lh-em h1 span{font:inherit!important;letter-spacing:inherit}   /* the Arabic font rule set the first word lighter */
-  .lh-em .lede{display:none}
+  html body.buy-page .loc-hero.lh-em.lh-em h1.h1-long{font-size:20px!important}   /* its own rule sizes a long word for the photo hero */
+  .lh-em~main>.gift-chips{padding-inline:0}
+  .lh-em .lede,.lh-em~main :is(.gcard,.pcta-head):not(.is-low){display:none}
   html body.buy-page .lede.is-low{margin:0;padding:18px 0;max-width:none;font:500 17px/1.6 Archivo,SB Fallback,system-ui,sans-serif!important;color:#111A1F;text-shadow:none}
-}</style><noscript><style>.lh-em .lede{display:block!important;color:#111A1F!important;text-shadow:none!important}</style></noscript><noscript><style>.ho-p~.ho-u,.ho-p~.ho-free,.ho-p~main .gcard{display:block!important}</style></noscript><script>(function(){var q=window.matchMedia&&matchMedia('(max-width:599px)');if(!q)return;var L;
-function go(){if(!L)L=[].map.call(document.querySelectorAll('.ho[data-ho="shop"] .ho-d,.ho-p~.ho-u,.ho-p~.ho-free,.ho-p~main .gcard,.lh-em .lede'),function(e){var c=document.createComment('');e.parentNode.insertBefore(c,e);return[e,c]});
+}</style><noscript><style>.lh-em .lede{display:block!important;color:#111A1F!important;text-shadow:none!important}.lh-em~main :is(.gcard,.pcta-head){display:block!important}</style></noscript><noscript><style>.ho-p~.ho-u,.ho-p~.ho-free,.ho-p~main .gcard{display:block!important}</style></noscript><script>(function(){var q=window.matchMedia&&matchMedia('(max-width:599px)');if(!q)return;var L;
+function go(){if(!L)L=[].map.call(document.querySelectorAll('.ho[data-ho="shop"] .ho-d,.ho-p~.ho-u,.ho-p~.ho-free,.ho-p~main .gcard,.lh-em .lede,.lh-em~main .gcard,.lh-em~main .pcta-head'),function(e){var c=document.createComment('');e.parentNode.insertBefore(c,e);return[e,c]});
 var g=document.querySelector('main .pcards'),at=g&&(g.closest('.nb')||g);
 L.forEach(function(x){var on=q.matches&&at;x[0].classList.toggle('is-low',!!on);if(on){at.parentNode.insertBefore(x[0],at.nextSibling);at=x[0]}else x[1].parentNode.insertBefore(x[0],x[1])})}
 document.addEventListener('DOMContentLoaded',go);if(q.addEventListener)q.addEventListener('change',function(){if(document.readyState!=='loading')go()})})()</script><section class="loc-hero lh-em" style="--hero-grad:linear-gradient(160deg,#111A1F 0%,#111A1F 44%,#111A1F 76%,#111A1F 100%)">
