@@ -1610,8 +1610,7 @@ console.log('\n\x1b[1mStage 3 - the house look on every listing page\x1b[0m');
     check('/trail/: the pieces are the house card, and #pieces still lands', /<section id="pieces" class="nb hg/.test(tr) && (tr.match(/<article[^>]*class="pcard/g) || []).length === 4);
     check('/ar/trail/: the automatic mirror of the range page', /<section class="ho ho-p" aria-labelledby="hoH"/.test(tar) && /<style id="house">/.test(tar) && (tar.match(/<article[^>]*class="pcard/g) || []).length === 4 && !/sahra-trail\.js/.test(tar));
     const hpT = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8'), feed = fs.readFileSync(path.join(__dirname, 'feed', 'index.html'), 'utf8');
-    /* r219 (30 Dec 2026, Faheem) replaces the 6 Oct and 11 Nov decisions to keep it in English */
-    check('r219 /ar/trail/: the range line is in Arabic', /<h1 id="hoH">اختر طريق الصعود\.<\/h1>/.test(tar) && !/Choose the climb/.test(tar));
+    check('/ar/trail/: the range line stays in English (Faheem, 6 Oct and 11 Nov 2026)', /<h1 id="hoH">Choose the climb\.\u200e<\/h1>/.test(tar) && !/اختر الصعود/.test(tar));
     check('posts from the old Trail account are left off the site feed (Faheem, 11 Nov 2026)', (() => { const IGD = JSON.parse(fs.readFileSync(path.join(__dirname, 'content', 'instagram.json'), 'utf8')); const ids = IGD.posts.filter(p => p.account === 'trail').map(p => p.id); return ids.length > 0 && ids.every(id => !feed.includes('data-id="' + id + '"') && !hpT.includes('data-id="' + id + '"')); })());
     /* 25 Nov 2026 (Faheem chose "Sahra Trail brand data ... the @sahratrail Instagram as its account"): the account may appear in the
        Sahra Trail Brand's sameAs for Google, and nowhere a visitor can see or tap */
@@ -1973,18 +1972,23 @@ console.log('\n\x1b[1mStage 3 - the house look on every listing page\x1b[0m');
 {
   const rf = f => fs.readFileSync(path.join(__dirname, f), 'utf8'), all = fs.readdirSync(path.join(__dirname, 'products')).filter(h => fs.existsSync(path.join(__dirname, 'products', h, 'index.html')));
   const K = 'AED 30 credit for your next order (AED 50 when you spend AED 359 or more).', KA = 'رصيد 30 درهمًا لطلبك القادم (50 درهمًا عند الشراء بـ 359 درهمًا أو أكثر).';
-  const want = (h, ar) => { const g = h === 'trailhead-bag' ? null : /^sahra-trail-/.test(h) ? ['/products/trailhead-bag/', 'Trailhead Bag', 'حقيبة ترايلهيد'] : ['/tote/', 'Sahra Tote', 'حقيبة صحراء'];
-    return ar ? 'مع كل طلب ' + (g ? `<a href="/ar${g[0]}">${g[2]}</a> مجانًا، وتظهر في سلتك مجانية، و` : '') + KA : 'Every order comes with ' + (g ? `a free <a href="${g[0]}">${g[1]}</a>, shown in your bag as FREE, and ` : '') + K; };
+  /* r219 (30 Dec 2026, Faheem): an order with Sahra Trail in it gets the Trailhead Bag in place of the tote, so the tees, hoodies and polos name both */
+  const want = (h, ar) => { const B = ar ? '<a href="/ar/products/trailhead-bag/">حقيبة ترايلهيد</a>' : '<a href="/products/trailhead-bag/">Trailhead Bag</a>', T = ar ? '<a href="/ar/tote/">حقيبة صحراء</a>' : '<a href="/tote/">Sahra Tote</a>';
+    if (h === 'trailhead-bag') return ar ? 'مع كل طلب ' + KA : 'Every order comes with ' + K;
+    const trail = /^sahra-trail-/.test(h);
+    return ar ? 'تأتيك مع طلبك ' + (trail ? B + ' مجانًا' : T + ' مجانًا، أو ' + B + ' إذا شمل الطلب صحراء تريل') + '، وتظهر في سلتك مجانية، مع ' + KA
+      : 'Your order comes with a free ' + (trail ? B : T + ', or the ' + B + ' if it includes Sahra Trail') + ', shown in your bag as free, and ' + K; };
   const badD = all.flatMap(h => [['', false], ['ar/', true]].filter(([l, ar]) => rf(l + 'products/' + h + '/index.html').split('>' + want(h, ar) + '<').length !== 2).map(([l]) => l + h));
-  check('r218 delivery section: the tote (or Trailhead Bag) shows as FREE, the credit is for the next order; the bag page names the credit only', all.length > 20 && !badD.length, badD.join(', '));
+  check('r219 delivery section: the tote, or the Trailhead Bag with Sahra Trail, shows as free; Trail pieces name the Trailhead Bag; the bag page names the credit only', all.length > 20 && !badD.length, badD.join(', '));
   const H = require('./tools/hide-internal.js'), files = H.walk(__dirname), gone = files.filter(H.hidden), live = files.filter(f => !H.hidden(f)), has = new Set(gone);
-  check('r218 no page says the credit is what shows as FREE', !live.filter(f => /\.html$/.test(f)).some(f => /AED 359 or more\), shown in your bag as FREE|أو أكثر\)، ويظهر في سل/.test(rf(f))));
+  check('r218 no page says the credit is what shows as FREE', !live.filter(f => /\.html$/.test(f)).some(f => /AED 359 or more\), shown in your bag as free|أو أكثر\)، ويظهر في سل/i.test(rf(f))));
   check('r218 emirate pages: the plain phone opener on all five, EN and AR, and nowhere else', live.filter(f => /\.html$/.test(f) && /class="loc-hero lh-em"/.test(rf(f))).sort().join() === ['', 'ar/'].flatMap(l => ['abu-dhabi', 'dubai', 'fujairah', 'ras-al-khaimah', 'sharjah'].map(e => l + e + '/index.html')).sort().join());
   { const P = require('./heroes.js').PLAIN.filter(p => fs.existsSync(path.join(__dirname, p, 'index.html')));   /* /christmas-gifts/ leaves on 2 Jan 2027 (gift-season.js) */
     check('r219 the last photo openers: plain on phones, EN and AR, and nowhere else', P.length >= 3 && live.filter(f => /\.html$/.test(f) && /class="loc-hero lh-ph (lh-split )?lh-em"/.test(rf(f))).sort().join() === ['', 'ar/'].flatMap(l => P.map(e => l + e + '/index.html')).sort().join());
     check('r219 their hero photo is left out of the phone page', ['', 'ar/'].every(l => P.every(p => /<style media="\(min-width:600px\)">/.test(rf(l + p + '/index.html')) && /<picture><source media="\(max-width:599px\)" srcset="data:image\/gif[^"]+"><img class="lh-img"/.test(rf(l + p + '/index.html'))))); }
   { const h1s = live.filter(f => /^ar\/.*\.html$/.test(f)).flatMap(f => [...rf(f).matchAll(/<h1[^>]*>([\s\S]*?)<\/h1>/g)].map(m => [f, m[1].replace(/<[^>]+>|&[a-z]+;/g, ' ').trim()]));
-    const en = h1s.filter(([, t]) => !/[\u0600-\u06FF]/.test(t)); check('r219 no Arabic page has an English H1', h1s.length > 100 && !en.length, en.map(x => x.join(': ')).join(', ')); }
+    /* the one exception: Faheem chose the English range line "Choose the climb." for /ar/trail/ (6 Oct and 11 Nov 2026); no Arabic version is approved */
+    const EN_OK = 'ar/trail/index.html', en = h1s.filter(([f, t]) => f !== EN_OK && !/[\u0600-\u06FF]/.test(t)); check('r219 no Arabic page has an English H1, except /ar/trail/', h1s.length > 100 && !en.length, en.map(x => x.join(': ')).join(', ')); }
   check('r218 internal files: the Vercel build ends by removing them', JSON.parse(rf('vercel.json')).buildCommand === 'node build.js && node tools/hide-internal.js --deploy');
   check('r218 internal files: notes, generators, tests, tools, backups and source data are hidden', ['CLAUDE.md', 'README-tiktok-pixel.md', 'build.js', 'prepush.js', 'homepage-test.js', 'tools/notrack.js', '_backup/index.coming-soon.html', '.github/workflows/sync-reviews.yml', 'netlify.toml', 'product_template.csv', 'content/stock.json', 'content/ar-mirror/t18.json', 'content/hikes/_held/jebel-mebrah.json'].every(f => has.has(f)));
   check('r218 internal files: every page, asset, function, feed and key file stays', gone.every(f => /^(tools|netlify|_backup|\.github|content)\/|^[^/]+\.(js|md|csv|toml)$/.test(f)) && ['sw.js', 'robots.txt', 'sitemap.xml', 'llms.txt', 'ads.txt', 'feed.json', 'search-index.json', 'manifest.json', '768d99bb07dc11484cba9d95de8d7916.txt', '.well-known/assetlinks.json', 'admin/config.yml', 'package.json', 'api/passport.js', 'api/_sun.js'].every(f => files.includes(f) && !has.has(f)));
