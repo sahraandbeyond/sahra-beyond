@@ -290,6 +290,16 @@ try {
   console.log(`    ${C.dim}run: node homepage-test.js${C.off}`);
 }
 
+// r213 (30 Dec 2026, Faheem): the homepage's first screen at four phone sizes, EN and AR, in a real browser: the headline
+// starts below 66% of the photo (clear of the print) and the button is fully in view.
+let firstScreenOk = true;
+try {
+  console.log(require('child_process').execSync('node tools/first-screen-test.js', { cwd: __dirname, encoding: 'utf8' }).trimEnd());
+} catch (e) {
+  firstScreenOk = false;
+  console.log(`\n${C.bad}${String(e.stdout || e.message).trimEnd()}${C.off}\n    ${C.dim}run: node tools/first-screen-test.js${C.off}`);
+}
+
 // ---- 2g. Arabic parity (hard rule, Faheem 31 Oct 2026) ----------------
 // "Ensure all updates are simultaneously made to Arabic pages as well. Keep this as a hard rule for each
 // push." Every mirrored English page must have its /ar/ page and every English string must be in the
@@ -348,4 +358,4 @@ if (usedGit) {
 }
 console.log(`\n  ${changed.length} file(s).\n`);
 
-process.exit((ghostDirs.size || stackIssues.length || staleRefs.length || !contrastOk || !paletteOk || !cartOk || !cartTestOk || !journalOk || !marketTestOk || !homeTestOk || !arOk) ? 1 : 0);
+process.exit((ghostDirs.size || stackIssues.length || staleRefs.length || !contrastOk || !paletteOk || !cartOk || !cartTestOk || !journalOk || !marketTestOk || !homeTestOk || !firstScreenOk || !arOk) ? 1 : 0);

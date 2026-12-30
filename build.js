@@ -293,7 +293,7 @@ for (const f of ['index.html', 'shop-preview.html']) {
      time so the Judge.me sync keeps it current. It replaces "Premium tees, polos, hoodies and running wear." */
   if (f === 'index.html') n = n.replace(/<!--HXPROOF:START-->[\s\S]*?<!--HXPROOF:END-->/, () => {
     const st = require('./reviews-render.js').storeStats();
-    return '<!--HXPROOF:START-->Tees drawn from real UAE places. <a class="sbc-hero" href="#welcome-code" data-sbc-open="hero">AED 50 off your first order of AED 199 or more. Get your code, valid 14 days.</a>' +
+    return '<!--HXPROOF:START--><span class="op-lead">Tees drawn from real UAE places. </span><a class="sbc-hero" href="#welcome-code" data-sbc-open="hero">AED 50 off your first order of AED 199 or more. Get your code, valid 14 days.</a>' +
       (st && st.n ? ` <span class="hx-rv"><b aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</b> <span data-ar-rule="rv-hero|${st.avg}|${st.n}">${st.avg} from ${st.n} review${st.n === 1 ? '' : 's'}.</span></span>` : '') + '<!--HXPROOF:END-->';
   });
   if (f === 'index.html') n = n.replace(/<!--CAPTURE:HOME-->[\s\S]*?<!--CAPTURE:END-->/, () => '<!--CAPTURE:HOME-->' + require('./capture.js').link('home') + '<!--CAPTURE:END-->');

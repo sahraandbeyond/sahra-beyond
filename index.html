@@ -1887,21 +1887,48 @@ html body #s-collection .j-wrap>h2.rv{font-size:clamp(28px,3.1vw,48px);line-heig
   .op-t{padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))}
   .op::after{background:linear-gradient(to top,rgba(17,26,31,.86) 0,rgba(17,26,31,.5) 22%,rgba(17,26,31,0) 44%)}
 }
+/* r213 (30 Dec 2026, Faheem: "on phones ... you can hardly see the shirt"). Phones: the photo starts under the header and is
+   seen from its top edge; only the headline and the button sit on it, below the print (the boat ends 64.5% down the photo).
+   The rating, offer, delivery line and category row follow in a light band. The photo box fills the visible screen, 440 to
+   640px; its floor also leaves room under the print on wide, short screens. Tablets and desktop are unchanged. */
+@media(max-width:599px){
+  .op{--op-hd:max(52px,var(--op-nav,52px));--op-m:14px;--op-bh:48px;display:grid;grid-template-columns:minmax(0,1fr);height:auto;min-height:0;max-height:none;padding-top:var(--op-hd);background:#E9ECE6;color:#111A1F;
+    grid-template-rows:clamp(max(440px,80.6vw + 134px),100vh - var(--op-top,40px) - var(--op-hd),640px);
+    grid-template-rows:clamp(max(440px,80.6vw + 134px),100svh - var(--op-top,40px) - var(--op-hd),640px)}
+  .op picture{position:relative;inset:auto;grid-area:1/1;min-height:0;background:#111A1F}
+  .op-img{object-position:14% 0}
+  .op::after{position:relative;inset:auto;grid-area:1/1;background:linear-gradient(to top,rgba(17,26,31,.74) 0,rgba(17,26,31,.56) 14%,rgba(17,26,31,.3) 25%,rgba(17,26,31,0) 33.3%)}
+  .op-t{display:contents}
+  html body .op h1{grid-area:1/1;z-index:1;align-self:end;justify-self:center;max-width:12em!important;margin:0 16px calc(var(--op-m) + var(--op-bh) + 8px)!important;font-size:clamp(24px,7.5vw,32px)!important;line-height:1.08!important;text-shadow:0 1px 14px rgba(17,26,31,.6)}
+  html[lang="ar"] body .op h1{max-width:6.6em!important;font-size:clamp(24px,7.2vw,32px)!important;line-height:1.2!important}
+  .op-b{grid-area:1/1;z-index:1;align-self:end;margin:0 16px var(--op-m);min-height:var(--op-bh);padding:0 16px}
+  .op-d{display:flex;flex-direction:column;align-items:center;gap:10px;margin:0;padding:22px 24px 0;font-size:15px;line-height:1.5;text-align:center;color:#111A1F}
+  .op-lead{display:none}
+  .op-d .hx-rv{order:-1;margin:0}
+  .op-tr{margin:0;padding:12px 24px 18px;text-align:center;color:#444F52}
+  html body nav.op-cats{position:static;top:auto;padding:4px 16px;border-top:1px solid rgba(17,26,31,.12);background:none}
+  html body .op-cats a{color:#111A1F;text-shadow:none}
+  .op-cats a:focus-visible{outline-color:#3B2F5C}
+}
+/* the closed bag drawer sits just under the screen; on /ar/ its shadow showed over the button */
+@media(max-width:599px){html body .sb-drawer:not(.on){box-shadow:none}}
+/* the narrowest phones: the bar's usual message takes three lines, so its height is held from the start */
+@media(max-width:345px){:root{--sbw-h:54px}}
 @media(prefers-reduced-motion:reduce){.op-b{transition:none}}
 </style>
 <section class="op" id="s-open" aria-labelledby="opH">
-  <nav class="op-cats" aria-label="Shop by category"><a href="/t-shirts/" data-track="cat_row">T-shirts</a><a href="/polos/" data-track="cat_row">Polos</a><a href="/hoodies/" data-track="cat_row">Hoodies</a><a href="/trail/" data-track="cat_row">Activewear</a><a href="/shop/" data-track="cat_row">Shop all</a></nav>
   <script>(function(){var n=document.getElementById('nav'),o=document.getElementById('s-open');if(!n||!o)return;function f(){var h=Math.round(n.getBoundingClientRect().height);if(h)o.style.setProperty('--op-nav',h+'px');}f();addEventListener('resize',f);addEventListener('load',f);if(window.ResizeObserver){try{new ResizeObserver(f).observe(n);}catch(e){}}})();</script>
   <picture><img class="op-img" src="/assets/open/open-1080.webp" srcset="/assets/open/open-720.webp 720w, /assets/open/open-1080.webp 1080w, /assets/open/open-1600.webp 1600w" sizes="(min-width:900px) 54vw, 100vw" width="1080" height="1350" alt="Model wearing the Khor Fakkan Bay Tee, the bay and its mountains printed across the back" fetchpriority="high" decoding="async" style="--op-x:50%;--op-y:30%"></picture>
   <div class="op-t">
     <p class="op-k">Sahra &amp; Beyond</p>
     <h1 id="opH">Wear a place, not a logo</h1>
-    <p class="op-d"><!--HXPROOF:START-->Tees drawn from real UAE places. <a class="sbc-hero" href="#welcome-code" data-sbc-open="hero">AED 50 off your first order of AED 199 or more. Get your code, valid 14 days.</a> <span class="hx-rv"><b aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</b> <span data-ar-rule="rv-hero|5.0|25">5.0 from 25 reviews.</span></span><!--HXPROOF:END--></p>
+    <p class="op-d"><!--HXPROOF:START--><span class="op-lead">Tees drawn from real UAE places. </span><a class="sbc-hero" href="#welcome-code" data-sbc-open="hero">AED 50 off your first order of AED 199 or more. Get your code, valid 14 days.</a> <span class="hx-rv"><b aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</b> <span data-ar-rule="rv-hero|5.0|25">5.0 from 25 reviews.</span></span><!--HXPROOF:END--></p>
     <a class="op-b" href="/shop/" data-track="open_shop">Shop the collection</a>
     <p class="op-tr"><span class="sb-ship-uae">Free next-working-day UAE delivery on orders of AED 100 or more &middot; Free 30-day returns &middot; Cards, <span class="sb-apw">Apple Pay, </span>Tabby</span><span class="sb-ship-gcc">GCC delivery in 3&ndash;5 working days, free on orders of <span class="sb-thr" data-aed="229">AED 229</span> or more &middot; 30-day returns &middot; Cards<span class="sb-apw">, Apple Pay</span></span><span class="sb-ship-intl">Worldwide delivery in 7&ndash;14 working days &middot; 30-day returns &middot; Cards<span class="sb-apw">, Apple Pay</span></span></p>
   </div>
+  <nav class="op-cats" aria-label="Shop by category"><a href="/t-shirts/" data-track="cat_row">T-shirts</a><a href="/polos/" data-track="cat_row">Polos</a><a href="/hoodies/" data-track="cat_row">Hoodies</a><a href="/trail/" data-track="cat_row">Activewear</a><a href="/shop/" data-track="cat_row">Shop all</a></nav>
 </section>
-<script>(function(){var o=document.getElementById('s-open');if(!o)return;function f(){try{if((window.scrollY||0)>4)return;var t=Math.max(0,Math.round(o.getBoundingClientRect().top));if(t<200)o.style.setProperty('--op-top',t+'px');var n=document.querySelector('nav');if(n){var b=Math.round(n.getBoundingClientRect().bottom)-t;if(b>30&&b<140)o.style.setProperty('--op-nav',b+'px');}}catch(e){}}f();window.addEventListener('load',f);})();</script>
+<script>(function(){var o=document.getElementById('s-open');if(!o)return;function f(){try{if((window.scrollY||0)>4)return;var t=Math.max(0,Math.round(o.getBoundingClientRect().top));if(t<200)o.style.setProperty('--op-top',t+'px');var n=document.querySelector('nav');if(n){var b=Math.round(n.getBoundingClientRect().bottom)-t;if(b>30&&b<140)o.style.setProperty('--op-nav',b+'px');}}catch(e){}}f();window.addEventListener('load',f);window.addEventListener('resize',f);/* r213: the top bar can grow when its message arrives; keep the first screen in step */var tb=document.querySelector('.sb-topbar');if(tb&&window.ResizeObserver){try{new ResizeObserver(f).observe(tb);}catch(e){}}})();</script>
 
 
 
