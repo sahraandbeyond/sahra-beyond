@@ -1959,6 +1959,8 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
 @media(min-width:761px){.ig-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
 @media(min-width:1100px){.ig-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .ig-grid .ig-card{flex:none;max-width:none;width:100%}
+/* r213 (30 Dec 2026, Faheem): on phones long caption words split mid-word ("EVERYTHIN / G"). A caption is 50vw - 48px wide and the longest word, "embroidered,", is 9.85 times the font size, so the size follows the width. Arabic words fit at 17px. */
+@media(max-width:440px){html:not([dir="rtl"]) .ig-grid .ig-label{font-size:min(17px,calc(5vw - 4.8px))}}
 .ig-empty{text-align:center;color:var(--ig-soft);margin:30px 0}
 /* /q/ pages */
 .ig-big{max-width:420px;margin:0 auto}
