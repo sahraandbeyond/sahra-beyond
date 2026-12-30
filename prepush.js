@@ -299,6 +299,13 @@ try {
   firstScreenOk = false;
   console.log(`\n${C.bad}${String(e.stdout || e.message).trimEnd()}${C.off}\n    ${C.dim}run: node tools/first-screen-test.js${C.off}`);
 }
+// r218: listing pages open on the products on phones; the size step on product pages; the bar at the bottom has two rows.
+try {
+  console.log('  ' + require('child_process').execSync('node tools/shorter-path-test.js', { cwd: __dirname, encoding: 'utf8' }).trimEnd());
+} catch (e) {
+  firstScreenOk = false;
+  console.log(`\n${C.bad}${String(e.stdout || e.message).trimEnd()}${C.off}\n    ${C.dim}run: node tools/shorter-path-test.js${C.off}`);
+}
 // r217: the "Added to your bag" panel: its words, its size, every way of closing it, one begin_checkout.
 try {
   console.log('  ' + require('child_process').execSync('node tools/bag-panel-test.js', { cwd: __dirname, encoding: 'utf8' }).trimEnd());

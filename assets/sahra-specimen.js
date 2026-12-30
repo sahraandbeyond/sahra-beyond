@@ -438,6 +438,7 @@
         b.setAttribute('aria-pressed', sel[g] === z ? 'true' : 'false');
       });
     });
+    soLine();
     if (busy) return;
     if (buy && buy.getAttribute('data-paused') === '1') return;
     if (VS && !VS.some(function (v) { return v.availableForSale; })) {
@@ -458,6 +459,31 @@
     var v = pick();
     add.textContent = (v && !v.availableForSale) ? 'Sold out in that size' : 'Add to bag';
   }
+  /* r218 (30 Dec 2026, Faheem): the line right under the sizes, "S is sold out. Tell me when it's back", from live stock. Hidden with
+     no size out, and with every size out (the page then says so itself). The words match specimen.js underSizes and ar-reviews.js. */
+  var soP = buy.querySelector('.ssb-so'), soB = soP && soP.querySelector('.ssb-so-go');
+  function soLine() {
+    if (!soB || !VS) return;
+    var all = [].map.call(buy.querySelectorAll('.ssb-sz button'), function (b) { return b.getAttribute('data-size'); }), z = all.filter(function (x) { return !avail('size', x); }), n = z.length;
+    if (!n || n === all.length) { soP.hidden = true; return; }
+    var AR = /^ar\b/i.test(de.getAttribute('lang') || '');
+    var a = AR ? (n > 2 ? 'نفدت المقاسات ' : n > 1 ? 'نفد المقاسان ' : 'نفد المقاس ') + z.join(' و') + '.' : (n > 1 ? z.slice(0, -1).join(', ') + ' and ' + z[n - 1] + ' are' : z[0] + ' is') + ' sold out.';
+    var t = AR ? (n > 2 ? 'أخبروني عند توفرها' : n > 1 ? 'أخبروني عند توفرهما' : 'أخبروني عند توفره') : 'Tell me when it\u2019s back';
+    if (soB.textContent !== a + ' ' + t) { soB.innerHTML = '<span></span> <b></b>'; soB.firstChild.textContent = a; soB.lastChild.textContent = t; }
+    soP.hidden = false;
+  }
+  if (soB) soB.addEventListener('click', function () { bisOpen(''); });
+  /* open the back-in-stock form, with the size chosen when it is known */
+  function bisOpen(z, n) {
+    if (!window.SBCapture) { if ((n || 0) < 20) setTimeout(function () { bisOpen(z, (n || 0) + 1); }, 200); return; }   /* tapped before the sign-up script arrived */
+    bisMount(1); var box = document.getElementById('sbcBis'); if (!box) return;
+    box.hidden = false;
+    var t = box.querySelector('.sbc-bis-t'), panel = box.querySelector('.sbc-bis-f');
+    if (panel && panel.hidden && t) t.click();
+    var zb = z && box.querySelector('.sbc-bis-sz button[data-z="' + z + '"]'); if (zb) zb.click();
+    try { box.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { box.scrollIntoView(); }
+    var em = box.querySelector('input[type=email]'); if (em) setTimeout(function () { try { em.focus({ preventScroll: true }); } catch (e) {} }, 450);
+  }
   buy.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('.ssb-sz button'); if (!b || b.disabled) return;
     var g = b.closest('.ssb-sz').getAttribute('data-group'), z = b.getAttribute('data-size');
@@ -474,20 +500,16 @@
     var hasBis = !kit && !!window.SBCapture;
     var tok = ++soldTok; msg.__z = z;
     msg.innerHTML = '';
-    msg.appendChild(document.createTextNode(AR ? '\u0645\u0642\u0627\u0633 ' + z + ' \u0646\u0641\u062f. ' : z + ' is sold out. '));
+    /* r218: in the card the line under the sizes already says this, so there it is for screen readers only (.ssb-dup) and the line flashes */
+    var dup = document.createElement('span'); dup.className = 'ssb-dup'; msg.appendChild(dup);
+    if (soP) { soP.classList.remove('flash'); void soP.offsetWidth; soP.classList.add('flash'); }
+    dup.appendChild(document.createTextNode(AR ? '\u0645\u0642\u0627\u0633 ' + z + ' \u0646\u0641\u062f. ' : z + ' is sold out. '));
     if (hasBis) {
-      var l = document.createElement('button'); l.type = 'button'; l.className = 'ssb-bis-go';
+      var l = document.createElement('button'); l.type = 'button'; l.className = 'ssb-bis-go'; if (soP && !soP.hidden && mode !== 'float') l.tabIndex = -1;   /* in the card the line under the sizes is the way in */
       l.textContent = AR ? '\u0623\u062e\u0628\u0631\u0648\u0646\u064a \u0639\u0646\u062f \u062a\u0648\u0641\u0631\u0647' : 'Tell me when it\u2019s back';
-      l.addEventListener('click', function () {
-        bisMount(); var box = document.getElementById('sbcBis'); if (!box) return;
-        var t = box.querySelector('.sbc-bis-t'), panel = box.querySelector('.sbc-bis-f');
-        if (panel && panel.hidden && t) t.click();
-        var zb = box.querySelector('.sbc-bis-sz button[data-z="' + z + '"]'); if (zb) zb.click();
-        try { box.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { box.scrollIntoView(); }
-        var em = box.querySelector('input[type=email]'); if (em) setTimeout(function () { try { em.focus({ preventScroll: true }); } catch (e) {} }, 450);
-      });
-      msg.appendChild(l);
-    } else msg.appendChild(document.createTextNode(AR ? '\u0627\u062e\u062a\u0631 \u0645\u0642\u0627\u0633\u064b\u0627 \u0622\u062e\u0631.' : 'Please choose another size.'));
+      l.addEventListener('click', function () { bisOpen(z); });
+      dup.appendChild(l);
+    } else dup.appendChild(document.createTextNode(AR ? '\u0627\u062e\u062a\u0631 \u0645\u0642\u0627\u0633\u064b\u0627 \u0622\u062e\u0631.' : 'Please choose another size.'));
     buy.classList.add('has-msg'); syncH();
     /* 18 Nov 2026 (persona audit; Faheem chose "a sold-out size links to the same size in the other fit"): if another fit
        of this design has the size, say so with a link that opens it with the size chosen */
@@ -503,7 +525,7 @@
         var l = document.createElement('a'); l.className = 'ssb-fit-go'; l.setAttribute('data-fit', fit);
         l.href = '/' + (AR ? 'ar/' : '') + 'products/' + m[1] + '/?size=' + z;
         l.textContent = AR ? '\u0645\u0642\u0627\u0633 ' + z + ' \u0645\u062a\u0648\u0641\u0631 \u0628\u0642\u0635\u0651\u0629 ' + fit + ' \u2190' : z + ' is in stock in ' + fit + ' \u2192';
-        msg.appendChild(document.createTextNode(' \u00b7 ')); msg.appendChild(l); syncH();
+        (msg.querySelector('.ssb-fit-go') ? msg : dup).appendChild(document.createTextNode(' \u00b7 ')); msg.appendChild(l); syncH();
       }, function () {});
     });
   }
@@ -554,7 +576,7 @@
   /* 13 Nov 2026 (Faheem, email capture: "Tell me when it's back"). Under the stock line, on a fit that is back soon or a
      piece with a size sold out: the visitor picks the size and leaves an email. api/subscribe.js tags them
      bis-<handle>-<size>, and Shopify Flow emails them when that size is back. The kit (two sizes) is left out. */
-  function bisMount() {
+  function bisMount(asked) {   /* asked: a tap on the link; before live stock arrives (or if it fails) the sizes marked at build time stand */
     if (kit || !window.SBCapture || document.getElementById('sbcBis')) return;
     var stat = document.querySelector('.ss-stat') || document.querySelector('.ss-promise1'); if (!stat) return;   /* 14 Nov 2026: the stock line became the promise line */
     var AR = /^ar\b/i.test(document.documentElement.getAttribute('lang') || '') || /^\/ar\//.test(location.pathname || '');
@@ -564,7 +586,7 @@
     [].forEach.call(buy.querySelectorAll('.ssb-sz button[data-size]'), function (b) { var z = b.getAttribute('data-size'); if (sizes.indexOf(z) < 0) sizes.push(z); });
     var out;
     if (paused) out = one ? [] : sizes;
-    else if (!VS) return;
+    else if (!VS) { if (!asked || one) return; out = sizes.filter(function (z) { return !!buy.querySelector('.ssb-sz button.is-out[data-size="' + z + '"]'); }); if (!out.length) return; }
     else if (one) { if (VS.some(function (v) { return v.availableForSale; })) return; out = []; }
     else { out = sizes.filter(function (z) { return !avail('size', z); }); if (!out.length) return; }
     var whole = paused || (VS && !VS.some(function (v) { return v.availableForSale; }));
@@ -572,7 +594,7 @@
     box.className = 'sbc-bis'; box.id = 'sbcBis'; box.setAttribute('data-waitlist-wrap', '');
     var chosen = out.length === 1 ? out[0] : (sel.size && out.indexOf(sel.size) >= 0 ? sel.size : '');
     box.innerHTML = '<button type="button" class="sbc-bis-t" aria-expanded="false" aria-controls="sbcBisF">' +
-      (whole ? T('Tell me when it\'s back', 'أخبروني عند عودته') : T('Size sold out? Tell me when it\'s back', 'نفد مقاسك؟ أخبروني عند توفره')) + '</button>' +
+      T('Tell me when it\'s back', 'أخبروني عند عودته') + '</button>' +
       '<div class="sbc-bis-f" id="sbcBisF" hidden>' +
       (out.length > 1 ? '<label id="sbcBisL">' + T('Which size?', 'أي مقاس؟') + '</label><div class="sbc-bis-sz" role="group" aria-labelledby="sbcBisL">' +
         out.map(function (z) { return '<button type="button" data-z="' + z + '" aria-pressed="' + (z === chosen ? 'true' : 'false') + '">' + z + '</button>'; }).join('') + '</div>' : '') +
@@ -582,7 +604,9 @@
         no: T('Done. We email you when it is back.', 'تم. نراسلك عند عودته.'),
         sent: T('Done. We email you when it is back.', 'تم. نراسلك عند عودته.')
       }) + '</div>';
-    stat.parentNode.insertBefore(box, stat.nextSibling);
+    /* r218: with some sizes left, the line under the sizes opens this form, which sits right after the card; it takes no room until then */
+    if (whole) stat.parentNode.insertBefore(box, stat.nextSibling);
+    else { box.hidden = true; box.querySelector('.sbc-bis-t').hidden = true; var bd = document.querySelector('.ss-body'); bd.insertBefore(box, ph.parentNode === bd ? (mode === 'home' ? buy : ph).nextSibling : bd.firstChild); }
     var f = box.querySelector('form');
     f.insertAdjacentHTML('beforeend', '<input type="hidden" name="piece" value="' + handle + '"><input type="hidden" name="size" value="' + (chosen ? chosen.toLowerCase() : '') + '">');
     f = window.SBCapture.bind(f) || box.querySelector('form');

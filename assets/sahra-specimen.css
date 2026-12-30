@@ -441,7 +441,6 @@ html.ss-page body .po-rv{background:none!important;border:0!important;box-shadow
    is the tap target (44px tall); "Ask us on WhatsApp" is the underlined part. */
 html body .ss p.ss-wa{margin:10px 0 0;font-size:14.5px!important;line-height:1.4!important}
 /* r198: the gift card line under Add to bag (UAE visitors, until 31 Dec) */
-html body .ss p.ss-gcard{margin:12px 0 0;font-size:14.5px!important;line-height:1.45!important;color:#444F52}
 .ss-wa-a{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--ss-ink2);text-decoration:none}
 .ss-wa-a b{font-weight:500;color:var(--ss-ink);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 .ss-wa-a:hover b{color:var(--ss-copper-d)}
@@ -592,11 +591,6 @@ html body .ssb-sz button.sf-yours:not([aria-pressed="true"]):not(.is-out){box-sh
 html body .ss-chs-top{margin:4px 0 14px;gap:6px 14px}
 html body .ss-chs-or{font-size:14px;color:#5A6568}
 
-/* ==== 2 Dec 2026, conversion audit (Faheem: "Make all these updates") ====
-   The free size exchange beside the sizes, in the bar's top row (UAE visitors; hidden where the row is too narrow) */
-html body .ssb-r0 .ssb-ex{margin-left:auto;font:500 12.5px/1.2 Archivo,SB Fallback,system-ui,sans-serif;color:#3F6B3A;white-space:nowrap}
-@media(max-width:359px){html body .ssb-r0 .ssb-ex{display:none}}
-@media(min-width:900px){html body .ssb-r0 .ssb-ex{display:none}}
 /* ==== 2 Dec 2026 (Faheem: "Add to bag is getting cut off even after conversion fixes") ====
    On 360-375 px phones the in-page buy box left Add to bag about 100 px, so it showed "ADD TO ...".
    The row now wraps by content: when the button's full label does not fit beside the sizes, it moves to its own
@@ -627,7 +621,7 @@ html body .ssb.inl:not(.kit) .ssb-add{flex:1 1 auto;min-width:0;text-overflow:cl
    The UAE promise is three short lines, each with its own tick, in place of one four-line paragraph */
 html body .ss p.ss-promise1.ss-p3{padding:0}
 .ss-promise1.ss-p3::before{content:none}
-.ss-p3 .ss-pl{position:relative;display:block;padding-inline-start:24px;margin-top:4px}
+.ss-p3 .ss-pl{text-wrap:pretty;position:relative;display:block;padding-inline-start:24px;margin-top:4px}
 .ss-p3 .ss-pl:first-child{margin-top:0}
 .ss-p3 .ss-pl::before{content:"";position:absolute;inset-inline-start:4px;top:6px;width:10px;height:5px;border-left:1.6px solid #3F6B3A;border-bottom:1.6px solid #3F6B3A;transform:rotate(-45deg)}
 /* the GCC and worldwide lines (one line each) keep a tick and a hanging indent; they show only in their market */
@@ -636,3 +630,31 @@ html[data-market="gcc"] .ss-promise1.ss-p3 .sb-ship-gcc,html[data-market="intl"]
 html body p.po-tabby-fine.po-tabby-low{margin:18px 0 6px!important}
 /* r190 (9 Dec 2026): the free tote (or Trailhead Bag) and next-order credit, the promise's last ticked line in every market */
 html[data-market="gcc"] .ss-promise1.ss-p3 .ss-free,html[data-market="intl"] .ss-promise1.ss-p3 .ss-free{margin-top:4px}
+
+/* ==== r218 (30 Dec 2026, Faheem) ====
+   In the card: "Size chart" and the fit above the sizes; under them the model's size, the free exchange and a link when a size
+   is sold out; then Add to bag on its own row. The bar at the bottom shows none of these: two rows only. */
+html body .ssb-fitn{display:none;margin-inline-start:auto;font:500 14px/1.2 Archivo,SB Fallback,system-ui,sans-serif;color:#444F52}
+.ssb-un{display:none}
+html body .ssb p:is(.ssb-mw,.ssb-so){margin:0;font-size:13.5px!important;line-height:1.4!important;color:#444F52}
+html body .ssb .ssb-mw .sb-ship-uae{font-size:inherit!important;letter-spacing:inherit!important}
+html body .ssb p.ssb-so[hidden]{display:none}
+html body .ssb .ssb-so-go{margin:0;padding:6px 0;min-height:32px;border:0;background:none;color:#3B2F5C;font:inherit;text-align:start;cursor:pointer}
+html body .ssb .ssb-so-go b{font-weight:500;text-decoration:underline;text-underline-offset:3px}
+html body .ssb .ssb-so-go:focus-visible{outline:2px solid #3B2F5C;outline-offset:2px}
+.ssb-so.flash{animation:ssbFlash 1.1s ease}
+@media(max-width:899px){
+  html body .ssb.inl .ssb-fitn{display:block}
+  html body .ssb.inl .ssb-un{display:block;flex:1 0 100%}
+  html body .ssb.inl .ssb-r1{flex-wrap:wrap;row-gap:8px}
+  html body .ssb.inl .ssb-add{flex:1 1 100%;min-height:48px;height:48px}
+  html body .ssb.inl .ssb-r1:has(.ssb-so:not([hidden]))~.ssb-msg .ssb-dup{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+}
+@media(min-width:900px){
+  html body .ssb:not(.float) .ssb-fitn{display:block}
+  html body .ssb:not(.float) .ssb-un{display:block;flex:1 0 100%}
+  html body .ssb:not(.float) .ssb-r1{flex-wrap:wrap;row-gap:8px}
+  html body .ssb:not(.float) .ssb-add{flex:1 1 100%;min-height:50px;height:50px}
+  html body .ssb:not(.float) .ssb-r1:has(.ssb-so:not([hidden]))~.ssb-msg .ssb-dup{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+}
+html body .sbc-bis[hidden],html body .sbc-bis-t[hidden]{display:none}

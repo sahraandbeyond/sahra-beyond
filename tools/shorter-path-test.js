@@ -1,0 +1,79 @@
+/* r218 (30 Dec 2026, Faheem): phone visitors reach a product and a clear size step sooner. Run: node tools/shorter-path-test.js
+   The built site in a real browser, EN and AR, with a stand-in for Shopify's stock; every other host is blocked. */
+'use strict';
+require('./notrack.js');
+const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path'), ROOT = path.join(__dirname, '..');
+const TYPE = { html: 'text/html', js: 'text/javascript', css: 'text/css', json: 'application/json', webp: 'image/webp', jpg: 'image/jpeg', png: 'image/png', svg: 'image/svg+xml', woff2: 'font/woff2' };
+const srv = http.createServer((q, s) => { let p = path.join(ROOT, decodeURIComponent(q.url.split('?')[0])); try { if (fs.statSync(p).isDirectory()) p += '/index.html'; const b = fs.readFileSync(p); s.setHeader('content-type', TYPE[p.split('.').pop()] || 'application/octet-stream'); s.end(b); } catch (e) { s.statusCode = 404; s.end(); } }).listen(0);
+let n = 0, bad = 0; const ok = (c, m, x) => { n++; if (!c) { bad++; console.log('  FAIL ' + m, x === undefined ? '' : JSON.stringify(x)); } };
+const rd = p => fs.readFileSync(path.join(ROOT, p, 'index.html'), 'utf8');
+/* every page with the plain opener; the safari page is a guide whose pieces come after its answer */
+const LIST = fs.readdirSync(ROOT).concat(['t-shirts/regular', 't-shirts/oversized']).filter(d => { try { return d !== 'ar' && /class="ho ho-p/.test(rd(d)); } catch (e) { return false; } });
+const PDP = fs.readdirSync(path.join(ROOT, 'products')).filter(h => fs.existsSync(path.join(ROOT, 'products', h, 'index.html')));
+(async () => {
+  const base = 'http://127.0.0.1:' + srv.address().port, b = await chromium.launch();
+  const page = async (url, { w = 360, h = 616, geo = 'AE', out = [], down = false } = {}) => {
+    const c = await b.newContext({ viewport: { width: w, height: h }, isMobile: w < 900, hasTouch: w < 900, reducedMotion: 'reduce' }), errs = [], imgs = [];
+    await c.route('**/*', r => { const u = r.request().url(); if (u.startsWith(base) || u.startsWith('data:')) { if (/\/assets\/open\//.test(u)) imgs.push(u); return r.continue(); }
+      if (/graphql\.json/.test(u) && !down) { const q = r.request().postDataJSON() || {}, kit = /kit/.test((q.variables || {}).h || ''), one = /bag|tote/.test((q.variables || {}).h || ''), S = ['S', 'M', 'L', 'XL'], t = one ? ['Default Title'] : kit ? S.flatMap(a => S.map(x => a + ' / ' + x)) : S;
+        return r.fulfill({ json: { data: { product: { id: 'p', variants: { edges: t.map((x, i) => ({ node: { id: 'v' + i, title: x, availableForSale: !out.includes(x), quantityAvailable: null } })) } } } }, headers: { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*' } }); }
+      return r.abort(); });
+    await c.addInitScript(g => { try { sessionStorage.setItem('sb_geo', g); } catch (e) {} }, geo);
+    const g = await c.newPage(); g.setDefaultTimeout(6000); g.on('pageerror', e => errs.push(e.message)); g.errs = errs; g.imgs = imgs;
+    await g.goto(base + '/' + url, { waitUntil: 'load' }); await g.evaluate(() => document.fonts.ready); await g.waitForTimeout(500); return g;
+  };
+  const jobs = [];
+  for (const l of ['', 'ar/']) {
+    for (const p of LIST) jobs.push(async () => {
+      const at = `/${l}${p}/: `, g = await page(l + p + '/'), guide = p === 'what-to-wear-desert-safari';
+      const d = await g.evaluate(() => { const R = e => e.getBoundingClientRect(), h = document.querySelector('.ho h1'), r = document.createRange(); r.selectNodeContents(h); const cs = getComputedStyle(h), cards = [...document.querySelectorAll('.pcards .pcard-img')].filter(e => e.offsetWidth).slice(0, 2), grid = document.querySelector('.pcards');
+        return { size: parseFloat(cs.fontSize), lines: new Set([...r.getClientRects()].map(x => Math.round(x.top))).size, bg: getComputedStyle(document.querySelector('.ho')).backgroundImage + getComputedStyle(document.querySelector('.ho')).backgroundColor, pic: getComputedStyle(document.querySelector('.ho picture')).display, photos: cards.map(e => [R(e).top, R(e).bottom].map(Math.round)), img: cards.map(e => { const i = e.querySelector('img'); return i.complete && i.naturalWidth > 0; }),
+          low: ['.ho-u', '.ho-free', '.ho-d.is-low', '.gcard'].map(q => document.querySelector(q)).filter(Boolean).map(e => e.offsetHeight > 0 && R(e).top >= R(grid).bottom - 1), sw: document.documentElement.scrollWidth, vh: innerHeight }; });
+      ok(d.size === 20 && d.lines <= 3 && d.pic === 'none' && /nonergba\(0, 0, 0, 0\)/.test(d.bg), at + 'the H1 on the plain ground, 20px, up to three lines', d);
+      ok(!g.imgs.length, at + 'the opener photo is not fetched on a phone', g.imgs);
+      if (!guide) ok(d.photos.length === (p === 'accessories' || d.photos.length === 2 ? d.photos.length : 2) && d.photos.every(x => x[0] > 0 && x[1] <= d.vh) && d.img.every(Boolean), at + 'the first two product photos are whole on the first screen', d.photos);
+      ok(d.low.every(Boolean) && (guide || d.low.length > 0), at + 'the moved texts show below the products', d.low); ok(d.sw <= 360, at + 'no sideways scroll', d.sw);
+      const src = rd(l + p); if (!guide) ok(/class="ho-free">[^<]+</.test(src) && src.indexOf('class="ho-free"') < src.indexOf('class="pcards'), at + 'the text is in the HTML, once', 0);
+      ok(!g.errs.length, at + 'no script errors', g.errs); await g.context().close();
+    });
+    jobs.push(async () => { for (const p of ['shop', 't-shirts']) {
+      const g = await page(l + p + '/', { w: 1280, h: 900 }), d = await g.evaluate(() => { const T = q => { const e = document.querySelector(q); return e && e.offsetHeight ? e.getBoundingClientRect().top : null; }; return { ho: document.querySelector('.ho').offsetHeight, free: T('.ho-free'), grid: T('.pcards'), d: T('.ho .ho-d'), low: document.querySelectorAll('.is-low').length }; });
+      ok(d.ho >= 360 && g.imgs.some(u => !/gif/.test(u)) && d.free < d.grid && d.d !== null && !d.low, `/${l}${p}/ on a computer: the photo opener and its texts stay above the products`, d); await g.context().close(); } });
+    jobs.push(async () => {
+      for (const w of [320, 360, 390]) { const g = await page(l + 'shop/', { w }), at = `/${l}shop/ ${w}: `;
+        const box = () => g.evaluate(() => ['.sx-q', '.sx-sort', '.sx-sf', '#shopGrid'].map(q => { const r = document.querySelector(q).getBoundingClientRect(); return [Math.round(r.top + scrollY), Math.round(r.width), Math.round(r.height)]; }));
+        const a = await box(), sw = await g.evaluate(() => document.documentElement.scrollWidth);
+        ok(sw <= w && a[1][0] === a[2][0] && (w < 350 ? a[0][0] < a[1][0] && a[0][1] === w - 32 : a[0][0] === a[1][0] && a[0][1] === 44), at + 'search, sort and the size link in one row (search on its own under 350px)', a);
+        ok(await g.evaluate(() => { const e = document.querySelector('.sx-sf'); return e.scrollWidth <= e.clientWidth + 1; }), at + 'the size link is not cut off');
+        if (w === 360) { await g.locator('.sx-q').tap(); await g.waitForTimeout(150); let o = await box(); ok(o[0][1] >= 200 && o[3][0] === a[3][0], at + 'search opens wide and the products do not move', o);
+          await g.locator('#shopQ').fill(l ? 'فلامنجو zzz' : 'zzz'); ok(await g.evaluate(() => document.querySelectorAll('#shopGrid .sg-i:not(.sg-off)').length) === 0, at + 'search filters'); await g.evaluate(() => document.activeElement.blur()); o = await box(); ok(o[0][1] >= 200, at + 'and stays open while it holds words', o); }
+        await g.context().close(); }
+    });
+    for (const h of PDP) jobs.push(async () => {
+      const at = `/${l}products/${h}/: `, one = h === 'trailhead-bag', kit = h === 'sahra-trail-kit', g = await page(l + 'products/' + h + '/', { out: kit || one ? [] : ['S'] });
+      await g.evaluate(() => scrollTo(0, document.querySelector('.ssb-ph-m').getBoundingClientRect().top + scrollY - 160)); await g.waitForTimeout(250);
+      const see = () => g.evaluate(() => { const V = q => { const e = document.querySelector(q); if (!e || !e.offsetHeight) return null; const r = e.getBoundingClientRect(); return { t: Math.round(r.top), b: Math.round(r.bottom), x: e.innerText.replace(/\s+/g, ' ').trim() }; }, buy = document.getElementById('ssBuy'); return { inl: buy.classList.contains('inl'), chl: V('.ssb-chl'), fit: V('.ssb-fitn'), fits: !!document.querySelector('.ss-fits'), sz: V('.ssb-kit') || V('.ssb-sz'), mw: V('.ssb-mw'), so: V('.ssb-so'), add: V('#ssAdd'), tk: [...document.querySelectorAll('.ss-pl')].filter(e => e.offsetHeight).map(e => e.innerText.trim()), h: buy.offsetHeight - (m => m.offsetHeight ? m.offsetHeight + 8 : 0)(document.getElementById('ssMsg')), rows: V('.ssb-r0'), sw: document.documentElement.scrollWidth }; });
+      const d = await see(), AR = !!l;
+      ok(d.inl && d.sw <= 360 && !g.errs.length, at + 'the card is in the page, nothing wider than the screen, no errors', [d.inl, d.sw, g.errs]);
+      ok(one ? !d.chl && !d.fit && !d.mw && !d.so : d.chl && d.chl.b <= d.sz.t + 1 && !(d.fit && d.fits) && d.mw && d.mw.t >= d.sz.b && d.mw.b <= d.add.t && (AR ? /استبدال المقاس مجاني داخل الإمارات$/ : /Free size exchange in the UAE$/).test(d.mw.x), at + 'Size chart above the sizes; the model and the exchange under them, above Add to bag', d);
+      if (!one && !kit) ok(d.so && d.so.t >= d.mw.b - 1 && d.so.b <= d.add.t && d.so.x === (AR ? 'نفد المقاس S. أخبروني عند توفره' : 'S is sold out. Tell me when it\u2019s back'), at + 'the sold-out link', d.so);
+      const pair = /ss-pair2/.test(rd('products/' + h)); ok(d.tk.length === (pair ? 4 : 3), at + 'three ticks, four on a tee in the pair offer', d.tk);
+      if (h === 'liwa-falcon-hoodie-oversized') {
+        ok(d.fit && Math.abs(d.fit.t - d.chl.t) < 12, at + 'the fit beside Size chart', d.fit);
+        await g.locator('.ssb-sz button[data-size="S"]').tap({ force: true }); await g.waitForTimeout(200); ok(await g.evaluate(() => { const e = document.querySelector('.ssb-dup'); return !!e && e.getBoundingClientRect().height <= 1; }), at + 'a tap on the sold-out size does not say it twice');
+        await g.locator('.ssb-so-go').tap(); await g.waitForTimeout(700); ok(await g.evaluate(() => { const f = document.querySelector('#sbcBis form'), r = f && f.getBoundingClientRect(); return !!r && r.height > 40 && r.top < innerHeight && r.bottom > 0 && f.querySelector('input[name=size]').value === 's' && f.querySelector('input[name=piece]').value === 'liwa-falcon-hoodie-oversized'; }), at + 'the link opens the back-in-stock form for that size');
+      }
+      await g.evaluate(() => scrollTo(0, document.querySelector('.po-wrap,.pdp-rv-up').getBoundingClientRect().top + scrollY + 300)); await g.waitForTimeout(300);
+      const f = await see(); ok(!f.inl && !f.mw && !f.so && !f.fit && (kit || (f.rows ? f.h <= 112 : f.h <= 80)), at + 'the bar at the bottom: two rows', f); await g.context().close();
+    });
+    jobs.push(async () => { const u = l + 'products/liwa-falcon-hoodie-oversized/', go = async o => { const g = await page(u, o), t = await g.evaluate(() => { const s = document.querySelector('.ssb-so'); return { so: s.hidden ? '' : s.textContent.trim(), mw: [...document.querySelectorAll('.ssb-mw>*')].filter(e => getComputedStyle(e).display !== 'none').map(e => e.textContent.trim()).join(' ') }; }); await g.context().close(); return t; };
+      const two = await go({ out: ['S', 'M'] }), none = await go({}), all = await go({ out: ['S', 'M', 'L', 'XL'] }), gcc = await go({ geo: 'SA' });
+      ok(two.so === (l ? 'نفد المقاسان S وM. أخبروني عند توفرهما' : 'S and M are sold out. Tell me when it\u2019s back'), u + ' two sizes out', two); ok(!none.so && !all.so, u + ' no link with none or all out', [none, all]); ok(gcc.mw === (l ? 'العارض يرتدي M' : 'Model wears M'), u + ' outside the UAE: the model only', gcc); });
+    jobs.push(async () => { const h = PDP.find(x => /class="ssb-so"><button/.test(rd('products/' + x))); if (!h) return;   /* live stock does not answer: the link still opens the form */
+      const g = await page(l + 'products/' + h + '/', { down: true }); await g.evaluate(() => document.querySelector('.ssb-so-go').click()); await g.waitForTimeout(500);
+      ok(await g.evaluate(() => { const f = document.querySelector('#sbcBis form'); return !!f && f.offsetHeight > 40; }), `/${l}products/${h}/: the link opens the form before live stock`); await g.context().close(); });
+    jobs.push(async () => { const g = await page(l + 'products/empty-quarter-regular/', { w: 1280, h: 900, out: ['L'] }), d = await g.evaluate(() => { const R = q => document.querySelector(q).getBoundingClientRect(); return [R('.ssb-sz').bottom, R('.ssb-mw').top, R('.ssb-so').top, R('#ssAdd').top, R('.ssb-so').height]; }); ok(d[0] <= d[1] && d[1] < d[2] && d[2] < d[3] && d[4] > 0, `/${l} product page on a computer: sizes, model line, sold-out link, Add to bag`, d); await g.context().close(); });
+  }
+  let i = 0; await Promise.all(Array.from({ length: Math.min(6, require('os').cpus().length + 1) }, async () => { while (i < jobs.length) await jobs[i++]().catch(e => { bad++; console.log('  FAIL could not run: ' + e.message.split('\n').slice(0, 9).join(' | ')); }); }));
+  await b.close(); srv.close(); console.log(bad ? `\n${bad} of ${n} shorter path checks FAILED` : `ok ${n}/${n} shorter path checks (${LIST.length} listing pages, ${PDP.length} product pages, EN and AR)`); process.exit(bad ? 1 : 0);
+})();

@@ -1122,7 +1122,8 @@ ${SP.top(SPS, {
   h1: esc(productH1(p)).replace('T-Shirt', '<span class="nw">T-Shirt</span>'),
   rating: RV.storeLine('#reviews') || RV.ratingLine(designHandles(p)),   /* r193 (13 Dec 2026): the store's verified count under the title */
   proof: RV.proofQuote(designHandles(p), { handle: p.id }),   /* 18 Nov 2026 (persona audit): one buyer's words under the stars */
-  help: `<p class="ss-help">${p.garment === 'polo' ? 'The polo is graded to the Regular tee chart. ' : ''}<span class="sb-ship-uae ss-exch">Free size exchanges in the UAE.</span> ${/* 17 Nov 2026 (WhatsApp fit help, Faheem: "Under the sizes"): the free size exchange beside the size choice, UAE visitors only. 12 Nov 2026 (Faheem: "Instead of saying not sure of your size, let's just say something like find your fit with our size finder and this takes the user to the height etc criteria") */''}${/* 14 Nov 2026 (r139 scorecard): the size the model wears is already on the photo, so it is not repeated here */''}</p>${/* r170 (29 Nov 2026, text panel, Faheem chose B): the four example people are gone; the size finder answers it */''}`,
+  /* r218 (30 Dec 2026): the model's size and the free exchange sit right under the sizes (specimen.js sheet()) */
+  help: p.garment === 'polo' ? '<p class="ss-help">The polo is graded to the Regular tee chart.</p>' : '',
   /* 2 Dec 2026 (product page panel): Tabby's legal line moved from under the promise lines to after the reviews, below */
 })}
 </div>
@@ -1150,6 +1151,7 @@ ${/* 14 Nov 2026 (review panel: proof belongs next to the decision): the reviews
           <summary>Delivery &amp; returns <span class="pdp-ans-hint"><span class="sb-ship-uae">next working day &middot; free over AED 100</span><span class="sb-ship-gcc">GCC 3–5 days · free over <span class="sb-thr" data-aed="229">AED 229</span></span><span class="sb-ship-intl">worldwide 7–14 days</span></span></summary>
           ${/* r167 (audit round 2): the same delivery block as every other product page (delivery-block.js) */ require('./delivery-block.js').CARDS}
           <p class="pdp-ans-foot">${require('./delivery-block.js').FOOT} <a href="/policies.html#shipping">Full policy &rarr;</a></p>
+          ${require('./delivery-block.js').EXTRA('pdp-ans-foot')}
         </details>
         <details class="pdp-ans">
           <summary>Fit at a glance</summary>

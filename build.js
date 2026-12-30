@@ -528,11 +528,10 @@ const NOTOP_CSS = `<style id="sb-notop-css">.sb-notop{box-sizing:border-box;max-
 .sb-notop-w{position:relative;z-index:3;background:#E9ECE6;padding:16px 16px 6px}.sb-notop-w .sb-notop{margin:0 auto}
 @media(max-width:700px){.sb-notop{font-size:13.5px;padding:12px 14px;margin-top:14px}.sb-notop-w{padding:14px 14px 4px}}</style>`;
 const NOTOP_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 3.5 4 5.8 2.5 10l3.3 1.4V20.5h12.4V11.4l3.3-1.4L20 5.8l-4.5-2.3c-.6 1.5-1.9 2.4-3.5 2.4s-2.9-.9-3.5-2.4Z"/></svg>';
-function notOperator(kind, wrap) {
-  const text = kind === 'hike'
-    ? '<b>We make clothes, not trips.</b> Sahra Trail is the activewear line of Sahra &amp; Beyond, a UAE clothing brand. These route notes are free. We don&rsquo;t organise, guide or book hikes, tours or transport.'
-    : kind === 'safari' ? '<b>We make clothes, not trips.</b> Sahra &amp; Beyond is a UAE clothing brand, and this is a free guide. We don&rsquo;t run, sell or book safaris, tours or transport.'
-    : '<b>We make clothes, not trips.</b> Sahra &amp; Beyond is a UAE clothing brand, and this is a free guide to places that inspire our designs. We don&rsquo;t run, sell or book tours, trips or transport; any prices here are charged by the sites and operators named.';
+/* r218 (30 Dec 2026, Faheem): one shorter wording on every guide; the line about prices moved to the end of the guides that had it */
+const PRICE_NOTE = '<p class="sb-notop-px" style="max-width:760px;margin:22px auto 8px;padding:0 20px;font:13.5px/1.5 Archivo,SB Fallback,system-ui,sans-serif;color:#5A6568">Any prices here are charged by the sites and operators named.</p>';
+function notOperator(wrap) {
+  const text = '<b>We make clothes, not trips.</b> We are a UAE clothing brand and this is a free guide. We don&rsquo;t run or sell tours.';
   const band = `${NOTOP_CSS}<aside class="sb-notop" role="note" aria-label="About Sahra &amp; Beyond">${NOTOP_ICON}<p>${text} <a href="/shop/" data-track="notop_shop">See the clothes &rarr;</a></p></aside>`;
   return wrap ? `<div class="sb-notop-w">${band}</div>` : band;
 }
@@ -1240,7 +1239,7 @@ function shell({ title, desc, canonical, jsonld, bodyHtml, image, activeNav = 'n
      the Arabic. Everything else is shared. */
   const AR = lang === 'ar';
   /* 23 Oct 2026: photo heroes replace the plain gradient banners (heroes.js) */
-  if (!AR && bodyHtml) { const hs = String(canonical || '').replace(SITE, '').replace(/^\/|\/$/g, ''); bodyHtml = HEROES.apply(hs, bodyHtml); }
+  if (!AR && bodyHtml) { const hs = String(canonical || '').replace(SITE, '').replace(/^\/|\/$/g, ''); bodyHtml = HEROES.eager(HEROES.apply(hs, bodyHtml)); }
   /* 10 Nov 2026 (Stage 3): the house look for listing pages, after every other stylesheet (house.js) */
   if (bodyHtml && /\bls-page\b/.test(bodyClass || '')) bodyHtml = require('./house.js').CSS + bodyHtml;
   // SERPs truncate around 60 chars; the brand suffix is the first thing to go.
@@ -1666,9 +1665,9 @@ const renderLocationPage = l => {
   /* r199 (21 Dec 2026, SEO plan): every guide links the shop page for its emirate, so the guides' search weight reaches it */
   const EM_PAGE = [['Dubai', 'dubai'], ['Abu Dhabi', 'abu-dhabi'], ['Sharjah', 'sharjah'], ['Ras Al Khaimah', 'ras-al-khaimah'], ['Fujairah', 'fujairah']].find(e => String(l.emirate || '').indexOf(e[0]) === 0);
   const emLink = EM_PAGE && !/&|,/.test(l.emirate) ? `<p class="em-shop" style="max-width:760px;margin:22px auto 8px;padding:0 20px;font:16px/1.5 Archivo,SB Fallback,system-ui,sans-serif">More from ${esc(EM_PAGE[0])}: <a href="/${EM_PAGE[1]}/">${esc(EM_PAGE[0])} t-shirts and hoodies</a></p>` : '';
-  const under = (/^(liwa|empty-quarter)$/.test(l.id) ? SAFARI.link.replace('margin:18px auto', 'margin:22px auto 8px;padding:0 20px') : '') + emLink;   /* r208 */
+  const under = (/^(liwa|empty-quarter)$/.test(l.id) ? SAFARI.link.replace('margin:18px auto', 'margin:22px auto 8px;padding:0 20px') : '') + emLink + PRICE_NOTE;   /* r208 */
   const mainHtml = under && r.main.lastIndexOf('</main>') > 0 ? r.main.slice(0, r.main.lastIndexOf('</main>')) + under + r.main.slice(r.main.lastIndexOf('</main>')) : r.main + under;
-  const body = r.hero + notOperator('guide', true) + mainHtml + PLACES.clientScript(l, PLACE_CTX, packItems);
+  const body = r.hero + notOperator(true) + mainHtml + PLACES.clientScript(l, PLACE_CTX, packItems);
   const draft = !!l.draft;
   write(`${draft ? '_drafts/' : ''}locations/${l.id}/index.html`, shell({ activeNav: 'places', title, desc, canonical, jsonld, bodyHtml: body, image: ogImage, bodyClass: 'lg-page', noindex: draft }));
 };
@@ -2423,7 +2422,7 @@ LANDINGS.forEach(L => {
     </div>
   </section>
   <main>
-    ${notOperator('guide')}
+    ${notOperator()}
     ${miniTee(GUIDE_TEE[L.slug])}
     <div class="content">${withProductLink(paras(L.intro), L.productLink)}</div>
     ${L.pick.length ? `<h2>Our top picks</h2><div class="cards">${L.pick.map(locCard).join('')}</div>` : ''}
@@ -2437,6 +2436,7 @@ LANDINGS.forEach(L => {
     ${Array.isArray(L.related) && L.related.length ? `<section class="guide-sec"><h2>Related guides</h2><nav class="catnav" aria-label="Related guides">${L.related.map(r => `<a href="${r[0]}"><b>${esc(r[1])}</b><span>${esc(r[2] || '')}</span></a>`).join('')}</nav></section>` : ''}
     ${faqHtml}
     ${Array.isArray(L.sources) && L.sources.length ? `<section class="guide-sec guide-src"><h2>Sources</h2><ul>${L.sources.map(r => `<li><a href="${esc(r[1])}" target="_blank" rel="noopener nofollow">${esc(r[0])}</a></li>`).join('')}</ul></section>` : ''}
+    ${PRICE_NOTE}
     ${GUIDE_TEE[L.slug] ? teeFor(GUIDE_TEE[L.slug], L.h1, GUIDE_LEAD[L.slug]) : GUIDE_PIECE[L.slug] ? require('./preorder-page.js').pieceBlock(GUIDE_PIECE[L.slug][0], GUIDE_PIECE[L.slug][1]) + coastGrid(GUIDE_PIECE[L.slug][0]) : (GUIDE_ASK[L.slug] ? askBlock(GUIDE_ASK[L.slug], 'Coast') + collectionBlock(null) : collectionBlock(null))}
     ${guideBar(GUIDE_TEE[L.slug] ? PRODUCT_BY_PLACE[GUIDE_TEE[L.slug]] : null)}
     ${newsletterBlock()}
@@ -3001,6 +3001,7 @@ body.tote-page main{max-width:1180px}
         <div class="tt-ship">
           <div><b>Next working day, all seven emirates</b>Order by 2 pm UAE time. Free on orders over AED 100, AED 15 below that.</div>
           <div><b>30-day returns</b>Free UAE returns and size exchanges within 30 days, unworn with tags on.</div>
+        <div><b>AED 30 credit</b>For your next order.</div>
         </div>
         <ul class="tt-specs">
           <li><b>Natural canvas</b> &mdash; undyed, so it wears in rather than out.</li>
@@ -3185,13 +3186,14 @@ body.tote-page main{max-width:1180px}
     </div>
   </section>
   <main>
-    ${notOperator('guide')}
+    ${notOperator()}
     <div class="content"><p>This is the map behind the brand: every desert, dune field, wadi, mountain trail and beach we have explored across the UAE. Each place has its own guide: how to get there, when to go, what it costs, the real risks, and a packing list matched to the trip, with the sources for every fact.</p></div>
     ${PLACES.hubExplorer(locations, { tees: Object.assign(Object.fromEntries(Object.entries(PRODUCT_BY_PLACE).filter(([, p]) => p.fit === 'regular').map(([k, p]) => [k, { name: String(p.name || '').replace(/\s+[—-]\s+Regular$/, ''), url: '/products/' + p.id + '/' }])),
       Object.fromEntries(require('./preorder-page.js').products().filter(p => p.place && !p.own && require('./preorder-page.js').primary(p)).map(p => [p.place[1], { name: p.name.replace(/&amp;/g, '&'), url: '/products/' + p.handle + '/' }]))), hikes: fs.readdirSync(path.join(ROOT, 'content/hikes')).filter(f => f.endsWith('.json')).map(f => JSON.parse(fs.readFileSync(path.join(ROOT, 'content/hikes', f), 'utf8'))).map(h => ({ slug: h.slug, name: h.name, grade: h.grade, lat: h.trailhead.lat, lng: h.trailhead.lng })) })}
     ${secs}
     ${restHtml}
     <section class="guide-sec" id="guides"><h2>Guides that pull these places together</h2><nav class="catnav" aria-label="Guides">${FG.GUIDES.filter(g => g[0] !== '/places/' && g[0] !== '/what-to-wear-desert-safari/').map(g => `<a href="${g[0]}"><b>${esc(g[1])}</b><span>${esc((LANDINGS.find(L => '/' + L.slug + '/' === g[0]) || {}).desc ? (LANDINGS.find(L => '/' + L.slug + '/' === g[0]).pick || []).length + ' places' : '')}</span></a>`).join('')}</nav></section>
+    ${PRICE_NOTE}
     ${shopBlock(null)}
     <p class="back" style="margin-top:26px"><a href="/">&larr; Back to Sahra &amp; Beyond</a></p>
   </main>${PLACES.hubScript()}`;
@@ -4429,6 +4431,28 @@ html[dir="rtl"] body .sx-q input{padding:0 40px 0 14px}
 .sx-sort{flex:0 1 auto;display:flex;align-items:center;gap:6px;font:400 14px/1 Archivo,SB Fallback,system-ui,sans-serif;color:#444F52}
 html body .sx-sort select{min-height:44px;margin:0;padding:0 30px 0 12px;border:1px solid rgba(17,26,31,.3);border-radius:0;background:#E9ECE6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%232A2016' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 12px center;color:#111A1F;font:500 14.5px/1 Archivo,SB Fallback,system-ui,sans-serif;-webkit-appearance:none;appearance:none}
 html[dir="rtl"] body .sx-sort select{padding:0 12px 0 30px;background-position:left 12px center}
+/* r218 (30 Dec 2026, Faheem): on a phone search, sort and "Find your size" share one row. Search is an icon that opens wide when
+   tapped (the size link steps aside, so the products never jump) and stays open while it holds words. Where the row does not fit
+   (under 350px), search has its own row. */
+@media(max-width:599px){
+  .sx-main{padding-top:10px}
+  .sx-chips{padding-block:8px}
+  .sx-tools{margin-bottom:10px}
+  html body .sx-sf{justify-content:center;min-width:0;padding:0 10px;font-size:14px!important;letter-spacing:0!important;text-transform:none!important;white-space:nowrap}
+  .sx-sort{flex:1 1 0;min-width:0}
+  html body .sx-sort select{width:100%;min-width:0;padding-inline:10px 26px;font-size:14px;text-overflow:ellipsis}
+}
+@media(max-width:349px){.sx-q{flex:1 0 100%}}
+@media(min-width:350px) and (max-width:599px){
+  .sx-tools{flex-wrap:nowrap}
+  .sx-q{flex:0 0 44px;cursor:pointer}
+  html body .sx-q:not(:focus-within):not(.on) input{padding:0;color:transparent;cursor:pointer}
+  .sx-q:not(:focus-within):not(.on) input::placeholder{color:transparent}
+  .sx-q:not(:focus-within):not(.on) svg{inset-inline-start:13.5px}
+  .sx-q:is(:focus-within,.on){flex:1 1 200px}
+  .sx-q:is(:focus-within,.on)~.sx-sf{display:none}
+  .sx-q:is(:focus-within,.on)~.sx-sort{flex:0 0 104px}
+}
 .sx-main .nb{margin:0;padding:0;max-width:none}
 .sx-main .pcards.nb-pc{margin:0}
 .sg-i{display:contents}
@@ -4464,7 +4488,7 @@ function apply(){items.forEach(function(e){e.classList.toggle('sg-off',!(ok(e,cu
 if(tile)tile.style.display=(cur!=='all'||(qIn&&qIn.value.trim()))?'none':'';if(none){var q=qIn&&qIn.value.trim();none.textContent=q?(AR?'لا توجد قطعة تطابق هذا البحث.':'Nothing matches that search. Try a place, a colour or a piece.'):noneBase;}count();}
 function resort(){var v=sortSel?sortSel.value:'';var arr=items.slice().sort(function(a,b){if(!v)return a.__o-b.__o;var d=(+(a.getAttribute('data-aed')||0))-(+(b.getAttribute('data-aed')||0));return (v==='price-desc'?-d:d)||a.__o-b.__o;});
 arr.forEach(function(e){grid.appendChild(e);});if(tile){var at=arr[6];if(at)grid.insertBefore(tile,at);else grid.appendChild(tile);}}
-if(qIn)qIn.addEventListener('input',function(){apply();});
+if(qIn)qIn.addEventListener('input',function(){qIn.parentNode.classList.toggle('on',!!qIn.value);apply();});
 if(sortSel)sortSel.addEventListener('change',function(){resort();});
 /* the top of the list (the discount row included) under the header and the chips */
 function goGrid(){requestAnimationFrame(function(){scrollTo(0,Math.max(0,Math.round(main.getBoundingClientRect().top+scrollY-bar.offsetHeight-hh())));});}

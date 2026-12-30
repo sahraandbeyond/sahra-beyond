@@ -225,7 +225,8 @@ function fromFounding(p, all) {
     place: p.placeSlug ? [p.placeName, p.placeEmirate === 'RAK' ? 'Ras Al Khaimah' : p.placeEmirate, `/locations/${p.placeSlug}/`] : null,
     face: D.face, views, notes: (NOTES[key] || []).map(n => ({ x: n[0], y: n[1], t: n[2] })), spec,
     pair: tee, gift: true, chart: '#fit', chartNote: tee ? null : 'The polo is graded to the Regular tee chart.',
-    model: mi ? `Model wears ${mi[1]}` : '', kit: false, oneSize: false
+    model: mi ? `Model wears ${mi[1]}` : '', kit: false, oneSize: false,
+    wornSizes: [...String(p.modelInfo || '').matchAll(/\bwears? (S|M|L|XL)\b/g)].map(m => m[1])
   };
 }
 function fromPreorder(p) {
@@ -264,7 +265,7 @@ function fromPreorder(p) {
     gift: !p.noTote && !/^sahra-trail-(tee|2-in-1-short|kit)$/.test(p.handle), trailBag: /^sahra-trail-(tee|2-in-1-short|kit)$/.test(p.handle),   /* 21 Nov 2026: Trail pieces earn the bag, not the tote */   /* 20 Nov 2026: the Trailhead Bag free with any Trail piece */
     chart: p.line === 'sahel' ? '#size-chart' : null,   /* 18 Nov 2026: the Sahel Polo has the Sahel Regular tee chart */
     chartNote: null, model: '', kit: !!p.kit, oneSize: !!p.oneSize,
-    onModel: OM,
+    onModel: OM, wornSizes: OM ? OM.photos.filter(x => !x.worn).map(x => x.size) : [],
     loop: loopFor(p)
   };
 }
@@ -451,11 +452,16 @@ function snapOut(handle, g, z) {
 function allOut(handle) { const st = STOCK[handle]; return !!st && Object.keys(st).length > 0 && Object.keys(st).every(k => !st[k]); }
 /* a small standing figure, the size finder's mark (27 Nov 2026) */
 const SF_GLYPH = '<svg viewBox="0 0 16 22" width="14" height="19" focusable="false"><circle cx="8" cy="3.2" r="2.6" fill="currentColor"/><path d="M4.2 7.4h7.6l1.3 6.3-1.6.4-1.1-4.3v11.6H8.9l-.9-6.6-.9 6.6H5.6V9.8l-1.1 4.3-1.6-.4z" fill="currentColor"/></svg>';
-/* r198 (18 Dec 2026, claude/HANDOFF-Website-gift-card-18-Dec-2026.md): one quiet line under Add to bag for UAE visitors.
-   28 Dec 2026 (Faheem): it stays after New Year. Only orders marked as a gift get a card. */
-function giftCardLine(s) {
-  if (PAUSED[s.handle] || allOut(s.handle)) return '';
-  return `<p class="ss-gcard sb-ship-uae">Gift? Tick \u201cThis is a gift\u201d in your bag and we add a card with your message.</p>`;
+/* r218 (30 Dec 2026, Faheem): what sits between the sizes and Add to bag. The size the model wears (only photos of this very
+   fit count; Arabic says العارضة where the lead photos show a woman), the free size exchange for UAE visitors, and, when some
+   sizes are sold out, a link to the "Tell me when it's back" form. The page script keeps the link in step with live stock. */
+const SIZES = ['S', 'M', 'L', 'XL'], andList = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+const WOMAN = /^(khor-fakkan-bay|al-hamra-pearl-diver|al-aqah-reef|shams)-tee|^(barr-and-bahr|ras-al-khor)-hoodie/;
+function underSizes(s) {
+  if (s.oneSize || PAUSED[s.handle]) return '';
+  const w = SIZES.filter(z => (s.wornSizes || []).includes(z)), out = s.kit ? [] : SIZES.filter(z => snapOut(s.handle, 'size', z));
+  const model = w.length ? `<span data-ar-rule="mw|${w.join(',')}|${WOMAN.test(s.handle) ? 'f' : 'm'}">${w.length > 1 ? 'Models wear' : 'Model wears'} ${andList(w)}</span>` : '';
+  return `<div class="ssb-un"><p class="ssb-mw${w.length ? '' : ' sb-ship-uae'}">${model}<span class="sb-ship-uae">${w.length ? ' \u00b7 ' : ''}Free size exchange in the UAE</span></p>${s.kit ? '' : `<p class="ssb-so"${out.length && out.length < SIZES.length ? '' : ' hidden'}><button type="button" class="ssb-so-go" data-ar-rule="so|${out.join(',')}">${out.length ? `<span>${andList(out)} ${out.length > 1 ? 'are' : 'is'} sold out.</span> <b>Tell me when it\u2019s back</b>` : ''}</button></p>`}</div>`;
 }
 function sheet(s) {
   const btn = (z, g) => snapOut(s.handle, g, z) ? `<button type="button" data-size="${z}" aria-pressed="false" class="is-out" aria-disabled="true" aria-label="${z}, sold out">${z}</button>` : `<button type="button" data-size="${z}" aria-pressed="false">${z}</button>`;
@@ -465,8 +471,8 @@ function sheet(s) {
       ${/* 27 Nov 2026 (size finder placement panel; Faheem chose A + B): the size finder is a button right above the sizes in the
          card, and a pill beside "Size chart" in the bar at the bottom, so it is on the first screen; after first use both read
          "Your size" (assets/sahra-sizefinder.js yours()) */''}${chartOn(s) ? `<a class="ssb-sf" href="#size-finder" data-sf-entry="card"><span class="ssb-sf-i" aria-hidden="true">${SF_GLYPH}</span><span class="ssb-sf-t"><span class="ssb-sf-a">Not sure of your size? <b>Find your size</b></span><small class="ssb-sf-s">From your height and weight</small></span><span class="ssb-sf-c" aria-hidden="true">&rsaquo;</span></a>
-      <div class="ssb-r0"><a class="ssb-sfp" href="#size-finder" data-sf-entry="bar"><span class="ssb-sf-i" aria-hidden="true">${SF_GLYPH}</span><span class="ssb-sfp-t">Find your size</span></a><button type="button" class="ssb-chl" data-chart-open="link" aria-haspopup="dialog" aria-controls="ssChs"><i aria-hidden="true"></i>Size chart</button><span class="ssb-ex sb-ship-uae">Free size exchange</span></div>` : ''}
-      <div class="ssb-r1">${sizes}<button type="button" class="ssb-add" id="ssAdd"${PAUSED[s.handle] ? ' disabled' : ''}>${PAUSED[s.handle] ? 'Back soon' : 'Add to bag'}</button></div>${PAUSED[s.handle] ? `
+      <div class="ssb-r0"><a class="ssb-sfp" href="#size-finder" data-sf-entry="bar"><span class="ssb-sf-i" aria-hidden="true">${SF_GLYPH}</span><span class="ssb-sfp-t">Find your size</span></a><button type="button" class="ssb-chl" data-chart-open="link" aria-haspopup="dialog" aria-controls="ssChs"><i aria-hidden="true"></i>Size chart</button>${s.fit && !fitSwitch(s, 'ss-fits') ? `<span class="ssb-fitn">${fitShown(s, s.fit)} fit</span>` : ''}</div>` : ''}
+      <div class="ssb-r1">${sizes}${underSizes(s)}<button type="button" class="ssb-add" id="ssAdd"${PAUSED[s.handle] ? ' disabled' : ''}>${PAUSED[s.handle] ? 'Back soon' : 'Add to bag'}</button></div>${PAUSED[s.handle] ? `
       <p class="ssb-paused">${pausedNote(s)}</p>` : ''}
       <div class="ssb-r2"><p class="ssb-meta"><span class="ssb-l1"><span class="ssb-p">${priceSpan(s)}</span><span class="ssb-tb sb-ship-uae sb-aed-only"> · 4 × ${quarter(s.price)} with <img class="sb-tlogo" src="/assets/tabby-badge.svg" alt="Tabby" width="41" height="16" decoding="async"></span></span><span class="ssb-dl"><span class="sb-ship-uae">Free delivery over AED 100</span><span class="sb-ship-gcc">GCC delivery 3–5 days</span><span class="sb-ship-intl">Worldwide delivery</span> · 30-day returns</span></p>${fitSwitch(s, 'ssb-fit')}</div>
       <p class="ssb-msg" id="ssMsg" role="status" aria-live="polite"></p>
@@ -507,14 +513,12 @@ function promise(s) {
   /* 2 Dec 2026 (product page panel; Faheem chose "Tidy the block under sizes"): the UAE promise was one four-line paragraph,
      read as a grey block in a 13-second visit. It is now three short lines, each with its tick; the third names the free gift
      and the gift message the bag already offers. */
-  /* r190 (9 Dec 2026, Faheem: "shouldn't we have something on our site saying tote and store credit come free to keep people
-     from being surprised"; chose the product page, the add-to-bag peek, the listing pages and renamed checkout lines, and
-     "Every order comes with"): the last ticked line of the promise, for every market, naming the free tote (or the Trailhead Bag on
-     Sahra Trail) and the next-order credit the bag and checkout add as FREE lines. The UAE third line keeps the gift message. */
-  const gift = s.trailBag ? 'a free <a href="/products/trailhead-bag/">Trailhead Bag</a> and ' : s.gift ? 'a free <a href="/tote/">Sahra Tote</a> and ' : '';
-  /* r197 (17 Dec 2026, UX panel; Faheem chose "Product page offer lines"): one line for everything that comes with the order, the pair price included */
-  const freeLine = `<span class="ss-pl ss-free"><b>What comes with your order:</b> ${gift}AED 30 credit for your next order (AED 50 when you spend AED 359 or more), ${gift ? 'both ' : ''}shown in your bag as FREE.${s.pair ? '<span class="sb-aed-only"> Any two AED 199 tees: AED 359; each extra one AED 179.50.</span>' : ''}</span>`;
-  return `<p class="ss-promise1 ss-p3${allOut(s.handle) ? ' is-out' : ''}"><span class="sb-ship-uae"><span class="ss-pl"><span class="ss-instock">In stock. </span>Next working day to every emirate, Al Ain included, order by 2 pm</span><span class="ss-pl">Free delivery over AED 100 \u00b7 Free 30-day returns and size exchanges</span><span class="ss-pl">Gift message and hidden prices in the bag</span></span><span class="sb-ship-gcc"><span class="ss-instock">In stock. </span>GCC delivery in 3\u20135 working days, free over <span class="sb-thr" data-aed="229">AED 229</span> \u00b7 30-day returns</span><span class="sb-ship-intl"><span class="ss-instock">In stock. </span>Worldwide delivery in 7\u201314 working days \u00b7 30-day returns</span>${allOut(s.handle) ? '' : freeLine}</p>`;
+  /* r218 (30 Dec 2026, Faheem; replaces the longer r190 / r197 lines): three ticks for the UAE, one more on tees in the pair offer.
+     Every market sees the free bag and the credit. The AED 50 credit, the pair details, Al Ain and gift cards are in the
+     "Delivery, returns and exchanges" section (delivery-block.js). */
+  const gift = s.trailBag ? 'Free <a href="/products/trailhead-bag/">Trailhead Bag</a> and ' : s.gift ? 'Free <a href="/tote/">Sahra Tote</a> and ' : '', out = allOut(s.handle);
+  const free = `<span class="ss-pl ss-free">${gift}AED 30 credit for your next order</span>${s.pair ? '<span class="ss-pl ss-pair2 sb-aed-only">Any 2 tees for AED 359</span>' : ''}`;
+  return `<p class="ss-promise1 ss-p3${out ? ' is-out' : ''}"><span class="sb-ship-uae"><span class="ss-pl"><span class="ss-instock">In stock. </span>Next working day in the UAE, order by 2 pm</span><span class="ss-pl">Free delivery over AED 100 \u00b7 free 30-day returns</span></span><span class="sb-ship-gcc"><span class="ss-instock">In stock. </span>GCC delivery in 3\u20135 working days, free over <span class="sb-thr" data-aed="229">AED 229</span> \u00b7 30-day returns</span><span class="sb-ship-intl"><span class="ss-instock">In stock. </span>Worldwide delivery in 7\u201314 working days \u00b7 30-day returns</span>${out ? '' : free}</p>`;
 }
 function top(s, o = {}) {
   const altBase = s.name.replace(/&amp;/g, '&') + (s.colour ? ` in ${s.colour}` : '');
@@ -541,7 +545,7 @@ function top(s, o = {}) {
       ${fitSwitch(s, 'ss-fits')}
     </div>
     <div class="ss-body">
-      ${sheet(s)}${giftCardLine(s)}
+      ${sheet(s)}
       ${o.help || ''}
       ${/* 27 Nov 2026 (Faheem, placement panel: "Move it below the buy card"): the size finder leads; WhatsApp is the fallback */''}${waLine(s, o.h1)}
       ${/* 14 Nov 2026 (Faheem, after the r139 scorecard: "Line under price only"): Tabby shows once, as the line under the price; the widget box is gone */''}

@@ -111,11 +111,6 @@ const fs = require('fs'), path = require('path');
 let OPEN = {}; try { OPEN = JSON.parse(fs.readFileSync(path.join(__dirname, 'content', 'openers.json'), 'utf8')); delete OPEN._; } catch (e) {}
 const HOUSE_CSS = `<style>
 .ho{position:relative;display:block;overflow:hidden;background:#111A1F;color:#E9ECE6;height:min(104vw,460px)}
-/* 17 Nov 2026 (blocker audit, Faheem: "Shop: products on screen 1"): on a phone the /shop/ opener is a band, not a full
-   screen, so the chips and the first row of products show without scrolling */
-/* r210 (Faheem, 29 Dec 2026): the line under the H1 shows here too; the band is at least as tall as before and grows only by the words */
-@media(max-width:599px){html body .ho[data-ho="shop"]{height:auto;min-height:min(58vw,250px)}html body .ho[data-ho="shop"] .ho-t{position:relative;padding-bottom:16px}html body .ho[data-ho="shop"] .ho-d{display:block;margin-top:8px;font-size:15px;line-height:1.45;text-shadow:0 1px 10px rgba(17,26,31,.8)}
-html body .ho[data-ho="shop"]::after{background:linear-gradient(to bottom,rgba(17,26,31,.72) 0,rgba(17,26,31,.56) 60%,rgba(17,26,31,.6) 100%)}}
 .ho picture{position:absolute;inset:0;display:block}
 .ho img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:var(--ho-m,50% 30%)}
 .ho::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgba(17,26,31,.86) 0,rgba(17,26,31,.7) 22%,rgba(17,26,31,.48) 38%,rgba(17,26,31,.16) 50%,rgba(17,26,31,0) 60%)}
@@ -153,7 +148,27 @@ html body .ho .ho-c a:hover{text-decoration:underline}
   html body .ho .ho-c a{color:rgba(255,255,255,.82)}
   html body .ho .ho-c a:hover{color:#FFFFFF}
 }
+/* r218 (30 Dec 2026, Faheem; replaces the 10 Nov photo opener on phones): a page with a product grid opens with its H1 on the
+   plain ground, about 20px, and the products straight after it. The intro text, the /shop/ line, the tote and credit strip
+   and the gift card box go below the grid (LOW_JS). They stay hidden until moved, so nothing jumps. */
+@media(max-width:599px){
+  html body .ho.ho-p{height:auto;min-height:0;overflow:visible;background:none;color:#111A1F}
+  html body .ho.ho-p picture,html body .ho.ho-p::after,html body .ho.ho-p .ho-k,html body .ho.ho-p .ho-d{display:none}
+  html body .ho.ho-p .ho-t{position:static;padding:14px 16px 10px}
+  html body .ho.ho-p h1{max-width:none;font-size:20px!important;line-height:1.25!important;color:#111A1F;text-shadow:none}
+  .ho-p~.ho-u:not(.is-low),.ho-p~.ho-free:not(.is-low),.ho-p~main .gcard:not(.is-low){display:none}
+  .ho-d.is-low{margin:0;padding:18px 16px;font:500 17px/1.6 Archivo,SB Fallback,system-ui,sans-serif;color:#111A1F}
+  .sx-main .is-low:not(.ho-free){padding-inline:0}
+  .ho-free.is-low{margin:14px 0;border:0}
+}
 </style>`;
+/* phones: the opener's texts move to just below the first product grid, and back if the screen grows past 599px */
+const LOW_JS = `<noscript><style>.ho-p~.ho-u,.ho-p~.ho-free,.ho-p~main .gcard{display:block!important}</style></noscript><script>(function(){var q=window.matchMedia&&matchMedia('(max-width:599px)');if(!q)return;var L;
+function go(){if(!L)L=[].map.call(document.querySelectorAll('.ho[data-ho="shop"] .ho-d,.ho-p~.ho-u,.ho-p~.ho-free,.ho-p~main .gcard'),function(e){var c=document.createComment('');e.parentNode.insertBefore(c,e);return[e,c]});
+var g=document.querySelector('main .pcards'),at=g&&(g.closest('.nb')||g);
+L.forEach(function(x){var on=q.matches&&at;x[0].classList.toggle('is-low',!!on);if(on){at.parentNode.insertBefore(x[0],at.nextSibling);at=x[0]}else x[1].parentNode.insertBefore(x[0],x[1])})}
+document.addEventListener('DOMContentLoaded',go);if(q.addEventListener)q.addEventListener('change',function(){if(document.readyState!=='loading')go()})})()</script>`;
+const NO_IMG = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
 const escA = s => String(s).replace(/&(?![a-z]+;|#\d+;)/gi, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 /* r190 (9 Dec 2026, Faheem: "shouldn't we have something on our site saying tote and store credit come free to keep people
    from being surprised"; chose the listing pages among others): one slim line under every listing opener. Sahra Trail
@@ -166,16 +181,17 @@ function freeStrip(slug) {
 }
 /* the opener for one page: h1 is HTML, line and crumbs are optional HTML */
 /* kickerHtml: a kicker with markup of its own (the Two Ridges range mark beside "Sahra Trail") */
+/* photo: true keeps the photo opener on phones, for a page with no product grid (/corporate-gifts/, /custom-t-shirts/) */
 /* after: HTML under the line; free: false leaves out the free-tote strip (r206, /corporate-gifts/) */
-function house(slug, { h1, line = '', crumbs = '', id = 'hoH', kickerHtml = '', after = '', under = '', free = true }) {
+function house(slug, { h1, line = '', crumbs = '', id = 'hoH', kickerHtml = '', after = '', under = '', free = true, photo = false }) {
   const o = OPEN[slug]; if (!o) return '';
   const k = key(slug);
   return `${HOUSE_CSS}
-  <section class="ho${o.words === 'top' ? ' ho-top' : ''}" aria-labelledby="${id}" data-ho="${slug}" style="--ho-m:${o.mpos || '50% 30%'};--ho-d:${o.dpos || '50% 40%'}">
-    <picture><source media="(max-width:599px)" srcset="/assets/open/${k}-m-780.webp" width="780" height="936"><img src="/assets/open/${k}-720.webp" srcset="/assets/open/${k}-720.webp 720w, /assets/open/${k}-1076.webp 1076w" sizes="(min-width:600px) 62vw, 100vw" width="1076" height="1345" alt="${escA(o.alt)}" fetchpriority="high" decoding="async"></picture>
+  <section class="ho${photo ? '' : ' ho-p'}${o.words === 'top' ? ' ho-top' : ''}" aria-labelledby="${id}" data-ho="${slug}" style="--ho-m:${o.mpos || '50% 30%'};--ho-d:${o.dpos || '50% 40%'}">
+    <picture><source media="(max-width:599px)" srcset="${photo ? `/assets/open/${k}-m-780.webp` : NO_IMG}" width="780" height="936"><img src="/assets/open/${k}-720.webp" srcset="/assets/open/${k}-720.webp 720w, /assets/open/${k}-1076.webp 1076w" sizes="(min-width:600px) 62vw, 100vw" width="1076" height="1345" alt="${escA(o.alt)}" fetchpriority="high" decoding="async"></picture>
     <div class="ho-t">${crumbs ? `<nav class="ho-c" aria-label="Breadcrumb">${crumbs}</nav>` : ''}<p class="ho-k">${kickerHtml || escA(o.kicker)}</p><h1 id="${id}">${h1}</h1>${line ? `<p class="ho-d">${line}</p>` : ''}${after}</div>
   </section>
-  ${under}${free ? freeStrip(slug) : ''}`;
+  ${under}${free ? freeStrip(slug) : ''}${photo ? '' : LOW_JS}`;
 }
 /* a listing page built with the old .loc-hero block: lift its breadcrumb, title and line into the house opener */
 function applyHouse(slug, bodyHtml) {
@@ -189,5 +205,8 @@ function applyHouse(slug, bodyHtml) {
   return bodyHtml.replace(sec, () => house(slug, { under: u ? u[1] : '', h1: /</.test(h1) ? h1 : h1.replace(/\bT-Shirts\b/g, '<span style="white-space:nowrap">T-Shirts</span>'), line, crumbs }));
 }
 const applyOld = apply;
-module.exports = { HERO, OPEN, apply: (slug, bodyHtml) => OPEN[slug] ? applyHouse(slug, bodyHtml) : applyOld(slug, bodyHtml), house, key };
+/* r218: with no photo above them on phones, the first two product photos are the first thing to paint, so they do not wait */
+const eager = h => { const i = /class="ho ho-p/.test(h) ? h.indexOf('class="pcards') : -1; if (i < 0) return h; let n = 0;
+  return h.slice(0, i) + h.slice(i).replace(/<article class="pcard[\s\S]*?<\/article>/g, a => n++ < 2 ? a.replace('loading="lazy"', 'loading="eager" fetchpriority="high"') : a); };
+module.exports = { eager, HERO, OPEN, apply: (slug, bodyHtml) => OPEN[slug] ? applyHouse(slug, bodyHtml) : applyOld(slug, bodyHtml), house, key };
 

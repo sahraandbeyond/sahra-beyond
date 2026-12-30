@@ -58,7 +58,7 @@ function page({ SITE, esc, HEROES, houseGrid, founding, hoodie, inStock, notOper
     ${sec('Outfits for children', 'The same idea with one more layer: soft trousers, a long-sleeved top, a hat that stays on and closed shoes. Pack a full change of clothes, because the sand gets everywhere.')}
     <figure class="sw-two">${img('emptyquarter-model-sunset', 'Model wearing the Empty Quarter tee on the dunes at sunset, back view', 1234, 1275)}${img('alquaa-model-front', 'Model wearing the Al Quaa Galaxy tee on the dunes at sunset, front view', 1067, 1600)}</figure>
     ${grid ? `<h2>From our range</h2>${grid}` : ''}
-    ${notOperator('safari')}
+    ${notOperator()}
     ${sec('Winter evenings (November to March)', 'Dinner at a camp usually means sitting outside after dark. Keep a hoodie within reach and put it on before you feel cold. Long trousers and socks help too.', `<figure class="sw-one"><img src="/assets/preorder/ph-lfal-07-worn-back-720.webp" srcset="/assets/preorder/ph-lfal-07-worn-back-480.webp 480w, /assets/preorder/ph-lfal-07-worn-back-720.webp 720w" sizes="(min-width:460px) 420px, 100vw" alt="Model wearing the Liwa Falcon Hoodie on the dunes at sunset, seen from behind with the hood up" width="720" height="900" loading="lazy" decoding="async"></figure>`)}
     ${sec('Summer', 'Wear the lightest, loosest clothes you have, with a hat and sunglasses. Go late in the day, stay in the shade when you can and drink water before you feel thirsty.')}
     ${sec('Shoes', 'Closed shoes you can shake the sand out of: old trainers or light boots. Sandals let the sand in, and it can be hot during the day. Bring socks for the evening.')}

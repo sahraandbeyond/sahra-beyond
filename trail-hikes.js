@@ -45,7 +45,7 @@ const NOTICE = {
 };
 
 module.exports = function buildTrailHikes({ shell, write, SITE, esc, root, notOperator }) {
-  const NOTOP = notOperator ? notOperator('hike') : '';
+  const NOTOP = notOperator ? notOperator() : '';
   const dir = path.join(root, 'content', 'hikes');
   const H = ORDER.map((slug, i) => {
     const d = JSON.parse(fs.readFileSync(path.join(dir, slug + '.json'), 'utf8'));

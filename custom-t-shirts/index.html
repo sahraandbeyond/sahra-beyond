@@ -1407,7 +1407,7 @@ body.dark-bg a:focus-visible,body.dark-bg button:focus-visible{outline-color:#CF
    reads (card place labels, fit measurements, delivery lines, payment marks, tags) goes to 13px and the darker #444F52
    (7.9:1 on Salt Flat). Wrapper classes that sit inside bigger text take max(13px, 1em) so they never shrink it. The
    logo lockup and photo credits keep their own sizes. */
-html body .pcard-place,html body .ss-fitm,html body .lg-gk,html body .lg-near,html body .lg-gs,html body .ss-eb,html body .ss-eb a,html body .ss-eb span,html body .ss-k,html body .ss-next-t small,html body .p7-e,html body .new-b,html body .cyc-worn,html body .foot-pay,html body .links .foot-pay,html body .ig-eyebrow,html body .ssb-ex,html body .po-tabby-fine,html body .lg-slide span,html body .pack-grp-title,html body .pk-qty,html body .minitee-eye,html body .spb-k,html body .rv-src,html body .rv-src a,html body .foot-tag,html body .foot-notop{font-size:13px!important}
+html body .pcard-place,html body .ss-fitm,html body .lg-gk,html body .lg-near,html body .lg-gs,html body .ss-eb,html body .ss-eb a,html body .ss-eb span,html body .ss-k,html body .ss-next-t small,html body .p7-e,html body .new-b,html body .cyc-worn,html body .foot-pay,html body .links .foot-pay,html body .ig-eyebrow,html body .po-tabby-fine,html body .lg-slide span,html body .pack-grp-title,html body .pk-qty,html body .minitee-eye,html body .spb-k,html body .rv-src,html body .rv-src a,html body .foot-tag,html body .foot-notop{font-size:13px!important}
 html body .sb-ship-uae,html body .sb-ship-gcc,html body .sb-ship-intl,html body .sb-curhint,html body .st02{font-size:max(13px,1em)!important}
 html body .pcard-place,html body .ss-fitm,html body .lg-gk,html body .lg-near,html body .lg-gs,html body .lg-slide span,html body .ssz caption{color:#444F52}
 html body .ssz small{font-size:13px;color:#444F52}
@@ -1593,11 +1593,6 @@ html body.ls-page main .cg-first{margin:18px auto 0;font:500 var(--h-lead)/1.6 A
 @media(max-width:599px){html body .ho[data-ho="custom-t-shirts"]{height:470px}}
 </style><style>
 .ho{position:relative;display:block;overflow:hidden;background:#111A1F;color:#E9ECE6;height:min(104vw,460px)}
-/* 17 Nov 2026 (blocker audit, Faheem: "Shop: products on screen 1"): on a phone the /shop/ opener is a band, not a full
-   screen, so the chips and the first row of products show without scrolling */
-/* r210 (Faheem, 29 Dec 2026): the line under the H1 shows here too; the band is at least as tall as before and grows only by the words */
-@media(max-width:599px){html body .ho[data-ho="shop"]{height:auto;min-height:min(58vw,250px)}html body .ho[data-ho="shop"] .ho-t{position:relative;padding-bottom:16px}html body .ho[data-ho="shop"] .ho-d{display:block;margin-top:8px;font-size:15px;line-height:1.45;text-shadow:0 1px 10px rgba(17,26,31,.8)}
-html body .ho[data-ho="shop"]::after{background:linear-gradient(to bottom,rgba(17,26,31,.72) 0,rgba(17,26,31,.56) 60%,rgba(17,26,31,.6) 100%)}}
 .ho picture{position:absolute;inset:0;display:block}
 .ho img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:var(--ho-m,50% 30%)}
 .ho::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgba(17,26,31,.86) 0,rgba(17,26,31,.7) 22%,rgba(17,26,31,.48) 38%,rgba(17,26,31,.16) 50%,rgba(17,26,31,0) 60%)}
@@ -1634,6 +1629,19 @@ html body .ho .ho-c a:hover{text-decoration:underline}
   html body .ho .ho-c{display:block;max-width:50%;color:rgba(255,255,255,.82);text-shadow:0 1px 10px rgba(17,26,31,.5)}
   html body .ho .ho-c a{color:rgba(255,255,255,.82)}
   html body .ho .ho-c a:hover{color:#FFFFFF}
+}
+/* r218 (30 Dec 2026, Faheem; replaces the 10 Nov photo opener on phones): a page with a product grid opens with its H1 on the
+   plain ground, about 20px, and the products straight after it. The intro text, the /shop/ line, the tote and credit strip
+   and the gift card box go below the grid (LOW_JS). They stay hidden until moved, so nothing jumps. */
+@media(max-width:599px){
+  html body .ho.ho-p{height:auto;min-height:0;overflow:visible;background:none;color:#111A1F}
+  html body .ho.ho-p picture,html body .ho.ho-p::after,html body .ho.ho-p .ho-k,html body .ho.ho-p .ho-d{display:none}
+  html body .ho.ho-p .ho-t{position:static;padding:14px 16px 10px}
+  html body .ho.ho-p h1{max-width:none;font-size:20px!important;line-height:1.25!important;color:#111A1F;text-shadow:none}
+  .ho-p~.ho-u:not(.is-low),.ho-p~.ho-free:not(.is-low),.ho-p~main .gcard:not(.is-low){display:none}
+  .ho-d.is-low{margin:0;padding:18px 16px;font:500 17px/1.6 Archivo,SB Fallback,system-ui,sans-serif;color:#111A1F}
+  .sx-main .is-low:not(.ho-free){padding-inline:0}
+  .ho-free.is-low{margin:14px 0;border:0}
 }
 </style>
   <section class="ho" aria-labelledby="hoH" data-ho="custom-t-shirts" style="--ho-m:50% 0;--ho-d:50% 10%">

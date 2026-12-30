@@ -114,7 +114,7 @@ function page({ SITE, esc, HEROES, founding, news, WA }) {
   ];
   const line = n => `<b>AED ${company(n)}</b> each from 10 pieces. Normal price AED ${n}.`;
   const card = (href, img, alt, h, use, rows) => `<a class="cg-card" href="${href}"><img src="/assets/preorder/${img}-720.webp" srcset="/assets/preorder/${img}-480.webp 480w, /assets/preorder/${img}-720.webp 720w" sizes="(min-width:700px) 350px, 100vw" width="720" height="900" alt="${esc(alt)}" loading="lazy" decoding="async"><span><h3>${h}</h3><span class="cg-p">${use}</span>${rows.map(r => `<span class="cg-p">${r}</span>`).join('')}</span></a>`;
-  const bodyHtml = `${CSS}${HEROES.house(SLUG, { h1: esc(T.h1), line: esc(T.lede), crumbs: `<a href="/">Home</a> &rsaquo; <span>${esc(T.h1)}</span>`, free: false,
+  const bodyHtml = `${CSS}${HEROES.house(SLUG, { h1: esc(T.h1), line: esc(T.lede), crumbs: `<a href="/">Home</a> &rsaquo; <span>${esc(T.h1)}</span>`, free: false, photo: true,
     after: `<div class="cg-btns"><a class="cg-b" href="#quote">Get a quote</a><a class="cg-b cg-o" href="${WA}" target="_blank" rel="noopener" data-track="company_quote_open">Message us on WhatsApp</a></div>` })}
   <main>
     <div class="cg cg-two">
@@ -172,7 +172,7 @@ function customPage({ SITE, esc, HEROES, WA }) {
     { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: C_FAQS.map(q => ({ '@type': 'Question', name: q[0], acceptedAnswer: { '@type': 'Answer', text: q[1] } })) }
   ];
   const card = (href, img, alt, h, use) => `<a class="cg-card" href="${href}"><img src="/assets/preorder/${img}-720.webp" srcset="/assets/preorder/${img}-480.webp 480w, /assets/preorder/${img}-720.webp 720w" sizes="(min-width:800px) 260px, 50vw" width="720" height="900" alt="${esc(alt)}" loading="lazy" decoding="async"><span><h3>${h}</h3><span class="cg-p">${use}</span></span></a>`;
-  const bodyHtml = `${CSS.split('data-ho="corporate-gifts"').join(`data-ho="${C.SLUG}"`)}${C_CSS}${HEROES.house(C.SLUG, { h1: esc(C.h1), crumbs: `<a href="/">Home</a> &rsaquo; <span>${esc(C.h1)}</span>`, free: false,
+  const bodyHtml = `${CSS.split('data-ho="corporate-gifts"').join(`data-ho="${C.SLUG}"`)}${C_CSS}${HEROES.house(C.SLUG, { h1: esc(C.h1), crumbs: `<a href="/">Home</a> &rsaquo; <span>${esc(C.h1)}</span>`, free: false, photo: true,
     after: `<div class="cg-btns"><a class="cg-b" href="#quote">Get a quote</a><a class="cg-b cg-o" href="${WA}" target="_blank" rel="noopener" data-track="company_quote_open">Message us on WhatsApp</a></div>` })}
   <main>
     <p class="cg-first">${esc(C.first)}</p>

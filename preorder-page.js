@@ -538,17 +538,14 @@ function productPage(p, all, SITE, stage) {
   const paused = !onSale(p);
   /* 10 Nov 2026 (site scorecard, behavioural review: the fit answer sat four screens below the size buttons): the size the
      model wears is said beside the size help, where every photo on the page is the same size */
-  const worn = S.onModel && (S.onModel.size || S.onModel.msize) ? `The model wears ${S.onModel.size || S.onModel.msize}. ` : '';   /* 30 Nov 2026: a row with photos borrowed from another fit still says the size, when every photo is the same size */
   /* 12 Nov 2026 (Size finder 2, Faheem: "On every product page"): the help line leads to the size finder, which opens as a sheet */
   const SFD = require('./sizefinder-data.js'), sf = paused ? '' : SFD.mount(SFD.forNewLine(p, SZ, TSZ), { handle: p.handle, color: p.colour });
   /* 27 Nov 2026 (size finder placement panel): the finder's way in is now the button above the sizes (specimen.js sheet()); this
      line keeps the model's size and the free exchange */
-  const find = '';
   /* 17 Nov 2026 (WhatsApp fit help, Faheem): the WhatsApp question now sits once, under the fit (specimen.js waLine), so the
      "Still unsure? Message us." links are gone from this line; it carries the free size exchange instead (UAE visitors only) */
-  const exch = `<span class="sb-ship-uae ss-exch"> Free size exchanges in the UAE.</span>`;
-  const glance = '';   /* r170 (29 Nov 2026, text panel, Faheem chose B): no example-people fit guide; the size finder answers it */
-  const help = p.oneSize || paused ? '' : SZ.keyFor(p) ? `${fitLine}<p class="ss-help">${find}${worn}${exch}</p>${glance}` : TSZ.keyFor(p) ? `<p class="ss-help">${find}Sahra Trail has its own sizes, separate from our tees.${exch}</p>` : `<p class="ss-help">No size chart for this piece yet.${exch}</p>`;
+  /* r218 (30 Dec 2026): the model's size and the free exchange moved up, right under the sizes (specimen.js sheet()) */
+  const help = p.oneSize || paused ? '' : SZ.keyFor(p) ? fitLine : TSZ.keyFor(p) ? `<p class="ss-help">Sahra Trail has its own sizes, separate from our tees.</p>` : `<p class="ss-help">No size chart for this piece yet.</p>`;
   const sup = (p.fitsList || []).find(f => f.fit === 'Super Oversized' && f.onSale), reg = (p.fitsList || []).find(f => f.fit === 'Regular' && f.onSale);
   const pausedChart = paused && p.line === 'sahel' && p.fit === 'Oversized'
     ? `<section class="po-size" id="size-chart"><h2>Size chart</h2><p class="po-ask">The Oversized chart will be published when the fit returns. Until then, see ${[sup ? `<a href="/products/${sup.handle}/#size-chart">Super Oversized</a>` : '', reg ? `<a href="/products/${reg.handle}/#size-chart">Relaxed</a>` : ''].filter(Boolean).join(' and ')}.</p><p class="po-small" style="margin-top:12px">Every chart: <a href="/size-guide/#sahel">the size guide &rarr;</a></p></section>` : '';
@@ -1295,7 +1292,8 @@ function fabricCareHtml(p) {
 const TABBY_FINE = '<p class="po-tabby-fine po-tabby-low sb-ship-uae">Pay Later (Short Term Credit) is provided by Tabby LLC. Terms and conditions apply. For more information or to contact us, visit tabby.ai.</p>';   /* 2 Dec 2026: Tabby's legal line, after the delivery details */
 const DELIVERY_HTML = `<details class="pdp-acc po-acc" id="delivery-g"><summary class="pdp-acc-h"><span>Delivery, returns and exchanges</span><i aria-hidden="true">+</i></summary><section class="po-dl">
   ${require('./delivery-block.js').CARDS}
-  <p class="po-small">${require('./delivery-block.js').FOOT} <a href="/policies.html#shipping">Full policy</a></p></section></details>`;
+  <p class="po-small">${require('./delivery-block.js').FOOT} <a href="/policies.html#shipping">Full policy</a></p>
+  ${require('./delivery-block.js').EXTRA('po-small')}</section></details>`;
 
 module.exports = function buildPreorder({ shell, write, SITE }) {
   const stage = stageNow();

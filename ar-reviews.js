@@ -87,6 +87,9 @@ const RULES = {
     if (!/class="rv-title"/.test(el.open) && !/[\u0600-\u06FF]/.test(el.inner) && !/class="rv-lang"/.test(el.inner)) return { open, inner: `<span class="rv-lang" dir="rtl" lang="ar">بالإنجليزية</span> ${el.inner}` };
     return { open };
   },
+  /* r218: the line under the sizes, "Model wears M" and "S is sold out. Tell me when it's back" (specimen.js underSizes) */
+  mw(a) { const z = a[0].split(','); return { inner: z.length > 1 ? `مقاسات العارضين: ${z.join(' و')}` : a[1] === 'f' ? `العارضة ترتدي ${z[0]}` : `العارض يرتدي ${z[0]}` }; },
+  so(a) { const z = a[0] ? a[0].split(',') : [], n = z.length; return { inner: !n ? '' : `<span>${n > 2 ? 'نفدت المقاسات' : n > 1 ? 'نفد المقاسان' : 'نفد المقاس'} ${z.join(' و')}.</span> <b>${n > 2 ? 'أخبروني عند توفرها' : n > 1 ? 'أخبروني عند توفرهما' : 'أخبروني عند توفره'}</b>` }; },
   /* product card: stars and "5.0 · 2 reviews" */
   'rv-card'(a, el) {
     return { inner: el.inner.replace(/(<span class="pcard-rv-n">)[^<]*(<\/span>)/, `$1${a[0]} · ${reviews(a[1])}$2`) };
