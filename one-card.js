@@ -28,4 +28,22 @@ function lineText(names) {
 }
 const line = names => `<span class="pcard-fits" data-ar-rule="fits|${names.join('|')}">${lineText(names)}</span>`;
 const data = (fits, s = stock()) => ` data-fits="${esc(JSON.stringify(fits.map(f => [f.handle, f.fit, f.chest ? f.chest[0] : 0, f.chest ? f.chest[1] : 0, f.img || '', f.wornIn || '', inStock(f.handle, s) ? 1 : 0])))}"`;
-module.exports = { pick, line, lineText, data, inStock, enough };
+/* r221 fixes: the order of /women/. Cards whose first photo shows a woman, then the flat photos, then those that show a man, each
+   group in the page's own order. Who is in a photo: "model": "female" on the piece's modelShots, else content/photo-people.json;
+   a photo in neither counts as flat, and homepage-test.js fails until it is marked. */
+const photo = src => path.basename(String(src || '')).replace(/\.\w+$/, '').replace(/-(480|720|1200)$/, '');
+let PEOPLE = null;
+function who(src) {
+  if (!PEOPLE) {
+    PEOPLE = JSON.parse(fs.readFileSync(path.join(__dirname, 'content', 'photo-people.json'), 'utf8'));
+    const dir = path.join(__dirname, 'content', 'products');
+    fs.readdirSync(dir).filter(f => /\.json$/.test(f)).forEach(f => (JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')).modelShots || []).forEach(m => { if (m.model === 'female') PEOPLE[photo(m.src)] = 'woman'; }));
+  }
+  return PEOPLE[photo(src)] || '';
+}
+const cardWho = html => who((/<img[^>]*? src="([^"]+)"/.exec(html) || [])[1]);
+function womenFirst(html) {
+  const cards = html.split(/(?=<article class="pcard[ "])/).filter(c => c.trim()), at = c => ({ woman: 0, man: 2 })[cardWho(c)] ?? 1;
+  return [0, 1, 2].map(g => cards.filter(c => at(c) === g).join('')).join('');
+}
+module.exports = { who, cardWho, womenFirst, pick, line, lineText, data, inStock, enough };

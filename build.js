@@ -3817,7 +3817,7 @@ var grid=document.querySelector('.nb-pc');if(!grid)return;[].forEach.call(grid.c
 var F=window.SBFit;if(F&&c.getAttribute('data-fits')){F.fits(c).forEach(function(f){hs.push(f[0]);});F.show(c,g==='teen'?['Oversized','Super Oversized']:'');}
 var ok=!re||hs.some(function(h){return re.test(h);});c.classList.toggle('gift-off',!ok);});
 try{if(window.track)track('gift_filter',{filter:g});}catch(x){}});})();</script>`;
-function houseGrid({ founding = [], news = [], pre = '', post = '', note = '', label = 'Products', fits = true, newFits = fits }) {
+function houseGrid({ founding = [], news = [], pre = '', post = '', note = '', label = 'Products', fits = true, newFits = fits, order = x => x }) {
   const PO = require('./preorder-page.js'), SALE = require('./sale.js');
   /* r221 (31 Dec 2026): one card per design (replaces 22 Nov: one card per fit); fits: false is a page about one fit */
   const one = founding.filter((p, i, a) => !fits || a.findIndex(x => (x.siblingOf || x.id) === (p.siblingOf || p.id)) === i);
@@ -3827,7 +3827,7 @@ function houseGrid({ founding = [], news = [], pre = '', post = '', note = '', l
   /* hg-sale: at least one piece here is in the 11.11 sale, so the Discount row will arrive; its place is held (house.js) */
   const cut = h => SALE.PRICES[h] && SALE.PRICES[h][1] < SALE.PRICES[h][0];
   const sale = SALE.on() && (founding.some(p => cut(p.id)) || news.some(p => cut(p.handle) || (p.fitsList || []).some(f => cut(f.handle))));
-  return `${PO.stageHead()}${PO.NB_CSS()}${PO.BIG_CSS()}<section class="nb hg${sale ? ' hg-sale' : ''}" aria-label="${esc(label)}"><div class="pcards nb-pc">${pre}${fHtml}${nHtml}${post}</div>${note ? `<p class="hg-note">${note}</p>` : ''}</section>`;
+  return `${PO.stageHead()}${PO.NB_CSS()}${PO.BIG_CSS()}<section class="nb hg${sale ? ' hg-sale' : ''}" aria-label="${esc(label)}"><div class="pcards nb-pc">${order(pre + fHtml + nHtml + post)}</div>${note ? `<p class="hg-note">${note}</p>` : ''}</section>`;
 }
 const HOUSE_SIZE_NOTE = 'Not sure of your size? <a href="/size-guide/">See the size guide</a>.';
 function catCards(list) {
@@ -4302,7 +4302,7 @@ COMMERCE.forEach(P => {
     title: 'Women\u2019s T-Shirts & Hoodies in the UAE | Sahra & Beyond',
     desc: 'Sahra & Beyond tees and hoodies for women: cotton tees drawn from real UAE places, cut unisex in Regular and Oversized fits, five hoodies and canvas bags. Designed in the UAE.',
     lede: 'Our tees and hoodies are cut unisex. Go by the chest measurement in the size guide.',
-    block: houseGrid({ founding: wFounding, news: ownAll.concat(wSahel), post: toteCard + bag.map(p => PO.designCards(p, false)).join(''), label: 'Women', note: PO.newLede() }),
+    block: houseGrid({ founding: wFounding, news: ownAll.concat(wSahel), post: toteCard + bag.map(p => PO.designCards(p, false)).join(''), label: 'Women', note: PO.newLede(), order: ONE.womenFirst }),   /* r221 fixes: women in the photo first, then flat photos, then men */
     body: sizeNote,
     items: fItems(wFounding).concat(nItems(ownAll), nItems(wSahel), [['The Sahra Tote', '/tote/']], nItems(bag)) });
   const under = PO.pickNew(p => p.price < 150, true);
