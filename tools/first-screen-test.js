@@ -43,6 +43,8 @@ server.listen(0, '127.0.0.1', async () => {
       const c = await b.newContext({ viewport: { width: 412, height: 700 }, isMobile: true, hasTouch: true });
       await c.route('**/*', r => r.request().url().startsWith(base) ? r.continue() : r.abort());
       const g = await c.newPage(); await g.goto(base + '/' + l + p); await g.evaluate(() => document.fonts.ready); await g.waitForTimeout(700); const cut = [];
+      /* r222: the phone's own Arabic font draws the language link; one a fifth wider than ours must not push the name out (it did on GitHub's machine) */
+      await g.evaluate(() => document.querySelectorAll('.sbl-m .sbl-short').forEach(e => { if (/[\u0600-\u06FF]/.test(e.textContent)) e.style.setProperty('font-size', '18px', 'important'); }));
       for (const w of [320, 341, 344, 359, 360, 375, 390, 400, 401, 403, 407, 408, 412, 414, 420, 427, 428, 430, 440, 480]) {
         await g.setViewportSize({ width: w, height: 700 }); await g.waitForTimeout(60);
         const x = await g.evaluate(() => { const L = document.querySelector('.logo,.brand'), a = L.getBoundingClientRect(); let seen = 0, bad = 0;
