@@ -75,6 +75,17 @@ jobs:
             echo "$SUBSTANTIVE changed line(s) in content/reviews."
           fi
 
+      # r222 (2 Jan 2027): since r213 (30 Dec 2026) prepush.js also runs tests in a real
+      # browser, and GitHub's machine does not come with Playwright. The same step as in
+      # stage-switch.yml: without it the gate below stops with "Cannot find module
+      # 'playwright'" and a new review never reaches the site.
+      - name: Install the browser the gate tests with
+        if: steps.check.outputs.changed == 'true'
+        run: |
+          npm install --global playwright@1.63.0
+          playwright install --with-deps chromium
+          echo "NODE_PATH=$(npm root --global)" >> "$GITHUB_ENV"
+
       - name: Rebuild the site from the new reviews
         if: steps.check.outputs.changed == 'true'
         run: node build.js

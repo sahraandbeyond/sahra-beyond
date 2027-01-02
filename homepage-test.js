@@ -1161,8 +1161,20 @@ console.log('\n\x1b[1mhomepage - the scroll journey\x1b[0m');
     }
     { const d = require('./ar-mirror.js')._test.loadDict(), Y = new Date().getFullYear(), K = y => '\u00a9 ' + y + ' Sahra &amp; Beyond \u00b7 \u27e61\u27e7Shop the tees';
       check('r222: the copyright line has its Arabic in every year, so a new year never stops the dated switch or the reviews job', [Y, Y + 1, Y + 2].every(y => String(d[K(y)] || '').indexOf('\u00a9 ' + y + ' ') === 0)); }
-    { const y = rd('.github/workflows/stage-switch.yml'), at = x => y.indexOf(x);
-      check('r222: the dated switch job installs the browser before the gate that needs it', at('playwright install --with-deps chromium') > 0 && at('NODE_PATH=') > 0 && at('playwright install --with-deps chromium') < at('run: node prepush.js')); }
+    /* every workflow that runs the gate, today's and any added later, installs the browser first and under the same condition */
+    { const dir = '.github/workflows', BR = 'playwright install --with-deps chromium', gate = fs.readdirSync(path.join(__dirname, dir)).filter(f => /\.ya?ml$/.test(f)).filter(f => /^\s*(- )?run:.*\bprepush\.js|^\s+node prepush\.js/m.test(rd(dir + '/' + f)));
+      const bad = gate.filter(f => { const st = rd(dir + '/' + f).replace(/^\s*#.*$/gm, '').split(/^      - /m).slice(1), at = st.findIndex(s => s.includes(BR) && s.includes('NODE_PATH=')), cond = s => (/^\s*if: (.*)$/m.exec(s) || [])[1] || '';
+        return !st.some(s => s.includes('prepush.js')) || st.some((s, i) => s.includes('prepush.js') && (at < 0 || at > i || (cond(st[at]) && cond(st[at]) !== cond(s)))); });
+      check('r222: every job that runs the tests before publishing installs the browser first: ' + gate.join(', '), gate.includes('stage-switch.yml') && gate.includes('sync-reviews.yml') && !bad.length, bad.join(' ')); }
+    /* the copyright year is written by the build on every page, so no page can keep an old one */
+    { const skip = new Set(['node_modules', '_backup', '.git', '_drafts', 'content', 'tools', 'uploads', 'assets']), by = {}, none = [];
+      const walk = d => fs.readdirSync(path.join(__dirname, d), { withFileTypes: true }).forEach(e => { const f = path.join(d, e.name); if (e.isDirectory()) { if (!skip.has(e.name)) walk(f); return; } if (!f.endsWith('.html')) return;
+        const h = rd(f), ys = [...h.matchAll(/(?:\u00a9|&copy;|&#169;)\s*(20\d\d)/g)].map(m => m[1]); ys.forEach(y => (by[y] = by[y] || new Set()).add(f)); if (!ys.length && /class="foot-copy"|<footer/.test(h)) none.push(f); });
+      walk('.');
+      const ys = Object.keys(by).sort((a, b) => by[b].size - by[a].size);
+      check('r222: every built page shows the same copyright year, EN and AR', ys.length === 1 && by[ys[0]].size > 250 && ['index.html', 'policies.html', 'products/sand-polo/index.html'].every(f => by[ys[0]].has(f) && by[ys[0]].has('ar/' + f)), ys.slice(1).map(y => y + ': ' + [...by[y]].slice(0, 5).join(' ')).join('; '));
+      check('r222: every page with a footer carries the copyright year', !none.length, none.slice(0, 5).join(' '));
+      check('r222: no build file has a copyright year typed in by hand', fs.readdirSync(__dirname).filter(f => f.endsWith('.js') && f !== 'homepage-test.js').every(f => !/(?:\u00a9|&copy;|\\u00a9) ?20\d\d/.test(rd(f).replace(/\/\*[\s\S]*?\*\//g, '')))); }
     /* Search Console, 28 Dec 2026: 80 warnings, "Missing field description" on the sizes */
     const bad = []; ['products', 'ar/products'].forEach(b => fs.readdirSync(path.join(__dirname, b)).forEach(d => { const f = path.join(__dirname, b, d, 'index.html'); if (!fs.existsSync(f)) return;
       (fs.readFileSync(f, 'utf8').match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g) || []).forEach(s => { [].concat(JSON.parse(s.replace(/^<script[^>]*>|<\/script>$/g, ''))).forEach(o => { if (o && o['@type'] === 'ProductGroup' && !(o.description && o.hasVariant.every(v => v.description === o.description))) bad.push(b + '/' + d); }); }); }));

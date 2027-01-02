@@ -1288,7 +1288,7 @@ ${SP.nextPiece(SPS)}
   ${/* 24 Nov 2026: the Instagram line gave way to "Follow Sahra & Beyond" in the guides block, with every account */''}
   <div class="foot-pay">Visa · Mastercard · Apple Pay · Google Pay · Shop Pay · <img class="sb-tlogo sb-tlogo-foot" src="/assets/tabby-badge.svg" alt="Tabby" width="41" height="16" decoding="async"></div>
   <div class="foot-notop" style="font-size:12px;line-height:1.5;max-width:520px;margin:4px auto 10px;opacity:.8">Sahra &amp; Beyond is a UAE clothing brand. Our place guides are free and independent: we don&rsquo;t run, sell or book tours, trips or transport.</div>
-  <div class="foot-copy">Designed in the UAE for everyone who loves it.<br>© 2026 Sahra &amp; Beyond</div>
+  <div class="foot-copy">Designed in the UAE for everyone who loves it.<br>© ${new Date().getFullYear()} Sahra &amp; Beyond</div>
 </footer>
 
 <script>

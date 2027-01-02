@@ -245,6 +245,13 @@ for (const f of ['index.html', 'homepage-preview.html', 'classic/index.html', 'p
   const re = /<!-- Google Analytics 4 -->\s*(?:<script async src="https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=[^"]+"><\/script>\s*)?<script>[\s\S]*?<\/script>(?:\s*<script defer src="\/_vercel\/insights\/script\.js"><\/script>)?(?:\s*<script defer src="\/_vercel\/speed-insights\/script\.js"><\/script>)?/;
   if (re.test(h)) { const n = h.replace(re, () => G.GA4_HEAD); if (n !== h) fs.writeFileSync(fp, n); }
 }
+/* r222 (2 Jan 2027, Faheem's website chat): the copyright year on the hand-maintained pages is the build's year, as on every other page.
+   Their Arabic pages follow through ar-mirror.js; the product pages write it in build-products.js. */
+for (const f of ['index.html', 'homepage-preview.html', 'classic/index.html', 'policies.html', 'shop-preview.html', 'coming-soon.html']) {
+  const fp = path.join(ROOT, f); if (!fs.existsSync(fp)) continue;
+  const h = fs.readFileSync(fp, 'utf8'), n = h.replace(/\u00a9 20\d\d(?= Sahra &amp; Beyond)/g, '\u00a9 ' + new Date().getFullYear());
+  if (n !== h) fs.writeFileSync(fp, n);
+}
 /* footer guide list into the hand-maintained pages (see footer-guides.js) */
 /* 13 Oct 2026 (Faheem: "I can still see AI mockups on the site"): the Shopify product images
    are the studio renders, and the home grid and /shop/ draw their pictures from Shopify at run
