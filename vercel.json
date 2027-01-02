@@ -245,6 +245,26 @@
   ],
   "redirects": [
     {
+      "source": "/christmas-gifts",
+      "destination": "/gifts/",
+      "statusCode": 301
+    },
+    {
+      "source": "/christmas-gifts/",
+      "destination": "/gifts/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ar/christmas-gifts",
+      "destination": "/ar/gifts/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ar/christmas-gifts/",
+      "destination": "/ar/gifts/",
+      "statusCode": 301
+    },
+    {
       "source": "/products/al-aqah-reef-tee-oversized",
       "destination": "/products/al-aqah-reef-tee-super-oversized/",
       "permanent": true

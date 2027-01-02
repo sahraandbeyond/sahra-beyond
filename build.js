@@ -4001,7 +4001,7 @@ COMMERCE.forEach(P => {
     ${measureHtml()}${SG_TABS}` : ''}
     ${P.gsmTable ? `<section class="guide-sec" id="gsm-table"><h2>Every <span style="white-space:nowrap">t-shirt</span> weight, compared</h2><p class="sgintent">GSM is grams per square metre &mdash; how much a square metre of the cloth weighs. It is the single most useful number on a t-shirt spec, and almost nobody selling t-shirts in the UAE explains it. Here is the whole scale.</p>${gsmTableHtml()}</section>` : ''}
     ${sectionsHtml}
-    ${P.related ? `<nav class="catnav" aria-label="Related">${P.related.map(r => `<a href="${r[0]}"><b>${esc(r[1])}</b><span>${esc(r[2])}</span></a>`).join('')}</nav>` : ''}
+    ${/* r222: five links on /gifts/ fill their rows at every width: the last one takes the free space */''}${P.slug === 'gifts' ? '<style>html body .catnav.cn5 a{align-items:flex-start!important;text-align:start}@media(max-width:999px){.cn5 a:last-child:nth-child(odd){grid-column:span 2}}@media(min-width:1000px){.catnav.cn5{grid-template-columns:repeat(5,1fr)}}</style>' : ''}${P.related ? `<nav class="catnav${P.slug === 'gifts' ? ' cn5' : ''}" aria-label="Related">${P.related.map(r => `<a href="${r[0]}"><b>${esc(r[1])}</b><span>${esc(r[2])}</span></a>`).join('')}</nav>` : ''}
     ${P.slug === 'gifts' ? CORP.gifts : P.slug === 't-shirts' ? CORP.both : ''}
     ${faqHtml}
     ${newsletterBlock()}

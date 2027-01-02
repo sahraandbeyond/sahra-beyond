@@ -1148,6 +1148,21 @@ console.log('\n\x1b[1mhomepage - the scroll journey\x1b[0m');
     } else {
       check('r203: /christmas-gifts/ redirects 301 to /gifts/ (EN and AR); no built page, link, sitemap or search entry is left', GS.redirected() && !fs.existsSync(path.join(__dirname, 'christmas-gifts')) && !fs.existsSync(path.join(__dirname, 'ar/christmas-gifts')) && !/christmas-gifts/.test(rd('sitemap.xml') + rd('search-index.json') + ['index.html', 'gifts/index.html', 'ar/gifts/index.html', 'feed/index.html', 'ar/feed/index.html', 'about/index.html', 'polos/index.html', 'press/index.html', 'matching-t-shirts/index.html', 't-shirts/oversized/index.html', 'shop/index.html'].map(rd).map(h => h.replace(/\/assets\/heroes\/[^"' ]*/g, '')).join('')));
     }
+    /* r222 (2 Jan 2027, Faheem): the New Year page's switch did not publish by itself. Once the page redirects, no built page (EN or AR)
+       names New Year or Christmas in its text, data, title, description or links; customer reviews and our Instagram posts are left out. */
+    if (!live) {
+      const skip = new Set(['node_modules', '_backup', '.git', '_drafts', 'content', 'tools', 'uploads', 'assets']), left = [], SEASON = /New Year|Christmas|christmas-gifts|رأس السنة|الكريسماس|عيد الميلاد|30 Dec(ember)?\b(?! 20)|30 ديسمبر/;
+      const walk = d => fs.readdirSync(path.join(__dirname, d), { withFileTypes: true }).forEach(e => { const f = path.join(d, e.name); if (e.isDirectory()) { if (!skip.has(e.name)) walk(f); return; } if (!f.endsWith('.html')) return;
+        const h = rd(f).replace(/&#39;|&rsquo;/g, "'").replace(/\/assets\/heroes\/[^"' ]*/g, '').replace(/<li class="rv-card"[\s\S]*?<\/li>/g, '').replace(/<article class="ig-card[" ][\s\S]*?<\/article>/g, '').replace(/"reviewBody":\s*"(?:[^"\\]|\\.)*"/g, '');
+        const m = SEASON.exec(h.replace(/<!--[\s\S]*?-->|<style[\s\S]*?<\/style>|<script(?![^>]*ld\+json)[\s\S]*?<\/script>/g, '')); if (m) left.push(f + ' (' + m[0] + ')'); });
+      walk('.');
+      check('r222: after 1 January no page names New Year or Christmas, EN and AR' + (left.length ? ': ' + left.slice(0, 5).join(', ') : ''), !left.length);
+      check('r222 /gifts/: the links row has its five cards, none of them New Year, EN and AR', [gf, ga].every(h => { const n = (/<nav class="catnav cn5" aria-label="[^"]*">((?:(?!<\/nav>)[\s\S])*?gcc-delivery[\s\S]*?)<\/nav>/.exec(h) || [])[1] || ''; return (n.match(/<a /g) || []).length === 5 && !/christmas-gifts/.test(n); }));
+    }
+    { const d = require('./ar-mirror.js')._test.loadDict(), Y = new Date().getFullYear(), K = y => '\u00a9 ' + y + ' Sahra &amp; Beyond \u00b7 \u27e61\u27e7Shop the tees';
+      check('r222: the copyright line has its Arabic in every year, so a new year never stops the dated switch or the reviews job', [Y, Y + 1, Y + 2].every(y => String(d[K(y)] || '').indexOf('\u00a9 ' + y + ' ') === 0)); }
+    { const y = rd('.github/workflows/stage-switch.yml'), at = x => y.indexOf(x);
+      check('r222: the dated switch job installs the browser before the gate that needs it', at('playwright install --with-deps chromium') > 0 && at('NODE_PATH=') > 0 && at('playwright install --with-deps chromium') < at('run: node prepush.js')); }
     /* Search Console, 28 Dec 2026: 80 warnings, "Missing field description" on the sizes */
     const bad = []; ['products', 'ar/products'].forEach(b => fs.readdirSync(path.join(__dirname, b)).forEach(d => { const f = path.join(__dirname, b, d, 'index.html'); if (!fs.existsSync(f)) return;
       (fs.readFileSync(f, 'utf8').match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g) || []).forEach(s => { [].concat(JSON.parse(s.replace(/^<script[^>]*>|<\/script>$/g, ''))).forEach(o => { if (o && o['@type'] === 'ProductGroup' && !(o.description && o.hasVariant.every(v => v.description === o.description))) bad.push(b + '/' + d); }); }); }));

@@ -62,6 +62,10 @@ function loadDict() {
     const o = JSON.parse(fs.readFileSync(path.join(DICT_DIR, f), 'utf8'));
     Object.keys(o).forEach(k => { if (typeof o[k] === 'string' && o[k].trim()) d[k] = o[k]; });
   });
+  /* r222 (2 Jan 2027): the build writes the current year in the footer, so every 1 January the copyright line was a new string with no
+     Arabic, and the gate stopped the scheduled jobs. A translated "\u00a9 <year>" line now serves this year and the two after it. */
+  const Y = new Date().getFullYear(), C = /\u00a9 20\d\d(?!\d)/;
+  Object.keys(d).filter(k => C.test(k) && C.test(d[k])).forEach(k => [Y, Y + 1, Y + 2].forEach(y => { const n = k.replace(C, '\u00a9 ' + y); if (d[n] == null) d[n] = d[k].replace(C, '\u00a9 ' + y); }));
   return d;
 }
 
